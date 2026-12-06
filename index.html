@@ -295,7 +295,7 @@ main { padding-left: max(20px, env(safe-area-inset-left)); padding-right: max(20
 #confirmation-title:focus { outline: none; }
 </style>
 <header>
-  <small>Let’s Get Greeky · v0.7</small>
+  <small>Let’s Get Greeky · v0.7.1</small>
   <h1>Principal Parts Lab</h1>
   <div>Leaving no principal part unexamined.</div>
 </header>
@@ -1189,7 +1189,10 @@ const greekKeyboard = new GreekKeyboard(keyboard, {
     label: 'None',
     accessibleLabel: 'No Principal Part',
     available: () => practiceMode === 'worksheet' || practiceMode === 'target',
-    run: (_, replace) => replace('—')
+    run: (field, replace) => {
+      replace('—');
+      nextAnswer(field);
+    }
   },
   onAdvance: nextAnswer,
   onUpdate: () => showActiveField(!keyboard.hidden)
