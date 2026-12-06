@@ -1,8 +1,481 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Let's Get Greeky | Principal Parts Lab</title><style>
-*{box-sizing:border-box}body{margin:0;background:#f5f3ee;color:#203047;font:16px system-ui}header{background:#203047;color:#fff;padding:24px max(20px,calc((100% - 1100px)/2))}h1{margin:0;color:#f3d18c}h2{margin-top:0}main{max-width:1140px;margin:auto;padding:20px}section{background:white;border:1px solid #ddd9cf;border-radius:14px;padding:20px;margin-bottom:16px}button,input,select{font:inherit}button{cursor:pointer;border:1px solid #b9c3cc;background:white;color:#203047;border-radius:7px;padding:9px 12px}button.primary{background:#203047;color:white}button:disabled{opacity:.45;cursor:default}input[type=text]{width:100%;padding:9px;border:1px solid #b9c3cc;border-radius:6px}label{display:inline-flex;align-items:center;gap:6px;margin:5px 12px 5px 0}small,.muted{color:#65717d} .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px}.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0}.verb{border:1px solid #ddd;padding:12px;border-radius:8px;margin:10px 0}.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:8px}.good{color:#17663c}.bad{color:#a22e28}.greek{font-family:Georgia,serif;font-size:22px}.keyrow{display:flex;gap:4px;flex-wrap:wrap;margin:5px 0}.keyrow button{min-width:32px;padding:7px;font-size:19px}#keyboard{position:sticky;bottom:0;box-shadow:0 -4px 20px #0002;background:#f0f3f7;z-index:2;margin-bottom:0;padding:12px}#keyboard[hidden]{display:none}#printarea{display:none}@media print{header,main>section{display:none!important}#printarea{display:block!important}body{background:white;color:black}main{max-width:none;padding:0}table{width:100%;border-collapse:collapse}td,th{border:1px solid #aaa;padding:12px 5px}td{height:55px}.pagebreak{break-before:page}}@media(max-width:600px){main{padding:10px}section{padding:13px}.fields{grid-template-columns:repeat(2,minmax(0,1fr))}}
-</style><header><small style="color:#ddd">LET'S GET GREEKY · v0.1</small><h1>Principal Parts Lab</h1><div>Leaving no principal part unexamined.</div></header><main><section id="setup"><h2>Build your study set</h2><div class="muted">Illustrative Attic vocabulary; not an instructor-approved list.</div><div class="bar"><button onclick="selectAll(true)">Select all</button><button onclick="selectAll(false)">Clear</button><input id="search" type="search" placeholder="Find a verb" oninput="drawVerbs()"></div><div id="verbs" class="grid"></div><div class="bar"><input id="setname" placeholder="Study set name"><button onclick="saveSet()">Save set</button><select id="saved" onchange="loadSet()"><option value="">Load saved set</option></select></div><h3>Principal parts</h3><div id="parts"></div><h3>Practice method</h3><select id="mode"><option value="worksheet">Worksheet — exam-style recall</option><option value="target">Targeted recall</option><option value="reverse">Reverse recall — identify lemma</option><option value="reveal">Reveal cards</option></select><div class="bar"><label>Accents <select id="accent"><option value="presence">Require an attempt</option><option value="ignore">Ignore</option><option value="strict">Exact</option></select></label><label><input type="checkbox" id="breath" checked> Require correct breathing</label><label><input type="checkbox" id="shuffle" checked> Shuffle</label></div><div class="bar"><button class="primary" onclick="start()">Start practice</button><button onclick="printSheet()">Print worksheet + key</button></div><div id="notice" role="status"></div></section><section id="practice" hidden></section><section id="keyboard" hidden><div class="bar"><strong>Greek keyboard</strong><small id="keyhint">Select a letter or place the cursor after it to add marks.</small><button onclick="document.getElementById('keyboard').hidden=true">Hide</button></div><div id="keys"></div></section><section><small>Prototype notes: definitions are self-assessed; absent forms use a dash. Progress is saved as session summaries on this browser when local storage is available. Greek forms and glosses are illustrative and may differ from course conventions.</small><div id="history"></div><button onclick="if(confirm('Clear local practice history?')){store('history',[]);historyView()}">Clear history</button></section><div id="printarea"></div></main><script>
+*{box-sizing:border-box}body{margin:0;background:#f5f3ee;color:#203047;font:16px system-ui}header{background:#203047;color:#fff;padding:24px max(20px,calc((100% - 1100px)/2))}h1{margin:0;color:#f3d18c}h2{margin-top:0}main{max-width:1140px;margin:auto;padding:20px}section{background:white;border:1px solid #ddd9cf;border-radius:14px;padding:20px;margin-bottom:16px}button,input,select{font:inherit}button{cursor:pointer;border:1px solid #b9c3cc;background:white;color:#203047;border-radius:7px;padding:9px 12px}button.primary{background:#203047;color:white}button:disabled{opacity:.45;cursor:default}input[type=text]{width:100%;padding:9px;border:1px solid #b9c3cc;border-radius:6px}label{display:inline-flex;align-items:center;gap:6px;margin:5px 12px 5px 0}small,.muted{color:#65717d} .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px}.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0}.verb{border:1px solid #ddd;padding:12px;border-radius:8px;margin:10px 0}.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:8px}.good{color:#17663c}.bad{color:#a22e28}.greek{font-family:Georgia,serif;font-size:22px}#printarea{display:none}@media print{header,main>section{display:none!important}#printarea{display:block!important}body{background:white;color:black}main{max-width:none;padding:0}table{width:100%;border-collapse:collapse}td,th{border:1px solid #aaa;padding:12px 5px}td{height:55px}.pagebreak{break-before:page}}@media(max-width:600px){main{padding:10px}section{padding:13px}.fields{grid-template-columns:repeat(2,minmax(0,1fr))}}
+body { padding-bottom: var(--keyboard-height, 0px); }
+input[type=text] { color: #203047; background: white; }
+input[type=text]:disabled { opacity: 1; -webkit-text-fill-color: #203047; }
+input[type=text].correct { background: #edf8ef; border-color: #388559; }
+input[type=text].incorrect { background: #fdf0ee; border-color: #b04a40; }
+input[type=text].unanswered { background: #fff6dd; border-color: #a4772a; }
+.blank-note { color: #765419; }
+.field-label { display: block; font-size: .85rem; }
+#keyboard {
+  position: fixed;
+  inset: auto 0 0;
+  margin: 0;
+  padding: 6px max(8px, calc((100% - 570px) / 2)) calc(6px + env(safe-area-inset-bottom));
+  border-radius: 0;
+  border-top: 2px solid #d2a850;
+  background: #f5f3ee;
+  box-shadow: 0 -4px 20px #0002;
+  z-index: 2;
+  max-height: 60vh;
+  max-height: 60dvh;
+  overflow-y: auto;
+}
+#keyboard[hidden] { display: none; }
+.keyboard-tools { display: flex; align-items: center; gap: 4px; }
+.keyboard-tools strong { margin-right: auto; font-size: .875rem; }
+.keyboard-tools button { padding: 4px 8px; min-height: 32px; }
+#letter-editor {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 36px;
+  padding: 2px 4px;
+  margin: 4px 0;
+  overflow-x: auto;
+  background: white;
+  border: 1px solid #c7bca2;
+  border-radius: 6px;
+}
+.letter { flex: 0 0 auto; min-width: 30px; min-height: 30px; padding: 0 4px; }
+.letter[aria-pressed=true] { background: #f3d18c; border-color: #9a762c; }
+.keyrow { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); gap: 4px; margin-top: 4px; }
+.keyrow button { min-width: 0; min-height: 34px; padding: 0; font: 22px Georgia, serif; }
+button { touch-action: manipulation; }
+.card-progress { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 4px 16px; }
+.flashcard { padding: 14px; border: 1px solid #d4c6a8; border-radius: 10px; background: #f5f3ee; touch-action: pan-y pinch-zoom; }
+#flashcard h3 { margin: 0 0 12px; font-size: clamp(2rem, 7vw, 3rem); text-align: center; }
+.reveal-rows { display: grid; gap: 6px; }
+.reveal-row { width: 100%; min-height: 48px; display: flex; align-items: center; justify-content: space-between; gap: 8px; text-align: left; }
+.reveal-row[aria-expanded=true] { background: #fff6dd; border-color: #d4b16a; }
+.reveal-answer { text-align: right; }
+.reveal-prompt { color: #65717d; font-size: .85rem; }
+.card-sort button { flex: 1; min-height: 44px; }
+</style><header><small style="color:#ddd">LET'S GET GREEKY · v0.2</small><h1>Principal Parts Lab</h1><div>Leaving no principal part unexamined.</div></header><main><section id="setup"><h2>Build your study set</h2><div class="muted">Illustrative Attic vocabulary; not an instructor-approved list.</div><div class="bar"><button onclick="selectAll(true)">Select all</button><button onclick="selectAll(false)">Clear</button><input id="search" type="search" placeholder="Find a verb" oninput="drawVerbs()"></div><div id="verbs" class="grid"></div><div class="bar"><input id="setname" placeholder="Study set name"><button onclick="saveSet()">Save set</button><select id="saved" onchange="loadSet()"><option value="">Load saved set</option></select></div><h3>Principal parts</h3><div id="parts"></div><h3>Practice method</h3><select id="mode"><option value="worksheet">Worksheet — exam-style recall</option><option value="target">Targeted recall</option><option value="reverse">Reverse recall — identify lemma</option><option value="reveal">Reveal cards</option></select><div class="bar"><label>Accents <select id="accent"><option value="presence">Require an attempt</option><option value="ignore">Ignore</option><option value="strict">Exact</option></select></label><label><input type="checkbox" id="breath" checked> Require correct breathing</label><label><input type="checkbox" id="shuffle" checked> Shuffle</label></div><div class="bar"><button class="primary" onclick="start()">Start practice</button><button onclick="printSheet()">Print worksheet + key</button></div><div id="notice" role="status"></div></section><section id="practice" hidden></section><section id="keyboard" aria-label="Greek keyboard" hidden>
+  <div class="keyboard-tools"><strong>Greek keyboard</strong>
+    <button type="button" onclick="editKey(' ')">Space</button>
+    <button type="button" class="primary" id="next-answer" onclick="nextAnswer()">Next</button>
+    <button type="button" onclick="closeKeyboard()">Hide</button>
+  </div>
+  <div id="letter-editor" role="group" aria-label="Edit entered letters"></div>
+  <div id="keys"></div>
+</section><section><small>Prototype notes: definitions are self-assessed; absent forms use a dash. Progress is saved as session summaries on this browser when local storage is available. Greek forms and glosses are illustrative and may differ from course conventions.</small><div id="history"></div><button onclick="if(confirm('Clear local practice history?')){store('history',[]);historyView()}">Clear history</button></section><div id="printarea"></div></main><script>
 const data=[['λύω','λύσω','ἔλυσα','λέλυκα','λέλυμαι','ἐλύθην','loosen, release'],['παιδεύω','παιδεύσω','ἐπαίδευσα','πεπαίδευκα','πεπαίδευμαι','ἐπαιδεύθην','educate, train'],['λαμβάνω','λήψομαι','ἔλαβον','εἴληφα','εἴλημμαι','ἐλήφθην','take, receive'],['γράφω','γράψω','ἔγραψα','γέγραφα','γέγραμμαι','ἐγράφην','write'],['πέμπω','πέμψω','ἔπεμψα','πέπομφα','πέπεμμαι','ἐπέμφθην','send'],['ἄγω','ἄξω','ἤγαγον','ἦχα','ἦγμαι','ἤχθην','lead, bring'],['φέρω','οἴσω','ἤνεγκον','ἐνήνοχα','ἐνήνεγμαι','ἠνέχθην','carry, bear'],['ὁράω','ὄψομαι','εἶδον','ἑώρακα','ἑώραμαι','ὤφθην','see'],['ἀκούω','ἀκούσομαι','ἤκουσα','ἀκήκοα','—','ἠκούσθην','hear'],['εἰμί','ἔσομαι','—','—','—','—','be']];
-const $=id=>document.getElementById(id), esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));let chosen=new Set([0,1,2,3,4]), pool=[], questions=[], active=null, graded=false, round=0, original=[];const names=['Present','Future','Aorist','Perfect active','Perfect middle/passive','Aorist passive'];function read(k,d){try{return JSON.parse(localStorage.getItem('greeky-'+k))??d}catch{return d}}function store(k,v){try{localStorage.setItem('greeky-'+k,JSON.stringify(v))}catch{$('notice').textContent='Browser storage unavailable; changes last only for this session.'}}function drawVerbs(){$('verbs').innerHTML=data.map((v,i)=>[v[0],v[6]].join(' ').includes($('search').value)?`<label><input type="checkbox" ${chosen.has(i)?'checked':''} onchange="this.checked?chosen.add(${i}):chosen.delete(${i})"><span><span class="greek">${v[0]}</span><br><small>${v[6]}</small></span></label>`:'').join('')}function selectAll(v){chosen=new Set(v?data.map((_,i)=>i):[]);drawVerbs()}$('parts').innerHTML=names.map((n,i)=>`<label><input type="checkbox" value="${i}" ${i?'checked':''}>${i+1}. ${n}</label>`).join('');function parts(){return [...$('parts').querySelectorAll('input:checked')].map(x=>+x.value)}function saveSet(){let n=$('setname').value.trim();if(!n||!chosen.size)return;let sets=read('sets',{});sets[n]={verbs:[...chosen],parts:parts()};store('sets',sets);savedView()}function savedView(){$('saved').innerHTML='<option value="">Load saved set</option>'+Object.keys(read('sets',{})).map(n=>`<option>${esc(n)}</option>`).join('')}function loadSet(){let s=read('sets',{})[$('saved').value];if(!s)return;chosen=new Set(s.verbs);$('parts').querySelectorAll('input').forEach(x=>x.checked=s.parts.includes(+x.value));drawVerbs()}function shuffled(a){a=[...a];if($('shuffle').checked)for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}function start(){if(!chosen.size||!parts().length){$('notice').textContent='Select verbs and principal parts first.';return}original=[...chosen];round=0;run(original)}function run(ids){pool=shuffled(ids);graded=false;round++;active=null;$('keyboard').hidden=true;let mode=$('mode').value, pp=parts();questions=[];if(mode==='worksheet')pool.forEach(i=>{pp.filter(p=>p!==0).forEach(p=>questions.push({i,p,prompt:'PP '+(p+1),answer:data[i][p]}));questions.push({i,p:6,prompt:'Definition',answer:data[i][6]})});else if(mode==='target'||mode==='reverse')questions=shuffled(pool.flatMap(i=>pp.filter(p=>p!==0&&(mode!=='reverse'||data[i][p]!=='—')).map(p=>({i,p,prompt:mode==='target'?data[i][0]+' · PP '+(p+1):data[i][p]+' · First principal part',answer:data[i][mode==='target'?p:0]}))));let h=`<h2>${esc(mode[0].toUpperCase()+mode.slice(1))} · Round ${round}</h2><small>${pool.length} verbs · ${mode==='reveal'?'Tap to reveal individual forms':'Feedback after submission'}</small>`;if(mode==='reveal'){h+=pool.map(i=>`<div class="verb"><strong class="greek">${data[i][0]}</strong><div class="bar">${pp.map(p=>`<button onclick="this.textContent=this.textContent==='${data[i][p]}'?'PP ${p+1}':'${data[i][p]}'">PP ${p+1}</button>`).join('')}<button onclick="this.textContent=this.textContent==='Definition'?'${data[i][6]}':'Definition'">Definition</button></div></div>`).join('')}else if(mode==='worksheet'){h+=pool.map(i=>`<div class="verb"><strong class="greek">${data[i][0]}</strong><div class="fields">${questions.map((q,j)=>q.i===i?field(q,j):'').join('')}</div></div>`).join('')}else h+=questions.map((q,j)=>`<div class="verb">${field(q,j)}</div>`).join('');if(mode!=='reveal')h+='<button class="primary" onclick="grade()">Check answers</button>';h+='<div id="results"></div><div class="bar"><button onclick="run(original)">Restart full set</button><button onclick="$(\'setup\').scrollIntoView()">Change study set</button></div>';$('practice').innerHTML=h;$('practice').hidden=false;$('practice').scrollIntoView({behavior:'smooth'})}function field(q,j){return `<div><small>${esc(q.prompt)}</small><input type="text" ${q.p===6?'':'class="greek" onfocus="focusGreek(this)"'} id="a${j}" autocomplete="off" spellcheck="false"><div id="f${j}"></div></div>`}
-const A=/[\u0300\u0301\u0342]/g,B=/[\u0313\u0314]/g;function evaluate(s,t){s=s.trim().normalize('NFD');t=t.normalize('NFD');if(t==='—')return {ok:['—','-','–'].includes(s),note:'Use a dash for an absent form.'};let base=x=>x.replace(A,'').replace(B,'');let spelling=base(s)===base(t), breathing=s.replace(A,'')===t.replace(A,'');let accentExact=s.replace(B,'')===t.replace(B,''), has=(s.match(A)||[]).length>0, need=(t.match(A)||[]).length>0;let rule=$('accent').value;let ok=spelling&&(!$('breath').checked||breathing)&&(rule==='ignore'||(rule==='presence'?(!need||has):accentExact));return {ok,note:[!spelling?'Check spelling / other diacritics.':'',!breathing&&spelling?'Check breathing.':'',!accentExact&&spelling?(has?'Accent differs.':'Accent missing.'):''].filter(Boolean).join(' ')}}function grade(){if(graded)return;graded=true;$('keyboard').hidden=true;let n=0,total=0,miss=new Set;questions.forEach((q,j)=>{let el=$('a'+j);el.disabled=true;let f=$('f'+j);if(q.p===6){f.innerHTML=`<small>Reference: ${esc(q.answer)}</small><label><input type="checkbox" onchange="this.checked?this.closest('div').dataset.missed='1':this.closest('div').dataset.missed=''">Definition missed</label>`;f.dataset.verb=q.i;return}let r=evaluate(el.value,q.answer);total++;if(r.ok)n++;else miss.add(q.i);f.innerHTML=`<div class="${r.ok?'good':'bad'}">${r.ok?'✓':'✗'} ${esc(q.answer)}</div><small>${esc(r.note)}</small>`});let hist=read('history',[]);hist.unshift({date:new Date().toLocaleString(),mode:$('mode').value,n,total});store('history',hist.slice(0,30));historyView();$('results').innerHTML=`<h3>${n}/${total} forms correct</h3><small>Definitions are self-assessed and excluded from the score.</small><div class="bar"><button onclick="retryMissed()">Repeat missed verbs</button><button onclick="run(pool)">Repeat this set</button></div><div>${pool.map(i=>`<label><input class="retry" type="checkbox" value="${i}" ${miss.has(i)?'checked':''}>${data[i][0]}</label>`).join('')}</div><button onclick="let a=[...document.querySelectorAll('.retry:checked')].map(x=>+x.value);if(a.length)run(a)">Repeat selected verbs</button>`;window.retryMissed=()=>{let ids=[...new Set([...miss,...[...document.querySelectorAll('[data-missed="1"]')].map(x=>+x.dataset.verb)])];if(ids.length)run(ids);else alert('No missed verbs selected.')}}function historyView(){$('history').innerHTML=read('history',[]).slice(0,5).map(h=>`<p><small>${esc(h.date)} · ${esc(h.mode)} · ${h.n}/${h.total}</small></p>`).join('')}
-function focusGreek(el){active=el;$('keyboard').hidden=false}function editKey(k){if(!active||active.disabled)return;let s=active.value,a=active.selectionStart,b=active.selectionEnd;if(k==='⌫'){if(a===b)a=Math.max(0,a-1);active.setRangeText('',a,b,'end')}else if(k==='space')active.setRangeText(' ',a,b,'end');else active.setRangeText(k,a,b,'end');active.focus()}function mark(m,group){if(!active||active.disabled)return;let s=active.value,a=active.selectionStart,b=active.selectionEnd;let i=a!==b?a:a-1;if(i<0)return;while(i>0&&/\p{M}/u.test(s[i]))i--;let end=i+1;while(end<s.length&&/\p{M}/u.test(s[end]))end++;let d=s.slice(i,end).normalize('NFD'),base=d[0];if(!/[αεηιουωρΑΕΗΙΟΥΩΡ]/.test(base))return;let had=d.includes(m);let marks=[...d.slice(1)].filter(x=>!group.includes(x));if(!had)marks.push(m);marks.sort((x,y)=>rank(x)-rank(y));let out=(base+marks.join('')).normalize('NFC');active.setRangeText(out,i,end,'end');active.focus()}function rank(x){return '\u0313\u0314\u0308'.includes(x)?0:'\u0300\u0301\u0342'.includes(x)?1:2}let keyhtml=['ερτυθιοπ','ασδφγηξκλ','ζχψωβνμς'].map(r=>'<div class="keyrow">'+[...r].map(k=>`<button onpointerdown="event.preventDefault()" onclick="editKey('${k}')">${k}</button>`).join('')+'</div>').join('');let marks=[['◌́','\u0301','\u0300\u0301\u0342'],['◌̀','\u0300','\u0300\u0301\u0342'],['◌͂','\u0342','\u0300\u0301\u0342'],['◌̓','\u0313','\u0313\u0314'],['◌̔','\u0314','\u0313\u0314'],['◌ͅ','\u0345','\u0345'],['◌̈','\u0308','\u0308']];$('keys').innerHTML=keyhtml+'<div class="keyrow">'+marks.map((m,i)=>`<button onpointerdown="event.preventDefault()" onclick="mark(marks[${i}][1],marks[${i}][2])">${m[0]}</button>`).join('')+'<button onpointerdown="event.preventDefault()" onclick="editKey(\'⌫\')">⌫</button><button onpointerdown="event.preventDefault()" onclick="editKey(\'space\')">Space</button></div>';function printSheet(){let pp=parts().filter(p=>p!==0);if(!chosen.size)return;let ids=shuffled([...chosen]);let table=key=>`<table><thead><tr><th>1st PP</th>${pp.map(p=>`<th>PP ${p+1}</th>`).join('')}<th>Definition</th></tr></thead><tbody>${ids.map(i=>`<tr><td>${data[i][0]}</td>${pp.map(p=>`<td>${key?data[i][p]:''}</td>`).join('')}<td>${key?data[i][6]:''}</td></tr>`).join('')}</tbody></table>`;$('printarea').innerHTML='<h2>Principal Parts Lab · Practice worksheet</h2><p>Supply the remaining forms and definition. Use a dash for absent forms.</p>'+table(false)+'<div class="pagebreak"><h2>Answer key</h2>'+table(true)+'</div>';window.print()}drawVerbs();savedView();historyView();
+const $=id=>document.getElementById(id), esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));let chosen=new Set([0,1,2,3,4]), pool=[], questions=[], active=null, graded=false, round=0, original=[];const names=['Present','Future','Aorist','Perfect active','Perfect middle/passive','Aorist passive'];function read(k,d){try{return JSON.parse(localStorage.getItem('greeky-'+k))??d}catch{return d}}function store(k,v){try{localStorage.setItem('greeky-'+k,JSON.stringify(v))}catch{$('notice').textContent='Browser storage unavailable; changes last only for this session.'}}function drawVerbs(){$('verbs').innerHTML=data.map((v,i)=>[v[0],v[6]].join(' ').includes($('search').value)?`<label><input type="checkbox" ${chosen.has(i)?'checked':''} onchange="this.checked?chosen.add(${i}):chosen.delete(${i})"><span><span class="greek">${v[0]}</span><br><small>${v[6]}</small></span></label>`:'').join('')}function selectAll(v){chosen=new Set(v?data.map((_,i)=>i):[]);drawVerbs()}$('parts').innerHTML=names.map((n,i)=>`<label><input type="checkbox" value="${i}" ${i?'checked':''}>${i+1}. ${n}</label>`).join('');function parts(){return [...$('parts').querySelectorAll('input:checked')].map(x=>+x.value)}function saveSet(){let n=$('setname').value.trim();if(!n||!chosen.size)return;let sets=read('sets',{});sets[n]={verbs:[...chosen],parts:parts()};store('sets',sets);savedView()}function savedView(){$('saved').innerHTML='<option value="">Load saved set</option>'+Object.keys(read('sets',{})).map(n=>`<option>${esc(n)}</option>`).join('')}function loadSet(){let s=read('sets',{})[$('saved').value];if(!s)return;chosen=new Set(s.verbs);$('parts').querySelectorAll('input').forEach(x=>x.checked=s.parts.includes(+x.value));drawVerbs()}function shuffled(a){a=[...a];if($('shuffle').checked)for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+let practiceMode, practiceParts, cardIndex, learned, missedCards;
+let revealed = new Set();
+const practice = $('practice');
+
+function start() {
+  const selectedParts = parts();
+  if (!chosen.size || !selectedParts.length) {
+    $('notice').textContent = 'Select verbs and principal parts first.';
+    return;
+  }
+  $('notice').textContent = '';
+  original = [...chosen];
+  practiceMode = $('mode').value;
+  practiceParts = selectedParts.filter(p => p !== 0);
+  round = 0;
+  run(original);
+}
+
+function run(ids) {
+  pool = shuffled(ids);
+  graded = false;
+  round++;
+  closeKeyboard();
+  practice.hidden = false;
+
+  if (practiceMode === 'reveal') {
+    cardIndex = learned = 0;
+    missedCards = [];
+    revealed.clear();
+    drawCard();
+  } else {
+    if (practiceMode === 'worksheet') {
+      questions = pool.flatMap(i => [
+        ...practiceParts.map(p => ({i, p, prompt: 'PP ' + (p + 1), answer: data[i][p]})),
+        {i, p: 6, prompt: 'Definition', answer: data[i][6]}
+      ]);
+    } else {
+      const reverse = practiceMode === 'reverse';
+      questions = shuffled(pool.flatMap(i => practiceParts
+        .filter(p => !reverse || data[i][p] !== '—')
+        .map(p => ({
+          i, p,
+          prompt: reverse ? data[i][p] + ' · First principal part' : data[i][0] + ' · PP ' + (p + 1),
+          answer: data[i][reverse ? 0 : p]
+        }))));
+    }
+    const fields = questions.map(field);
+    const body = practiceMode === 'worksheet'
+      ? pool.map(i => `<div class="verb"><strong class="greek" lang="grc">${data[i][0]}</strong><div class="fields">${fields.filter((_, j) => questions[j].i === i).join('')}</div></div>`).join('')
+      : fields.map(html => `<div class="verb">${html}</div>`).join('');
+    practice.innerHTML = `<h2>${practiceMode[0].toUpperCase() + practiceMode.slice(1)} · Round ${round}</h2>
+      <small>${pool.length} verbs · Feedback after submission</small>${body}
+      <button class="primary" onclick="grade()">Check answers</button>
+      <div id="results"></div><div class="bar">
+      <button onclick="run(original)">Restart full set</button>${changeSetButton}</div>`;
+  }
+  practice.scrollIntoView({behavior: 'smooth'});
+}
+
+const changeSetButton = `<button onclick="$('setup').scrollIntoView()">Change study set</button>`;
+
+function field(q, j) {
+  const attributes = q.p === 6
+    ? 'lang="en" inputmode="text"'
+    : 'class="greek" lang="grc" inputmode="none" onfocus="focusGreek(this)" onclick="focusGreek(this)"';
+  return `<div><label class="field-label" for="a${j}">${esc(q.prompt)}</label>
+    <input type="text" ${attributes} id="a${j}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="f${j}">
+    <div id="f${j}"></div></div>`;
+}
+
+function drawCard(moveFocus = false) {
+  const done = cardIndex === pool.length;
+  const progress = `<p class="card-progress">${done ? `${pool.length} of ${pool.length} complete` : `Card ${cardIndex + 1} of ${pool.length}`}
+    <span>Got it ${learned} · Still learning ${missedCards.length}</span></p>`;
+  let body;
+  if (done) {
+    body = `<h3 id="card-title" tabindex="-1">May the optative be with you.</h3>
+      <div class="bar"><button class="primary" onclick="run(missedCards)" ${missedCards.length ? '' : 'disabled'}>Practice missed verbs</button>
+      <button onclick="run(original)">Restart full set</button></div>`;
+  } else {
+    const verb = data[pool[cardIndex]];
+    const rows = [...practiceParts.map(p => [p, `PP ${p + 1} · ${names[p]}`]), [6, 'Definition']];
+    body = `<div class="flashcard" id="flashcard">
+      <h3 class="greek" id="card-title" lang="grc" tabindex="-1">${verb[0]}</h3>
+      <div class="reveal-rows">${rows.map(([p, label]) => `
+        <button class="reveal-row" type="button" data-part="${p}" aria-expanded="false">
+          <span>${label}</span><span class="reveal-answer ${p === 6 ? '' : 'greek'}" lang="${p === 6 ? 'en' : 'grc'}" hidden>${esc(verb[p])}</span>
+          <span class="reveal-prompt" aria-hidden="true">Reveal</span>
+        </button>`).join('')}</div>
+      </div>
+      <div class="bar"><button onclick="revealAll(true)">Reveal all</button><button onclick="revealAll(false)">Hide all</button></div>
+      <small>Swipe left for Still learning or right for Got it.</small>
+      <div class="bar card-sort">
+        <button onclick="sortCard(false)">Still learning</button>
+        <button class="primary" onclick="sortCard(true)">Got it</button>
+      </div>`;
+  }
+  practice.innerHTML = `<h2>Reveal cards · Round ${round}</h2>${progress}${body}
+    <div class="bar">${changeSetButton}</div>`;
+  if (!done) enableCardSwipe($('flashcard'));
+  if (moveFocus) $('card-title').focus({preventScroll: true});
+}
+
+function updateReveal(row, show) {
+  const p = +row.dataset.part;
+  if (show) revealed.add(p);
+  else revealed.delete(p);
+  row.setAttribute('aria-expanded', show);
+  row.querySelector('.reveal-answer').hidden = !show;
+  row.querySelector('.reveal-prompt').hidden = show;
+}
+
+function revealAll(show) {
+  practice.querySelectorAll('.reveal-row').forEach(row => updateReveal(row, show));
+}
+
+function sortCard(gotIt) {
+  if (cardIndex >= pool.length) return;
+  if (gotIt) learned++;
+  else missedCards.push(pool[cardIndex]);
+  cardIndex++;
+  revealed.clear();
+  drawCard(true);
+  if (practice.getBoundingClientRect().top < 0) practice.scrollIntoView();
+}
+
+function enableCardSwipe(card) {
+  let gesture;
+  card.addEventListener('touchstart', event => {
+    const touch = event.touches[0];
+    gesture = event.touches.length === 1
+      ? {id: touch.identifier, x: touch.clientX, y: touch.clientY, axis: null}
+      : null;
+  }, {passive: true});
+  card.addEventListener('touchmove', event => {
+    if (!gesture || gesture.axis === 'vertical') return;
+    if (!gesture.axis) {
+      const touch = Array.from(event.touches).find(t => t.identifier === gesture.id);
+      if (!touch) return;
+      const x = Math.abs(touch.clientX - gesture.x);
+      const y = Math.abs(touch.clientY - gesture.y);
+      if (x > 12 && x > y * 1.5) gesture.axis = 'horizontal';
+      else if (y > 12) gesture.axis = 'vertical';
+    }
+    if (gesture.axis === 'horizontal' && event.cancelable) event.preventDefault();
+  }, {passive: false});
+  card.addEventListener('touchcancel', () => { gesture = null; });
+  card.addEventListener('touchend', event => {
+    if (!gesture) return;
+    const touch = Array.from(event.changedTouches).find(t => t.identifier === gesture.id);
+    const {x, y, axis} = gesture;
+    gesture = null;
+    if (!touch || axis === 'vertical') return;
+    const dx = touch.clientX - x;
+    if (Math.abs(dx) < 48 || Math.abs(dx) <= Math.abs(touch.clientY - y) * 1.5) return;
+    if (event.cancelable) event.preventDefault();
+    sortCard(dx > 0);
+  });
+  card.addEventListener('click', event => {
+    const row = event.target.closest('.reveal-row');
+    if (row) updateReveal(row, !revealed.has(+row.dataset.part));
+  });
+}
+
+const A = /[\u0300\u0301\u0342]/g, B = /[\u0313\u0314]/g;
+
+function evaluate(s, t) {
+  s = s.trim().normalize('NFD');
+  t = t.normalize('NFD');
+  if (t === '—') return {ok: ['—', '-', '–'].includes(s), note: 'Use a dash for an absent form.'};
+  const base = x => x.replace(A, '').replace(B, '');
+  const spelling = base(s) === base(t);
+  const breathing = s.replace(A, '') === t.replace(A, '');
+  const accentExact = s.replace(B, '') === t.replace(B, '');
+  const has = Boolean(s.match(A));
+  const need = Boolean(t.match(A));
+  const rule = $('accent').value;
+  const checkBreathing = $('breath').checked;
+  const accentOK = rule === 'ignore' || (rule === 'presence' ? !need || has : accentExact);
+  return {
+    ok: spelling && (!checkBreathing || breathing) && accentOK,
+    note: [
+      !spelling ? 'Check spelling / other diacritics.' : '',
+      spelling && checkBreathing && !breathing ? 'Check breathing.' : '',
+      spelling && !accentOK ? (has ? 'Accent differs.' : 'Accent missing.') : ''
+    ].filter(Boolean).join(' ')
+  };
+}
+
+function grade() {
+  if (graded) return;
+  graded = true;
+  closeKeyboard();
+  let n = 0, total = 0;
+  const missedForms = new Set();
+  questions.forEach((q, j) => {
+    const el = $('a' + j);
+    const feedback = $('f' + j);
+    const blank = !el.value.trim();
+    el.disabled = true;
+    if (blank) el.classList.add('unanswered');
+    if (q.p === 6) {
+      feedback.innerHTML = `${blank ? '<div class="blank-note">Unanswered</div>' : ''}
+        <small>Reference: ${esc(q.answer)}</small>
+        <label><input type="checkbox" class="definition-missed" value="${q.i}" ${blank ? 'checked' : ''}>Definition missed</label>`;
+      return;
+    }
+    const result = blank ? {ok: false, note: ''} : evaluate(el.value, q.answer);
+    total++;
+    if (result.ok) n++;
+    else missedForms.add(q.i);
+    if (!blank) el.classList.add(result.ok ? 'correct' : 'incorrect');
+    const status = blank ? 'Unanswered' : result.ok ? 'Correct' : 'Incorrect';
+    const tone = blank ? 'blank-note' : result.ok ? 'good' : 'bad';
+    feedback.innerHTML = `<div class="${tone}">${status}</div><small>Answer: <span lang="grc">${esc(q.answer)}</span>
+      ${esc(result.note)}</small>`;
+  });
+
+  const hist = read('history', []);
+  hist.unshift({date: new Date().toLocaleString(), mode: practiceMode, n, total});
+  store('history', hist.slice(0, 30));
+  historyView();
+  $('results').innerHTML = `<h3>${n}/${total} forms correct</h3>
+    <small>Definitions are self-assessed and excluded from the score.</small><div class="bar">
+    <button id="retry-missed">Repeat missed verbs</button><button onclick="run(pool)">Repeat this set</button></div>
+    <div>${pool.map(i => `<label><input class="retry" type="checkbox" value="${i}">${data[i][0]}</label>`).join('')}</div>
+    <button id="retry-selected">Repeat selected verbs</button>`;
+
+  const selectedVerbs = selector => [...practice.querySelectorAll(selector)].map(input => +input.value);
+  const missedVerbs = () => new Set([...missedForms, ...selectedVerbs('.definition-missed:checked')]);
+  function syncRetry(verb) {
+    const missed = missedVerbs();
+    practice.querySelectorAll('.retry').forEach(input => {
+      if (verb === undefined || +input.value === verb) input.checked = missed.has(+input.value);
+    });
+  }
+  syncRetry();
+  practice.querySelectorAll('.definition-missed').forEach(input => {
+    input.addEventListener('change', () => syncRetry(+input.value));
+  });
+  $('retry-missed').onclick = () => {
+    const ids = [...missedVerbs()];
+    if (ids.length) run(ids);
+    else alert('No missed verbs selected.');
+  };
+  $('retry-selected').onclick = () => {
+    const ids = selectedVerbs('.retry:checked');
+    if (ids.length) run(ids);
+  };
+}
+
+function historyView(){$('history').innerHTML=read('history',[]).slice(0,5).map(h=>`<p><small>${esc(h.date)} · ${esc(h.mode)} · ${h.n}/${h.total}</small></p>`).join('')}
+const keyboard = $('keyboard');
+const letterEditor = $('letter-editor');
+let selectedLetter = -1;
+let keyboardFrame;
+
+function showActiveField() {
+  cancelAnimationFrame(keyboardFrame);
+  keyboardFrame = requestAnimationFrame(() => {
+    if (!active || keyboard.hidden) return;
+    document.body.style.setProperty('--keyboard-height', keyboard.offsetHeight + 'px');
+    const field = active.getBoundingClientRect();
+    const bottom = keyboard.getBoundingClientRect().top - 12;
+    const top = (window.visualViewport?.offsetTop ?? 0) + 32;
+    if (field.bottom > bottom) window.scrollBy(0, field.bottom - bottom);
+    else if (field.top < top) window.scrollBy(0, field.top - top);
+  });
+}
+
+function closeKeyboard() {
+  active = null;
+  keyboard.hidden = true;
+  document.body.style.removeProperty('--keyboard-height');
+}
+
+function focusGreek(el) {
+  if (active !== el) selectedLetter = -1;
+  active = el;
+  keyboard.hidden = false;
+  $('next-answer').disabled = !$('a' + (+el.id.slice(1) + 1));
+  drawLetters();
+  showActiveField();
+}
+
+function letters(value) {
+  return Array.from(value.matchAll(/\P{M}\p{M}*|\p{M}+/gu), match => ({
+    text: match[0], start: match.index, end: match.index + match[0].length
+  }));
+}
+
+function letterAtCaret(units) {
+  const start = active.selectionStart;
+  const end = active.selectionEnd;
+  return units.findIndex(letter => start !== end
+    ? letter.end > start && letter.start < end
+    : letter.start < start && letter.end >= start);
+}
+
+function drawLetters() {
+  const units = letters(active.value);
+  const current = selectedLetter < 0 ? letterAtCaret(units) : selectedLetter;
+  letterEditor.innerHTML = units.length ? units.map(({text}, i) => `
+    <button type="button" class="letter greek" data-letter="${i}" aria-pressed="${i === current}"
+      aria-label="${i + 1}: ${esc(text === ' ' ? 'space' : text)}">${esc(text === ' ' ? '␣' : text)}</button>`).join('')
+    : '<small>Tap an entered letter to edit its marks.</small>';
+  letterEditor.children[current]?.scrollIntoView({block: 'nearest', inline: 'nearest'});
+}
+
+function syncLetters() {
+  selectedLetter = -1;
+  drawLetters();
+}
+
+letterEditor.addEventListener('click', event => {
+  const button = event.target.closest('[data-letter]');
+  if (!button || !active) return;
+  selectedLetter = +button.dataset.letter;
+  const {end} = letters(active.value)[selectedLetter];
+  active.setSelectionRange(end, end);
+  drawLetters();
+  if (event.detail === 0) letterEditor.children[selectedLetter].focus({preventScroll: true});
+});
+
+practice.addEventListener('input', event => {
+  if (event.target === active) syncLetters();
+});
+practice.addEventListener('click', event => {
+  if (event.target === active) syncLetters();
+});
+practice.addEventListener('keyup', event => {
+  if (event.target === active && ['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) syncLetters();
+});
+function dismissKeyboardOutside(target) {
+  if (active && !target.matches('#practice input.greek') && !keyboard.contains(target)) closeKeyboard();
+}
+
+document.addEventListener('focusin', event => {
+  if (event.target.matches('input')) dismissKeyboardOutside(event.target);
+});
+// Keep the page in place through pointer activation of controls near the bottom.
+document.addEventListener('click', event => {
+  if (document.activeElement === active || event.composedPath().includes(keyboard)) return;
+  dismissKeyboardOutside(event.target);
+});
+document.addEventListener('keyup', event => {
+  if (event.key === 'Tab') dismissKeyboardOutside(event.target);
+});
+keyboard.addEventListener('pointerdown', event => {
+  if (event.target.closest('button')) event.preventDefault();
+});
+window.addEventListener('resize', showActiveField);
+window.visualViewport?.addEventListener('resize', showActiveField);
+new ResizeObserver(showActiveField).observe(keyboard);
+
+function nextAnswer() {
+  const next = $('a' + (+active.id.slice(1) + 1));
+  if (!next) return;
+  next.focus({preventScroll: true});
+  if (!next.classList.contains('greek')) next.scrollIntoView({block: 'center'});
+}
+
+function editKey(key) {
+  if (!active || active.disabled) return;
+  let start = active.selectionStart;
+  const end = active.selectionEnd;
+  if (key === '⌫') {
+    if (start === end) start = letters(active.value).find(letter => letter.start < end && letter.end >= end)?.start ?? end;
+    active.setRangeText('', start, end, 'end');
+  } else {
+    active.setRangeText(key, start, end, 'end');
+  }
+  syncLetters();
+  showActiveField();
+}
+
+function mark(m, group) {
+  if (!active || active.disabled) return;
+  const units = letters(active.value);
+  const index = selectedLetter < 0 ? letterAtCaret(units) : selectedLetter;
+  const letter = units[index];
+  if (!letter) return;
+  const [base, ...existing] = letter.text.normalize('NFD');
+  if (!/[αεηιουωρΑΕΗΙΟΥΩΡ]/.test(base)) return;
+  const updated = existing.filter(x => !group.includes(x));
+  if (!existing.includes(m)) updated.push(m);
+  updated.sort((x, y) => rank(x) - rank(y));
+  active.setRangeText((base + updated.join('')).normalize('NFC'), letter.start, letter.end, 'end');
+  selectedLetter = index;
+  drawLetters();
+  showActiveField();
+}
+
+function rank(x) {
+  return '\u0313\u0314\u0308'.includes(x) ? 0 : '\u0300\u0301\u0342'.includes(x) ? 1 : 2;
+}
+
+const marks = [
+  ['◌́', '\u0301', '\u0300\u0301\u0342', 'Acute'],
+  ['◌̀', '\u0300', '\u0300\u0301\u0342', 'Grave'],
+  ['◌͂', '\u0342', '\u0300\u0301\u0342', 'Circumflex'],
+  ['◌̓', '\u0313', '\u0313\u0314', 'Smooth breathing'],
+  ['◌̔', '\u0314', '\u0313\u0314', 'Rough breathing'],
+  ['◌ͅ', '\u0345', '\u0345', 'Iota subscript'],
+  ['◌̈', '\u0308', '\u0308', 'Diaeresis']
+];
+$('keys').innerHTML = ['ερτυθιοπ', 'ασδφγηξκλ', 'ζχψωβνμς'].map(row => `
+  <div class="keyrow">${[...row].map(key => `<button type="button" onclick="editKey('${key}')">${key}</button>`).join('')}</div>`).join('') +
+  `<div class="keyrow">${marks.map(([symbol, , , label], i) =>
+    `<button type="button" aria-label="${label}" title="${label}" onclick="mark(marks[${i}][1], marks[${i}][2])">${symbol}</button>`).join('')}
+    <button type="button" aria-label="Dash" onclick="editKey('—')">—</button>
+    <button type="button" aria-label="Backspace" onclick="editKey('⌫')">⌫</button>
+  </div>`;
+
+function printSheet(){let pp=parts().filter(p=>p!==0);if(!chosen.size)return;let ids=shuffled([...chosen]);let table=key=>`<table><thead><tr><th>1st PP</th>${pp.map(p=>`<th>PP ${p+1}</th>`).join('')}<th>Definition</th></tr></thead><tbody>${ids.map(i=>`<tr><td>${data[i][0]}</td>${pp.map(p=>`<td>${key?data[i][p]:''}</td>`).join('')}<td>${key?data[i][6]:''}</td></tr>`).join('')}</tbody></table>`;$('printarea').innerHTML='<h2>Principal Parts Lab · Practice worksheet</h2><p>Supply the remaining forms and definition. Use a dash for absent forms.</p>'+table(false)+'<div class="pagebreak"><h2>Answer key</h2>'+table(true)+'</div>';window.print()}drawVerbs();savedView();historyView();
 </script></html>
