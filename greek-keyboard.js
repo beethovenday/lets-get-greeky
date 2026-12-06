@@ -48,18 +48,21 @@ class GreekKeyboard {
     }
     this.contextualAction = contextualAction;
     this.segmenter = typeof Intl.Segmenter === 'function' ? new Intl.Segmenter(undefined, {granularity: 'grapheme'}) : null;
-    root.innerHTML = `<div class="keyboard-tools"><strong>Greek Keyboard</strong>
-      <button type="button" data-action="space">Space</button>
-      <button type="button" class="primary" data-action="advance">Next</button>
-      <button type="button" data-action="hide">Hide Keyboard</button>
+    root.innerHTML = `<div class="keyboard-tools">
       <button type="button" data-action="more" aria-expanded="false"><span aria-hidden="true">⋯</span> More</button>
+      <button type="button" data-action="context" hidden></button>
+      <button type="button" data-action="hide" aria-label="Hide Keyboard"><svg viewBox="0 0 24 24" width="22" height="22"
+        fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 9 7 7 7-7"/></svg></button>
     </div>
     <div class="keyboard-body">
       <div class="letter-editor" role="group" aria-label="Edit Entered Letters"></div>
-      <button type="button" class="absent-key" data-action="context" hidden></button>
       <div class="letter-keys"></div>
       <div class="keyrow mark-keys">${GreekKeyboard.marks.map(([label, mark], index) =>
         `<button type="button" data-mark="${index}" aria-label="${label}" title="${label}">◌${mark}</button>`).join('')}</div>
+      <div class="keyboard-bottom">
+        <button type="button" data-action="space">Space</button>
+        <button type="button" class="primary" data-action="advance">Next</button>
+      </div>
       <div class="keyboard-more" hidden>
         <div role="group" aria-label="Letter Layout">
           <strong>Letter Layout</strong>
@@ -71,6 +74,7 @@ class GreekKeyboard {
     </div>`;
     this.contextButton = root.querySelector('[data-action=context]');
     this.contextButton.textContent = contextualAction?.label ?? '';
+    if (contextualAction?.accessibleLabel) this.contextButton.setAttribute('aria-label', contextualAction.accessibleLabel);
     this.more = root.querySelector('.keyboard-more');
     this.editor = root.querySelector('.letter-editor');
     root.addEventListener('pointerdown', event => {
@@ -131,7 +135,7 @@ class GreekKeyboard {
           const label = letter === 'ς' && this.shift ? ' aria-label="Σ (Final Sigma)"' : '';
           return `<button type="button" data-key="${key}"${label}>${key}</button>`;
         }).join('')}
-        ${index === 0 ? `<button type="button" data-action="backspace" aria-label="Backspace"><svg viewBox="0 0 24 24"
+        ${index === 2 ? `<button type="button" data-action="backspace" aria-label="Backspace"><svg viewBox="0 0 24 24"
           width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M9 5h12v14H9l-7-7 7-7Z"/><path d="m12 9 6 6m0-6-6 6"/>
         </svg></button>` : ''}
@@ -144,6 +148,7 @@ class GreekKeyboard {
     this.root.querySelector('.letter-keys').inert = open;
     this.root.querySelector('.mark-keys').inert = open;
     this.editor.inert = open;
+    this.root.querySelector('.keyboard-bottom').inert = open;
     this.contextButton.inert = open;
   }
 
@@ -279,7 +284,7 @@ class GreekKeyboard {
     } else if (action === 'space') {
       this.edit(' ');
     } else if (action === 'context') {
-      this.contextualAction.run(this.field, value => this.edit(value));
+      this.contextualAction.run(this.field, value => this.replace(value, 0, this.field.value.length));
     } else if (action === 'backspace') {
       this.backspace();
     } else if (action === 'clear') {

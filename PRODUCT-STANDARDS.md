@@ -2,9 +2,9 @@
 
 These standards apply to Principal Parts Lab and future learning modules. Change them only through an explicit product decision.
 
-- Design for mobile first. Prioritize the next meaningful action, keep controls concise, and keep active inputs visible when keyboards and browser controls change the viewport.
-- Reduce cognitive load through progressive disclosure. Start from instructor-aligned defaults and offer optional customization where it supports learning.
-- Reuse shared learning components with module-specific behavior supplied by the host. Keep presentation, session data, and grading independent. Navigation and presentation changes preserve every answer.
+- Design for mobile first. Prioritize learning content and the next meaningful action. Keep active fields and labels visible when keyboards and browser controls change the viewport. Typing must preserve scroll position, focus, cursor and layout.
+- Reduce cognitive load through progressive disclosure. Start from instructor-aligned defaults and offer optional customization where it supports learning. Omit controls that serve no purpose in the current context. Follow familiar interaction conventions unless an educational need warrants a change.
+- Reuse shared learning components with configurable module-specific behavior supplied by the host. Keep presentation, session data, and grading independent. Navigation and presentation changes preserve every answer.
 - Use explicit submission. Keyboard navigation advances within the shown group of fields or dismisses the keyboard. It never submits a session. Confirm incomplete submissions and offer a direct route to the first unanswered field. An intentional absent-form dash counts as an answer.
 - Use accessible names, visible keyboard focus, comfortable touch targets, clear primary and secondary actions, and state indicators that communicate meaning beyond color. Completion indicates entry, not correctness.
 - Keep entry and editing local to the active field. Greek diacritics attach to the selected letter, toggle off when repeated, and replace another mark in the same category. Normalize Unicode consistently and allow compatible marks to coexist regardless of entry order. Preserve layout preferences without changing the field or selection.

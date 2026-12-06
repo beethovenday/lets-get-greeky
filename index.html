@@ -18,9 +18,15 @@ input[type=text] { color: #203047; background: white; }
   overflow-y: auto;
 }
 #keyboard[hidden] { display: none; }
-.keyboard-tools { display: flex; align-items: center; gap: 4px; }
-.keyboard-tools strong { margin-right: auto; font-size: .875rem; }
-.keyboard-tools button { padding: 4px 8px; min-height: 32px; }
+.keyboard-tools, .keyboard-bottom { display: flex; align-items: center; gap: 5px; }
+.keyboard-tools button, .keyboard-bottom button { min-height: 42px; padding: 4px 10px; }
+.keyboard-tools [data-action=more] { margin-right: auto; }
+.keyboard-tools [data-action=hide] { min-width: 44px; }
+.keyboard-tools [data-action=context] { background: #fff6dd; border-color: #bd9a56; }
+.keyboard-tools svg { display: block; margin: auto; }
+.keyboard-bottom { margin-top: 4px; }
+.keyboard-bottom [data-action=space] { flex: 1; }
+.keyboard-bottom [data-action=advance] { min-width: 27%; }
 .letter-editor {
   display: flex;
   align-items: center;
@@ -123,14 +129,8 @@ legend { font-weight: 700; padding: 0; }
   padding: 10px;
   margin-bottom: 12px;
 }
-.session-nav {
-  position: sticky;
-  top: 0;
-  z-index: 1;
-  background: white;
-  padding: 6px 0;
-  margin: -6px 0 10px;
-}
+.session-nav { display: flex; align-items: center; justify-content: space-between; gap: 6px 12px; flex-wrap: wrap; margin-bottom: 10px; }
+.session-nav h2 { margin: 0; font-size: clamp(1.15rem, 4.5vw, 1.45rem); }
 #practice .verb, #answer-review .verb { overflow-wrap: anywhere; }
 .fields > div { min-width: 0; }
 .answer-row {
@@ -172,21 +172,11 @@ main { padding-left: max(20px, env(safe-area-inset-left)); padding-right: max(20
 @media (max-width: 600px) {
   main { padding-left: max(10px, env(safe-area-inset-left)); padding-right: max(10px, env(safe-area-inset-right)); }
 }
-body:has(#practice input:focus) .session-nav, body:has(#keyboard:not([hidden])) .session-nav { position: relative; }
-.session-nav { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
 #keyboard {
   bottom: var(--viewport-inset, 0px);
   padding-left: max(8px, env(safe-area-inset-left), calc((100% - 570px) / 2));
   padding-right: max(8px, env(safe-area-inset-right), calc((100% - 570px) / 2));
   max-height: calc(var(--visible-height, 100dvh) * .62);
-}
-.keyboard-tools { flex-wrap: wrap; }
-.absent-key {
-  width: 100%;
-  min-height: 44px;
-  background: #fff6dd;
-  border-color: #bd9a56;
-  margin-top: 4px;
 }
 .score-heading p { margin: 0 0 6px; }
 .score-heading h3 { margin: 0 0 4px; font-size: clamp(1.35rem, 5vw, 1.8rem); }
@@ -219,37 +209,13 @@ body:has(#practice input:focus) .session-nav, body:has(#keyboard:not([hidden])) 
 .review-note { margin: 8px 0 0; }
 #retry-options { margin: 16px 0 0; }
 #retry-options summary { cursor: pointer; }
-#session-results:has(#results-nav:not([hidden])) { padding-bottom: calc(var(--results-nav-height, 108px) + var(--viewport-inset, 0px) + 12px); }
-html:has(#results-nav:not([hidden])) { scroll-padding-bottom: calc(var(--results-nav-height, 108px) + var(--viewport-inset, 0px) + 8px); }
-#results-nav {
-  position: fixed;
-  z-index: 1;
-  inset: auto 0 var(--viewport-inset, 0px);
-  padding: 5px max(10px, env(safe-area-inset-right)) calc(5px + env(safe-area-inset-bottom)) max(10px, env(safe-area-inset-left));
-  background: #f5f3ee;
-  border-top: 1px solid #c7bca2;
-}
-.results-actions-inner {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 6px;
-  max-width: 920px;
-  margin: auto;
-}
-#practice-missed { grid-column: 1 / -1; }
-#results-nav button { padding: 5px 8px; font-size: .9rem; }
+.results-nav { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 12px; }
+.results-nav button { padding: 5px 10px; font-size: .9rem; }
 @media (min-width: 420px) {
   .review-values { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
-@media (min-width: 620px) {
-  .results-actions-inner { display: flex; justify-content: flex-end; }
-}
-@media print { #results-nav { display: none; } }
 [tabindex="-1"]:focus { outline: none; }
 .session-nav button { font-size: .875rem; padding: 5px 8px; }
-.keyboard-tools button { min-height: 38px; }
-.keyboard-tools { justify-content: flex-end; }
-.keyboard-tools strong { flex: 1 1 auto; }
 .keyboard-body { position: relative; }
 .keyboard-more {
   position: absolute;
@@ -265,16 +231,12 @@ html:has(#results-nav:not([hidden])) { scroll-padding-bottom: calc(var(--results
 .keyboard-more [aria-pressed=true], [data-action=shift][aria-pressed=true] { background: #f3d18c; border-color: #9a762c; }
 .keyrow button { min-height: 41px; }
 .keyrow svg { display: block; margin: auto; }
-.letter-row-2 { grid-template-columns: repeat(10, minmax(0, 1fr)); }
-@media (max-width: 460px) {
-  .keyboard-tools { justify-content: space-between; }
-  .keyboard-tools strong { display: none; }
-}
+.letter-row-2 { grid-template-columns: repeat(11, minmax(0, 1fr)); }
 @media (max-width: 360px) {
   .keyrow { gap: 2px; }
 }
 .presentation-option { display: flex; flex-wrap: wrap; margin: 4px 0 10px; gap: 8px; }
-.presentation-option select, #progress-jump {
+.presentation-option select {
   min-height: 44px;
   max-width: 100%;
   background: white;
@@ -285,17 +247,30 @@ html:has(#results-nav:not([hidden])) { scroll-padding-bottom: calc(var(--results
 }
 .practice-progress { display: grid; gap: 4px; margin-bottom: 10px; }
 .practice-progress progress { width: 100%; height: 9px; accent-color: #947023; }
-.card-overview { display: flex; flex-wrap: wrap; align-items: start; gap: 8px 14px; }
-.card-overview > strong, #progress-review summary { min-height: 44px; padding: 11px 0; }
+.card-overview { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: start; gap: 6px; }
+.card-overview > button { width: 44px; padding: 4px; }
 #progress-review { min-width: 0; }
-#progress-review summary { cursor: pointer; }
-#progress-review label { display: block; margin: 0 0 3px; }
-#progress-jump { width: min(100%, 24rem); }
+#progress-review summary {
+  min-height: 44px;
+  padding: 10px 8px;
+  text-align: center;
+  cursor: pointer;
+  border: 1px solid #b9c3cc;
+  border-radius: 7px;
+  list-style: none;
+}
+#progress-review summary::-webkit-details-marker { display: none; }
+#progress-review summary::after { content: '⌄'; margin-left: 6px; }
+.progress-choices { list-style: none; padding: 4px; margin: 0; max-height: 12rem; overflow: auto; }
+.progress-choices button { width: 100%; text-align: left; margin-top: 4px; overflow-wrap: anywhere; }
+.progress-choices small { display: block; }
+.progress-choices [aria-current] { border-color: #9a762c; background: #fff6dd; }
 .written-card-title { font: 700 22px Georgia, serif; margin: 0 0 8px; }
 .written-nav { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; margin-top: 10px; }
 .written-nav #previous-card { margin-right: auto; }
 .written-nav button { padding-inline: 8px; }
-#confirmation-message { white-space: pre-line; }
+.confirmation-counts { display: grid; grid-template-columns: 1fr auto; gap: 6px 16px; margin: 12px 0 16px; }
+.confirmation-counts dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; }
 .correct-form { margin: 6px 0 0; }
 .completion-message { color: #17663c; font-weight: 700; }
 #confirmation {
@@ -313,9 +288,14 @@ html:has(#results-nav:not([hidden])) { scroll-padding-bottom: calc(var(--results
 #confirmation::backdrop { background: #20304780; }
 .confirmation-actions { display: flex; flex-wrap: wrap; gap: 8px; }
 .confirmation-actions button { min-height: 44px; }
+.incomplete-round .confirmation-actions { display: grid; }
+.incomplete-round .confirmation-actions button { width: 100%; }
+.incomplete-round #confirmation-cancel { background: transparent; border-color: transparent; text-decoration: underline; text-underline-offset: 3px; }
+#confirmation :focus-visible { outline: 2px solid #203047; outline-offset: 2px; }
+#confirmation-title:focus { outline: none; }
 </style>
 <header>
-  <small>Let’s Get Greeky · v0.6</small>
+  <small>Let’s Get Greeky · v0.7</small>
   <h1>Principal Parts Lab</h1>
   <div>Leaving no principal part unexamined.</div>
 </header>
@@ -403,15 +383,16 @@ html:has(#results-nav:not([hidden])) { scroll-padding-bottom: calc(var(--results
   </details>
 </section>
 <section id="session" aria-labelledby="session-title" hidden>
-  <nav class="session-nav" id="session-nav" aria-label="Practice Navigation">
+  <div class="session-nav">
+    <h2 id="session-title" tabindex="-1"></h2>
     <button onclick="pausePractice()">Change Practice</button>
-  </nav>
-  <h2 id="session-title" tabindex="-1"></h2>
+  </div>
   <div id="practice"></div>
 </section>
 <section id="session-results" aria-labelledby="results-title" hidden>
   <h2 id="results-title" tabindex="-1">Session Results</h2>
   <div id="result-actions"></div>
+  <nav class="results-nav" id="results-quick" aria-label="Next Round"></nav>
   <div id="answer-review"></div>
   <details id="retry-options" hidden>
     <summary>More Practice Options</summary>
@@ -419,22 +400,16 @@ html:has(#results-nav:not([hidden])) { scroll-padding-bottom: calc(var(--results
     <fieldset><legend>Select Verbs to Repeat</legend><div id="retry-verbs"></div></fieldset>
     <button id="retry-selected">Repeat Selected Verbs</button>
   </details>
-  <nav id="results-nav" aria-label="Results Navigation" hidden>
-    <div class="results-actions-inner">
-      <button class="primary" id="practice-missed">Practice Missed Answers</button>
-      <button id="restart-full" onclick="run(original)">Restart Full Set</button>
-      <button onclick="showSetup()">Change Practice</button>
-    </div>
-  </nav>
+  <nav class="results-nav" id="results-nav" aria-label="Results Navigation"></nav>
 </section>
 <section id="keyboard" aria-label="Greek Keyboard" hidden></section>
 <dialog id="confirmation" aria-labelledby="confirmation-title" aria-describedby="confirmation-message">
-  <h2 id="confirmation-title"></h2>
-  <p id="confirmation-message"></p>
+  <h2 id="confirmation-title" tabindex="-1" autofocus></h2>
+  <div id="confirmation-message"></div>
   <div class="confirmation-actions">
-    <button id="confirmation-jump" type="button" hidden>Review Unanswered</button>
-    <form method="dialog"><button id="confirmation-cancel" autofocus>Continue Practicing</button></form>
-    <button class="primary" id="confirmation-submit" type="button">Submit Anyway</button>
+    <button class="primary" id="confirmation-jump" type="button" hidden>Review Unanswered</button>
+    <button id="confirmation-submit" type="button">Submit Anyway</button>
+    <form method="dialog"><button id="confirmation-cancel">Continue Practicing</button></form>
   </div>
 </dialog>
 <div id="printarea"></div></main>
@@ -600,17 +575,29 @@ function showResults(summary, written = false) {
   unfinished = false;
   window.removeEventListener('beforeunload', warnBeforeExit);
   $('result-actions').innerHTML = summary;
-  $('results-nav').hidden = false;
   $('retry-options').hidden = !written;
+  $('results-quick').hidden = !written;
   showView('session-results', 'results-title');
 }
 
+const resultsActions = document.querySelectorAll('.results-nav');
+for (const group of resultsActions) {
+  group.innerHTML = `<button class="primary" data-result="missed">Practice Missed Answers</button>
+    <button data-result="restart">Restart Full Set</button>
+    <button data-result="setup">Change Practice</button>`;
+  group.querySelector('[data-result=restart]').onclick = () => run(original);
+  group.querySelector('[data-result=setup]').onclick = showSetup;
+}
+
 function missedAction(count, noun, retry) {
-  const button = $('practice-missed');
-  button.hidden = !count;
-  button.textContent = `Practice Missed ${noun[0].toUpperCase() + noun.slice(1)}${count === 1 ? '' : 's'} (${count})`;
-  button.onclick = retry;
-  $('restart-full').classList.toggle('primary', !count);
+  const label = noun[0].toUpperCase() + noun.slice(1);
+  for (const group of resultsActions) {
+    const button = group.querySelector('[data-result=missed]');
+    button.hidden = !count;
+    button.textContent = `Practice Missed ${label}${count === 1 ? '' : 's'} (${count})`;
+    button.onclick = retry;
+    group.querySelector('[data-result=restart]').classList.toggle('primary', !count);
+  }
 }
 
 function start() {
@@ -729,44 +716,56 @@ function renderWrittenPractice() {
   const unit = practiceMode === 'worksheet' ? 'Verb' : 'Question';
   const card = writtenCards[writtenCard];
   const focused = writtenFocused && Boolean(card);
-  const reviewOpen = $('progress-review')?.open;
+  const multiple = focused && writtenCards.length > 1;
+  const previous = writtenCard === 0 ? 'disabled' : '';
+  const next = writtenCard === writtenCards.length - 1 ? 'disabled' : '';
   practice.innerHTML = `<div class="practice-progress">
     <small id="completion-status" role="status"></small>
     <progress id="completion-bar" aria-label="Session Completion" max="${questions.length || 1}"></progress>
   </div>
-  ${focused ? `<div class="card-overview">
-    <strong>${unit} ${writtenCard + 1} of ${writtenCards.length}</strong>
-    <details id="progress-review" ${reviewOpen ? 'open' : ''}>
-      <summary>Review Progress</summary>
-      <label for="progress-jump">Jump to ${unit}</label>
-      <select id="progress-jump"></select>
+  ${multiple ? `<nav class="card-overview" aria-label="${unit} Navigation">
+    <button type="button" data-step="-1" aria-label="Go to Previous ${unit}" ${previous}>←</button>
+    <details id="progress-review">
+      <summary>${unit} ${writtenCard + 1} of ${writtenCards.length}</summary>
+      <ul class="progress-choices">${writtenCards.map((item, index) => `<li>
+        <button type="button" data-card="${index}" ${index === writtenCard ? 'aria-current="step"' : ''}>
+          ${index + 1}. ${esc(item.title)}<small>${cardState(item)}${index === writtenCard ? ' · Currently viewing' : ''}</small>
+        </button></li>`).join('')}</ul>
     </details>
-  </div>
-  ${cardMarkup(card, card.fields.at(-1), true)}`
-  : writtenCards.map(item => cardMarkup(item, questions.length - 1, false)).join('') || '<p>No questions match this selection.</p>'}
+    <button type="button" data-step="1" aria-label="Go to Next ${unit}" ${next}>→</button>
+  </nav>` : ''}
+  ${focused ? cardMarkup(card, card.fields.at(-1), true)
+    : writtenCards.map(item => cardMarkup(item, questions.length - 1, false)).join('') || '<p>No questions match this selection.</p>'}
   <nav class="written-nav" aria-label="Written Practice Navigation">
-    ${focused ? `<button id="previous-card" ${writtenCard === 0 ? 'disabled' : ''}><span aria-hidden="true">←</span> Previous ${unit}</button>` : ''}
-    ${focused && writtenCard < writtenCards.length - 1
-      ? `<button class="primary" id="next-card">Next ${unit} <span aria-hidden="true">→</span></button>`
+    ${multiple ? `<button id="previous-card" data-step="-1" ${previous}><span aria-hidden="true">←</span> Previous ${unit}</button>` : ''}
+    ${multiple && !next
+      ? `<button class="primary" id="next-card" data-step="1">Next ${unit} <span aria-hidden="true">→</span></button>`
       : '<button class="primary" id="session-submit">Check Answers</button>'}
   </nav>`;
-  if (focused) {
-    $('progress-jump').onchange = event => goToCard(+event.target.value, true);
-    $('previous-card').onclick = () => goToCard(writtenCard - 1);
-    const next = $('next-card');
-    if (next) next.onclick = () => goToCard(writtenCard + 1);
-  }
+  practice.querySelectorAll('[data-step]').forEach(button => {
+    button.onclick = () => goToCard(writtenCard + +button.dataset.step);
+  });
+  practice.querySelectorAll('[data-card]').forEach(button => {
+    button.onclick = () => goToCard(+button.dataset.card, true);
+  });
   const submit = $('session-submit');
   if (submit) submit.onclick = submitAnswers;
   updateCompletion();
 }
 
 function goToCard(index, fromNavigator = false) {
-  if (index === writtenCard || index < 0 || index >= writtenCards.length) return;
+  if (index < 0 || index >= writtenCards.length) return;
+  if (index === writtenCard) {
+    if (fromNavigator) {
+      $('progress-review').open = false;
+      $('progress-review').querySelector('summary').focus({preventScroll: true});
+    }
+    return;
+  }
   dismissAnswerKeyboard();
   writtenCard = index;
   renderWrittenPractice();
-  const target = fromNavigator ? $('progress-jump') : practice.querySelector('.written-card-title');
+  const target = fromNavigator ? $('progress-review').querySelector('summary') : practice.querySelector('.written-card-title');
   target.focus({preventScroll: true});
   (fromNavigator ? $('progress-review') : practice).scrollIntoView({block: fromNavigator ? 'nearest' : 'start'});
 }
@@ -792,13 +791,16 @@ function completion() {
 function updateCompletion() {
   const {answered} = completion();
   const total = writtenAnswers.length;
-  $('completion-status').textContent = `${answered} of ${total} answered`;
-  $('completion-bar').value = answered;
-  const jump = $('progress-jump');
-  if (jump) {
-    jump.replaceChildren(...writtenCards.map((card, index) =>
-      new Option(`${index + 1}. ${card.title} — ${cardState(card)}${index === writtenCard ? ' · Currently viewing' : ''}`, index)));
-    jump.value = writtenCard;
+  const status = $('completion-status');
+  const text = `${answered} of ${total} answered`;
+  if (status.textContent !== text) {
+    status.textContent = text;
+    $('completion-bar').value = answered;
+  }
+  const state = practice.querySelector(`[data-card="${writtenCard}"] small`);
+  if (state) {
+    const label = `${cardState(writtenCards[writtenCard])} · Currently viewing`;
+    if (state.textContent !== label) state.textContent = label;
   }
 }
 
@@ -929,6 +931,37 @@ function compareCapitalization(input, answer, {capitalization, matchesCase = (a,
   };
 }
 
+const diacriticNames = {
+  '\u0313': 'smooth breathing', '\u0314': 'rough breathing',
+  '\u0300': 'grave accent', '\u0301': 'acute accent', '\u0342': 'circumflex accent'
+};
+
+function markPositions(value, pattern) {
+  return GreekKeyboard.letters(value).flatMap(({text}, index) =>
+    (text.match(pattern) ?? []).map(mark => ({index, mark, letter: [...text][0]})));
+}
+
+function diacriticFeedback(input, answer, pattern, category) {
+  const actual = markPositions(input, pattern);
+  const expected = markPositions(answer, pattern);
+  if (actual.length > 1 || expected.length > 1) {
+    return category === 'accent' ? 'Check accent type and placement.' : 'Check breathing mark type and placement.';
+  }
+  const [found] = actual;
+  const [wanted] = expected;
+  if (!found && wanted) return `Missing ${diacriticNames[wanted.mark]} on ${wanted.letter}.`;
+  if (found && !wanted) return `Unexpected ${diacriticNames[found.mark]} on ${found.letter}.`;
+  if (found && wanted) {
+    if (found.index === wanted.index && found.mark !== wanted.mark) {
+      return `Incorrect ${category} type on ${found.letter}. Expected ${diacriticNames[wanted.mark]}.`;
+    }
+    if (found.index !== wanted.index && found.mark === wanted.mark) {
+      return `Misplaced ${diacriticNames[found.mark]}. Expected it on ${wanted.letter}.`;
+    }
+  }
+  return category === 'accent' ? 'Check accent type and placement.' : 'Check breathing mark type and placement.';
+}
+
 function evaluate(input, answer, context = principalPartsContext) {
   const normalize = value => GreekKeyboard.normalize(value).normalize('NFD')
     .replace(/[αιυΑΙΥ]\p{M}+/gu, vowel => vowel.replace(/[\u0304\u0306]/g, ''));
@@ -953,8 +986,8 @@ function evaluate(input, answer, context = principalPartsContext) {
     note: [
       !spelling ? 'Check spelling.' : '',
       spelling && !otherMarks ? 'Check diacritics other than accents and breathing marks.' : '',
-      otherMarks && checkBreathing && !breathing ? (s.match(B) ? 'Breathing mark differs.' : 'Breathing mark missing.') : '',
-      otherMarks && !accentOK ? (has ? 'Accent differs.' : 'Accent missing.') : '',
+      otherMarks && checkBreathing && !breathing ? diacriticFeedback(s, t, B, 'breathing') : '',
+      otherMarks && !accentOK ? (rule === 'presence' ? 'Add an accent to show an attempt.' : diacriticFeedback(s, t, A, 'accent')) : '',
       casing.note
     ].filter(Boolean).join(' ')
   };
@@ -972,9 +1005,24 @@ function answerField(index) {
 
 const confirmation = $('confirmation');
 
-function confirmInApp({title, message, action, onConfirm, cancel = 'Cancel', reviewUnanswered}) {
+function confirmInApp({title, message, action, onConfirm, cancel = 'Cancel', reviewUnanswered, counts}) {
   $('confirmation-title').textContent = title;
-  $('confirmation-message').textContent = message;
+  const content = $('confirmation-message');
+  content.textContent = message ?? '';
+  if (counts) {
+    const list = document.createElement('dl');
+    list.className = 'confirmation-counts';
+    for (const [label, value] of counts) {
+      const term = document.createElement('dt');
+      term.textContent = label + ':';
+      const count = document.createElement('dd');
+      count.textContent = value;
+      list.append(term, count);
+    }
+    content.append(list);
+  }
+  confirmation.classList.toggle('incomplete-round', Boolean(counts));
+  $('confirmation-submit').classList.toggle('primary', !counts);
   $('confirmation-cancel').textContent = cancel;
   $('confirmation-submit').textContent = action;
   $('confirmation-submit').onclick = () => {
@@ -988,6 +1036,7 @@ function confirmInApp({title, message, action, onConfirm, cancel = 'Cancel', rev
     reviewUnanswered();
   };
   confirmation.showModal();
+  $('confirmation-title').focus({preventScroll: true});
 }
 
 function clearHistory() {
@@ -1007,9 +1056,10 @@ function submitAnswers() {
     grade();
     return;
   }
+  $('session-submit').focus({preventScroll: true});
   confirmInApp({
     title: 'Check Answers?',
-    message: `Answered: ${answered}/${questions.length}\nUnanswered: ${unanswered.length}/${questions.length}`,
+    counts: [['Answered', `${answered}/${questions.length}`], ['Unanswered', `${unanswered.length}/${questions.length}`]],
     action: 'Submit Anyway',
     onConfirm: grade,
     cancel: 'Continue Practicing',
@@ -1136,62 +1186,74 @@ const keyboard = $('keyboard');
 const greekKeyboard = new GreekKeyboard(keyboard, {
   storageKey: 'greeky-keyboard-layout',
   contextualAction: {
-    label: '— No Principal Part',
-    available: () => practiceMode !== 'reverse',
-    run: (_, insert) => insert('—')
+    label: 'None',
+    accessibleLabel: 'No Principal Part',
+    available: () => practiceMode === 'worksheet' || practiceMode === 'target',
+    run: (_, replace) => replace('—')
   },
   onAdvance: nextAnswer,
-  onUpdate: showActiveField
+  onUpdate: () => showActiveField(!keyboard.hidden)
 });
 const viewport = window.visualViewport;
 let keyboardFrame;
-let focusTimers = [];
+let settleTimer;
+let alignmentRequested = false;
+let trackedField;
+let lastVisibleHeight;
 
-function showActiveField() {
-  cancelAnimationFrame(keyboardFrame);
+function showActiveField(align = false) {
+  alignmentRequested ||= align;
+  if (keyboardFrame !== undefined) return;
   keyboardFrame = requestAnimationFrame(() => {
+    keyboardFrame = undefined;
+    const alignField = alignmentRequested;
+    alignmentRequested = false;
     const visibleTop = viewport?.offsetTop ?? 0;
     const visibleHeight = viewport?.height ?? window.innerHeight;
     const visibleBottom = visibleTop + visibleHeight;
-    const inset = viewport?.scale === 1
-      ? Math.max(0, document.documentElement.clientHeight - visibleBottom) : 0;
-    const root = document.documentElement.style;
-    root.setProperty('--viewport-inset', inset + 'px');
-    root.setProperty('--viewport-top', visibleTop + 'px');
+    const layoutHeight = document.documentElement.clientHeight;
+    const inset = viewport?.scale === 1 ? Math.max(0, layoutHeight - visibleBottom) : 0;
+    setViewportLength(document.documentElement.style, '--viewport-inset', inset);
+    setViewportLength(document.documentElement.style, '--viewport-top', visibleTop);
 
     const nativeField = document.activeElement.matches('#practice input[inputmode="text"]')
       ? document.activeElement : null;
     const field = greekKeyboard.field || nativeField;
+    const sizeChanged = visibleHeight !== lastVisibleHeight;
+    lastVisibleHeight = visibleHeight;
     const style = document.body.style;
-    style.setProperty('--visible-height', visibleHeight + 'px');
+    setViewportLength(style, '--visible-height', visibleHeight);
     if (!field || $('session').hidden || confirmation.open) {
       style.removeProperty('--keyboard-height');
       return;
     }
 
     const greekHeight = keyboard.hidden ? 0 : keyboard.offsetHeight;
-    const margin = nativeField && inset ? 24 : 12;
-    style.setProperty('--keyboard-height', inset + greekHeight + (nativeField && inset ? margin : 0) + 'px');
+    // The floating native accessory may extend above the reported viewport edge.
+    const hiddenHeight = viewport?.scale === 1 ? Math.max(0, layoutHeight - visibleHeight) : 0;
+    const accessory = nativeField && hiddenHeight > 80 ? 44 : 0;
+    const reserved = nativeField ? hiddenHeight + accessory : inset + greekHeight;
+    setViewportLength(style, '--keyboard-height', reserved);
+    if (!alignField && !sizeChanged) return;
+
     const bounds = field.getBoundingClientRect();
-    const navigation = $('session-nav').getBoundingClientRect();
-    const top = Math.max(visibleTop, navigation.top <= visibleTop + 2 ? navigation.bottom : visibleTop) + 8;
-    const bottom = Math.min(visibleBottom, keyboard.hidden ? visibleBottom : keyboard.getBoundingClientRect().top) - margin;
+    const labelTop = field.labels[0]?.getBoundingClientRect().top ?? bounds.top;
+    const top = visibleTop + 8;
+    const bottom = Math.min(visibleBottom, keyboard.hidden ? visibleBottom : keyboard.getBoundingClientRect().top) - 12 - accessory;
+    const groupTop = bottom - top >= bounds.bottom - labelTop ? labelTop : bounds.top;
     if (bottom - top < bounds.height) return;
-    if (bounds.bottom > bottom + 1) window.scrollBy(0, Math.ceil(bounds.bottom - bottom));
-    else if (bounds.top < top - 1) window.scrollBy(0, Math.floor(bounds.top - top));
+    if (bounds.bottom > bottom + 2) window.scrollBy(0, Math.ceil(bounds.bottom - bottom));
+    else if (groupTop < top - 2) window.scrollBy(0, Math.floor(groupTop - top));
   });
 }
 
-function trackFieldTransition() {
-  showActiveField();
-  // Safari can move the visual viewport in stages as the native keyboard and accessory bar appear.
-  focusTimers.forEach(clearTimeout);
-  focusTimers = [120, 320, 550].map(delay => setTimeout(showActiveField, delay));
+function setViewportLength(style, property, length) {
+  const value = Math.round(length) + 'px';
+  if (style.getPropertyValue(property) !== value) style.setProperty(property, value);
 }
 
 function closeKeyboard() {
   greekKeyboard.close();
-  document.body.style.removeProperty('--keyboard-height');
   showActiveField();
 }
 
@@ -1202,13 +1264,18 @@ function dismissAnswerKeyboard() {
 }
 
 function activateAnswerField(field) {
-  if (field.matches('input.greek')) {
-    if (greekKeyboard.field === field) return;
+  const greek = field.matches('input.greek');
+  if (trackedField === field && (!greek || greekKeyboard.field === field)) return;
+  trackedField = field;
+  clearTimeout(settleTimer);
+  if (greek) {
     greekKeyboard.open(field, followingAnswer(field) ? 'Next' : 'Done');
   } else {
     closeKeyboard();
+    // One post-transition check covers delayed native accessory layout.
+    settleTimer = setTimeout(() => showActiveField(true), 420);
   }
-  trackFieldTransition();
+  showActiveField(true);
 }
 
 function followingAnswer(field) {
@@ -1231,11 +1298,16 @@ practice.addEventListener('input', event => {
   if (!field.matches('[data-answer-index]')) return;
   writtenAnswers[+field.dataset.answerIndex] = field.value;
   updateCompletion();
+  if (!field.matches('input.greek')) clearTimeout(settleTimer);
 });
 practice.addEventListener('focusin', event => {
   if (event.target.matches('[data-answer-index]')) activateAnswerField(event.target);
 });
-practice.addEventListener('focusout', showActiveField);
+practice.addEventListener('focusout', () => {
+  trackedField = null;
+  clearTimeout(settleTimer);
+  showActiveField();
+});
 practice.addEventListener('keydown', event => {
   if (event.key !== 'Enter' || event.isComposing || !event.target.matches('[data-answer-index]')) return;
   event.preventDefault();
@@ -1274,17 +1346,13 @@ document.addEventListener('click', event => {
 });
 $('session').addEventListener('pointerdown', event => {
   // Keep the layout stable until an explicit action actually activates.
-  if (event.target.closest('nav button') && document.activeElement.matches('#practice input')) event.preventDefault();
+  if (event.target.closest('nav button, .session-nav button') && document.activeElement.matches('#practice input')) event.preventDefault();
 });
 
-window.addEventListener('resize', showActiveField);
-viewport?.addEventListener('resize', showActiveField);
-viewport?.addEventListener('scroll', showActiveField);
-new ResizeObserver(showActiveField).observe(keyboard);
-new ResizeObserver(([entry]) => {
-  const height = entry.target.offsetHeight;
-  if (height) document.documentElement.style.setProperty('--results-nav-height', height + 'px');
-}).observe($('results-nav'));
+window.addEventListener('resize', () => showActiveField(true));
+viewport?.addEventListener('resize', () => showActiveField());
+viewport?.addEventListener('scroll', () => showActiveField());
+new ResizeObserver(() => showActiveField(!keyboard.hidden)).observe(keyboard);
 
 function printSheet(){let pp=parts().filter(p=>p!==6);if(!chosen.size)return;let ids=shuffled(chosen,$('shuffle').checked);let table=key=>`<table><thead><tr><th>1st PP</th>${pp.map(p=>`<th>PP ${p+1}</th>`).join('')}<th>Definition</th></tr></thead><tbody>${ids.map(i=>`<tr><td>${data[i][0]}</td>${pp.map(p=>`<td>${key?data[i][p]:''}</td>`).join('')}<td>${key?data[i][6]:''}</td></tr>`).join('')}</tbody></table>`;$('printarea').innerHTML='<h2>Principal Parts Lab · Practice worksheet</h2><p>Supply the remaining forms and definition. Use a dash for absent forms.</p>'+table(false)+'<div class="pagebreak"><h2>Answer key</h2>'+table(true)+'</div>';window.print()}drawVerbs();savedView();historyView();updateSummaries();
 </script></html>
