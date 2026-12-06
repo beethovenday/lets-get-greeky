@@ -172,6 +172,7 @@ main { padding-left: max(20px, env(safe-area-inset-left)); padding-right: max(20
 @media (max-width: 600px) {
   main { padding-left: max(10px, env(safe-area-inset-left)); padding-right: max(10px, env(safe-area-inset-right)); }
 }
+body:has(#practice input:focus) .session-nav, body:has(#keyboard:not([hidden])) .session-nav { position: relative; }
 .session-nav { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
 #keyboard {
   bottom: var(--viewport-inset, 0px);
@@ -244,11 +245,58 @@ html:has(#results-nav:not([hidden])) { scroll-padding-bottom: calc(var(--results
   .results-actions-inner { display: flex; justify-content: flex-end; }
 }
 @media print { #results-nav { display: none; } }
-.keyboard-preferences { display: grid; grid-template-columns: auto 1fr; gap: 4px; margin-top: 4px; }
-.keyboard-preferences button { min-height: 36px; padding: 4px 8px; font-size: .875rem; }
-.keyboard-preferences [aria-pressed=true] { background: #f3d18c; border-color: #9a762c; }
+[tabindex="-1"]:focus { outline: none; }
 .session-nav button { font-size: .875rem; padding: 5px 8px; }
-.completion-status { display: block; margin-top: 3px; }
+.keyboard-tools button { min-height: 38px; }
+.keyboard-tools { justify-content: flex-end; }
+.keyboard-tools strong { flex: 1 1 auto; }
+.keyboard-body { position: relative; }
+.keyboard-more {
+  position: absolute;
+  inset: 0;
+  overflow: auto;
+  background: #f5f3ee;
+  padding: 8px;
+  border: 1px solid #c7bca2;
+  border-radius: 8px;
+}
+.keyboard-more strong { display: block; margin-bottom: 4px; }
+.keyboard-more button { min-height: 44px; margin: 0 4px 6px 0; }
+.keyboard-more [aria-pressed=true], [data-action=shift][aria-pressed=true] { background: #f3d18c; border-color: #9a762c; }
+.keyrow button { min-height: 41px; }
+.keyrow svg { display: block; margin: auto; }
+.letter-row-2 { grid-template-columns: repeat(10, minmax(0, 1fr)); }
+@media (max-width: 460px) {
+  .keyboard-tools { justify-content: space-between; }
+  .keyboard-tools strong { display: none; }
+}
+@media (max-width: 360px) {
+  .keyrow { gap: 2px; }
+}
+.presentation-option { display: flex; flex-wrap: wrap; margin: 4px 0 10px; gap: 8px; }
+.presentation-option select, #progress-jump {
+  min-height: 44px;
+  max-width: 100%;
+  background: white;
+  color: inherit;
+  border: 1px solid #b9c3cc;
+  border-radius: 7px;
+  padding: 6px;
+}
+.practice-progress { display: grid; gap: 4px; margin-bottom: 10px; }
+.practice-progress progress { width: 100%; height: 9px; accent-color: #947023; }
+.card-overview { display: flex; flex-wrap: wrap; align-items: start; gap: 8px 14px; }
+.card-overview > strong, #progress-review summary { min-height: 44px; padding: 11px 0; }
+#progress-review { min-width: 0; }
+#progress-review summary { cursor: pointer; }
+#progress-review label { display: block; margin: 0 0 3px; }
+#progress-jump { width: min(100%, 24rem); }
+.written-card-title { font: 700 22px Georgia, serif; margin: 0 0 8px; }
+.written-nav { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; margin-top: 10px; }
+.written-nav #previous-card { margin-right: auto; }
+.written-nav button { padding-inline: 8px; }
+#confirmation-message { white-space: pre-line; }
+.correct-form { margin: 6px 0 0; }
 .completion-message { color: #17663c; font-weight: 700; }
 #confirmation {
   position: fixed;
@@ -267,121 +315,126 @@ html:has(#results-nav:not([hidden])) { scroll-padding-bottom: calc(var(--results
 .confirmation-actions button { min-height: 44px; }
 </style>
 <header>
-  <small>LET'S GET GREEKY · v0.5</small>
+  <small>Let’s Get Greeky · v0.6</small>
   <h1>Principal Parts Lab</h1>
   <div>Leaving no principal part unexamined.</div>
 </header>
 <main>
 <section id="setup" aria-labelledby="setup-title" onchange="updateSummaries()">
-  <h2 id="setup-title" tabindex="-1">Study setup</h2>
+  <h2 id="setup-title" tabindex="-1">Study Setup</h2>
   <div class="resume-bar" id="resume-bar" hidden>
     <span>Practice in progress</span>
-    <button class="primary" onclick="resumePractice()">Resume practice</button>
+    <button class="primary" onclick="resumePractice()">Resume Practice</button>
   </div>
   <details open>
-    <summary><span>Verb selection<small id="verb-summary"></small></span></summary>
+    <summary><span>Verb Selection<small id="verb-summary"></small></span></summary>
     <div class="settings">
       <p class="muted">Illustrative Attic vocabulary. Check course conventions with your instructor.</p>
       <div class="bar">
-        <button onclick="selectAll(true)">Select all</button>
+        <button onclick="selectAll(true)">Select All</button>
         <button onclick="selectAll(false)">Clear</button>
-        <input id="search" type="search" aria-label="Find a verb" placeholder="Find a verb" oninput="drawVerbs()">
+        <input id="search" type="search" aria-label="Find a Verb" placeholder="Find a Verb" oninput="drawVerbs()">
       </div>
       <div id="verbs" class="grid"></div>
       <div class="bar">
-        <input id="setname" aria-label="Study set name" placeholder="Study set name">
-        <button onclick="saveSet()">Save set</button>
-        <select id="saved" aria-label="Load saved set" onchange="loadSet()"><option value="">Load saved set</option></select>
+        <input id="setname" aria-label="Study Set Name" placeholder="Study Set Name">
+        <button onclick="saveSet()">Save Set</button>
+        <select id="saved" aria-label="Load Saved Set" onchange="loadSet()"><option value="">Load Saved Set</option></select>
       </div>
     </div>
   </details>
   <details>
-    <summary><span>Principal parts<small id="part-summary"></small></span></summary>
+    <summary><span>Principal Parts<small id="part-summary"></small></span></summary>
     <div class="settings">
-      <div id="parts" role="group" aria-label="Principal parts and definition"></div>
-      <small>Definition applies to Worksheet and Reveal cards.</small>
+      <div id="parts" role="group" aria-label="Principal Parts and Definition"></div>
+      <small>Definition applies to Worksheet and Reveal Cards.</small>
       <div class="bar">
-        <button onclick="selectParts(partOptions)">Select all</button>
+        <button onclick="selectParts(partOptions)">Select All</button>
         <button onclick="selectParts([])">Clear</button>
       </div>
     </div>
   </details>
   <details>
-    <summary><span>Practice mode<small id="mode-summary"></small></span></summary>
+    <summary><span>Practice Mode<small id="mode-summary"></small></span></summary>
     <div class="settings">
-      <fieldset aria-label="Practice mode" id="mode">
-        <label class="option"><input type="radio" name="mode" value="reveal"><span>Reveal cards<small>Recall each principal part mentally, reveal answers individually, and sort verbs by confidence.</small></span></label>
+      <fieldset aria-label="Practice Mode" id="mode">
+        <label class="option"><input type="radio" name="mode" value="reveal"><span>Reveal Cards<small>Recall each principal part mentally, reveal answers individually, and sort verbs by confidence.</small></span></label>
         <label class="option"><input type="radio" name="mode" value="worksheet" checked><span>Worksheet<small>Write the principal parts and definitions, then check your answers together.</small></span></label>
-        <label class="option"><input type="radio" name="mode" value="target"><span>Targeted recall<small>Practice recalling specific principal parts of selected verbs.</small></span></label>
-        <label class="option"><input type="radio" name="mode" value="reverse"><span>Reverse recall<small>Given a principal part, recall the first principal part of the verb.</small></span></label>
+        <label class="option"><input type="radio" name="mode" value="target"><span>Targeted Recall<small>Practice recalling specific principal parts of selected verbs.</small></span></label>
+        <label class="option"><input type="radio" name="mode" value="reverse"><span>Reverse Recall<small>Given a principal part, recall the first principal part of the verb.</small></span></label>
       </fieldset>
-      <label class="option shuffle"><input type="checkbox" id="shuffle" checked><span>Shuffle questions<small>Randomize the practice order.</small></span></label>
+      <label id="presentation-option" class="presentation-option">Written Presentation
+        <select id="presentation">
+          <option value="focused">One Verb at a Time</option>
+          <option value="full">Full Worksheet</option>
+        </select>
+      </label>
+      <label class="option shuffle"><input type="checkbox" id="shuffle" checked><span>Shuffle Questions<small>Randomize the practice order.</small></span></label>
     </div>
   </details>
   <details>
-    <summary><span>Grading settings<small id="grading-summary"></small></span></summary>
+    <summary><span>Grading Settings<small id="grading-summary"></small></span></summary>
     <div class="settings">
       <fieldset>
         <legend>Accents</legend>
-        <label class="option"><input type="radio" name="accent" value="presence" checked><span>Require an attempt (Default)<small>An accent must be present, but its type and placement are not graded.</small></span></label>
-        <label class="option"><input type="radio" name="accent" value="strict"><span>Require exact accents<small>Accent type and placement must match an accepted answer.</small></span></label>
-        <label class="option"><input type="radio" name="accent" value="ignore"><span>Ignore accents<small>Accents are not considered when grading.</small></span></label>
+        <label class="option"><input type="radio" name="accent" value="presence" checked><span>Require an Attempt (Default)<small>An accent must be present, but its type and placement are not graded.</small></span></label>
+        <label class="option"><input type="radio" name="accent" value="strict"><span>Require Exact Accents<small>Accent type and placement must match an accepted answer.</small></span></label>
+        <label class="option"><input type="radio" name="accent" value="ignore"><span>Ignore Accents<small>Accents are not considered when grading.</small></span></label>
       </fieldset>
       <fieldset>
-        <legend>Breathing marks</legend>
-        <label class="option"><input type="radio" name="breath" value="correct" checked><span>Require correct breathing (Default)<small>Breathing marks must be present where required, with the correct type and placement.</small></span></label>
-        <label class="option"><input type="radio" name="breath" value="ignore"><span>Ignore breathing marks<small>Breathing marks are not considered when grading.</small></span></label>
+        <legend>Breathing Marks</legend>
+        <label class="option"><input type="radio" name="breath" value="correct" checked><span>Require Correct Breathing (Default)<small>Breathing marks must be present where required, with the correct type and placement.</small></span></label>
+        <label class="option"><input type="radio" name="breath" value="ignore"><span>Ignore Breathing Marks<small>Breathing marks are not considered when grading.</small></span></label>
       </fieldset>
-      <button onclick="restoreGrading()">Restore default grading settings</button>
+      <button onclick="restoreGrading()">Restore Default Grading Settings</button>
     </div>
   </details>
   <div class="bar">
-    <button class="primary" onclick="start()">Start practice</button>
-    <button onclick="printSheet()">Print worksheet + key</button>
+    <button class="primary" onclick="start()">Start Practice</button>
+    <button onclick="printSheet()">Print Worksheet + Key</button>
   </div>
   <div id="notice" role="status"></div>
   <details>
-    <summary><span>Practice history</span></summary>
+    <summary><span>Practice History</span></summary>
     <div class="settings">
       <div id="history"></div>
-      <button onclick="clearHistory()">Clear history</button>
+      <button onclick="clearHistory()">Clear History</button>
     </div>
   </details>
 </section>
 <section id="session" aria-labelledby="session-title" hidden>
-  <nav class="session-nav" id="session-nav" aria-label="Practice navigation">
-    <button onclick="pausePractice()">Change practice settings</button>
-    <button class="primary" id="session-submit" onclick="submitAnswers()" hidden>Check answers</button>
+  <nav class="session-nav" id="session-nav" aria-label="Practice Navigation">
+    <button onclick="pausePractice()">Change Practice</button>
   </nav>
   <h2 id="session-title" tabindex="-1"></h2>
   <div id="practice"></div>
 </section>
 <section id="session-results" aria-labelledby="results-title" hidden>
-  <h2 id="results-title" tabindex="-1">Session results</h2>
+  <h2 id="results-title" tabindex="-1">Session Results</h2>
   <div id="result-actions"></div>
   <div id="answer-review"></div>
   <details id="retry-options" hidden>
-    <summary>More practice options</summary>
-    <div class="bar" id="repeat-round" hidden><button onclick="run(pool)">Repeat this round’s verbs</button></div>
-    <fieldset><legend>Select verbs to repeat</legend><div id="retry-verbs"></div></fieldset>
-    <button id="retry-selected">Repeat selected verbs</button>
+    <summary>More Practice Options</summary>
+    <div class="bar" id="repeat-round" hidden><button onclick="run(pool)">Repeat This Round’s Verbs</button></div>
+    <fieldset><legend>Select Verbs to Repeat</legend><div id="retry-verbs"></div></fieldset>
+    <button id="retry-selected">Repeat Selected Verbs</button>
   </details>
-  <nav id="results-nav" aria-label="Results navigation" hidden>
+  <nav id="results-nav" aria-label="Results Navigation" hidden>
     <div class="results-actions-inner">
-      <button class="primary" id="practice-missed">Practice missed answers</button>
-      <button id="restart-full" onclick="run(original)">Restart full set</button>
-      <button onclick="showSetup()">Change practice settings</button>
+      <button class="primary" id="practice-missed">Practice Missed Answers</button>
+      <button id="restart-full" onclick="run(original)">Restart Full Set</button>
+      <button onclick="showSetup()">Change Practice</button>
     </div>
   </nav>
 </section>
-<section id="keyboard" aria-label="Greek keyboard" hidden></section>
+<section id="keyboard" aria-label="Greek Keyboard" hidden></section>
 <dialog id="confirmation" aria-labelledby="confirmation-title" aria-describedby="confirmation-message">
   <h2 id="confirmation-title"></h2>
   <p id="confirmation-message"></p>
   <div class="confirmation-actions">
-    <button id="confirmation-jump" type="button" hidden>Go to first unanswered</button>
-    <form method="dialog"><button id="confirmation-cancel" autofocus>Continue practicing</button></form>
-    <button class="primary" id="confirmation-submit" type="button">Submit answers</button>
+    <button id="confirmation-jump" type="button" hidden>Review Unanswered</button>
+    <form method="dialog"><button id="confirmation-cancel" autofocus>Continue Practicing</button></form>
+    <button class="primary" id="confirmation-submit" type="button">Submit Anyway</button>
   </div>
 </dialog>
 <div id="printarea"></div></main>
@@ -392,7 +445,7 @@ const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
 const partOptions = [1, 2, 3, 4, 5, 6];
 const partLabel = part => part === 6 ? 'Definition' : 'PP' + (part + 1);
-const modeLabels = {worksheet: 'Worksheet', target: 'Targeted recall', reverse: 'Reverse recall', reveal: 'Reveal cards'};
+const modeLabels = {worksheet: 'Worksheet', target: 'Targeted Recall', reverse: 'Reverse Recall', reveal: 'Reveal Cards'};
 const radio = name => document.querySelector(`input[name="${name}"]:checked`).value;
 let chosen = new Set([0, 1, 2, 3, 4]);
 let pool = [], questions = [], graded = false, round = 0, original = [];
@@ -458,10 +511,14 @@ function selectParts(selection) {
 function updateSummaries() {
   $('verb-summary').textContent = `${chosen.size} of ${data.length} selected`;
   $('part-summary').textContent = parts().map(partLabel).join(', ') || 'None selected';
+  $('presentation-option').hidden = radio('mode') !== 'worksheet';
   $('mode-summary').textContent = `${modeLabels[radio('mode')]} · Shuffle ${$('shuffle').checked ? 'on' : 'off'}`;
   const accents = {presence: 'Accent attempt', strict: 'Exact accents', ignore: 'Ignore accents'};
   $('grading-summary').textContent = `${accents[radio('accent')]} · ${radio('breath') === 'correct' ? 'Correct breathing' : 'Ignore breathing'}`;
 }
+
+$('presentation').value = read('written-presentation', 'focused') === 'full' ? 'full' : 'focused';
+$('presentation').addEventListener('change', event => store('written-presentation', event.target.value));
 
 function restoreGrading() {
   document.querySelector('[name="accent"][value="presence"]').checked = true;
@@ -478,7 +535,7 @@ function saveSet() {
 }
 
 function savedView() {
-  $('saved').innerHTML = '<option value="">Load saved set</option>' +
+  $('saved').innerHTML = '<option value="">Load Saved Set</option>' +
     Object.keys(read('sets', {})).map(name => `<option>${esc(name)}</option>`).join('');
 }
 
@@ -532,6 +589,10 @@ function pausePractice() {
 }
 
 function resumePractice() {
+  if (practiceMode === 'worksheet' && writtenFocused !== ($('presentation').value === 'focused')) {
+    writtenFocused = !writtenFocused;
+    renderWrittenPractice();
+  }
   showView('session', 'session-title', pausedScroll);
 }
 
@@ -547,7 +608,7 @@ function showResults(summary, written = false) {
 function missedAction(count, noun, retry) {
   const button = $('practice-missed');
   button.hidden = !count;
-  button.textContent = `Practice missed ${noun}${count === 1 ? '' : 's'} (${count})`;
+  button.textContent = `Practice Missed ${noun[0].toUpperCase() + noun.slice(1)}${count === 1 ? '' : 's'} (${count})`;
   button.onclick = retry;
   $('restart-full').classList.toggle('primary', !count);
 }
@@ -563,9 +624,9 @@ function start() {
   }
   if (unfinished) {
     confirmInApp({
-      title: 'Start a new session?',
+      title: 'Start a New Session?',
       message: 'Starting over discards the unfinished practice.',
-      action: 'Start new session',
+      action: 'Start New Session',
       onConfirm: () => beginPractice(mode, selectedParts)
     });
     return;
@@ -594,47 +655,151 @@ function run(ids) {
   window.addEventListener('beforeunload', warnBeforeExit);
   answerReview.replaceChildren();
   $('session-title').textContent = `${modeLabels[practiceMode]} · Round ${round}`;
-  $('session-submit').hidden = practiceMode === 'reveal';
-
   if (practiceMode === 'reveal') {
     cardIndex = learned = 0;
     missedCards = [];
     revealed.clear();
     drawCard();
   } else {
-    if (practiceMode === 'worksheet') {
-      questions = pool.flatMap(i => practiceParts.map(p => ({
-        i, p, prompt: p === 6 ? 'Definition' : 'PP ' + (p + 1), answer: data[i][p]
-      })));
-    } else {
-      const reverse = practiceMode === 'reverse';
-      questions = shuffled(pool.flatMap(i => practiceParts
-        .filter(p => !reverse || data[i][p] !== '—')
-        .map(p => ({
-          i, p,
-          prompt: reverse ? data[i][p] + ' · First principal part' : data[i][0] + ' · PP ' + (p + 1),
-          answer: data[i][reverse ? 0 : p]
-        }))), practiceShuffle);
-    }
-    const fields = questions.map(field);
-    const body = practiceMode === 'worksheet'
-      ? pool.map(i => `<div class="verb"><strong class="greek" lang="grc">${data[i][0]}</strong><div class="fields">${fields.filter((_, j) => questions[j].i === i).join('')}</div></div>`).join('')
-      : fields.map(html => `<div class="verb">${html}</div>`).join('');
-    const verbCount = new Set(questions.map(question => question.i)).size;
-    practice.innerHTML = `<small>${quantity(verbCount, 'verb')} · ${quantity(questions.length, 'answer')}</small>
-      <small id="completion-status" role="status" class="completion-status"></small>
-      <div>${body || '<p>No questions match this selection.</p>'}</div>`;
-    updateCompletion();
+    initWrittenRound();
   }
   showView('session', 'session-title');
 }
 
-function field(q, j) {
-  const attributes = q.p === 6
-    ? `lang="en" inputmode="text" enterkeyhint="${j === questions.length - 1 ? 'done' : 'next'}"`
-    : 'class="greek" lang="grc" inputmode="none" onfocus="focusGreek(this)" onclick="focusGreek(this)"';
-  return `<div><label class="field-label" for="a${j}">${esc(q.prompt)}</label>
-    <input type="text" ${attributes} id="a${j}" autocomplete="off" autocapitalize="off" spellcheck="false"></div>`;
+// Question order and answers belong to the session. Presentations reference question indexes.
+let writtenAnswers = [];
+let writtenCards = [];
+let writtenCard = 0;
+let writtenFocused = false;
+
+function initWrittenRound() {
+  if (practiceMode === 'worksheet') {
+    questions = pool.flatMap(i => practiceParts.map(p => ({
+      i, p, prompt: p === 6 ? 'Definition' : 'PP ' + (p + 1), answer: data[i][p]
+    })));
+  } else {
+    const reverse = practiceMode === 'reverse';
+    questions = shuffled(pool.flatMap(i => practiceParts
+      .filter(p => !reverse || data[i][p] !== '—')
+      .map(p => ({
+        i, p,
+        prompt: reverse ? data[i][p] + ' · First Principal Part' : data[i][0] + ' · PP ' + (p + 1),
+        answer: data[i][reverse ? 0 : p]
+      }))), practiceShuffle);
+  }
+  writtenAnswers = questions.map(() => '');
+  writtenCards = practiceMode === 'worksheet'
+    ? pool.map(i => ({
+      title: data[i][0],
+      fields: questions.flatMap((question, index) => question.i === i ? [index] : [])
+    }))
+    : questions.map((question, index) => ({title: question.prompt, fields: [index]}));
+  writtenCard = 0;
+  writtenFocused = practiceMode === 'target' || (practiceMode === 'worksheet' && $('presentation').value === 'focused');
+  renderWrittenPractice();
+}
+
+function field(index, last, ownPrompt = false) {
+  const question = questions[index];
+  const attributes = question.p === 6
+    ? `lang="en" inputmode="text" enterkeyhint="${last ? 'done' : 'next'}" autocorrect="off"`
+    : 'class="greek" lang="grc" inputmode="none"';
+  return `<div><label class="field-label" for="a${index}">${esc(ownPrompt ? 'Answer' : question.prompt)}</label>
+    <input type="text" ${attributes} id="a${index}" data-answer-index="${index}" value="${esc(writtenAnswers[index])}"
+      autocomplete="off" autocapitalize="off" spellcheck="false"></div>`;
+}
+
+function cardState(card) {
+  const answered = card.fields.filter(index => writtenAnswers[index].trim()).length;
+  if (!answered) return 'Not started';
+  if (answered < card.fields.length) return 'Partially answered';
+  return 'All fields answered';
+}
+
+function cardMarkup(card, last, focused) {
+  const worksheet = practiceMode === 'worksheet';
+  const useTitle = worksheet || focused;
+  return `<div class="verb">
+    ${useTitle ? `<h3 class="written-card-title" tabindex="-1"${worksheet ? ' lang="grc"' : ''}>${esc(card.title)}</h3>` : ''}
+    <div class="${worksheet ? 'fields' : ''}">${card.fields.map(index => field(index, index === last, !worksheet && focused)).join('')}</div>
+  </div>`;
+}
+
+function renderWrittenPractice() {
+  const unit = practiceMode === 'worksheet' ? 'Verb' : 'Question';
+  const card = writtenCards[writtenCard];
+  const focused = writtenFocused && Boolean(card);
+  const reviewOpen = $('progress-review')?.open;
+  practice.innerHTML = `<div class="practice-progress">
+    <small id="completion-status" role="status"></small>
+    <progress id="completion-bar" aria-label="Session Completion" max="${questions.length || 1}"></progress>
+  </div>
+  ${focused ? `<div class="card-overview">
+    <strong>${unit} ${writtenCard + 1} of ${writtenCards.length}</strong>
+    <details id="progress-review" ${reviewOpen ? 'open' : ''}>
+      <summary>Review Progress</summary>
+      <label for="progress-jump">Jump to ${unit}</label>
+      <select id="progress-jump"></select>
+    </details>
+  </div>
+  ${cardMarkup(card, card.fields.at(-1), true)}`
+  : writtenCards.map(item => cardMarkup(item, questions.length - 1, false)).join('') || '<p>No questions match this selection.</p>'}
+  <nav class="written-nav" aria-label="Written Practice Navigation">
+    ${focused ? `<button id="previous-card" ${writtenCard === 0 ? 'disabled' : ''}><span aria-hidden="true">←</span> Previous ${unit}</button>` : ''}
+    ${focused && writtenCard < writtenCards.length - 1
+      ? `<button class="primary" id="next-card">Next ${unit} <span aria-hidden="true">→</span></button>`
+      : '<button class="primary" id="session-submit">Check Answers</button>'}
+  </nav>`;
+  if (focused) {
+    $('progress-jump').onchange = event => goToCard(+event.target.value, true);
+    $('previous-card').onclick = () => goToCard(writtenCard - 1);
+    const next = $('next-card');
+    if (next) next.onclick = () => goToCard(writtenCard + 1);
+  }
+  const submit = $('session-submit');
+  if (submit) submit.onclick = submitAnswers;
+  updateCompletion();
+}
+
+function goToCard(index, fromNavigator = false) {
+  if (index === writtenCard || index < 0 || index >= writtenCards.length) return;
+  dismissAnswerKeyboard();
+  writtenCard = index;
+  renderWrittenPractice();
+  const target = fromNavigator ? $('progress-jump') : practice.querySelector('.written-card-title');
+  target.focus({preventScroll: true});
+  (fromNavigator ? $('progress-review') : practice).scrollIntoView({block: fromNavigator ? 'nearest' : 'start'});
+}
+
+function goToAnswer(index) {
+  if (writtenFocused) {
+    const card = writtenCards.findIndex(item => item.fields.includes(index));
+    if (card !== writtenCard) {
+      writtenCard = card;
+      renderWrittenPractice();
+    }
+  }
+  const field = answerField(index);
+  field.focus({preventScroll: true});
+  activateAnswerField(field);
+}
+
+function completion() {
+  const unanswered = writtenAnswers.flatMap((value, index) => value.trim() ? [] : [index]);
+  return {answered: writtenAnswers.length - unanswered.length, unanswered};
+}
+
+function updateCompletion() {
+  const {answered} = completion();
+  const total = writtenAnswers.length;
+  $('completion-status').textContent = `${answered} of ${total} answered`;
+  $('completion-bar').value = answered;
+  const jump = $('progress-jump');
+  if (jump) {
+    jump.replaceChildren(...writtenCards.map((card, index) =>
+      new Option(`${index + 1}. ${card.title} — ${cardState(card)}${index === writtenCard ? ' · Currently viewing' : ''}`, index)));
+    jump.value = writtenCard;
+  }
 }
 
 function drawCard(moveFocus = false) {
@@ -660,18 +825,18 @@ function drawCard(moveFocus = false) {
           <span id="part-label-${part}">${partLabel(part)}</span>
           <button class="reveal-row" type="button" data-part="${part}" aria-expanded="false"
             aria-labelledby="part-label-${part} reveal-action-${part}" aria-controls="reveal-answer-${part}">
-            <span class="visually-hidden reveal-action" id="reveal-action-${part}">Reveal answer</span>
+            <span class="visually-hidden reveal-action" id="reveal-action-${part}">Reveal Answer</span>
             <span class="reveal-answer ${part === 6 ? '' : 'greek'}" id="reveal-answer-${part}"
               lang="${part === 6 ? 'en' : 'grc'}" hidden>${esc(verb[part])}</span>
             ${eyeIcon(false)}${eyeIcon(true)}
           </button>
         </div>`).join('')}</div>
     </div>
-    <div class="bar"><button onclick="revealAll(true)">Reveal all</button><button onclick="revealAll(false)">Hide all</button></div>
-    <small>Swipe left for Still learning or right for Got&nbsp;it.</small>
+    <div class="bar"><button onclick="revealAll(true)">Reveal All</button><button onclick="revealAll(false)">Hide All</button></div>
+    <small>Swipe left for Still Learning or right for Got&nbsp;It.</small>
     <div class="bar card-sort">
-      <button onclick="sortCard(false)">Still learning</button>
-      <button class="primary" onclick="sortCard(true)">Got it</button>
+      <button onclick="sortCard(false)">Still Learning</button>
+      <button class="primary" onclick="sortCard(true)">Got It</button>
     </div>`;
   enableCardSwipe($('flashcard'));
   if (moveFocus) $('card-title').focus({preventScroll: true});
@@ -691,7 +856,7 @@ function updateReveal(row, show) {
   else revealed.delete(p);
   row.setAttribute('aria-expanded', show);
   row.querySelector('.reveal-answer').hidden = !show;
-  row.querySelector('.reveal-action').textContent = show ? 'Hide answer' : 'Reveal answer';
+  row.querySelector('.reveal-action').textContent = show ? 'Hide Answer' : 'Reveal Answer';
 }
 
 function revealAll(show) {
@@ -748,17 +913,35 @@ function enableCardSwipe(card) {
 
 const A = /[\u0300\u0301\u0342]/g, B = /[\u0313\u0314]/g;
 
-function evaluate(s, t) {
+// Each exercise can choose a capitalization policy or supply an editorial rule.
+const principalPartsContext = {capitalization: 'ignore'};
+
+function compareCapitalization(input, answer, {capitalization, matchesCase = (a, b) => a === b}) {
+  const lower = value => value.toLowerCase();
+  const textOnly = value => value.replace(/\p{M}/gu, '');
+  const wrongCase = capitalization !== 'ignore' && lower(textOnly(input)) === lower(textOnly(answer)) &&
+    !matchesCase(textOnly(input), textOnly(answer));
+  return {
+    input: lower(input),
+    answer: lower(answer),
+    ok: capitalization !== 'require' || !wrongCase,
+    note: wrongCase ? 'Check capitalization.' : ''
+  };
+}
+
+function evaluate(input, answer, context = principalPartsContext) {
   const normalize = value => GreekKeyboard.normalize(value).normalize('NFD')
     .replace(/[αιυΑΙΥ]\p{M}+/gu, vowel => vowel.replace(/[\u0304\u0306]/g, ''));
-  s = normalize(s.trim());
-  t = normalize(t);
+  const casing = compareCapitalization(normalize(input.trim()), normalize(answer), context);
+  const {input: s, answer: t} = casing;
   if (t === '—') {
     const ok = ['—', '-', '–'].includes(s);
     return {ok, note: ok ? '' : 'Use a dash for an absent form.'};
   }
-  const base = x => x.replace(A, '').replace(B, '');
-  const spelling = base(s) === base(t);
+  const noMarks = value => value.replace(/\p{M}/gu, '');
+  const base = value => value.replace(A, '').replace(B, '');
+  const spelling = noMarks(s) === noMarks(t);
+  const otherMarks = base(s) === base(t);
   const breathing = s.replace(A, '') === t.replace(A, '');
   const accentExact = s.replace(B, '') === t.replace(B, '');
   const has = Boolean(s.match(A));
@@ -766,11 +949,13 @@ function evaluate(s, t) {
   const rule = accentRule;
   const accentOK = rule === 'ignore' || (rule === 'presence' ? !need || has : accentExact);
   return {
-    ok: spelling && (!checkBreathing || breathing) && accentOK,
+    ok: otherMarks && (!checkBreathing || breathing) && accentOK && casing.ok,
     note: [
-      !spelling ? 'Check spelling / other diacritics.' : '',
-      spelling && checkBreathing && !breathing ? 'Check breathing.' : '',
-      spelling && !accentOK ? (has ? 'Accent differs.' : 'Accent missing.') : ''
+      !spelling ? 'Check spelling.' : '',
+      spelling && !otherMarks ? 'Check diacritics other than accents and breathing marks.' : '',
+      otherMarks && checkBreathing && !breathing ? (s.match(B) ? 'Breathing mark differs.' : 'Breathing mark missing.') : '',
+      otherMarks && !accentOK ? (has ? 'Accent differs.' : 'Accent missing.') : '',
+      casing.note
     ].filter(Boolean).join(' ')
   };
 }
@@ -787,7 +972,7 @@ function answerField(index) {
 
 const confirmation = $('confirmation');
 
-function confirmInApp({title, message, action, onConfirm, cancel = 'Cancel', firstUnanswered}) {
+function confirmInApp({title, message, action, onConfirm, cancel = 'Cancel', reviewUnanswered}) {
   $('confirmation-title').textContent = title;
   $('confirmation-message').textContent = message;
   $('confirmation-cancel').textContent = cancel;
@@ -797,48 +982,38 @@ function confirmInApp({title, message, action, onConfirm, cancel = 'Cancel', fir
     onConfirm();
   };
   const jump = $('confirmation-jump');
-  jump.hidden = !firstUnanswered;
+  jump.hidden = !reviewUnanswered;
   jump.onclick = () => {
     confirmation.close();
-    firstUnanswered.focus({preventScroll: true});
-    trackFieldTransition();
+    reviewUnanswered();
   };
   confirmation.showModal();
 }
 
 function clearHistory() {
   confirmInApp({
-    title: 'Clear practice history?',
+    title: 'Clear Practice History?',
     message: 'This removes the practice history saved in this browser.',
-    action: 'Clear history',
+    action: 'Clear History',
     onConfirm() { store('history', []); historyView(); }
   });
-}
-
-function completion() {
-  const fields = questions.map((_, index) => answerField(index));
-  const unanswered = fields.filter(field => !field.value.trim());
-  return {answered: fields.length - unanswered.length, unanswered};
-}
-
-function updateCompletion() {
-  const {answered, unanswered} = completion();
-  $('completion-status').textContent = `${answered} answered · ${unanswered.length} unanswered`;
 }
 
 function submitAnswers() {
   if (graded || $('session').hidden || practiceMode === 'reveal' || confirmation.open) return;
   const {answered, unanswered} = completion();
-  if (document.activeElement.matches('#practice input')) document.activeElement.blur();
-  closeKeyboard();
-  $('session-submit').focus({preventScroll: true});
+  dismissAnswerKeyboard();
+  if (!unanswered.length) {
+    grade();
+    return;
+  }
   confirmInApp({
-    title: 'Check answers?',
-    message: `${answered} answered · ${unanswered.length} unanswered`,
-    action: 'Submit answers',
+    title: 'Check Answers?',
+    message: `Answered: ${answered}/${questions.length}\nUnanswered: ${unanswered.length}/${questions.length}`,
+    action: 'Submit Anyway',
     onConfirm: grade,
-    cancel: 'Continue practicing',
-    firstUnanswered: unanswered[0]
+    cancel: 'Continue Practicing',
+    reviewUnanswered: () => goToAnswer(unanswered[0])
   });
 }
 
@@ -846,7 +1021,7 @@ function grade() {
   graded = true;
   const counts = {correct: 0, incorrect: 0, unanswered: 0};
   const answers = questions.map((question, index) => {
-    const input = answerField(index).value;
+    const input = writtenAnswers[index];
     const value = question.p === 6 ? input : GreekKeyboard.normalize(input);
     const blank = !value.trim();
     if (question.p === 6) {
@@ -879,12 +1054,14 @@ function reviewCard(answer, index) {
       <h3 id="review-prompt-${index}">${esc(prompt)}</h3>
       <span class="review-status">${status}</span>
     </div>
-    <dl class="review-values">
-      <div><dt>Your answer</dt><dd class="${typography}" lang="${answer.value.trim() ? language : 'en'}">${answer.value.trim() ? esc(answer.value) : '<span class="blank-value">Left blank</span>'}</dd></div>
-      <div><dt>${definition ? 'Reference answer' : 'Correct answer'}</dt><dd class="${typography}" lang="${language}">${esc(answer.answer)}</dd></div>
-    </dl>
+    ${answer.status === 'correct' && !answer.note
+    ? `<p class="correct-form greek" lang="grc">${esc(answer.answer)}</p>`
+    : `<dl class="review-values">
+      <div><dt>Your Answer</dt><dd class="${typography}" lang="${answer.value.trim() ? language : 'en'}">${answer.value.trim() ? esc(answer.value) : '<span class="blank-value">Left blank</span>'}</dd></div>
+      <div><dt>${definition ? 'Reference Answer' : 'Correct Answer'}</dt><dd class="${typography}" lang="${language}">${esc(answer.answer)}</dd></div>
+    </dl>`}
     ${answer.note ? `<p class="review-note">${esc(answer.note)}</p>` : ''}
-    ${definition ? `<label class="definition-toggle"><input type="checkbox" data-answer="${index}" ${answer.missed ? 'checked' : ''}>Definition missed</label>` : ''}
+    ${definition ? `<label class="definition-toggle"><input type="checkbox" data-answer="${index}" ${answer.missed ? 'checked' : ''}>Definition Missed</label>` : ''}
   </article>`;
 }
 
@@ -904,8 +1081,8 @@ function renderWrittenResults(answers, counts, total) {
   ${hasDefinitions ? '<p><small>Definitions are self-assessed and excluded from the score.</small></p>' : ''}
   <p class="completion-message" id="perfect-round" hidden>Perfect round! May the optative be with you.</p>
   <fieldset class="review-filters">
-    <legend>Review answers</legend>
-    <label><input type="radio" name="review" value="all" checked>All answers</label>
+    <legend>Review Answers</legend>
+    <label><input type="radio" name="review" value="all" checked>All Answers</label>
     <label><input type="radio" name="review" value="missed"><span id="missed-filter">Missed</span></label>
   </fieldset>`, true);
 
@@ -958,16 +1135,17 @@ function historyView(){$('history').innerHTML=read('history',[]).slice(0,5).map(
 const keyboard = $('keyboard');
 const greekKeyboard = new GreekKeyboard(keyboard, {
   storageKey: 'greeky-keyboard-layout',
-  absentLabel: '— No principal part',
-  onAdvance(field) {
-    if (followingAnswer(field)) nextAnswer(field);
-    else submitAnswers();
+  contextualAction: {
+    label: '— No Principal Part',
+    available: () => practiceMode !== 'reverse',
+    run: (_, insert) => insert('—')
   },
+  onAdvance: nextAnswer,
   onUpdate: showActiveField
 });
 const viewport = window.visualViewport;
 let keyboardFrame;
-let focusTransition;
+let focusTimers = [];
 
 function showActiveField() {
   cancelAnimationFrame(keyboardFrame);
@@ -977,24 +1155,27 @@ function showActiveField() {
     const visibleBottom = visibleTop + visibleHeight;
     const inset = viewport?.scale === 1
       ? Math.max(0, document.documentElement.clientHeight - visibleBottom) : 0;
-    document.documentElement.style.setProperty('--viewport-inset', inset + 'px');
-    document.documentElement.style.setProperty('--viewport-top', visibleTop + 'px');
+    const root = document.documentElement.style;
+    root.setProperty('--viewport-inset', inset + 'px');
+    root.setProperty('--viewport-top', visibleTop + 'px');
 
     const nativeField = document.activeElement.matches('#practice input[inputmode="text"]')
       ? document.activeElement : null;
     const field = greekKeyboard.field || nativeField;
     const style = document.body.style;
     style.setProperty('--visible-height', visibleHeight + 'px');
-    if (!field || $('session').hidden) {
+    if (!field || $('session').hidden || confirmation.open) {
       style.removeProperty('--keyboard-height');
       return;
     }
 
     const greekHeight = keyboard.hidden ? 0 : keyboard.offsetHeight;
-    style.setProperty('--keyboard-height', inset + greekHeight + (nativeField && inset ? 16 : 0) + 'px');
+    const margin = nativeField && inset ? 24 : 12;
+    style.setProperty('--keyboard-height', inset + greekHeight + (nativeField && inset ? margin : 0) + 'px');
     const bounds = field.getBoundingClientRect();
-    const top = visibleTop + $('session-nav').offsetHeight + 8;
-    const bottom = Math.min(visibleBottom, keyboard.hidden ? visibleBottom : keyboard.getBoundingClientRect().top) - 12;
+    const navigation = $('session-nav').getBoundingClientRect();
+    const top = Math.max(visibleTop, navigation.top <= visibleTop + 2 ? navigation.bottom : visibleTop) + 8;
+    const bottom = Math.min(visibleBottom, keyboard.hidden ? visibleBottom : keyboard.getBoundingClientRect().top) - margin;
     if (bottom - top < bounds.height) return;
     if (bounds.bottom > bottom + 1) window.scrollBy(0, Math.ceil(bounds.bottom - bottom));
     else if (bounds.top < top - 1) window.scrollBy(0, Math.floor(bounds.top - top));
@@ -1003,9 +1184,9 @@ function showActiveField() {
 
 function trackFieldTransition() {
   showActiveField();
-  // iOS can finish moving the visual viewport after focus has already changed.
-  clearTimeout(focusTransition);
-  focusTransition = setTimeout(showActiveField, 350);
+  // Safari can move the visual viewport in stages as the native keyboard and accessory bar appear.
+  focusTimers.forEach(clearTimeout);
+  focusTimers = [120, 320, 550].map(delay => setTimeout(showActiveField, delay));
 }
 
 function closeKeyboard() {
@@ -1014,36 +1195,86 @@ function closeKeyboard() {
   showActiveField();
 }
 
-function focusGreek(field) {
-  greekKeyboard.open(field, followingAnswer(field) ? 'Next' : 'Check answers');
+function dismissAnswerKeyboard() {
+  const field = document.activeElement;
+  if (practice.contains(field) && field.matches('input')) field.blur();
+  closeKeyboard();
+}
+
+function activateAnswerField(field) {
+  if (field.matches('input.greek')) {
+    if (greekKeyboard.field === field) return;
+    greekKeyboard.open(field, followingAnswer(field) ? 'Next' : 'Done');
+  } else {
+    closeKeyboard();
+  }
   trackFieldTransition();
 }
 
-$('session-nav').addEventListener('pointerdown', event => {
-  // Keep the viewport stable until a sticky action actually activates.
-  if (event.target.closest('button') && document.activeElement.matches('#practice input')) {
-    event.preventDefault();
+function followingAnswer(field) {
+  // The following index is available only if it belongs to the rendered card or full worksheet.
+  return answerField(+field.dataset.answerIndex + 1);
+}
+
+function nextAnswer(field) {
+  const next = followingAnswer(field);
+  if (next) {
+    next.focus({preventScroll: true});
+    activateAnswerField(next);
+  } else {
+    dismissAnswerKeyboard();
   }
+}
+
+practice.addEventListener('input', event => {
+  const field = event.target;
+  if (!field.matches('[data-answer-index]')) return;
+  writtenAnswers[+field.dataset.answerIndex] = field.value;
+  updateCompletion();
 });
-practice.addEventListener('input', updateCompletion);
+practice.addEventListener('focusin', event => {
+  if (event.target.matches('[data-answer-index]')) activateAnswerField(event.target);
+});
 practice.addEventListener('focusout', showActiveField);
 practice.addEventListener('keydown', event => {
-  if (event.key !== 'Enter' || event.isComposing || !event.target.matches('input')) return;
+  if (event.key !== 'Enter' || event.isComposing || !event.target.matches('[data-answer-index]')) return;
   event.preventDefault();
   if (!event.repeat) nextAnswer(event.target);
 });
 
+// A touch can land on an already-focused field without a focus event. Handle a
+// completed tap directly, with click as the fallback for mouse and assistive input.
+let pendingGreekTap;
+practice.addEventListener('pointerdown', event => {
+  if (event.pointerType === 'touch' && event.target.matches('input.greek')) {
+    pendingGreekTap = {field: event.target, id: event.pointerId, x: event.clientX, y: event.clientY};
+  }
+});
+practice.addEventListener('pointercancel', () => { pendingGreekTap = null; });
+practice.addEventListener('pointerup', event => {
+  const tap = pendingGreekTap;
+  pendingGreekTap = null;
+  if (tap?.id !== event.pointerId || tap.field !== event.target ||
+      Math.hypot(event.clientX - tap.x, event.clientY - tap.y) > 10) return;
+  if (document.activeElement !== tap.field) tap.field.focus({preventScroll: true});
+  activateAnswerField(tap.field);
+});
+practice.addEventListener('click', event => {
+  if (event.target.matches('input.greek')) activateAnswerField(event.target);
+});
 document.addEventListener('focusin', event => {
-  if (!event.target.matches('#practice input.greek') && !keyboard.contains(event.target)) {
+  if (greekKeyboard.field && !keyboard.contains(event.target) && !event.target.matches('#practice input.greek')) {
     closeKeyboard();
   }
-  if (event.target.matches('#practice input[inputmode="text"]')) trackFieldTransition();
 });
 document.addEventListener('click', event => {
   const path = event.composedPath();
-  if (!event.target.matches('#practice input.greek') && !path.includes(keyboard) && !path.includes(confirmation)) {
-    closeKeyboard();
-  }
+  if (greekKeyboard.field && !event.target.matches('#practice input.greek') &&
+      !path.includes(keyboard) && !path.includes(confirmation)) closeKeyboard();
+});
+$('session').addEventListener('pointerdown', event => {
+  // Keep the layout stable until an explicit action actually activates.
+  if (event.target.closest('nav button') && document.activeElement.matches('#practice input')) event.preventDefault();
 });
 
 window.addEventListener('resize', showActiveField);
@@ -1054,21 +1285,6 @@ new ResizeObserver(([entry]) => {
   const height = entry.target.offsetHeight;
   if (height) document.documentElement.style.setProperty('--results-nav-height', height + 'px');
 }).observe($('results-nav'));
-
-function followingAnswer(field) {
-  return answerField(+field.id.slice(1) + 1);
-}
-
-function nextAnswer(field) {
-  const next = followingAnswer(field);
-  if (next) {
-    next.focus({preventScroll: true});
-    trackFieldTransition();
-  } else {
-    field.blur();
-    closeKeyboard();
-  }
-}
 
 function printSheet(){let pp=parts().filter(p=>p!==6);if(!chosen.size)return;let ids=shuffled(chosen,$('shuffle').checked);let table=key=>`<table><thead><tr><th>1st PP</th>${pp.map(p=>`<th>PP ${p+1}</th>`).join('')}<th>Definition</th></tr></thead><tbody>${ids.map(i=>`<tr><td>${data[i][0]}</td>${pp.map(p=>`<td>${key?data[i][p]:''}</td>`).join('')}<td>${key?data[i][6]:''}</td></tr>`).join('')}</tbody></table>`;$('printarea').innerHTML='<h2>Principal Parts Lab · Practice worksheet</h2><p>Supply the remaining forms and definition. Use a dash for absent forms.</p>'+table(false)+'<div class="pagebreak"><h2>Answer key</h2>'+table(true)+'</div>';window.print()}drawVerbs();savedView();historyView();updateSummaries();
 </script></html>
