@@ -1,4 +1,5 @@
-import { activePosition, selectGap } from './grading.mjs';
+import { guidance, setHelp } from './guidance.mjs';
+import { activePosition, questionProgress, selectGap } from './grading.mjs';
 import { compatible, mechanics, topics } from './questions.mjs';
 import { PracticeSession } from './session.mjs';
 import { defaults, lengths, readPreferences, savePreferences } from './preferences.mjs';
@@ -37,22 +38,28 @@ function landing() {
   show(`
     <section class="panel start">
       <h2 tabindex="-1">Quick Start</h2>
-      <p>Jump into a continuous mix of forms, endings, and grammatical patterns.</p>
-      <button class="primary" data-start="all">Start Practice</button>
-    </section>
-    <section class="panel">
-      <h2>Focused Practice</h2>
-      <div class="focused">
-        <button data-start="endings">Ending Patterns</button>
-        <button data-start="rapid">Rapid Recognition</button>
-        <button data-start="parsing">Complete Parsing</button>
-        <button data-start="intruder">Find the Intruder</button>
-      </div>
+      <p>A continuous mix of grammar questions. No setup needed.</p>
+      <button class="primary" data-start="all">Start Mixed Practice</button>
     </section>
     <section class="panel">
       <h2>Customize Practice</h2>
-      <p>Choose topics, question types, and session length.</p>
+      <p>Choose topics, question types and session length.</p>
       <button data-action="custom">Customize Practice</button>
+    </section>
+    <section class="panel">
+      <h2>Focused Practice</h2>
+      <p>Choose a specific type of exercise.</p>
+      <div class="focused">
+        ${[
+          ['endings', 'Ending Patterns', 'Reconstruct and complete paradigms.'],
+          ['rapid', 'Rapid Recognition', 'Identify individual grammatical properties.'],
+          ['parsing', 'Complete Parsing', 'Identify all required properties of a form.'],
+          ['intruder', 'Find the Intruder', 'Spot the form that doesn’t belong.'],
+        ].map(([key, label, description]) => `
+          <button data-start="${key}" aria-labelledby="focus-${key}" aria-describedby="description-${key}">
+            <strong id="focus-${key}">${label}</strong><span id="description-${key}">${description}</span>
+          </button>`).join('')}
+      </div>
     </section>`);
 }
 
@@ -109,35 +116,35 @@ function start(settings) {
 }
 
 function feedback(result) {
-  return `<p class="feedback ${result ? result.correct ? 'correct' : 'incorrect' : ''}">${escape(result?.message ?? '')}</p>`;
+  return `<p tabindex="-1" class="feedback ${result ? result.correct ? 'correct' : 'incorrect' : ''}">${escape(result?.message ?? '')}</p>`;
 }
 
 function answers(key, options, selected, result, perOption, property) {
   return `<div class="choices${(property ?? key) === 'case' ? ' case-choices' : ''}">${options.map(option => {
     const value = typeof option === 'string' ? option : option.value;
     const label = value === 'Finite verb' ? 'Finite Verb' : value;
-    const pressed = selected.includes(value);
-    const exhausted = typeof option !== 'string' && (option.count === 0 || option.inactive);
+    const instance = typeof option === 'string' ? undefined : option.id;
+    const pressed = selected.includes(instance ?? value);
+    const exhausted = typeof option !== 'string' && option.inactive;
     const outcome = perOption ? perOption[value] : result;
     const unavailable = exhausted || (perOption && pressed && (key === 'choice' || outcome?.correct));
     const status = pressed && outcome ? outcome.correct ? 'correct' : 'incorrect' : '';
-    const count = typeof option !== 'string' && option.capacity > 1
-      ? `<span class="answer-count" aria-label="${option.count} available">${option.count > 1 ? `×${option.count}` : ''}</span>` : '';
     return `<button type="button" data-answer="${escape(key)}" data-value="${escape(value)}"
+      ${instance === undefined ? '' : `data-instance="${instance}"`}
       aria-pressed="${pressed}" ${unavailable ? 'aria-disabled="true"' : ''}
       ${status ? `data-feedback="${status}"` : ''}>
-      ${greek(label)}${count}<span class="answer-icon" aria-hidden="true">${status === 'correct' ? '✓' : status === 'incorrect' ? '×' : ''}</span>
+      ${greek(label)}<span class="answer-icon" aria-hidden="true">${status === 'correct' ? '✓' : status === 'incorrect' ? '×' : ''}</span>
       ${status ? `<span class="visually-hidden">, ${status}</span>` : ''}
     </button>`;
   }).join('')}</div>`;
 }
 
-function answerGroup(key, label, options, response) {
+function answerGroup(key, label, options, response, draft = false) {
   const selections = response.parsingSelections[key] ?? {};
   return `<div class="answer-group" role="group" aria-labelledby="label-${key}">
     <h3 id="label-${key}">${label}</h3>
-    ${answers(key, options, Object.keys(selections), response.feedback[key], selections)}
-    ${feedback(response.feedback[key])}
+    ${draft ? answers(key, options, [response.draft[key]]) : answers(key, options, Object.keys(selections), response.feedback[key], selections)}
+    ${draft ? '' : feedback(response.feedback[key])}
   </div>`;
 }
 
@@ -159,11 +166,9 @@ function paradigmExercise(question, response, options) {
   const positions = question.columns ? `<div class="paradigm-columns">${question.columns.map(({ label, slots: column }) =>
     `<section aria-label="${label}"><h3>${label}</h3>${slotsMarkup(column.map(index => slots[index]))}</section>`).join('')}</div>`
     : slotsMarkup(slots, true);
-  const bank = options.map(option => {
-    if (typeof option === 'string') return { value: option, inactive: response.complete };
-    const used = question.slots.slice(0, response.position).filter(slot => slot.answer === option.value).length;
-    return { value: option.value, count: option.count - used, capacity: option.count };
-  });
+  const bank = options.map(option => ({
+    ...option, inactive: response.complete || response.usedOptions.includes(option.id),
+  }));
   return positions + answers('sequence', bank, [response.fields.sequence], response.feedback.sequence) +
     feedback(response.feedback.sequence);
 }
@@ -172,9 +177,51 @@ function parsingCompletion(question) {
   return { correct: true, message: `Parsing complete.${question.explanation ? ` ${question.explanation}` : ''}` };
 }
 
+function parsingSlots(question, response) {
+  const active = response.completedParsings.length;
+  const result = response.feedback['check-parsing'];
+  return `<ol class="parse-slots">${question.solutions.map((_, index) => {
+    const completed = response.completedParsings[index];
+    const current = index === active;
+    return `<li class="parse-slot" ${current ? 'aria-current="step"' : ''}>
+      <h3 ${current ? 'id="active-parsing" tabindex="-1"' : ''}>Answer ${index + 1}
+        ${completed ? '<span class="slot-correct">✓ Correct</span>' : ''}</h3>
+      ${completed ? `<dl class="parse-summary">${question.fields.map(field =>
+        `<div><dt>${field.label}</dt><dd>${escape(completed[field.key] === 'Finite verb' ? 'Finite Verb' : completed[field.key])}</dd></div>`).join('')}</dl>`
+        : current ? `${question.fields.map(({ key, label, options }) => answerGroup(key, label, options, response, true)).join('')}
+          <button class="primary" data-action="check-parsing">Check Parsing</button>
+          ${feedback(result)}` : ''}
+    </li>`;
+  }).join('')}</ol>${response.complete ? feedback(result) : ''}`;
+}
+
+function progressMarkup({ expected, found }) {
+  const remaining = expected - found;
+  return `<section class="answer-progress" aria-label="Answer Progress">
+    <p><strong class="answer-count">${found} of ${expected}</strong> <span>Expected answers: ${expected}</span></p>
+    <div class="progress-segments" aria-hidden="true">${Array.from({ length: expected }, (_, index) =>
+      `<span class="${index < found ? 'filled' : ''}">${index < found ? '✓' : ''}</span>`).join('')}</div>
+    <p class="remaining">${remaining === 0 ? 'Question complete.'
+      : `${remaining} more ${remaining === 1 ? 'answer remains' : 'answers remain'}.`}</p>
+  </section>`;
+}
+
+function guidanceMarkup(help) {
+  return `<div class="local-help">
+    <button data-action="help" aria-expanded="${help.open}" aria-controls="question-help">Help</button>
+    <section id="question-help" aria-labelledby="help-heading" ${help.open ? '' : 'hidden'}>
+      <div class="help-heading"><h3 id="help-heading">${help.heading}</h3>
+        <button data-action="close-help" aria-label="Close Guidance">×</button></div>
+      <p>${help.text}</p>
+      <button data-action="close-help">Got It</button>
+    </section>
+  </div>`;
+}
+
 function exercise({ question, response, options }) {
   switch (question.kind) {
     case 'parsing':
+      if (question.solutions.length > 1) return parsingSlots(question, response);
       return question.fields.map(({ key, label, options: fieldOptions }) =>
         answerGroup(key, label, fieldOptions, response)).join('') +
         (response.complete ? feedback(parsingCompletion(question)) : '');
@@ -191,8 +238,7 @@ function exercise({ question, response, options }) {
     }
     default: {
       const multi = question.answers.length > 1;
-      return `${multi ? '<p class="hint">Select all that apply.</p>' : ''}
-        ${answers('choice', options, response.selected, response.feedback.choice, multi ? response.optionFeedback : undefined, question.property)}
+      return `${answers('choice', options, response.selected, response.feedback.choice, multi ? response.optionFeedback : undefined, question.property)}
         ${feedback(response.feedback.choice)}`;
     }
   }
@@ -207,7 +253,11 @@ function renderQuestion(navigate = false, active) {
       <button class="primary" data-action="home">Back to Quick Greek</button></section>`);
     return;
   }
-  const { question } = session.current;
+  const { question, response } = session.current;
+  const progress = questionProgress(question, response);
+  const help = guidance(session.current);
+  const incomplete = progress && progress.found < progress.expected;
+  const forward = incomplete ? 'Continue' : !progress && session.last ? 'Finish Practice' : 'Next Question';
   const html = `<section class="panel" aria-labelledby="question-heading">
     <div class="question-heading"><h2 id="question-heading" tabindex="-1">${mechanics[question.kind]}</h2>
       ${session.length ? `<span class="counter">Question ${session.index + 1} of ${session.length}</span>` : ''}
@@ -216,11 +266,13 @@ function renderQuestion(navigate = false, active) {
     ${question.target ? `<p class="grammatical-target">${escape(question.target)}</p>` : ''}
     ${question.context ? `<p class="context">${escape(question.context)}</p>` : ''}
     <p class="prompt">${escape(question.prompt)}</p>
+    ${progress ? progressMarkup(progress) : ''}
+    ${help ? guidanceMarkup(help) : ''}
     ${exercise(session.current)}
   </section>
   <nav class="practice-nav" aria-label="Practice Navigation"><div class="frame">
     <button data-action="previous" ${session.index ? '' : 'disabled'}>Previous</button>
-    <button class="primary" data-action="next">${session.last ? 'Finish Practice' : 'Next Question'}</button>
+    <button class="forward ${incomplete ? '' : 'primary'}" data-action="next">${forward}</button>
   </div></nav>`;
   if (navigate) show(html);
   else {
@@ -229,7 +281,7 @@ function renderQuestion(navigate = false, active) {
     const replacement = [...app.querySelectorAll('button')].find(button =>
       button.dataset.answer === active.dataset.answer &&
       button.dataset.value === active.dataset.value && button.dataset.action === active.dataset.action &&
-      button.dataset.gap === active.dataset.gap);
+      button.dataset.gap === active.dataset.gap && button.dataset.instance === active.dataset.instance);
     replacement?.focus({ preventScroll: true });
     if (window.scrollY !== priorScroll) window.scrollTo(0, priorScroll);
   }
@@ -249,7 +301,7 @@ app.addEventListener('submit', event => {
 app.addEventListener('click', event => {
   const button = event.target.closest('button');
   if (!button || button.getAttribute('aria-disabled') === 'true') return;
-  const { start: focus, action, answer, value, gap } = button.dataset;
+  const { start: focus, action, answer, value, gap, instance } = button.dataset;
   announcement.textContent = '';
   if (focus) {
     const settings = focus === 'all' ? defaults : focus === 'endings'
@@ -266,7 +318,7 @@ app.addEventListener('click', event => {
     return;
   }
   if (answer) {
-    session.answer(answer, value);
+    session.answer(answer, value, instance === undefined ? undefined : Number(instance));
     const { question, response } = session.current;
     const result = response.feedback[answer];
     announcement.textContent = question.kind === 'parsing' && response.complete && result?.correct
@@ -275,6 +327,24 @@ app.addEventListener('click', event => {
       announcement.textContent += ` Next blank: ${question.gaps[activePosition(question, response)].label.toLowerCase()}.`;
     }
     renderQuestion(false, button);
+    return;
+  }
+
+  if (action === 'help' || action === 'close-help') {
+    setHelp(session.current, action === 'help' && !session.current.helpOpen);
+    renderQuestion(false, button);
+    app.querySelector(session.current.helpOpen ? '#question-help button' : '[data-action="help"]').focus();
+    return;
+  }
+  if (action === 'check-parsing') {
+    session.answer(action);
+    const { question, response } = session.current;
+    const result = response.feedback[action];
+    announcement.textContent = result.message + (result.correct && !response.complete
+      ? ` ${question.solutions.length - response.completedParsings.length} more to identify.` : '');
+    renderQuestion(false, button);
+    if (result.correct) app.querySelector('#active-parsing, .panel > .feedback').focus();
+    else app.querySelector('.parse-slot[aria-current] .feedback.incorrect').scrollIntoView({ block: 'nearest' });
     return;
   }
 

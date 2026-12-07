@@ -17,3 +17,7 @@ These standards apply to Principal Parts Lab and future learning modules. Change
 - Use compact, full-width rows for case labels in nominative, genitive, dative, accusative, vocative order. Keep the familiar ordering and layouts of other grammatical controls. Keep answer controls stationary as feedback appears.
 - Give immediate feedback in practice and preserve accepted alternatives. Distinguish an individual correct selection from completion of all requested answers, and allow navigation while work is incomplete. Deferred grading reveals correctness on explicit submission.
 - Use prompts that identify the task without disclosing the answer. Use plausible grammatical distractors appropriate to the category and curriculum. Represent ambiguous forms as related morphological analyses, and retain the grammatical relationships when grading.
+
+- For exercises with multiple valid answers, show the expected count, progress, and remaining answers independently of feedback. Advance directly when learners choose Continue. Show completion only after all distinct valid answers have been found.
+- Check ambiguous parsings as complete combinations. Keep completed slots visible and let learners edit the selections retained in the next slot. Give identical endings independent instances of the same grammatical value where a set needs multiple copies.
+- Make optional interaction guidance dismissible and replayable from local Help. Remember dismissal where storage is available. Keep exercise requirements visible independently of guidance.

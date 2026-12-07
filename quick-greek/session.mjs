@@ -57,16 +57,21 @@ export class PracticeSession {
     this.entries.push({ question, options, response: createResponse() });
   }
 
-  answer(key, value) {
+  answer(key, value, optionId) {
     const { question, response } = this.current;
-    const result = grade(question, response, key, value);
-    if (!result || result.correct || !result.firstAttempt || !result.pattern) return;
+    const result = grade(question, response, key, value, optionId);
+    if (!result || result.correct || !result.firstAttempt) return;
+    for (const pattern of result.patterns ?? [result.pattern]) {
+      if (pattern) this.scheduleReinforcement(question, pattern);
+    }
+  }
+
+  scheduleReinforcement(question, pattern) {
     const farthest = this.entries.length - 1;
-    if (this.pending.has(result.pattern) || farthest - (this.reinforced.get(result.pattern) ?? -Infinity) < 5) return;
+    if (this.pending.has(pattern) || farthest - (this.reinforced.get(pattern) ?? -Infinity) < 5) return;
     const hasAlternate = this.pool.some(candidate => candidate.source && candidate.source !== question.source &&
-      (candidate.pattern === result.pattern || Object.values(candidate.patterns ?? {}).includes(result.pattern)));
-    if (!hasAlternate) return;
-    this.pending.set(result.pattern, { due: farthest + 3, source: question.source });
+      (candidate.pattern === pattern || Object.values(candidate.patterns ?? {}).includes(pattern)));
+    if (hasAlternate) this.pending.set(pattern, { due: farthest + 3, source: question.source });
   }
 
   previous() {
@@ -76,7 +81,7 @@ export class PracticeSession {
   next() {
     const { response } = this.current;
     response.departure = response.complete ? 'complete'
-      : Object.keys(response.attempts).length || response.selected.length ? 'incomplete' : 'unanswered';
+      : Object.keys(response.attempts).length || response.selected.length || Object.keys(response.draft).length ? 'incomplete' : 'unanswered';
     if (this.last) {
       this.finished = true;
       return;

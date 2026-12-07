@@ -41,9 +41,10 @@ function recognition(form, key) {
 function parsing(id, keys) {
   const form = forms[id];
   const fields = keys.map(key => field(key, form.analyses));
-  const solutions = form.analyses.map(row => Object.fromEntries(keys.map(key => [key, row[key]])));
+  const readings = form.analyses.map(row => Object.fromEntries(keys.map(key => [key, row[key]])));
+  const solutions = [...new Map(readings.map(row => [JSON.stringify(row), row])).values()];
   return { id: `parse-${id}`, kind: 'parsing', topic: form.topic, source: id,
-    stimulus: [form.text], prompt: 'Identify each property listed below.',
+    stimulus: [form.text], prompt: solutions.length > 1 ? 'Identify the valid parsings.' : 'Identify each property listed below.',
     fields, solutions, patterns: form.patterns, explanation: form.explanation };
 }
 
@@ -74,8 +75,10 @@ function paradigmQuestions(paradigm) {
     const hidden = slots.length > 3 ? [1, slots.length - 2] : [1];
     const gaps = slots.map((slot, i) => ({ ...slot, missing: hidden.includes(i) }));
     const unique = [...new Set(paradigm.endings)];
-    const options = unique.map(value => ({ value, count: slots.filter(slot => slot.answer === value).length }))
-      .filter(option => option.count);
+    const instances = endings => endings.map((value, id) => ({ value, id }));
+    const options = instances(slots.map(slot => slot.answer));
+    const missingEndings = gaps.filter(gap => gap.missing).map(gap => gap.answer);
+    const completionOptions = instances([...missingEndings, ...unique.filter(value => !missingEndings.includes(value))]);
     const presentation = {
       stimulus: [paradigm.lemma],
       context: columns.length === 1 ? `${paradigm.title} — ${columns[0].label}` : paradigm.title,
@@ -89,7 +92,7 @@ function paradigmQuestions(paradigm) {
         explanation: new Set(slots.map(slot => slot.answer)).size < slots.length
           ? 'Some positions share the same ending. Use the position labels to tell them apart.' : undefined },
       { id: `${paradigm.id}-complete-${index}`, kind: 'complete', topic: paradigm.topic,
-        ...presentation, prompt: 'Fill in the missing endings.', gaps, options: unique, source: paradigm.id },
+        ...presentation, prompt: 'Fill in the missing endings.', gaps, options: completionOptions, source: paradigm.id },
     ];
   });
 }
@@ -102,11 +105,11 @@ const questionList = [
   recognition(forms.timomen, 'mood'),
   recognition(forms.toutois, 'gender'),
   ...['elyon', 'elabon'].map(id => choice(`person-number-${id}`, 'rapid', 'verbs',
-    'Which person and number combinations can this form represent?',
+    'Identify the valid combinations.',
     ['First Singular', 'Second Singular', 'Third Singular', 'First Plural', 'Second Plural', 'Third Plural'],
     forms[id].analyses.map(row => `${row.person} ${row.number}`), forms[id].explanation,
     { stimulus: [forms[id].text], source: id, order: personNumber })),
-  ...['epaideuthesan', 'elythesan', 'didomen'].map(id => parsing(id, ['person', 'number', 'tense', 'mood', 'voice'])),
+  ...['epaideuthesan', 'elythesan', 'didomen', 'elabon'].map(id => parsing(id, ['person', 'number', 'tense', 'mood', 'voice'])),
   parsing('lyein', ['tense', 'voice', 'type']),
   parsing('lysai', ['tense', 'voice', 'type']),
   ...['paideuthentes', 'lythentes', 'lysantes'].map(id => parsing(id,

@@ -1,5 +1,5 @@
 export function createResponse() {
-  return { selected: [], fields: {}, position: 0, activeGap: null, feedback: {}, optionFeedback: {}, parsingSelections: {}, attempts: {}, complete: false, departure: null };
+  return { selected: [], fields: {}, position: 0, activeGap: null, feedback: {}, optionFeedback: {}, parsingSelections: {}, draft: {}, completedParsings: [], usedOptions: [], attempts: {}, complete: false, departure: null };
 }
 
 export function toggleSelection(response, value) {
@@ -25,38 +25,75 @@ export function selectGap(question, response, index) {
   }
 }
 
-export function grade(question, response, key, value) {
+export function questionProgress(question, response) {
+  if (question.solutions?.length > 1) {
+    return { expected: question.solutions.length, found: response.completedParsings.length };
+  }
+  if (question.answers?.length > 1) {
+    return { expected: question.answers.length,
+      found: question.answers.filter(value => response.optionFeedback[value]?.correct).length };
+  }
+}
+
+function gradeParsing(question, response, key, value) {
+  if (response.complete) return;
+  if (key !== 'check-parsing') {
+    if (question.fields.some(field => field.key === key && field.options.includes(value))) {
+      response.draft[key] = value;
+      response.departure = null;
+    }
+    return;
+  }
+  if (question.fields.some(field => !response.draft[field.key])) {
+    response.feedback[key] = { correct: false, message: 'Choose an answer for every property.' };
+    return;
+  }
+
+  const solution = question.solutions.find(row => question.fields.every(field => row[field.key] === response.draft[field.key]));
+  const duplicate = solution && response.completedParsings.includes(solution);
+  const correct = Boolean(solution && !duplicate);
+  const firstAttempt = !response.attempts[key];
+  response.attempts[key] = { count: (response.attempts[key]?.count ?? 0) + 1 };
+  response.departure = null;
+  if (correct) response.completedParsings.push(solution);
+  response.complete = response.completedParsings.length === question.solutions.length;
+  let message = 'Not quite. Try again.';
+  if (duplicate) message = 'You’ve already identified this parsing. Find another valid interpretation.';
+  if (correct) message = response.complete ? 'Question complete.' : 'Correct answer identified.';
+  if (response.complete && question.explanation) message += ` ${question.explanation}`;
+  response.feedback[key] = { correct, message };
+
+  const patterns = Object.entries(question.patterns ?? {})
+    .filter(([field]) => !question.solutions.some(row => row[field] === response.draft[field]))
+    .map(([, pattern]) => pattern);
+  return { correct, firstAttempt, patterns };
+}
+
+export function grade(question, response, key, value, optionId) {
+  if (question.kind === 'parsing' && question.solutions.length > 1) {
+    return gradeParsing(question, response, key, value);
+  }
   const target = key === 'submit' ? 'choice' : key;
   const position = key === 'sequence' ? activePosition(question, response) : null;
-  if (key === 'sequence' && (position < 0 || response.complete)) return;
+  if (key === 'sequence') {
+    const option = question.options.find(item => item.id === optionId);
+    if (position < 0 || response.complete || !option || response.usedOptions.includes(optionId)) return;
+    value = option.value;
+  }
   response.departure = null;
   let correct;
   let finished;
-  let more = false;
-  let incompatible = false;
-  let foundAlternative = false;
   if (question.kind === 'parsing') {
-    const selections = response.parsingSelections;
-    const selected = selections[key] ??= {};
+    const selected = response.parsingSelections[key] ??= {};
     if (selected[value]?.correct) return;
-    const matchingRows = question.solutions.filter(row => row[key] === value);
-    const accepted = Object.fromEntries(Object.entries(selections).map(([field, outcomes]) => [
-      field, Object.keys(outcomes).filter(answer => outcomes[answer].correct),
-    ]));
-    // Another value in an answered field can open a new valid reading without undoing the first.
-    // The first answer in a field must fit a recorded interpretation with the other selections.
-    correct = matchingRows.length > 0 && (accepted[key].length > 0 || matchingRows.some(row =>
-      Object.entries(accepted).every(([field, values]) => !values.length || values.includes(row[field]))));
-    incompatible = matchingRows.length > 0 && !correct;
-    foundAlternative = accepted[key].length > 0;
+    correct = question.solutions[0][key] === value;
     selected[value] = { correct };
-    more = question.solutions.some(row => !selected[row[key]]?.correct);
-    finished = question.solutions.every(row =>
-      question.fields.every(field => selections[field.key]?.[row[field.key]]?.correct));
+    finished = question.fields.every(field => response.parsingSelections[field.key]?.[question.solutions[0][field.key]]?.correct);
   } else if (key === 'sequence') {
     const slot = (question.gaps ?? question.slots)[position];
     correct = value === slot.answer;
-    response.fields.sequence = value;
+    response.fields.sequence = optionId;
+    if (correct) response.usedOptions.push(optionId);
     if (question.kind === 'reconstruct') {
       if (correct) response.position++;
       finished = response.position === question.slots.length;
@@ -89,20 +126,13 @@ export function grade(question, response, key, value) {
 
   response.complete = finished;
   const multi = key === 'choice' && question.answers?.length > 1;
-  let message;
-  if (!correct) {
-    message = incompatible ? 'Not quite. Incompatible choices.' : 'Not quite. Try again.';
-    if (question.kind === 'parsing' && more && foundAlternative) message = 'Not quite. More correct answers remain.';
-    if (multi) message += finished ? ' You already found all the correct answers.' : ' More correct answers remain.';
-  } else if (question.kind === 'parsing') {
-    message = more ? 'Correct. More correct answers remain.' : '';
-  } else if (multi && !finished) {
-    message = 'Correct. More correct answers remain.';
-  } else {
+  let message = 'Not quite. Try again.';
+  if (correct) {
     const completions = { reconstruct: 'You completed the set.', complete: 'You filled in all the missing endings.' };
-    message = finished && multi ? 'You found all the correct answers.'
-      : finished && completions[question.kind] || 'Correct.';
-    if (finished && question.explanation) message += ` ${question.explanation}`;
+    message = question.kind === 'parsing' ? ''
+      : multi ? finished ? 'Question complete.' : 'Correct answer identified.'
+      : (finished && completions[question.kind]) || 'Correct.';
+    if (finished && question.explanation && question.kind !== 'parsing') message += ` ${question.explanation}`;
   }
   response.feedback[target] = { correct, message };
   return { correct, firstAttempt: record.count === 1,
