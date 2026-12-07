@@ -21,3 +21,6 @@ These standards apply to Principal Parts Lab and future learning modules. Change
 - For exercises with multiple valid answers, show the expected count, progress, and remaining answers independently of feedback. Advance directly when learners choose Continue. Show completion only after all distinct valid answers have been found.
 - Check ambiguous parsings as complete combinations. Keep completed slots visible and let learners edit the selections retained in the next slot. Give identical endings independent instances of the same grammatical value where a set needs multiple copies.
 - Make optional interaction guidance dismissible and replayable from local Help. Remember dismissal where storage is available. Keep exercise requirements visible independently of guidance.
+
+- In long practice configurations, keep the return control and primary action reachable while scrolling. Keep validation feedback visible alongside the action. Bulk selection changes only the group it labels.
+- After a successful parsing submission, reveal the next active slot or final summaries after they render. Respect reduced-motion preferences. Keep retry feedback in the active slot and success feedback with the completed answer or question.

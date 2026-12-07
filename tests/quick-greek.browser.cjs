@@ -42,6 +42,23 @@ async function caseRows(page) {
     row.x === rows[0].x && (!i || row.y >= rows[i - 1].y + rows[i - 1].height)));
 }
 
+async function resultInView(page, first, last) {
+  await page.waitForFunction(({ first, last }) => {
+    const start = document.querySelector(first).getBoundingClientRect();
+    const end = document.querySelector(last).getBoundingClientRect();
+    return start.top >= 0 && end.bottom <= document.querySelector('.practice-nav').getBoundingClientRect().top;
+  }, { first, last });
+}
+
+async function checkWithoutScrolling(page) {
+  const check = button(page, 'Check Parsing');
+  await check.scrollIntoViewIfNeeded();
+  const before = await page.evaluate(() => scrollY);
+  await check.click();
+  await page.evaluate(() => new Promise(resolve => requestAnimationFrame(resolve)));
+  assert.equal(await page.evaluate(() => scrollY), before);
+}
+
 async function quickGreek(browser) {
   const errors = [];
   for (const width of [320, 375, 390, 430, 1024]) {
@@ -92,6 +109,42 @@ async function quickGreek(browser) {
       await button(page, 'Quick Greek').click();
     }
     if (width === 320 || width === 390) {
+      if (width === 320) await page.emulateMedia({ reducedMotion: 'reduce' });
+      await button(page, 'Customize Practice').click();
+      await layout(page);
+      const settings = page.locator('#practice-settings');
+      const checkedCount = name => settings.locator(`input[name=${name}]:checked`).count();
+      const initialTopics = await checkedCount('topic');
+      const initialKinds = await checkedCount('kind');
+      await button(page, 'Clear All Grammatical Topics').click();
+      assert.equal(await checkedCount('topic'), 0);
+      assert.equal(await checkedCount('kind'), initialKinds);
+      assert.equal(await button(page, 'Start Practice').isDisabled(), true);
+      assert.match(await page.locator('#config-error').textContent(), /Choose compatible/);
+      await button(page, 'Select All Grammatical Topics').click();
+      assert.equal(await checkedCount('topic'), initialTopics);
+      await button(page, 'Clear All Question Types').click();
+      assert.equal(await checkedCount('kind'), 0);
+      assert.equal(await checkedCount('topic'), initialTopics);
+      assert.equal(await button(page, 'Start Practice').isDisabled(), true);
+      await button(page, 'Select All Question Types').click();
+      assert.equal(await checkedCount('kind'), initialKinds);
+      assert.equal(await button(page, 'Start Practice').isEnabled(), true);
+      await settings.locator('input[name=kind]').first().uncheck();
+      assert.ok(await button(page, 'Select All Question Types').isVisible());
+      await page.locator('#length').scrollIntoViewIfNeeded();
+      assert.ok(await page.evaluate(() => scrollY > 0));
+      const backControl = await button(page, 'Quick Greek').boundingBox();
+      assert.ok(backControl.y >= 0 && backControl.y + backControl.height < 65);
+      const lengthControl = await page.locator('#length').boundingBox();
+      const footer = await page.locator('.config-footer').boundingBox();
+      assert.ok(lengthControl.y >= 60 && lengthControl.y + lengthControl.height <= footer.y);
+      await layout(page);
+      if (process.env.GREEK_SCREENSHOT_DIR) {
+        await page.screenshot({ path: `${process.env.GREEK_SCREENSHOT_DIR}/greek-custom-${width}.png` });
+      }
+      await button(page, 'Quick Greek').click();
+      assert.ok(await heading(page, 'Quick Start').isVisible());
       await customize(page, ['nouns'], ['reconstruct'], '5');
       assert.equal(await button(page, 'Start Practice').isDisabled(), true);
       await page.locator('input[value=parsing]').check();
@@ -119,7 +172,7 @@ async function quickGreek(browser) {
       await button(page, 'Customize Practice').click();
       assert.equal(await page.locator('#length').inputValue(), '5');
       assert.equal(await page.locator('input[value=nouns]').isChecked(), true);
-      await button(page, 'Back').click();
+      await button(page, 'Quick Greek').click();
       await customize(page, ['nouns'], ['rapid']);
       await button(page, 'Start Practice').click();
       await caseRows(page);
@@ -158,6 +211,9 @@ async function quickGreek(browser) {
       assert.equal(await page.locator('.parse-slot').count(), 2);
       for (const value of ['Aorist', 'Passive', 'Masculine', 'Plural', 'Participle']) await button(page, value).click();
       await button(page, 'Check Parsing').click();
+      await resultInView(page, '#active-parsing', '.parse-slot[aria-current] .choices button');
+      assert.equal(await page.locator('#active-parsing').evaluate(element => document.activeElement === element), true);
+      assert.equal(await page.locator('.parse-slot[aria-current] .feedback').textContent(), '');
       assert.match(await progress.textContent(), /1 of 2/);
       assert.match(await progress.textContent(), /1 more answer remains/);
       assert.match(await page.locator('.parse-summary').textContent(), /Vocative/);
@@ -174,8 +230,10 @@ async function quickGreek(browser) {
       assert.match(await progress.textContent(), /2 of 2/);
       assert.match(await progress.textContent(), /Question complete/);
       assert.equal(await forward.textContent(), 'Next Question');
+      await resultInView(page, '.answer-progress', '.parse-slot:last-child');
+      assert.equal(await progress.evaluate(element => document.activeElement === element), true);
+      await layout(page);
       if (process.env.GREEK_SCREENSHOT_DIR) {
-        await progress.scrollIntoViewIfNeeded();
         await page.screenshot({ path: `${process.env.GREEK_SCREENSHOT_DIR}/greek-parsing-slots-${width}.png` });
       }
       await button(page, 'Quick Greek').click();
@@ -191,13 +249,14 @@ async function quickGreek(browser) {
       assert.equal(await heading(page, 'Multiple Valid Parsings').isVisible(), false);
       for (const value of ['First', 'Plural', 'Aorist', 'Indicative', 'Active']) await button(page, value).click();
       const invalidParsingBounds = await bounds(page);
-      await button(page, 'Check Parsing').click();
+      await checkWithoutScrolling(page);
       assert.deepEqual(await bounds(page), invalidParsingBounds);
       assert.match(await page.locator('.parse-slot .feedback').textContent(), /Not quite/);
       assert.equal(await draftChoice('number', 'Plural').getAttribute('aria-pressed'), 'true');
       await button(page, 'Singular').click();
       await button(page, 'Check Parsing').click();
-      await button(page, 'Check Parsing').click();
+      await resultInView(page, '#active-parsing', '.parse-slot[aria-current] .choices button');
+      await checkWithoutScrolling(page);
       assert.match(await page.locator('.parse-slot .feedback').textContent(), /already identified/);
       assert.match(await progress.textContent(), /1 of 2/);
       await button(page, 'Third').click();

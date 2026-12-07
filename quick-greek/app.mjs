@@ -71,25 +71,27 @@ function checkboxes(name, items, selected) {
 
 function customize() {
   const settings = readPreferences();
+  app.className = 'frame configure';
+  practiceHeader(true);
   show(`<section class="panel">
     <h2 tabindex="-1">Customize Practice</h2>
     <p>Choose at least one topic and one question type that work together.</p>
     <form id="practice-settings">
-      <fieldset><legend>Grammatical Topics</legend><div class="checks">${checkboxes('topic', topics, settings.topics)}</div></fieldset>
-      <fieldset><legend>Question Types</legend><div class="checks">${checkboxes('kind', mechanics, settings.kinds)}</div></fieldset>
+      <fieldset><legend>Grammatical Topics</legend><button type="button" data-bulk="topic" aria-label="Clear All Grammatical Topics">Clear All</button><div class="checks">${checkboxes('topic', topics, settings.topics)}</div></fieldset>
+      <fieldset><legend>Question Types</legend><button type="button" data-bulk="kind" aria-label="Clear All Question Types">Clear All</button><div class="checks">${checkboxes('kind', mechanics, settings.kinds)}</div></fieldset>
       <fieldset><legend><label for="length">Session Length</label></legend>
         <select name="length" id="length">
           <option value="">Continuous</option>
           ${lengths.map(length => `<option value="${length}" ${length === settings.length ? 'selected' : ''}>${length} Questions</option>`).join('')}
         </select>
       </fieldset>
-      <p class="hint" id="config-message" role="status"></p>
-      <div class="config-actions">
-        <button type="button" data-action="home">Back</button>
-        <button class="primary" type="submit">Start Practice</button>
-      </div>
+      <p class="hint" id="config-message"></p>
     </form>
-  </section>`);
+  </section>
+  <nav class="practice-nav config-footer" aria-label="Customize Practice Navigation"><div class="frame">
+    <p class="hint" id="config-error" role="status"></p>
+    <button class="primary" type="submit" form="practice-settings" aria-describedby="config-error">Start Practice</button>
+  </div></nav>`);
   updateConfiguration();
 }
 
@@ -103,9 +105,20 @@ function updateConfiguration() {
   const available = compatible(settings.topics, settings.kinds);
   const activeKinds = [...new Set(available.map(question => mechanics[question.kind]))];
   document.querySelector('#config-message').textContent = available.length
-    ? `Available question types: ${activeKinds.join(', ')}.`
-    : 'Choose a topic and question type with exercises in common.';
+    ? `Available question types: ${activeKinds.join(', ')}.` : '';
+  document.querySelector('#config-error').textContent = available.length
+    ? '' : 'Choose compatible topics and question types.';
   app.querySelector('[type="submit"]').disabled = !available.length;
+  for (const button of app.querySelectorAll('[data-bulk]')) {
+    const checked = configurationOptions(button.dataset.bulk).every(option => option.checked);
+    const label = checked ? 'Clear All' : 'Select All';
+    button.textContent = label;
+    button.setAttribute('aria-label', `${label} ${button.closest('fieldset').querySelector('legend').textContent}`);
+  }
+}
+
+function configurationOptions(name) {
+  return [...document.getElementById('practice-settings').elements.namedItem(name)];
 }
 
 function start(settings) {
@@ -189,15 +202,15 @@ function parsingSlots(question, response) {
       ${completed ? `<dl class="parse-summary">${question.fields.map(field =>
         `<div><dt>${field.label}</dt><dd>${escape(completed[field.key] === 'Finite verb' ? 'Finite Verb' : completed[field.key])}</dd></div>`).join('')}</dl>`
         : current ? `${question.fields.map(({ key, label, options }) => answerGroup(key, label, options, response, true)).join('')}
-          <button class="primary" data-action="check-parsing">Check Parsing</button>
-          ${feedback(result)}` : ''}
+          ${feedback(result?.correct ? undefined : result)}
+          <button class="primary" data-action="check-parsing">Check Parsing</button>` : ''}
     </li>`;
   }).join('')}</ol>${response.complete ? feedback(result) : ''}`;
 }
 
 function progressMarkup({ expected, found }) {
   const remaining = expected - found;
-  return `<section class="answer-progress" aria-label="Answer Progress">
+  return `<section class="answer-progress" aria-label="Answer Progress" tabindex="-1">
     <p><strong class="answer-count">${found} of ${expected}</strong> <span>Expected answers: ${expected}</span></p>
     <div class="progress-segments" aria-hidden="true">${Array.from({ length: expected }, (_, index) =>
       `<span class="${index < found ? 'filled' : ''}">${index < found ? '✓' : ''}</span>`).join('')}</div>
@@ -256,6 +269,7 @@ function renderQuestion(navigate = false, active) {
   const { question, response } = session.current;
   const progress = questionProgress(question, response);
   const help = guidance(session.current);
+  const finishedParsings = question.kind === 'parsing' && progress && response.complete;
   const incomplete = progress && progress.found < progress.expected;
   const forward = incomplete ? 'Continue' : !progress && session.last ? 'Finish Practice' : 'Next Question';
   const html = `<section class="panel" aria-labelledby="question-heading">
@@ -267,8 +281,9 @@ function renderQuestion(navigate = false, active) {
     ${question.context ? `<p class="context">${escape(question.context)}</p>` : ''}
     <p class="prompt">${escape(question.prompt)}</p>
     ${progress ? progressMarkup(progress) : ''}
-    ${help ? guidanceMarkup(help) : ''}
+    ${help && !finishedParsings ? guidanceMarkup(help) : ''}
     ${exercise(session.current)}
+    ${help && finishedParsings ? guidanceMarkup(help) : ''}
   </section>
   <nav class="practice-nav" aria-label="Practice Navigation"><div class="frame">
     <button data-action="previous" ${session.index ? '' : 'disabled'}>Previous</button>
@@ -287,6 +302,26 @@ function renderQuestion(navigate = false, active) {
   }
 }
 
+function revealParsingResult(complete) {
+  const target = app.querySelector(complete ? '.answer-progress' : '#active-parsing');
+  requestAnimationFrame(() => {
+    if (!target.isConnected) return;
+    target.focus({ preventScroll: true });
+
+    const viewport = window.visualViewport;
+    const visibleTop = (viewport?.offsetTop ?? 0) + 8;
+    const visibleBottom = Math.min(
+      (viewport?.offsetTop ?? 0) + (viewport?.height ?? window.innerHeight),
+      app.querySelector('.practice-nav').getBoundingClientRect().top,
+    );
+    const last = complete ? app.querySelector('.parse-slots').lastElementChild
+      : target.parentElement.querySelector('.choices button');
+    if (target.getBoundingClientRect().top >= visibleTop && last.getBoundingClientRect().bottom <= visibleBottom) return;
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    target.scrollIntoView({ block: 'start', behavior: reducedMotion ? 'auto' : 'smooth' });
+  });
+}
+
 app.addEventListener('change', event => {
   if (event.target.form?.id === 'practice-settings') updateConfiguration();
 });
@@ -301,8 +336,15 @@ app.addEventListener('submit', event => {
 app.addEventListener('click', event => {
   const button = event.target.closest('button');
   if (!button || button.getAttribute('aria-disabled') === 'true') return;
-  const { start: focus, action, answer, value, gap, instance } = button.dataset;
+  const { start: focus, action, answer, value, gap, instance, bulk } = button.dataset;
   announcement.textContent = '';
+  if (bulk) {
+    const options = configurationOptions(bulk);
+    const select = options.some(option => !option.checked);
+    for (const option of options) option.checked = select;
+    updateConfiguration();
+    return;
+  }
   if (focus) {
     const settings = focus === 'all' ? defaults : focus === 'endings'
       ? { ...defaults, topics: ['verb-endings', 'declension-endings'] }
@@ -343,8 +385,7 @@ app.addEventListener('click', event => {
     announcement.textContent = result.message + (result.correct && !response.complete
       ? ` ${question.solutions.length - response.completedParsings.length} more to identify.` : '');
     renderQuestion(false, button);
-    if (result.correct) app.querySelector('#active-parsing, .panel > .feedback').focus();
-    else app.querySelector('.parse-slot[aria-current] .feedback.incorrect').scrollIntoView({ block: 'nearest' });
+    if (result.correct) revealParsingResult(response.complete);
     return;
   }
 
