@@ -11,30 +11,39 @@ export const mechanics = {
   shared: 'Shared Properties', parsing: 'Complete Parsing',
 };
 
-const field = key => ({ key, label: key === 'type' ? 'Verb Type' : key[0].toUpperCase() + key.slice(1), options: key === 'type' ? properties.type.slice(0, 3) : properties[key] });
+function field(key, analyses = []) {
+  let options = properties[key];
+  if (key === 'type') options = options.slice(0, 3);
+  if (key === 'tense' && analyses.length && analyses.every(row => row.type !== 'Finite verb' || row.mood === 'Imperative')) {
+    options = options.filter(tense => tense !== 'Imperfect');
+  }
+  if (key === 'case' && analyses.length && analyses.every(row => row.type === 'Article')) {
+    options = options.filter(value => value !== 'Vocative');
+  }
+  return { key, label: key === 'type' ? 'Verb Type' : key[0].toUpperCase() + key.slice(1), options };
+}
+
 const personNumber = properties.number.flatMap(number => properties.person.map(person => `${person} ${number}`));
 const choice = (id, kind, topic, prompt, options, answers, explanation, extra = {}) =>
   ({ id, kind, topic, prompt,
     options: extra.order?.filter(value => options.includes(value)) ?? options,
     answers, explanation, ...extra });
 
-function recognition(form, key, scope) {
-  const analyses = scope ? form.analyses.filter(row => row.type === scope) : form.analyses;
-  const answers = [...new Set(analyses.map(row => row[key]))];
+function recognition(form, key) {
+  const answers = [...new Set(form.analyses.map(row => row[key]))];
+  const { options } = field(key, form.analyses);
   return choice(`recognize-${form.id}-${key}`, 'rapid', form.topic,
-    key === 'type' ? 'Which verb types can this form represent?' :
-      `Identify the ${key}${scope ? ` of this ${scope.toLowerCase()}` : ''}.`,
-    key === 'type' ? properties.type.slice(0, 3) : properties[key], answers,
-    form.explanation, { stimulus: [form.text], source: form.id, pattern: form.patterns[key], order: properties[key] });
+    key === 'type' ? 'Which verb types can this form represent?' : `Identify the ${key}.`,
+    options, answers, form.explanation,
+    { stimulus: [form.text], source: form.id, pattern: form.patterns[key], property: key, order: properties[key] });
 }
 
-function parsing(id, keys, scope, context) {
+function parsing(id, keys) {
   const form = forms[id];
-  const analyses = scope ? form.analyses.filter(row => row.type === scope) : form.analyses;
-  const fields = keys.map(field);
-  const solutions = analyses.map(row => Object.fromEntries(keys.map(key => [key, row[key]])));
+  const fields = keys.map(key => field(key, form.analyses));
+  const solutions = form.analyses.map(row => Object.fromEntries(keys.map(key => [key, row[key]])));
   return { id: `parse-${id}`, kind: 'parsing', topic: form.topic, source: id,
-    stimulus: [form.text], context, prompt: 'Identify each property listed below.',
+    stimulus: [form.text], prompt: 'Identify each property listed below.',
     fields, solutions, patterns: form.patterns, explanation: form.explanation };
 }
 
@@ -52,7 +61,7 @@ function formGroup(id, kind, topic, ids, key, value, prompt, alternatives) {
   if (!items.every(matches) || alternatives.some(option => items.every(form =>
     form.analyses.some(row => row[key] === option)))) throw new Error(`Invalid shared property: ${id}`);
   return choice(id, kind, topic, prompt, [value, ...alternatives], [value],
-    `All three forms share the ${key} ${value.toLowerCase()}.`, { stimulus: items.map(form => form.text), order: properties[key] });
+    `All three forms share the ${key} ${value.toLowerCase()}.`, { stimulus: items.map(form => form.text), property: key, order: properties[key] });
 }
 
 function paradigmQuestions(paradigm) {
@@ -88,7 +97,7 @@ function paradigmQuestions(paradigm) {
 const nominalKeys = ['case', 'gender', 'number'];
 const questionList = [
   ...Object.values(forms).flatMap(form => Object.keys(form.patterns).map(key =>
-    recognition(form, key, ['lysai', 'paideusai'].includes(form.id) ? 'Infinitive' : undefined))),
+    recognition(form, key))),
   ...['lyousin', 'lysai', 'lyein', 'lysantes', 'elyon'].map(id => recognition(forms[id], 'type')),
   recognition(forms.timomen, 'mood'),
   recognition(forms.toutois, 'gender'),
@@ -99,12 +108,11 @@ const questionList = [
     { stimulus: [forms[id].text], source: id, order: personNumber })),
   ...['epaideuthesan', 'elythesan', 'didomen'].map(id => parsing(id, ['person', 'number', 'tense', 'mood', 'voice'])),
   parsing('lyein', ['tense', 'voice', 'type']),
-  parsing('lysai', ['tense', 'voice'], 'Infinitive', 'As an Infinitive'),
+  parsing('lysai', ['tense', 'voice', 'type']),
   ...['paideuthentes', 'lythentes', 'lysantes'].map(id => parsing(id,
-    ['tense', 'voice', ...nominalKeys, 'type'], 'Participle', 'As a Participle Modifying a Nominative Noun'))
-    .map(question => ({ ...question, solutions: question.solutions.filter(row => row.case === 'Nominative') })),
+    ['tense', 'voice', ...nominalKeys, 'type'])),
   ...['tais', 'logous', 'phylakas', 'timais', 'agathais', 'dikaious', 'autous'].map(id => parsing(id, nominalKeys)),
-  parsing('toutois', ['case', 'number']),
+  parsing('toutois', nominalKeys),
   ...paradigms.flatMap(paradigmQuestions),
   formGroup('intruder-participle', 'intruder', 'nonfinite', ['lyon', 'lysas', 'lysai', 'lytheis'],
     'type', 'Participle'),

@@ -39,7 +39,7 @@ test('single-answer mechanics grade immediately and retain first error and event
     const response = createResponse();
     const wrong = q.options.find(value => !q.answers.includes(value));
     assert.equal(grade(q, response, 'choice', wrong).correct, false);
-    assert.equal(response.feedback.choice.message, 'Try another answer.');
+    assert.equal(response.feedback.choice.message, 'Not quite. Try again.');
     assert.equal(grade(q, response, 'choice', q.answers[0]).correct, true);
     assert.deepEqual(response.attempts.choice, { firstCorrect: false, corrected: true, count: 2 });
   }
@@ -68,6 +68,7 @@ test('reconstruction supports repeats and wrong selections do not fill positions
   assert.equal(q.options.find(item => item.value === '-ον').count, 2);
   for (const slot of q.slots) assert.equal(grade(q, response, 'sequence', slot.answer).correct, true);
   assert.equal(response.position, q.slots.length);
+  assert.match(response.feedback.sequence.message, /^You completed the set\./);
   assert.equal(grade(q, response, 'sequence', '-ον'), undefined);
 });
 
@@ -117,7 +118,10 @@ test('parsing uses question-specific fields and never accepts a composite across
   const response = createResponse();
   assert.equal(grade(q, response, 'case', 'Nominative').correct, true);
   assert.equal(grade(q, response, 'voice', 'Active').correct, false);
-  assert.equal(response.feedback.case.correct, true);
+  assert.equal(response.parsingSelections.case.Nominative.correct, true);
+  assert.match(response.feedback.case.message, /More correct answers remain/);
+  assert.equal(grade(q, response, 'case', 'Vocative').correct, true);
+  assert.equal(response.parsingSelections.case.Nominative.correct, true);
   assert.equal(grade(q, response, 'voice', 'Passive').correct, true);
   assert.deepEqual(question('parse-tais').fields.map(field => field.key), ['case', 'gender', 'number']);
   const ambiguous = {
@@ -128,6 +132,10 @@ test('parsing uses question-specific fields and never accepts a composite across
   assert.equal(grade(ambiguous, answer, 'person', 'Third').correct, true);
   assert.equal(grade(ambiguous, answer, 'number', 'Singular').correct, false);
   assert.equal(grade(ambiguous, answer, 'number', 'Plural').correct, true);
+  assert.equal(answer.complete, false);
+  assert.equal(grade(ambiguous, answer, 'person', 'First').correct, true);
+  assert.equal(grade(ambiguous, answer, 'number', 'Singular').correct, true);
+  assert.equal(answer.complete, true);
 });
 
 test('fixed and continuous navigation preserve answers, options, feedback, and departure state', () => {
@@ -198,4 +206,34 @@ test('instructional multiple choice completes once all valid options are discove
   assert.match(response.feedback.choice.message, /all the correct answers/);
   session.next();
   assert.equal(response.departure, 'complete');
+});
+
+test('isolated parsing preserves real ambiguity and scopes grammatically possible choices', () => {
+  const nonfiniteTenses = ['Present', 'Future', 'Aorist', 'Perfect'];
+  for (const id of ['paideuthentes', 'lythentes', 'lysantes', 'lyein', 'lysai']) {
+    const q = question(`parse-${id}`);
+    assert.equal(q.context, undefined);
+    assert.deepEqual(q.fields.find(field => field.key === 'tense').options, nonfiniteTenses);
+  }
+  assert.equal(question('recognize-lysai-tense').prompt, 'Identify the tense.');
+  const q = question('parse-paideuthentes');
+  const response = createResponse();
+  for (const [field, value] of Object.entries(q.solutions[0])) assert.equal(grade(q, response, field, value).correct, true);
+  assert.equal(response.complete, false);
+  assert.equal(grade(q, response, 'case', 'Dative').correct, false);
+  assert.equal(grade(q, response, 'case', 'Vocative').correct, true);
+  assert.equal(response.complete, true);
+  assert.equal(response.parsingSelections.case.Nominative.correct, true);
+  assert.deepEqual(question('parse-lysai').solutions.map(({ voice, type }) => [voice, type]),
+    [['Active', 'Infinitive'], ['Middle', 'Finite verb']]);
+  const mixed = question('parse-lysai');
+  const reading = createResponse();
+  assert.equal(grade(mixed, reading, 'voice', 'Active').correct, true);
+  assert.equal(grade(mixed, reading, 'type', 'Finite verb').correct, false);
+  assert.equal(grade(mixed, reading, 'type', 'Infinitive').correct, true);
+  assert.equal(grade(mixed, reading, 'voice', 'Middle').correct, true);
+  assert.equal(grade(mixed, reading, 'type', 'Finite verb').correct, true);
+  assert.equal(grade(mixed, reading, 'tense', 'Aorist').correct, true);
+  assert.equal(reading.complete, true);
+  assert.deepEqual(question('parse-toutois').solutions.map(row => row.gender), ['Masculine', 'Neuter']);
 });

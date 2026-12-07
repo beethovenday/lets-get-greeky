@@ -32,6 +32,16 @@ const bounds = page => page.locator('.choices button').evaluateAll(buttons => bu
   return [x + scrollX, y + scrollY, width, height];
 }));
 
+async function caseRows(page) {
+  const rows = await page.locator('.case-choices button').evaluateAll(buttons => buttons.map(button => {
+    const { x, y, width, height } = button.getBoundingClientRect();
+    return { value: button.dataset.value, x, y, width, height, bankWidth: button.parentElement.getBoundingClientRect().width };
+  }));
+  assert.deepEqual(rows.map(row => row.value), ['Nominative', 'Genitive', 'Dative', 'Accusative', 'Vocative']);
+  assert.ok(rows.every((row, i) => row.height >= 44 && row.width === row.bankWidth &&
+    row.x === rows[0].x && (!i || row.y >= rows[i - 1].y + rows[i - 1].height)));
+}
+
 async function quickGreek(browser) {
   const errors = [];
   for (const width of [320, 375, 390, 430, 1024]) {
@@ -60,7 +70,7 @@ async function quickGreek(browser) {
     const recognitionBounds = await bounds(page);
     await page.locator('[data-value=Active]').focus();
     await page.keyboard.press('Enter');
-    assert.equal(await page.locator('.feedback.incorrect').textContent(), 'Try another answer.');
+    assert.equal(await page.locator('.feedback.incorrect').textContent(), 'Not quite. Try again.');
     assert.deepEqual(await bounds(page), recognitionBounds);
     await layout(page);
     await button(page, 'Next Question').click();
@@ -109,6 +119,52 @@ async function quickGreek(browser) {
       assert.equal(await page.locator('#length').inputValue(), '5');
       assert.equal(await page.locator('input[value=nouns]').isChecked(), true);
       await button(page, 'Back').click();
+      await customize(page, ['nouns'], ['rapid']);
+      await button(page, 'Start Practice').click();
+      await caseRows(page);
+      const rapidCaseBounds = await bounds(page);
+      await button(page, 'Genitive').click();
+      assert.deepEqual(await bounds(page), rapidCaseBounds);
+      await button(page, 'Quick Greek').click();
+      await customize(page, ['nonfinite'], ['parsing']);
+      await button(page, 'Start Practice').click();
+      assert.equal(await page.locator('.stimulus').textContent(), 'λύειν');
+      assert.equal(await page.locator('[data-value=Imperfect]').count(), 0);
+      await button(page, 'Next Question').click();
+      assert.equal(await page.locator('.stimulus').textContent(), 'λῦσαι');
+      assert.equal(await page.locator('.context').count(), 0);
+      assert.equal(await page.locator('[data-value=Imperfect]').count(), 0);
+      await button(page, 'Next Question').click();
+      assert.equal(await page.locator('.stimulus').textContent(), 'παιδευθέντες');
+      assert.equal(await page.locator('.context').count(), 0);
+      assert.equal(await page.locator('[data-value=Imperfect]').count(), 0);
+      await caseRows(page);
+      const parsingBounds = await bounds(page);
+      const caseGroup = page.locator('[aria-labelledby=label-case]');
+      const choice = value => caseGroup.locator(`[data-value="${value}"]`);
+      await choice('Nominative').click();
+      assert.match(await caseGroup.locator('.feedback').textContent(), /More correct answers remain/);
+      assert.deepEqual(await bounds(page), parsingBounds);
+      await choice('Dative').click();
+      assert.equal(await choice('Dative').getAttribute('data-feedback'), 'incorrect');
+      assert.equal(await choice('Dative').getAttribute('aria-disabled'), null);
+      assert.equal(await choice('Nominative').getAttribute('data-feedback'), 'correct');
+      await button(page, 'Next Question').click();
+      await button(page, 'Previous').click();
+      assert.equal(await choice('Nominative').getAttribute('data-feedback'), 'correct');
+      assert.deepEqual(await bounds(page), parsingBounds);
+      for (const valid of ['Aorist', 'Passive', 'Masculine', 'Plural', 'Participle']) await button(page, valid).click();
+      assert.equal(await page.locator('.panel > .feedback').count(), 0);
+      await choice('Vocative').click();
+      assert.equal(await choice('Vocative').getAttribute('data-feedback'), 'correct');
+      assert.match(await page.locator('.panel > .feedback').textContent(), /Parsing complete.*nominative and vocative/);
+      assert.deepEqual(await bounds(page), parsingBounds);
+      assert.equal(await button(page, 'Check Answers').count(), 0);
+      if (process.env.GREEK_SCREENSHOT_DIR) {
+        await caseGroup.scrollIntoViewIfNeeded();
+        await page.screenshot({ path: `${process.env.GREEK_SCREENSHOT_DIR}/greek-case-${width}.png` });
+      }
+      await button(page, 'Quick Greek').click();
       await customize(page, ['verbs'], ['rapid']);
       await button(page, 'Start Practice').click();
       for (let i = 0; i < 2; i++) await button(page, 'Next Question').click();

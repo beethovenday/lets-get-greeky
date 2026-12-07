@@ -11,3 +11,9 @@ These standards apply to Principal Parts Lab and future learning modules. Change
 - Backspace uses the outlined left-facing key containing an X (⌫) and the accessible name **Backspace**. It deletes the selection or the grapheme immediately before the caret. **Clear** empties only the active field.
 - Choose capitalization policy by exercise context. Principal parts and generally isolated vocabulary are case-insensitive. Proper nouns, sentence and quotation openings, and passage-specific editorial conventions may warrant separate feedback. Follow the text or instructor for editorial conventions. Optional macrons and breves do not affect principal part grading.
 - Use conventional English Title Case for buttons, navigation, headings, and field labels. Use sentence case for descriptions, statuses, instructions, and feedback. Preserve the brand spelling **Let’s Get Greeky** and accurate singular and plural wording.
+
+## Quick Greek Selection Practice
+
+- Use compact, full-width rows for case labels in nominative, genitive, dative, accusative, vocative order. Keep the familiar ordering and layouts of other grammatical controls. Keep answer controls stationary as feedback appears.
+- Give immediate feedback in practice and preserve accepted alternatives. Distinguish an individual correct selection from completion of all requested answers, and allow navigation while work is incomplete. Deferred grading reveals correctness on explicit submission.
+- Use prompts that identify the task without disclosing the answer. Use plausible grammatical distractors appropriate to the category and curriculum. Represent ambiguous forms as related morphological analyses, and retain the grammatical relationships when grading.

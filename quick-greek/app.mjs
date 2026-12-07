@@ -112,14 +112,14 @@ function feedback(result) {
   return `<p class="feedback ${result ? result.correct ? 'correct' : 'incorrect' : ''}">${escape(result?.message ?? '')}</p>`;
 }
 
-function answers(key, options, selected, result, perOption) {
-  return `<div class="choices">${options.map(option => {
+function answers(key, options, selected, result, perOption, property) {
+  return `<div class="choices${(property ?? key) === 'case' ? ' case-choices' : ''}">${options.map(option => {
     const value = typeof option === 'string' ? option : option.value;
     const label = value === 'Finite verb' ? 'Finite Verb' : value;
     const pressed = selected.includes(value);
     const exhausted = typeof option !== 'string' && (option.count === 0 || option.inactive);
     const outcome = perOption ? perOption[value] : result;
-    const unavailable = exhausted || (perOption && pressed);
+    const unavailable = exhausted || (perOption && pressed && (key === 'choice' || outcome?.correct));
     const status = pressed && outcome ? outcome.correct ? 'correct' : 'incorrect' : '';
     const count = typeof option !== 'string' && option.capacity > 1
       ? `<span class="answer-count" aria-label="${option.count} available">${option.count > 1 ? `×${option.count}` : ''}</span>` : '';
@@ -133,9 +133,10 @@ function answers(key, options, selected, result, perOption) {
 }
 
 function answerGroup(key, label, options, response) {
+  const selections = response.parsingSelections[key] ?? {};
   return `<div class="answer-group" role="group" aria-labelledby="label-${key}">
     <h3 id="label-${key}">${label}</h3>
-    ${answers(key, options, [response.fields[key]], response.feedback[key])}
+    ${answers(key, options, Object.keys(selections), response.feedback[key], selections)}
     ${feedback(response.feedback[key])}
   </div>`;
 }
@@ -191,7 +192,7 @@ function exercise({ question, response, options }) {
     default: {
       const multi = question.answers.length > 1;
       return `${multi ? '<p class="hint">Select all that apply.</p>' : ''}
-        ${answers('choice', options, response.selected, response.feedback.choice, multi ? response.optionFeedback : undefined)}
+        ${answers('choice', options, response.selected, response.feedback.choice, multi ? response.optionFeedback : undefined, question.property)}
         ${feedback(response.feedback.choice)}`;
     }
   }
@@ -268,7 +269,7 @@ app.addEventListener('click', event => {
     session.answer(answer, value);
     const { question, response } = session.current;
     const result = response.feedback[answer];
-    announcement.textContent = question.kind === 'parsing' && response.complete
+    announcement.textContent = question.kind === 'parsing' && response.complete && result?.correct
       ? parsingCompletion(question).message : result?.message || (result?.correct ? 'Correct.' : '');
     if (question.kind === 'complete' && result?.correct && !response.complete) {
       announcement.textContent += ` Next blank: ${question.gaps[activePosition(question, response)].label.toLowerCase()}.`;
