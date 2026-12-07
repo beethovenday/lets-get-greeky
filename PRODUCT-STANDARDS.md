@@ -12,6 +12,14 @@ These standards apply to Principal Parts Lab and future learning modules. Change
 - Choose capitalization policy by exercise context. Principal parts and generally isolated vocabulary are case-insensitive. Proper nouns, sentence and quotation openings, and passage-specific editorial conventions may warrant separate feedback. Follow the text or instructor for editorial conventions. Optional macrons and breves do not affect principal part grading.
 - Use conventional English Title Case for buttons, navigation, headings, and field labels. Use sentence case for descriptions, statuses, instructions, and feedback. Preserve the brand spelling **Let’s Get Greeky** and accurate singular and plural wording.
 
+## Shared Greek Keyboard and Local Guidance
+
+- Group the main diacritic controls under **Accents**, **Breathing**, and **Other**. Display standalone icons with accessible names for acute, grave, circumflex, smooth breathing, rough breathing, and macron. Use ᾳ for iota subscript and apply only its combining mark to the selected letter. Keep diaeresis and breve in More with their icon and label, alongside the layout controls and Clear.
+- Put “Select a letter to add marks” next to the letter strip. Preserve the selected-letter indicator, cursor, and answer when opening More or local Help.
+- Make shared component tutorials optional, dismissible, and replayable from local Help. Use the real component with separate tutorial input. Store completion or dismissal under a shared component preference across modules on the deployment origin.
+- Make practice-specific guidance inline and nonblocking, with remembered dismissal and local Help. Preserve alternative practice methods such as recall and self-assessment in Reveal Cards.
+- Advanced functionality should be discoverable and optional. Use visible cues to resolve usability issues before adding onboarding.
+
 ## Quick Greek Selection Practice
 
 - Use compact, full-width rows for case labels in nominative, genitive, dative, accusative, vocative order. Keep the familiar ordering and layouts of other grammatical controls. Keep answer controls stationary as feedback appears.

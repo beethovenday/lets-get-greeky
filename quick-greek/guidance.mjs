@@ -1,3 +1,5 @@
+import '../guidance.js';
+
 const entries = {
   parsing: {
     heading: 'Multiple Valid Parsings',
@@ -14,7 +16,6 @@ const entries = {
 };
 
 const seen = new Set();
-const dismissed = new Set();
 const storageKey = key => `quick-greek.guidance.v1.${key}`;
 
 export function guidance(entry) {
@@ -23,13 +24,7 @@ export function guidance(entry) {
   const content = entries[key];
   if (!content || (key === 'parsing' && question.solutions.length < 2)) return;
   if (entry.helpOpen === undefined) {
-    let stored;
-    try {
-      stored = localStorage.getItem(storageKey(key));
-    } catch {
-      // Guidance works without storage.
-    }
-    entry.helpOpen = !seen.has(key) && !dismissed.has(key) && !stored;
+    entry.helpOpen = !seen.has(key) && !GreekyGuidance.dismissed(storageKey(key));
     seen.add(key);
   }
   return { ...content, open: entry.helpOpen };
@@ -38,11 +33,7 @@ export function guidance(entry) {
 export function setHelp(entry, open) {
   entry.helpOpen = open;
   if (open) return;
-  const key = entry.question.kind;
-  dismissed.add(key);
-  try {
-    localStorage.setItem(storageKey(key), 'dismissed');
-  } catch {
-    // Dismissal still applies for this page visit.
-  }
+  GreekyGuidance.dismiss(storageKey(entry.question.kind));
 }
+
+export const guidanceMarkup = GreekyGuidance.markup;

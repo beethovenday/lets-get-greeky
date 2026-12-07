@@ -1,4 +1,4 @@
-import { guidance, setHelp } from './guidance.mjs';
+import { guidance, guidanceMarkup, setHelp } from './guidance.mjs';
 import { activePosition, questionProgress, selectGap } from './grading.mjs';
 import { compatible, mechanics, topics } from './questions.mjs';
 import { PracticeSession } from './session.mjs';
@@ -217,18 +217,6 @@ function progressMarkup({ expected, found }) {
     <p class="remaining">${remaining === 0 ? 'Question complete.'
       : `${remaining} more ${remaining === 1 ? 'answer remains' : 'answers remain'}.`}</p>
   </section>`;
-}
-
-function guidanceMarkup(help) {
-  return `<div class="local-help">
-    <button data-action="help" aria-expanded="${help.open}" aria-controls="question-help">Help</button>
-    <section id="question-help" aria-labelledby="help-heading" ${help.open ? '' : 'hidden'}>
-      <div class="help-heading"><h3 id="help-heading">${help.heading}</h3>
-        <button data-action="close-help" aria-label="Close Guidance">×</button></div>
-      <p>${help.text}</p>
-      <button data-action="close-help">Got It</button>
-    </section>
-  </div>`;
 }
 
 function exercise({ question, response, options }) {

@@ -293,9 +293,47 @@ main { padding-left: max(20px, env(safe-area-inset-left)); padding-right: max(20
 .incomplete-round #confirmation-cancel { background: transparent; border-color: transparent; text-decoration: underline; text-underline-offset: 3px; }
 #confirmation :focus-visible { outline: 2px solid #203047; outline-offset: 2px; }
 #confirmation-title:focus { outline: none; }
+
+.mark-keys { display: grid; grid-template-columns: 3fr 2fr 2fr; gap: 5px; margin-top: 4px; }
+.mark-group { min-width: 0; padding: 2px; border: 1px solid #c7bca2; border-radius: 7px; }
+.mark-group strong { display: block; text-align: center; font-size: .75rem; line-height: 1.2; }
+.mark-buttons { display: flex; gap: 2px; margin-top: 2px; }
+.mark-buttons button { flex: 1 1 0; min-width: 0; min-height: 44px; padding: 0; display: grid; place-items: center; }
+.mark-buttons svg { display: block; }
+.mark-buttons .greek { font-size: 25px; }
+.extra-marks button { display: inline-flex; align-items: center; gap: 4px; padding-inline: 6px; }
+.letter-strip { margin-block: 2px; }
+.letter-cue { display: block; font-size: .78rem; line-height: 1.3; }
+.letter-editor { margin-block: 2px; }
+.keyboard-tools [data-action=help] { padding-inline: 7px; }
+.keyboard-invite { display: flex; align-items: center; gap: 3px; }
+.keyboard-invite button, .tutorial-heading button { min-height: 34px; padding: 2px 8px; font-size: .875rem; }
+.keyboard-invite [data-action=dismiss-invite] { min-width: 32px; }
+.tutorial-heading button { min-width: 40px; }
+.keyboard-tools button { white-space: nowrap; }
+@media (max-width: 360px) {
+  .keyboard-tools button { padding-inline: 5px; font-size: .8125rem; }
+}
+@media (max-height: 640px) {
+  #keyboard { max-height: calc(var(--visible-height, 100dvh) * .66); }
+}
+#keyboard[data-tutorial-step] { max-height: calc(var(--visible-height, 100dvh) * .90); }
+.keyboard-tutorial { margin: 3px 0; padding: 4px 7px; border: 1px solid #c7bca2; border-radius: 7px; background: white; }
+.tutorial-heading { display: flex; align-items: center; gap: 6px; }
+.tutorial-progress { margin-left: auto; font-size: .8rem; }
+.tutorial-instruction { margin: 2px 0 4px; font-size: .875rem; }
+.tutorial-word[type=text] { padding: 2px 5px; min-height: 32px; }
+.tutorial-hint:empty { display: none; }
+[data-tutorial-step="2"] .letter-editor, [data-tutorial-step="3"] .mark-keys { outline: 2px solid #9a762c; outline-offset: 1px; }
+#practice .local-help { margin-bottom: 8px; }
+#reveal-help { margin: 5px 0 0; padding: 8px 10px; }
+#reveal-help .help-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+#reveal-help h3, #reveal-help p { margin: 0; }
+#reveal-help p { margin: 4px 0 8px; font-size: .9rem; }
+#practice .local-help button { min-height: 40px; padding-block: 5px; }
 </style>
 <header>
-  <small>Let’s Get Greeky · v0.7.1</small>
+  <small>Let’s Get Greeky · v0.8</small>
   <h1>Principal Parts Lab</h1>
   <div>Leaving no principal part unexamined.</div>
 </header>
@@ -338,7 +376,7 @@ main { padding-left: max(20px, env(safe-area-inset-left)); padding-right: max(20
     <summary><span>Practice Mode<small id="mode-summary"></small></span></summary>
     <div class="settings">
       <fieldset aria-label="Practice Mode" id="mode">
-        <label class="option"><input type="radio" name="mode" value="reveal"><span>Reveal Cards<small>Recall each principal part mentally, reveal answers individually, and sort verbs by confidence.</small></span></label>
+        <label class="option"><input type="radio" name="mode" value="reveal"><span>Reveal Cards<small>Recall each principal part, reveal it when ready, and mark the verb Got It or Still Learning.</small></span></label>
         <label class="option"><input type="radio" name="mode" value="worksheet" checked><span>Worksheet<small>Write the principal parts and definitions, then check your answers together.</small></span></label>
         <label class="option"><input type="radio" name="mode" value="target"><span>Targeted Recall<small>Practice recalling specific principal parts of selected verbs.</small></span></label>
         <label class="option"><input type="radio" name="mode" value="reverse"><span>Reverse Recall<small>Given a principal part, recall the first principal part of the verb.</small></span></label>
@@ -413,6 +451,7 @@ main { padding-left: max(20px, env(safe-area-inset-left)); padding-right: max(20
   </div>
 </dialog>
 <div id="printarea"></div></main>
+<script src="guidance.js"></script>
 <script src="greek-keyboard.js"></script>
 <script>
 const data=[['λύω','λύσω','ἔλυσα','λέλυκα','λέλυμαι','ἐλύθην','loosen, release'],['παιδεύω','παιδεύσω','ἐπαίδευσα','πεπαίδευκα','πεπαίδευμαι','ἐπαιδεύθην','educate, train'],['λαμβάνω','λήψομαι','ἔλαβον','εἴληφα','εἴλημμαι','ἐλήφθην','take, receive'],['γράφω','γράψω','ἔγραψα','γέγραφα','γέγραμμαι','ἐγράφην','write'],['πέμπω','πέμψω','ἔπεμψα','πέπομφα','πέπεμμαι','ἐπέμφθην','send'],['ἄγω','ἄξω','ἤγαγον','ἦχα','ἦγμαι','ἤχθην','lead, bring'],['φέρω','οἴσω','ἤνεγκον','ἐνήνοχα','ἐνήνεγμαι','ἠνέχθην','carry, bear'],['ὁράω','ὄψομαι','εἶδον','ἑώρακα','ἑώραμαι','ὤφθην','see'],['ἀκούω','ἀκούσομαι','ἤκουσα','ἀκήκοα','—','ἠκούσθην','hear'],['εἰμί','ἔσομαι','—','—','—','—','be']];
@@ -645,6 +684,7 @@ function run(ids) {
   if (practiceMode === 'reveal') {
     cardIndex = learned = 0;
     missedCards = [];
+    revealHelpOpen = !GreekyGuidance.dismissed(revealHelpPreference);
     revealed.clear();
     drawCard();
   } else {
@@ -804,6 +844,9 @@ function updateCompletion() {
   }
 }
 
+const revealHelpPreference = 'greeky.guidance.v1.reveal';
+let revealHelpOpen = false;
+
 function drawCard(moveFocus = false) {
   const confidence = `Got it ${learned} · Still learning ${missedCards.length}`;
   if (cardIndex === pool.length) {
@@ -819,7 +862,12 @@ function drawCard(moveFocus = false) {
   }
 
   const verb = data[pool[cardIndex]];
-  practice.innerHTML = `<p class="card-progress">Card ${cardIndex + 1} of ${pool.length}<span>${confidence}</span></p>
+  practice.innerHTML = `${GreekyGuidance.markup({
+    heading: 'How to Practice',
+    text: 'Recall each principal part before revealing it. Think of the answer, say it aloud or write it on paper. Tap Reveal when you’re ready to check your answer.',
+    open: revealHelpOpen, id: 'reveal-help', dismissLabel: 'Dismiss',
+  })}
+    <p class="card-progress">Card ${cardIndex + 1} of ${pool.length}<span>${confidence}</span></p>
     <div class="flashcard" id="flashcard">
       <h3 class="greek" id="card-title" lang="grc" tabindex="-1">${verb[0]}</h3>
       <div class="reveal-rows">${practiceParts.map(part => `
@@ -843,6 +891,17 @@ function drawCard(moveFocus = false) {
   enableCardSwipe($('flashcard'));
   if (moveFocus) $('card-title').focus({preventScroll: true});
 }
+
+practice.addEventListener('click', event => {
+  const button = event.target.closest('.local-help button');
+  if (!button) return;
+  revealHelpOpen = button.dataset.action === 'help' && !revealHelpOpen;
+  if (!revealHelpOpen) GreekyGuidance.dismiss(revealHelpPreference);
+  const help = practice.querySelector('[data-action=help]');
+  help.setAttribute('aria-expanded', revealHelpOpen);
+  $('reveal-help').hidden = !revealHelpOpen;
+  (revealHelpOpen ? $('reveal-help').querySelector('button') : help).focus({preventScroll: true});
+});
 
 function eyeIcon(off) {
   const eye = off
@@ -1237,7 +1296,7 @@ function showActiveField(align = false) {
     const accessory = nativeField && hiddenHeight > 80 ? 44 : 0;
     const reserved = nativeField ? hiddenHeight + accessory : inset + greekHeight;
     setViewportLength(style, '--keyboard-height', reserved);
-    if (!alignField && !sizeChanged) return;
+    if (greekKeyboard.tutorial || (!alignField && !sizeChanged)) return;
 
     const bounds = field.getBoundingClientRect();
     const labelTop = field.labels[0]?.getBoundingClientRect().top ?? bounds.top;

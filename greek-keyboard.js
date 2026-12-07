@@ -18,6 +18,28 @@ class GreekKeyboard {
     ['Breve', '\u0306', 'length', 'αιυ']
   ];
 
+  static markIcons = [
+    '<path d="m7 17 10-10"/>',
+    '<path d="m7 7 10 10"/>',
+    '<path d="M4 14c3-7 5-7 8-3s5 4 8-3"/>',
+    '<path fill="currentColor" stroke="none" d="M11 4c4 0 6 3 6 6 0 4-3 7-7 10l-2-2c3-3 4-5 4-6-3 0-5-2-5-4s2-4 4-4Z"/>',
+    '<path fill="currentColor" stroke="none" transform="translate(24 0) scale(-1 1)" d="M11 4c4 0 6 3 6 6 0 4-3 7-7 10l-2-2c3-3 4-5 4-6-3 0-5-2-5-4s2-4 4-4Z"/>',
+    '',
+    '<path d="M8 12h.01m7.99 0h.01"/>',
+    '<path d="M5 12h14"/>',
+    '<path d="M6 8q6 12 12 0"/>',
+  ];
+
+  static markButton(index, additional = false) {
+    const [label] = GreekKeyboard.marks[index];
+    const icon = index === 5 ? '<span class="greek" lang="grc" aria-hidden="true">ᾳ</span>'
+      : `<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.7"
+          stroke-linecap="round" aria-hidden="true">${GreekKeyboard.markIcons[index]}</svg>`;
+    return `<button type="button" data-mark="${index}" aria-label="${label}" title="${label}">${icon}${additional ? label : ''}</button>`;
+  }
+
+  static tutorialPreference = 'greeky.guidance.v1.keyboard';
+
   static letters(value) {
     return Array.from(value.matchAll(/\P{M}\p{M}*|\p{M}+/gu), match => ({
       text: match[0], start: match.index, end: match.index + match[0].length
@@ -51,14 +73,28 @@ class GreekKeyboard {
     root.innerHTML = `<div class="keyboard-tools">
       <button type="button" data-action="more" aria-expanded="false"><span aria-hidden="true">⋯</span> More</button>
       <button type="button" data-action="context" hidden></button>
+      <button type="button" data-action="help" aria-label="Keyboard Help">Help</button>
+      <div class="keyboard-invite" hidden><button type="button" data-action="start-tutorial">Try Tutorial</button>
+        <button type="button" data-action="dismiss-invite" aria-label="Dismiss Tutorial Invitation">×</button></div>
       <button type="button" data-action="hide" aria-label="Hide Keyboard"><svg viewBox="0 0 24 24" width="22" height="22"
         fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 9 7 7 7-7"/></svg></button>
     </div>
+    <div class="keyboard-tutorial" hidden>
+      <div class="tutorial-heading"><strong>Keyboard Tutorial</strong><span class="tutorial-progress"></span>
+        <button type="button" data-action="dismiss-tutorial" aria-label="Close Tutorial">×</button></div>
+      <p class="tutorial-instruction" aria-live="polite"></p>
+      <input aria-label="Tutorial Word" class="tutorial-word greek" type="text" inputmode="none" lang="grc" autocomplete="off" spellcheck="false">
+      <small class="tutorial-hint"></small>
+    </div>
     <div class="keyboard-body">
-      <div class="letter-editor" role="group" aria-label="Edit Entered Letters"></div>
+      <div class="letter-strip">
+        <small class="letter-cue">Select a letter to add marks</small>
+        <div class="letter-editor" role="group" aria-label="Select a letter to add marks"></div>
+      </div>
       <div class="letter-keys"></div>
-      <div class="keyrow mark-keys">${GreekKeyboard.marks.map(([label, mark], index) =>
-        `<button type="button" data-mark="${index}" aria-label="${label}" title="${label}">◌${mark}</button>`).join('')}</div>
+      <div class="mark-keys">${[['Accents', [0, 1, 2]], ['Breathing', [3, 4]], ['Other', [5, 7]]].map(([label, indices]) =>
+        `<div class="mark-group" role="group" aria-label="${label}"><strong>${label}</strong><div class="mark-buttons">
+          ${indices.map(index => GreekKeyboard.markButton(index)).join('')}</div></div>`).join('')}</div>
       <div class="keyboard-bottom">
         <button type="button" data-action="space">Space</button>
         <button type="button" class="primary" data-action="advance">Next</button>
@@ -69,6 +105,7 @@ class GreekKeyboard {
           <button type="button" data-layout="qwerty">Greek QWERTY</button>
           <button type="button" data-layout="alphabetical">Alphabetical (Α–Ω)</button>
         </div>
+        <div class="extra-marks" role="group" aria-label="Additional Marks">${[6, 8].map(index => GreekKeyboard.markButton(index, true)).join('')}</div>
         <button type="button" data-action="clear">Clear</button>
       </div>
     </div>`;
@@ -77,14 +114,20 @@ class GreekKeyboard {
     if (contextualAction?.accessibleLabel) this.contextButton.setAttribute('aria-label', contextualAction.accessibleLabel);
     this.more = root.querySelector('.keyboard-more');
     this.editor = root.querySelector('.letter-editor');
+    this.invitation = root.querySelector('.keyboard-invite');
+    this.tutorialPanel = root.querySelector('.keyboard-tutorial');
+    this.tutorialInput = root.querySelector('.tutorial-word');
     root.addEventListener('pointerdown', event => {
       if (event.target.closest('button')) event.preventDefault();
     });
     root.addEventListener('click', event => this.press(event));
     root.addEventListener('keydown', event => {
-      if (event.key === 'Escape' && !this.more.hidden) {
+      if (event.key !== 'Escape') return;
+      if (!this.more.hidden) {
         this.toggleMore(false);
         this.root.querySelector('[data-action=more]').focus({preventScroll: true});
+      } else if (this.tutorial) {
+        this.finishTutorial();
       }
     });
     this.drawKeys();
@@ -92,13 +135,16 @@ class GreekKeyboard {
 
   open(field, advanceLabel = 'Next') {
     if (this.field !== field) {
-      this.close();
+      if (this.tutorial && field !== this.tutorialInput) this.hideTutorial();
+      this.fieldEvents?.abort();
+      this.toggleMore(false);
       this.field = field;
       this.selected = -1;
       this.fieldEvents = new AbortController();
       const reset = () => {
         this.selected = -1;
         this.drawLetters();
+        this.updateTutorial();
       };
       const options = {signal: this.fieldEvents.signal};
       field.addEventListener('input', reset, options);
@@ -107,8 +153,14 @@ class GreekKeyboard {
         if (['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) reset();
       }, options);
     }
-    this.contextButton.hidden = !this.contextualAction || this.contextualAction.available?.(field) === false;
-    this.root.querySelector('[data-action=advance]').textContent = advanceLabel;
+    this.contextButton.hidden = Boolean(this.tutorial) || !this.contextualAction || this.contextualAction.available?.(field) === false;
+    const advance = this.root.querySelector('[data-action=advance]');
+    advance.textContent = advanceLabel;
+    advance.disabled = false;
+    const tutoring = Boolean(this.tutorial);
+    this.invitation.hidden = tutoring || GreekyGuidance.dismissed(GreekKeyboard.tutorialPreference);
+    this.root.querySelector('[data-action=help]').hidden = tutoring || !this.invitation.hidden;
+    this.root.querySelector('[data-action=hide]').hidden = tutoring;
     this.root.hidden = false;
     this.drawLetters();
     this.onUpdate();
@@ -117,10 +169,82 @@ class GreekKeyboard {
   close() {
     if (!this.field) return;
     this.fieldEvents.abort();
+    this.hideTutorial();
     this.field = null;
     this.root.hidden = true;
     this.toggleMore(false);
     this.onUpdate();
+  }
+
+  startTutorial() {
+    if (this.tutorial) return;
+    const field = this.field;
+    this.tutorial = {
+      field, selection: [field.selectionStart, field.selectionEnd, field.selectionDirection],
+      selected: this.selected, shift: this.shift, advance: this.root.querySelector('[data-action=advance]').textContent,
+      step: 1,
+    };
+    this.tutorialInput.value = '';
+    this.tutorialPanel.hidden = false;
+    this.root.dataset.tutorialStep = '1';
+    this.shift = false;
+    this.drawKeys();
+    this.open(this.tutorialInput, 'Done');
+    this.updateTutorial();
+    this.tutorialInput.focus({preventScroll: true});
+    this.root.scrollTop = 0;
+  }
+
+  hideTutorial() {
+    if (!this.tutorial) return;
+    this.shift = this.tutorial.shift;
+    this.tutorial = null;
+    this.tutorialPanel.hidden = true;
+    delete this.root.dataset.tutorialStep;
+    this.drawKeys();
+  }
+
+  finishTutorial() {
+    const {field, selection, selected, advance} = this.tutorial;
+    GreekyGuidance.dismiss(GreekKeyboard.tutorialPreference);
+    this.hideTutorial();
+    if (!field.isConnected) {
+      this.close();
+      return;
+    }
+    this.open(field, advance);
+    field.focus({preventScroll: true});
+    field.setSelectionRange(...selection);
+    this.selected = selected;
+    this.drawLetters();
+    this.root.scrollTop = 0;
+  }
+
+  updateTutorial() {
+    if (!this.tutorial) return;
+    const word = this.field.value.normalize('NFC');
+    const base = word.normalize('NFD').replace(/\p{M}/gu, '');
+    let {step} = this.tutorial;
+    if (step === 1 && word === 'εσομαι') step = 2;
+    if (step === 2 && base === 'εσομαι' && this.selected === 0) step = 3;
+    if (step === 3 && word === 'ἔσομαι') step = 4;
+    if (step === 4 && word !== 'ἔσομαι') step = 3;
+    this.tutorial.step = step;
+    this.root.dataset.tutorialStep = step;
+    const instructions = [
+      'Enter εσομαι without adding any marks.',
+      'Tap ε in the letter strip.',
+      'Tap the smooth breathing and acute accent to add them to ε.',
+      'You can add, change or remove marks after typing the entire word.',
+    ];
+    const instruction = this.tutorialPanel.querySelector('.tutorial-instruction');
+    if (instruction.textContent !== instructions[step - 1]) instruction.textContent = instructions[step - 1];
+    this.tutorialPanel.querySelector('.tutorial-progress').textContent = `Step ${step} of 4`;
+    this.tutorialPanel.querySelector('.tutorial-hint').textContent = step === 1 && word && !'εσομαι'.startsWith(word)
+      ? 'Use Backspace or select text to correct the word.' : step > 1 && base !== 'εσομαι'
+        ? 'Restore the letters εσομαι to continue.' : step === 3 && this.selection(GreekKeyboard.letters(word)) !== 0
+          ? 'Select the first ε before adding marks.' : '';
+    this.root.querySelector('[data-action=advance]').disabled = step !== 4;
   }
 
   drawKeys() {
@@ -147,7 +271,7 @@ class GreekKeyboard {
     this.root.querySelector('[data-action=more]').setAttribute('aria-expanded', open);
     this.root.querySelector('.letter-keys').inert = open;
     this.root.querySelector('.mark-keys').inert = open;
-    this.editor.inert = open;
+    this.root.querySelector('.letter-strip').inert = open;
     this.root.querySelector('.keyboard-bottom').inert = open;
     this.contextButton.inert = open;
   }
@@ -184,11 +308,6 @@ class GreekKeyboard {
       return button;
     });
     this.editor.replaceChildren(...buttons);
-    if (!buttons.length) {
-      const hint = document.createElement('small');
-      hint.textContent = 'Tap an entered letter to edit its marks.';
-      this.editor.append(hint);
-    }
     const current = buttons[selected];
     if (current) {
       const key = current.getBoundingClientRect();
@@ -205,6 +324,7 @@ class GreekKeyboard {
       this.selected = selected;
       this.drawLetters();
     }
+    this.updateTutorial();
     this.onUpdate();
   }
 
@@ -249,13 +369,14 @@ class GreekKeyboard {
 
   press(event) {
     const button = event.target.closest('button');
-    if (!button || !this.field || this.field.disabled) return;
+    if (!button || !this.field || this.field.disabled || button.disabled) return;
     const {action, key, mark, letter, layout} = button.dataset;
     if (letter !== undefined) {
       const {end} = GreekKeyboard.letters(this.field.value)[+letter];
       this.field.setSelectionRange(end, end);
       this.selected = +letter;
       this.drawLetters();
+      this.updateTutorial();
       if (event.detail === 0) this.editor.children[+letter].focus({preventScroll: true});
     } else if (key) {
       this.edit(key);
@@ -266,6 +387,10 @@ class GreekKeyboard {
       }
     } else if (mark !== undefined) {
       this.applyMark(+mark);
+      if (this.more.contains(button)) {
+        this.toggleMore(false);
+        if (event.detail === 0) this.root.querySelector('[data-action=more]').focus({preventScroll: true});
+      }
     } else if (action === 'shift') {
       this.shift = !this.shift;
       this.drawKeys();
@@ -276,8 +401,19 @@ class GreekKeyboard {
       if (event.detail === 0) this.root.querySelector('[data-action=more]').focus({preventScroll: true});
     } else if (action === 'more') {
       this.toggleMore(this.more.hidden);
+    } else if (action === 'help' || action === 'start-tutorial') {
+      this.startTutorial();
+    } else if (action === 'dismiss-invite') {
+      GreekyGuidance.dismiss(GreekKeyboard.tutorialPreference);
+      this.invitation.hidden = true;
+      this.root.querySelector('[data-action=help]').hidden = false;
+      if (event.detail === 0) this.root.querySelector('[data-action=help]').focus({preventScroll: true});
+      this.onUpdate();
+    } else if (action === 'dismiss-tutorial') {
+      this.finishTutorial();
     } else if (action === 'advance') {
-      this.onAdvance(this.field);
+      if (this.tutorial) this.finishTutorial();
+      else this.onAdvance(this.field);
     } else if (action === 'hide') {
       this.field.focus({preventScroll: true});
       this.close();
