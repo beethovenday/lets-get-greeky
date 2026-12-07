@@ -27,6 +27,11 @@ async function layout(page) {
   }
 }
 
+const bounds = page => page.locator('.choices button').evaluateAll(buttons => buttons.map(button => {
+  const { x, y, width, height } = button.getBoundingClientRect();
+  return [x + scrollX, y + scrollY, width, height];
+}));
+
 async function quickGreek(browser) {
   const errors = [];
   for (const width of [320, 375, 390, 430, 1024]) {
@@ -50,9 +55,13 @@ async function quickGreek(browser) {
     }
     assert.equal(await page.locator('.counter').count(), 0);
     assert.equal(await page.locator('[lang=grc]').first().textContent(), 'ἐπαιδεύθησαν');
+    assert.deepEqual(await page.locator('.choices button').evaluateAll(buttons => buttons.map(button => button.dataset.value)),
+      ['Active', 'Middle', 'Passive']);
+    const recognitionBounds = await bounds(page);
     await page.locator('[data-value=Active]').focus();
     await page.keyboard.press('Enter');
     assert.equal(await page.locator('.feedback.incorrect').textContent(), 'Try another answer.');
+    assert.deepEqual(await bounds(page), recognitionBounds);
     await layout(page);
     await button(page, 'Next Question').click();
     await button(page, 'Next Question').click();
@@ -71,7 +80,7 @@ async function quickGreek(browser) {
       }
       await button(page, 'Quick Greek').click();
     }
-    if (width === 390) {
+    if (width === 320 || width === 390) {
       await customize(page, ['nouns'], ['reconstruct'], '5');
       assert.equal(await button(page, 'Start Practice').isDisabled(), true);
       await page.locator('input[value=parsing]').check();
@@ -81,8 +90,14 @@ async function quickGreek(browser) {
       assert.equal(await heading(page, 'Verb Type').count(), 0);
       await button(page, 'Masculine').click();
       await button(page, 'Dative').click();
-      assert.equal(await page.locator('.feedback.correct').count(), 1);
+      assert.equal(await page.locator('.feedback.correct').textContent(), '');
+      assert.equal(await page.locator('[data-value=Masculine]').getAttribute('data-feedback'), 'correct');
       assert.equal(await page.locator('.feedback.incorrect').count(), 1);
+      assert.deepEqual(await page.locator('[aria-labelledby=label-case] button').evaluateAll(
+        buttons => buttons.map(button => button.dataset.value)), ['Nominative', 'Genitive', 'Dative', 'Accusative', 'Vocative']);
+      await button(page, 'Accusative').click();
+      await button(page, 'Plural').click();
+      assert.match(await page.locator('.panel > .feedback.correct').textContent(), /Parsing complete/);
       for (let i = 2; i <= 5; ++i) {
         await button(page, 'Next Question').click();
         assert.equal(await page.locator('.counter').textContent(), `Question ${i} of 5`);
@@ -115,9 +130,9 @@ async function quickGreek(browser) {
       await button(page, 'Start Practice').click();
       await page.locator('[data-value="-εις"]').click();
       assert.equal(await page.locator('.feedback.incorrect').count(), 1);
-      assert.match(await page.locator('[aria-current=step]').textContent(), /First Singular/);
+      assert.match(await page.locator('[aria-current=step]').textContent(), /First/);
       await page.locator('[data-value="-ω"]').click();
-      assert.match(await page.locator('[aria-current=step]').textContent(), /Second Singular/);
+      assert.match(await page.locator('[aria-current=step]').textContent(), /Second/);
       assert.equal(await page.locator('.paradigm-columns').count(), 0);
       // The shuffled deck visits a different paradigm next.
       await button(page, 'Next Question').click();
@@ -130,7 +145,13 @@ async function quickGreek(browser) {
       if (process.env.GREEK_SCREENSHOT_DIR) {
         await page.screenshot({ path: `${process.env.GREEK_SCREENSHOT_DIR}/greek-paradigm.png` });
       }
+      const reconstructionBounds = await bounds(page);
+      const rowHeights = async () => page.locator('.paradigm-columns li').evaluateAll(rows => rows.map(row => row.getBoundingClientRect().height));
+      const initialHeights = await rowHeights();
+      assert.deepEqual(initialHeights.slice(0, 3), initialHeights.slice(3));
       await repeated.click();
+      assert.deepEqual(await bounds(page), reconstructionBounds);
+      assert.deepEqual(await rowHeights(), initialHeights);
       assert.doesNotMatch(await repeated.textContent(), /×2/);
       for (const ending of ['-ες', '-ε(ν)']) await page.locator(`[data-value="${ending}"]`).click();
       assert.equal(await active.locator('..').locator('..').getAttribute('aria-label'), 'Plural');
@@ -138,11 +159,38 @@ async function quickGreek(browser) {
       for (const ending of ['-ομεν', '-ετε', '-ον']) await page.locator(`[data-value="${ending}"]`).click();
       assert.equal(await repeated.getAttribute('aria-disabled'), 'true');
       assert.equal(await active.count(), 0);
+      assert.deepEqual(await bounds(page), reconstructionBounds);
+      await button(page, 'Previous').click();
+      await button(page, 'Next Question').click();
+      assert.deepEqual(await bounds(page), reconstructionBounds);
       await button(page, 'Quick Greek').click();
-      await customize(page, ['verb-endings'], ['complete']);
+      await customize(page, ['declension-endings'], ['complete']);
       await button(page, 'Start Practice').click();
-      await page.locator('[data-value="-εις"]').click();
-      assert.equal(await page.locator('.feedback.correct').count(), 1);
+      await button(page, 'Next Question').click();
+      assert.match(await page.locator('.context').textContent(), /Second Declension — Plural/);
+      assert.equal(await page.locator('.stimulus').textContent(), 'λόγος');
+      assert.equal(await page.locator('.choices').count(), 1);
+      assert.deepEqual(await page.locator('.slot-rows strong').allTextContents(),
+        ['Nominative', 'Genitive', 'Dative', 'Accusative', 'Vocative']);
+      const completionBounds = await bounds(page);
+      assert.match(await active.textContent(), /Genitive/);
+      await button(page, 'Accusative, blank').click();
+      await page.locator('[data-value="-ων"]').click();
+      assert.match(await active.textContent(), /Accusative/);
+      await page.locator('[data-value="-ους"]').click();
+      assert.match(await active.textContent(), /Genitive/);
+      assert.equal(await button(page, 'Accusative, blank').count(), 0);
+      assert.deepEqual(await bounds(page), completionBounds);
+      await button(page, 'Previous').click();
+      await button(page, 'Next Question').click();
+      assert.match(await active.textContent(), /Genitive/);
+      assert.deepEqual(await bounds(page), completionBounds);
+      await page.locator('[data-value="-ων"]').click();
+      assert.match(await page.locator('.feedback.correct').textContent(), /filled in all/);
+      assert.deepEqual(await bounds(page), completionBounds);
+      if (process.env.GREEK_SCREENSHOT_DIR) {
+        await page.screenshot({ path: `${process.env.GREEK_SCREENSHOT_DIR}/greek-complete.png` });
+      }
       await button(page, 'Quick Greek').click();
       await customize(page, ['agreement'], ['shared']);
       await button(page, 'Start Practice').click();
@@ -167,6 +215,8 @@ async function quickGreek(browser) {
       assert.equal(await page.locator('.feedback.correct').count(), 1);
       await button(page, 'Quick Greek').click();
       await button(page, 'Find the Intruder').click();
+      assert.equal(await page.locator('.grammatical-target').textContent(), 'Participles');
+      assert.equal(await page.locator('.prompt').textContent(), 'Which form doesn’t belong?');
       await button(page, 'λῦσαι').click();
       assert.equal(await page.locator('.feedback.correct').count(), 1);
     }

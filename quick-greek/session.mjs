@@ -53,7 +53,7 @@ export class PracticeSession {
       if (index < 0) question = shuffled(this.pool, this.random).find(candidate => candidate !== previous);
       if (!question) [question] = this.deck.splice(Math.max(0, index), 1);
     }
-    const options = question.options ? shuffled(question.options, this.random) : undefined;
+    const options = question.options && (question.order ? question.options : shuffled(question.options, this.random));
     this.entries.push({ question, options, response: createResponse() });
   }
 

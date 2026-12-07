@@ -36,9 +36,9 @@ button:disabled, button[aria-disabled=true] { opacity: .58; cursor: default; }
 button[aria-pressed=true] { background: #fff0ce; border-color: #987322; }
 button[data-feedback=correct] { background: #ebf7ef; color: var(--correct); border-color: var(--correct); }
 button[data-feedback=incorrect] { background: #fff1ee; color: var(--incorrect); border-color: var(--incorrect); }
-button[data-feedback]::after { margin-left: .4em; }
-button[data-feedback=correct]::after { content: '✓'; }
-button[data-feedback=incorrect]::after { content: '×'; }
+.choices button { display: inline-flex; align-items: center; justify-content: center; }
+.answer-icon { flex: none; inline-size: 1em; margin-inline-start: .25em; text-align: center; }
+.answer-count { flex: none; inline-size: 2.25ch; margin-inline-start: .25em; white-space: nowrap; }
 :focus-visible { outline: 3px solid #987322; outline-offset: 3px; }
 [tabindex="-1"]:focus { outline: none; }
 fieldset { border: 0; padding: 0; margin: 0 0 16px; min-inline-size: 0; }
@@ -51,14 +51,24 @@ form > p { margin-bottom: 12px; }
 .counter, .hint { color: var(--muted); font-size: .9rem; }
 .greek { font-family: Georgia, 'Times New Roman', serif; line-height: 1.35; }
 .stimulus { display: flex; flex-wrap: wrap; gap: 4px 20px; margin-block: 12px; font-size: clamp(1.8rem, 8vw, 2.9rem); }
-.context, .prompt { margin-block: 10px; }
-.context { color: var(--muted); }
-.prompt { font-weight: 650; }
-button .greek, .slots .greek { font-size: 1.35rem; }
-.slots { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 148px), 1fr)); list-style: none; gap: 5px; padding: 0; margin: 12px 0; }
-.slots li { border: 1px solid var(--line); border-radius: 7px; padding: 5px 8px; min-height: 61px; background: var(--paper); }
-.slots li[aria-current=step] { background: #fff0ce; border-color: #987322; }
-.slots strong { display: block; font-size: .86rem; }
+.question-heading h2 { color: var(--muted); font-size: .95rem; }
+.context, .grammatical-target { font-weight: 700; }
+.context { font-size: 1.125rem; }
+.grammatical-target { font-size: clamp(1.55rem, 6vw, 2.25rem); line-height: 1.2; }
+.panel > .prompt { color: var(--muted); font-size: .95rem; }
+button .greek, .slot-value { font-size: 1.35rem; }
+.slots { display: grid; list-style: none; gap: 5px; padding: 0; margin: 12px 0; }
+.slots li { border: 1px solid var(--line); border-radius: 7px; background: var(--paper); }
+.slots li[aria-current=step] { background: #fff0ce; border-color: #987322; box-shadow: inset 0 0 0 1px #987322; }
+.slots strong { display: block; font-size: .88rem; }
+.slots button, .slot-cell {
+  display: grid; width: 100%; min-height: 44px; padding: 3px 8px; text-align: start;
+  border: 0; background: transparent;
+}
+.slots button[aria-pressed=true] { background: transparent; }
+.slot-value { display: block; min-block-size: 1.5em; line-height: 1.5; white-space: nowrap; font-family: Georgia, 'Times New Roman', serif; }
+.slot-value .greek { display: block; line-height: inherit; }
+.slot-rows button, .slot-rows .slot-cell { grid-template-columns: 1fr auto; align-items: center; gap: 8px; }
 .feedback { min-height: 2.8em; margin-block: 6px; font-size: .92rem; }
 .feedback.correct { color: var(--correct); }
 .feedback.incorrect { color: var(--incorrect); }
@@ -86,8 +96,10 @@ html { scroll-padding-bottom: calc(73px + env(safe-area-inset-bottom)); }
 button[data-answer=choice][data-feedback][aria-disabled=true] { opacity: 1; }
 .paradigm-columns, .relationship { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-block: 12px; }
 .paradigm-columns .slots { grid-template-columns: minmax(0, 1fr); margin: 5px 0 0; }
-.paradigm-columns .slots li { min-height: 53px; }
+
 .relationship > div { border: 1px solid var(--line); border-radius: 7px; padding: 8px; background: var(--paper); }
 .relationship .relationship-target { border-style: dashed; border-color: #987322; background: #fff8e9; }
 .relationship dt { font-weight: 700; }
-.relationship dd { margin: 2px 0 0; font-size: 1.35rem; }
+.relationship dd { margin: 2px 0 0; font-size: 1.35rem; line-height: 1.5; }
+.relationship dd, .relationship dd .greek { font-family: Georgia, 'Times New Roman', serif; line-height: 1.5; }
+.relationship dd .greek { display: block; }

@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { questions, compatible, mechanics, topics } from '../quick-greek/questions.mjs';
-import { createResponse, grade, toggleSelection } from '../quick-greek/grading.mjs';
+import { activePosition, createResponse, grade, selectGap, toggleSelection } from '../quick-greek/grading.mjs';
 import { PracticeSession } from '../quick-greek/session.mjs';
 
 const question = id => questions.find(item => item.id === id);
@@ -71,13 +71,45 @@ test('reconstruction supports repeats and wrong selections do not fill positions
   assert.equal(grade(q, response, 'sequence', '-ον'), undefined);
 });
 
-test('completion keeps multiple missing positions independent', () => {
-  const q = question('present-active-complete-2');
+test('shared completion bank follows the active gap and preserves filled positions', () => {
+  const q = question('second-masc-complete-1');
+  const session = new PracticeSession([q], null, zero);
+  const { response } = session.current;
+  assert.equal(activePosition(q, response), 1);
+  selectGap(q, response, 3);
+  assert.equal(grade(q, response, 'sequence', '-ων').correct, false);
+  assert.equal(activePosition(q, response), 3);
+  assert.equal(grade(q, response, 'sequence', '-ους').correct, true);
+  assert.equal(activePosition(q, response), 1);
+  selectGap(q, response, 3);
+  assert.equal(activePosition(q, response), 1);
+  session.next();
+  session.previous();
+  assert.ok(response.feedback[3].correct);
+  assert.equal(grade(q, response, 'sequence', '-ων').correct, true);
+  assert.equal(response.complete, true);
+  assert.equal(grade(q, response, 'sequence', '-οι'), undefined);
+});
+
+test('one ending can fill multiple blanks', () => {
+  const q = { kind: 'complete', gaps: [{ missing: true, answer: '-ον' }, { missing: true, answer: '-ον' }] };
   const response = createResponse();
-  assert.equal(grade(q, response, '1', '-εις').correct, true);
-  assert.equal(grade(q, response, '4', '-εις').correct, false);
-  assert.equal(response.fields[1], '-εις');
-  assert.equal(grade(q, response, '4', '-ετε').correct, true);
+  assert.ok(grade(q, response, 'sequence', '-ον').correct);
+  assert.equal(activePosition(q, response), 1);
+  assert.ok(grade(q, response, 'sequence', '-ον').correct);
+  assert.equal(response.complete, true);
+});
+
+test('grammatical options retain conventional order and Greek choices still shuffle', () => {
+  for (const q of questions.filter(q => q.order)) {
+    const session = new PracticeSession([q], null, zero);
+    assert.deepEqual(session.current.options, q.order.filter(value => q.options.includes(value)), q.id);
+  }
+  const q = question('intruder-case');
+  assert.notDeepEqual(new PracticeSession([q], null, zero).current.options, q.options);
+  assert.equal(q.target, 'Accusative Case');
+  assert.deepEqual(q.answers, ['ταῖς']);
+  assert.deepEqual(question('parse-didomen').fields.map(field => field.label), ['Person', 'Number', 'Tense', 'Mood', 'Voice']);
 });
 
 test('parsing uses question-specific fields and never accepts a composite across analyses', () => {

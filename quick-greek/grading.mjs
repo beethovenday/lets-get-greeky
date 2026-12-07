@@ -1,5 +1,5 @@
 export function createResponse() {
-  return { selected: [], fields: {}, position: 0, feedback: {}, optionFeedback: {}, attempts: {}, complete: false, departure: null };
+  return { selected: [], fields: {}, position: 0, activeGap: null, feedback: {}, optionFeedback: {}, attempts: {}, complete: false, departure: null };
 }
 
 export function toggleSelection(response, value) {
@@ -10,9 +10,25 @@ export function toggleSelection(response, value) {
   delete response.feedback.choice;
 }
 
+export function activePosition(question, response) {
+  if (question.kind === 'reconstruct') return response.position;
+  return response.activeGap ?? question.gaps.findIndex((gap, index) => gap.missing && !response.feedback[index]?.correct);
+}
+
+export function selectGap(question, response, index) {
+  if (question.kind === 'complete' && question.gaps[index]?.missing && !response.feedback[index]?.correct) {
+    if (index !== activePosition(question, response)) {
+      delete response.fields.sequence;
+      delete response.feedback.sequence;
+    }
+    response.activeGap = index;
+  }
+}
+
 export function grade(question, response, key, value) {
   const target = key === 'submit' ? 'choice' : key;
-  if (question.kind === 'reconstruct' && response.position >= question.slots.length) return;
+  const position = key === 'sequence' ? activePosition(question, response) : null;
+  if (key === 'sequence' && (position < 0 || response.complete)) return;
   response.departure = null;
   let correct;
   let finished;
@@ -24,16 +40,22 @@ export function grade(question, response, key, value) {
       Object.entries(confirmed).every(([field, answer]) => row[field] === answer));
     response.fields[key] = value;
     finished = question.fields.every(field => field.key === key ? correct : response.feedback[field.key]?.correct);
-  } else if (question.kind === 'reconstruct') {
-    correct = value === question.slots[response.position].answer;
+  } else if (key === 'sequence') {
+    const slot = (question.gaps ?? question.slots)[position];
+    correct = value === slot.answer;
     response.fields.sequence = value;
-    if (correct) response.position++;
-    finished = response.position === question.slots.length;
-  } else if (question.kind === 'complete') {
-    correct = value === question.gaps[Number(key)].answer;
-    response.fields[key] = value;
-    finished = question.gaps.every((gap, index) =>
-      !gap.missing || (String(index) === key ? correct : response.feedback[index]?.correct));
+    if (question.kind === 'reconstruct') {
+      if (correct) response.position++;
+      finished = response.position === question.slots.length;
+    } else {
+      if (correct) {
+        response.feedback[position] = { correct };
+        const unresolved = question.gaps.map((gap, index) => gap.missing && !response.feedback[index]?.correct ? index : -1)
+          .filter(index => index >= 0);
+        response.activeGap = unresolved.find(index => index > position) ?? unresolved[0] ?? null;
+      }
+      finished = activePosition(question, response) < 0;
+    }
   } else if (key === 'choice' && question.answers.length > 1) {
     if (response.selected.includes(value)) return;
     response.selected.push(value);
@@ -47,8 +69,7 @@ export function grade(question, response, key, value) {
     finished = correct;
   }
 
-  const attempt = question.kind === 'reconstruct'
-    ? `position-${response.position - Number(correct)}` : target;
+  const attempt = key === 'sequence' ? `position-${position}` : target;
   const record = response.attempts[attempt] ??= { firstCorrect: correct, count: 0, corrected: false };
   record.count++;
   if (!record.firstCorrect && correct) record.corrected = true;
@@ -59,9 +80,11 @@ export function grade(question, response, key, value) {
     ? finished
       ? `${correct ? '' : 'That choice is incorrect. '}You found all the correct answers.${question.explanation ? ` ${question.explanation}` : ''}`
       : `${correct ? 'Correct.' : 'Try another answer.'} More correct answers remain.`
+    : correct && question.kind === 'parsing' ? ''
+    : correct && question.kind === 'complete' && finished ? 'You filled in all the missing endings.'
     : correct ? (finished && question.explanation ? `Correct. ${question.explanation}` : 'Correct.')
     : question.kind === 'parsing' && question.solutions.some(row => row[key] === value)
-      ? 'That choice does not fit the properties already selected. Try another option.'
+      ? 'These choices don’t fit together.'
       : 'Try another answer.';
   response.feedback[target] = { correct, message };
   return { correct, firstAttempt: record.count === 1,

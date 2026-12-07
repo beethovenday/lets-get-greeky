@@ -1,3 +1,4 @@
+import { activePosition, selectGap } from './grading.mjs';
 import { compatible, mechanics, topics } from './questions.mjs';
 import { PracticeSession } from './session.mjs';
 import { defaults, lengths, readPreferences, savePreferences } from './preferences.mjs';
@@ -116,13 +117,17 @@ function answers(key, options, selected, result, perOption) {
     const value = typeof option === 'string' ? option : option.value;
     const label = value === 'Finite verb' ? 'Finite Verb' : value;
     const pressed = selected.includes(value);
-    const exhausted = typeof option !== 'string' && option.count === 0;
+    const exhausted = typeof option !== 'string' && (option.count === 0 || option.inactive);
     const outcome = perOption ? perOption[value] : result;
     const unavailable = exhausted || (perOption && pressed);
+    const status = pressed && outcome ? outcome.correct ? 'correct' : 'incorrect' : '';
+    const count = typeof option !== 'string' && option.capacity > 1
+      ? `<span class="answer-count" aria-label="${option.count} available">${option.count > 1 ? `×${option.count}` : ''}</span>` : '';
     return `<button type="button" data-answer="${escape(key)}" data-value="${escape(value)}"
       aria-pressed="${pressed}" ${unavailable ? 'aria-disabled="true"' : ''}
-      ${pressed && outcome ? `data-feedback="${outcome.correct ? 'correct' : 'incorrect'}"` : ''}>
-      ${greek(label)}${pressed && perOption ? `<span class="visually-hidden">, ${outcome.correct ? 'correct' : 'incorrect'}</span>` : ''}${typeof option !== 'string' && option.count > 1 ? ` <span aria-label="${option.count} available">×${option.count}</span>` : ''}
+      ${status ? `data-feedback="${status}"` : ''}>
+      ${greek(label)}${count}<span class="answer-icon" aria-hidden="true">${status === 'correct' ? '✓' : status === 'incorrect' ? '×' : ''}</span>
+      ${status ? `<span class="visually-hidden">, ${status}</span>` : ''}
     </button>`;
   }).join('')}</div>`;
 }
@@ -135,35 +140,46 @@ function answerGroup(key, label, options, response) {
   </div>`;
 }
 
-function slotsMarkup(slots) {
-  return `<ol class="slots">${slots.map(({ label, value, current }) =>
-    `<li ${current ? 'aria-current="step"' : ''}><strong>${label}</strong>${value ? greek(value) : '—'}</li>`).join('')}</ol>`;
+function slotsMarkup(slots, rows) {
+  return `<ol class="slots ${rows ? 'slot-rows' : ''}">${slots.map(({ label, value, current, gap, index }) => {
+    const content = `<strong>${label}</strong><span class="slot-value">${value ? greek(value) : gap ? '____' : '—'}</span>`;
+    return `<li ${current ? 'aria-current="step"' : ''}>${gap ?
+      `<button type="button" data-gap="${index}" aria-label="${label}, blank" aria-pressed="${current}">${content}</button>`
+      : `<div class="slot-cell">${content}</div>`}</li>`;
+  }).join('')}</ol>`;
+}
+
+function paradigmExercise(question, response, options) {
+  const active = activePosition(question, response);
+  const slots = (question.gaps ?? question.slots).map(({ label, answer, missing }, index) => {
+    const filled = question.gaps ? !missing || response.feedback[index]?.correct : index < response.position;
+    return { label, index, current: index === active, value: filled ? answer : '', gap: missing && !filled };
+  });
+  const positions = question.columns ? `<div class="paradigm-columns">${question.columns.map(({ label, slots: column }) =>
+    `<section aria-label="${label}"><h3>${label}</h3>${slotsMarkup(column.map(index => slots[index]))}</section>`).join('')}</div>`
+    : slotsMarkup(slots, true);
+  const bank = options.map(option => {
+    if (typeof option === 'string') return { value: option, inactive: response.complete };
+    const used = question.slots.slice(0, response.position).filter(slot => slot.answer === option.value).length;
+    return { value: option.value, count: option.count - used, capacity: option.count };
+  });
+  return positions + answers('sequence', bank, [response.fields.sequence], response.feedback.sequence) +
+    feedback(response.feedback.sequence);
+}
+
+function parsingCompletion(question) {
+  return { correct: true, message: `Parsing complete.${question.explanation ? ` ${question.explanation}` : ''}` };
 }
 
 function exercise({ question, response, options }) {
   switch (question.kind) {
     case 'parsing':
       return question.fields.map(({ key, label, options: fieldOptions }) =>
-        answerGroup(key, label, fieldOptions, response)).join('');
+        answerGroup(key, label, fieldOptions, response)).join('') +
+        (response.complete ? feedback(parsingCompletion(question)) : '');
     case 'complete':
-      return slotsMarkup(question.gaps.map(({ label, missing, answer }, index) => ({
-        label, value: missing ? response.feedback[index]?.correct ? answer : '?' : answer,
-      }))) + question.gaps.map(({ label, missing }, index) =>
-        missing ? answerGroup(index, label, options, response) : '').join('');
-    case 'reconstruct': {
-      const placed = question.slots.slice(0, response.position);
-      const remaining = options.map(({ value, count }) => ({
-        value, count: count - placed.filter(slot => slot.answer === value).length,
-      }));
-      const slots = question.slots.map(({ label, answer }, index) => ({
-        label, value: index < response.position ? answer : '', current: index === response.position,
-      }));
-      const positions = question.columns ? `<div class="paradigm-columns">${question.columns.map(({ label, slots: column }) =>
-        `<section aria-label="${label}"><h3>${label}</h3>${slotsMarkup(column.map(slot =>
-          ({ ...slots[slot.index], label: slot.label })))}</section>`).join('')}</div>` : slotsMarkup(slots);
-      return positions + answers('sequence', remaining, [response.fields.sequence], response.feedback.sequence) +
-        feedback(response.feedback.sequence);
-    }
+    case 'reconstruct':
+      return paradigmExercise(question, response, options);
     case 'corresponding': {
       const { given, target, value } = question.relationship;
       const result = response.feedback.choice;
@@ -195,8 +211,9 @@ function renderQuestion(navigate = false, active) {
     <div class="question-heading"><h2 id="question-heading" tabindex="-1">${mechanics[question.kind]}</h2>
       ${session.length ? `<span class="counter">Question ${session.index + 1} of ${session.length}</span>` : ''}
     </div>
-    ${question.context ? `<p class="context">${escape(question.context)}</p>` : ''}
     ${question.stimulus ? `<div class="stimulus">${question.stimulus.map(greek).join('')}</div>` : ''}
+    ${question.target ? `<p class="grammatical-target">${escape(question.target)}</p>` : ''}
+    ${question.context ? `<p class="context">${escape(question.context)}</p>` : ''}
     <p class="prompt">${escape(question.prompt)}</p>
     ${exercise(session.current)}
   </section>
@@ -210,7 +227,8 @@ function renderQuestion(navigate = false, active) {
     app.innerHTML = html;
     const replacement = [...app.querySelectorAll('button')].find(button =>
       button.dataset.answer === active.dataset.answer &&
-      button.dataset.value === active.dataset.value && button.dataset.action === active.dataset.action);
+      button.dataset.value === active.dataset.value && button.dataset.action === active.dataset.action &&
+      button.dataset.gap === active.dataset.gap);
     replacement?.focus({ preventScroll: true });
     if (window.scrollY !== priorScroll) window.scrollTo(0, priorScroll);
   }
@@ -230,7 +248,7 @@ app.addEventListener('submit', event => {
 app.addEventListener('click', event => {
   const button = event.target.closest('button');
   if (!button || button.getAttribute('aria-disabled') === 'true') return;
-  const { start: focus, action, answer, value } = button.dataset;
+  const { start: focus, action, answer, value, gap } = button.dataset;
   announcement.textContent = '';
   if (focus) {
     const settings = focus === 'all' ? defaults : focus === 'endings'
@@ -239,9 +257,22 @@ app.addEventListener('click', event => {
     start(settings);
     return;
   }
+  if (gap !== undefined) {
+    const { question, response } = session.current;
+    selectGap(question, response, Number(gap));
+    announcement.textContent = `${question.gaps[gap].label} blank selected.`;
+    renderQuestion(false, button);
+    return;
+  }
   if (answer) {
     session.answer(answer, value);
-    announcement.textContent = session.current.response.feedback[answer]?.message ?? '';
+    const { question, response } = session.current;
+    const result = response.feedback[answer];
+    announcement.textContent = question.kind === 'parsing' && response.complete
+      ? parsingCompletion(question).message : result?.message || (result?.correct ? 'Correct.' : '');
+    if (question.kind === 'complete' && result?.correct && !response.complete) {
+      announcement.textContent += ` Next blank: ${question.gaps[activePosition(question, response)].label.toLowerCase()}.`;
+    }
     renderQuestion(false, button);
     return;
   }
