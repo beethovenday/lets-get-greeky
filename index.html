@@ -294,9 +294,9 @@ main { padding-left: max(20px, env(safe-area-inset-left)); padding-right: max(20
 #confirmation :focus-visible { outline: 2px solid #203047; outline-offset: 2px; }
 #confirmation-title:focus { outline: none; }
 
-.mark-keys { display: grid; grid-template-columns: 3fr 2fr 2fr; gap: 5px; margin-top: 4px; }
-.mark-group { min-width: 0; padding: 2px; border: 1px solid #c7bca2; border-radius: 7px; }
-.mark-group strong { display: block; text-align: center; font-size: .75rem; line-height: 1.2; }
+.mark-keys { display: grid; grid-template-columns: 3fr 2fr 2fr; gap: 8px; margin-top: 4px; }
+.mark-group { min-width: 0; }
+.mark-group strong { display: block; text-align: center; font-size: .75rem; font-weight: 500; line-height: 1.2; }
 .mark-buttons { display: flex; gap: 2px; margin-top: 2px; }
 .mark-buttons button { flex: 1 1 0; min-width: 0; min-height: 44px; padding: 0; display: grid; place-items: center; }
 .mark-buttons svg { display: block; }
@@ -317,7 +317,23 @@ main { padding-left: max(20px, env(safe-area-inset-left)); padding-right: max(20
 @media (max-height: 640px) {
   #keyboard { max-height: calc(var(--visible-height, 100dvh) * .66); }
 }
-#keyboard[data-tutorial-step] { max-height: calc(var(--visible-height, 100dvh) * .90); }
+#keyboard[data-tutorial-step] {
+  top: var(--viewport-top, 0px);
+  max-height: none;
+  z-index: 8;
+  display: flex;
+  flex-direction: column;
+}
+body:has(#keyboard[data-tutorial-step]) { overflow: hidden; }
+#keyboard[data-tutorial-step] .keyboard-tutorial { order: -1; flex: none; }
+#keyboard[data-tutorial-step] .keyboard-tools { margin-top: auto; }
+#keyboard[data-tutorial-step] .keyboard-body { flex: none; }
+.tutorial-heading h2 { margin: 0; font-size: 1.1rem; }
+.keyboard-tutorial progress { display: block; width: 100%; height: 6px; margin: 3px 0; accent-color: #203047; }
+.tutorial-step { font-size: 1rem; margin: 4px 0 0; }
+.keyboard-tutorial button[data-action=dismiss-tutorial] { min-height: 36px; }
+.keyboard-tutorial > button { margin-top: 4px; padding: 4px 8px; }
+#keyboard[data-tutorial-step] [data-action=advance] { min-width: 8.5rem; }
 .keyboard-tutorial { margin: 3px 0; padding: 4px 7px; border: 1px solid #c7bca2; border-radius: 7px; background: white; }
 .tutorial-heading { display: flex; align-items: center; gap: 6px; }
 .tutorial-progress { margin-left: auto; font-size: .8rem; }
@@ -331,20 +347,33 @@ main { padding-left: max(20px, env(safe-area-inset-left)); padding-right: max(20
 #reveal-help h3, #reveal-help p { margin: 0; }
 #reveal-help p { margin: 4px 0 8px; font-size: .9rem; }
 #practice .local-help button { min-height: 40px; padding-block: 5px; }
+
+#lab-header:has(#practice-modes-back:not([hidden])) { padding-block: 5px; border-bottom: 4px solid #f3d18c; }
+#practice-modes-back { border: 0; background: transparent; color: #f3d18c; min-height: 44px; padding-inline: 0 12px; font-weight: 650; }
+#practice-modes-back span { font-size: 1.45em; vertical-align: -.06em; }
+#resume-bar:not([hidden]) { position: sticky; top: 0; z-index: 1; }
+#practice-modes > summary, #practice-settings > summary { scroll-margin-top: 68px; }
+.session-tools { display: flex; gap: 6px; align-items: center; }
+.study-groups button, .card-sort button, .study-nav button { min-height: 44px; padding: 5px 9px; }
+.study-groups button[aria-pressed=true], .card-sort button[aria-pressed=true] { background: #fff6dd; border-color: #9a762c; }
+.study-nav { position: sticky; bottom: 0; display: flex; justify-content: space-between; gap: 8px;
+  background: #fff; padding: 8px 0 max(8px, env(safe-area-inset-bottom)); border-top: 1px solid #ddd9cf; }
+#card-title { scroll-margin-bottom: 70px; }
 </style>
-<header>
-  <small>Let’s Get Greeky · v0.8</small>
+<header id="lab-header">
+  <button type="button" id="practice-modes-back" onclick="openSetup('modes')" hidden><span aria-hidden="true">‹</span> Practice Modes</button>
+  <div id="lab-brand"><small>Let’s Get Greeky · v0.9</small>
   <h1>Principal Parts Lab</h1>
-  <div>Leaving no principal part unexamined.</div>
+  <div>Leaving no principal part unexamined.</div></div>
 </header>
 <main>
 <section id="setup" aria-labelledby="setup-title" onchange="updateSummaries()">
   <h2 id="setup-title" tabindex="-1">Study Setup</h2>
   <div class="resume-bar" id="resume-bar" hidden>
     <span>Practice in progress</span>
-    <button class="primary" onclick="resumePractice()">Resume Practice</button>
+    <button id="resume-practice" class="primary" onclick="resumePractice()">Resume Practice</button>
   </div>
-  <details open>
+  <details id="practice-settings" open>
     <summary><span>Verb Selection<small id="verb-summary"></small></span></summary>
     <div class="settings">
       <p class="muted">Illustrative Attic vocabulary. Check course conventions with your instructor.</p>
@@ -372,11 +401,11 @@ main { padding-left: max(20px, env(safe-area-inset-left)); padding-right: max(20
       </div>
     </div>
   </details>
-  <details>
-    <summary><span>Practice Mode<small id="mode-summary"></small></span></summary>
+  <details id="practice-modes">
+    <summary><span>Practice Modes<small id="mode-summary"></small></span></summary>
     <div class="settings">
       <fieldset aria-label="Practice Mode" id="mode">
-        <label class="option"><input type="radio" name="mode" value="reveal"><span>Reveal Cards<small>Recall each principal part, reveal it when ready, and mark the verb Got It or Still Learning.</small></span></label>
+        <label class="option"><input type="radio" name="mode" value="reveal"><span>Reveal Cards<small>Study cards at your own pace, reveal forms when ready, and sort challenging verbs if helpful.</small></span></label>
         <label class="option"><input type="radio" name="mode" value="worksheet" checked><span>Worksheet<small>Write the principal parts and definitions, then check your answers together.</small></span></label>
         <label class="option"><input type="radio" name="mode" value="target"><span>Targeted Recall<small>Practice recalling specific principal parts of selected verbs.</small></span></label>
         <label class="option"><input type="radio" name="mode" value="reverse"><span>Reverse Recall<small>Given a principal part, recall the first principal part of the verb.</small></span></label>
@@ -423,7 +452,10 @@ main { padding-left: max(20px, env(safe-area-inset-left)); padding-right: max(20
 <section id="session" aria-labelledby="session-title" hidden>
   <div class="session-nav">
     <h2 id="session-title" tabindex="-1"></h2>
-    <button onclick="pausePractice()">Change Practice</button>
+    <div class="session-tools">
+      <button type="button" id="reveal-help-button" aria-expanded="false" aria-controls="reveal-help" hidden>Help</button>
+      <button type="button" onclick="openSetup('settings')">Practice Settings</button>
+    </div>
   </div>
   <div id="practice"></div>
 </section>
@@ -431,6 +463,7 @@ main { padding-left: max(20px, env(safe-area-inset-left)); padding-right: max(20
   <h2 id="results-title" tabindex="-1">Session Results</h2>
   <div id="result-actions"></div>
   <nav class="results-nav" id="results-quick" aria-label="Next Round"></nav>
+  <div id="review-controls"></div>
   <div id="answer-review"></div>
   <details id="retry-options" hidden>
     <summary>More Practice Options</summary>
@@ -574,9 +607,8 @@ function shuffled(items, shuffle) {
 }
 
 let practiceMode, practiceParts, practiceShuffle, accentRule, checkBreathing;
-let cardIndex, learned, missedCards, pausedScroll;
+let setupOrigin, pausedScroll = 0;
 let unfinished = false;
-const revealed = new Set();
 const practice = $('practice');
 const answerReview = $('answer-review');
 
@@ -588,21 +620,32 @@ function warnBeforeExit(event) {
 function showView(id, title, scroll = 0) {
   closeKeyboard();
   for (const view of ['setup', 'session', 'session-results']) $(view).hidden = view !== id;
+  $('practice-modes-back').hidden = id === 'setup';
+  $('lab-brand').hidden = id !== 'setup';
+  $('reveal-help-button').hidden = id !== 'session' || practiceMode !== 'reveal';
   $(title).focus({preventScroll: true});
   window.scrollTo(0, scroll);
 }
 
-function showSetup() {
-  $('resume-bar').hidden = !unfinished;
-  showView('setup', 'setup-title');
-}
-
-function pausePractice() {
+function openSetup(destination) {
+  setupOrigin = $('session').hidden ? 'session-results' : 'session';
   pausedScroll = window.scrollY;
-  showSetup();
+  $('resume-bar').hidden = false;
+  $('resume-bar').querySelector('span').textContent = setupOrigin === 'session' ? 'Practice in progress' : 'Practice results available';
+  $('resume-practice').textContent = setupOrigin === 'session' ? 'Resume Practice' : 'Return to Results';
+  showView('setup', 'setup-title');
+  const details = $(`practice-${destination}`);
+  details.open = true;
+  const summary = details.querySelector('summary');
+  summary.focus({preventScroll: true});
+  summary.scrollIntoView({block: 'start'});
 }
 
 function resumePractice() {
+  if (setupOrigin === 'session-results') {
+    showView('session-results', 'results-title', pausedScroll);
+    return;
+  }
   if (practiceMode === 'worksheet' && writtenFocused !== ($('presentation').value === 'focused')) {
     writtenFocused = !writtenFocused;
     renderWrittenPractice();
@@ -623,9 +666,9 @@ const resultsActions = document.querySelectorAll('.results-nav');
 for (const group of resultsActions) {
   group.innerHTML = `<button class="primary" data-result="missed">Practice Missed Answers</button>
     <button data-result="restart">Restart Full Set</button>
-    <button data-result="setup">Change Practice</button>`;
+    ${group.id === 'results-quick' ? '' : '<button data-result="setup">Practice Modes</button>'}`;
   group.querySelector('[data-result=restart]').onclick = () => run(original);
-  group.querySelector('[data-result=setup]').onclick = showSetup;
+  group.querySelector('[data-result=setup]')?.addEventListener('click', () => openSetup('modes'));
 }
 
 function missedAction(count, noun, retry) {
@@ -669,6 +712,7 @@ function beginPractice(mode, selectedParts) {
   accentRule = radio('accent');
   checkBreathing = radio('breath') === 'correct';
   round = 0;
+  setupOrigin = null;
   run(original);
 }
 
@@ -680,12 +724,10 @@ function run(ids) {
   unfinished = true;
   window.addEventListener('beforeunload', warnBeforeExit);
   answerReview.replaceChildren();
-  $('session-title').textContent = `${modeLabels[practiceMode]} · Round ${round}`;
+  $('session-title').textContent = practiceMode === 'reveal' ? 'Reveal Cards' : `${modeLabels[practiceMode]} · Round ${round}`;
   if (practiceMode === 'reveal') {
-    cardIndex = learned = 0;
-    missedCards = [];
+    study = {group: 'all', index: 0, classifications: new Map(), revealed: new Map()};
     revealHelpOpen = !GreekyGuidance.dismissed(revealHelpPreference);
-    revealed.clear();
     drawCard();
   } else {
     initWrittenRound();
@@ -775,7 +817,7 @@ function renderWrittenPractice() {
     <button type="button" data-step="1" aria-label="Go to Next ${unit}" ${next}>→</button>
   </nav>` : ''}
   ${focused ? cardMarkup(card, card.fields.at(-1), true)
-    : writtenCards.map(item => cardMarkup(item, questions.length - 1, false)).join('') || '<p>No questions match this selection.</p>'}
+    : writtenCards.map(item => cardMarkup(item, item.fields.at(-1), false)).join('') || '<p>No questions match this selection.</p>'}
   <nav class="written-nav" aria-label="Written Practice Navigation">
     ${multiple ? `<button id="previous-card" data-step="-1" ${previous}><span aria-hidden="true">←</span> Previous ${unit}</button>` : ''}
     ${multiple && !next
@@ -847,60 +889,90 @@ function updateCompletion() {
 const revealHelpPreference = 'greeky.guidance.v1.reveal';
 let revealHelpOpen = false;
 
-function drawCard(moveFocus = false) {
-  const confidence = `Got it ${learned} · Still learning ${missedCards.length}`;
-  if (cardIndex === pool.length) {
-    missedAction(missedCards.length, 'verb', () => run(missedCards));
-    showResults(`<div class="score-heading">
-      <p class="muted">Round ${round}</p>
-      <h3>${pool.length} of ${pool.length} complete</h3>
-      <p>${confidence}</p>
-    </div>
-    ${missedCards.length ? '' : '<p class="completion-message">Perfect round!</p>'}
-    <p>May the optative be with you.</p>`);
-    return;
-  }
+const studyGroups = {all: 'All Cards', learning: 'Still Learning', known: 'Got It'};
+let study;
 
-  const verb = data[pool[cardIndex]];
+function studyCards(group = study.group) {
+  return group === 'all' ? pool : pool.filter(id => study.classifications.get(id) === group);
+}
+
+function drawCard(moveFocus = false) {
+  const cards = studyCards();
+  const id = cards[study.index];
+  const verb = data[id];
+  const shown = study.revealed.get(id) ?? new Set();
+  $('reveal-help-button').setAttribute('aria-expanded', revealHelpOpen);
+  const count = pool.length - study.classifications.size;
   practice.innerHTML = `${GreekyGuidance.markup({
     heading: 'How to Practice',
-    text: 'Recall each principal part before revealing it. Think of the answer, say it aloud or write it on paper. Tap Reveal when you’re ready to check your answer.',
-    open: revealHelpOpen, id: 'reveal-help', dismissLabel: 'Dismiss',
+    text: 'Recall each principal part before revealing it. Think of the answer, say it aloud or write it on paper. Tap the eye icon when you’re ready to check your answer. You can optionally sort cards into study groups as you go.',
+    open: revealHelpOpen, id: 'reveal-help', dismissLabel: 'Dismiss', inline: true,
   })}
-    <p class="card-progress">Card ${cardIndex + 1} of ${pool.length}<span>${confidence}</span></p>
+    <div class="bar study-groups" aria-label="Study Groups" role="group">
+      ${Object.entries(studyGroups).map(([group, label]) => `<button type="button" data-study-group="${group}"
+        aria-pressed="${study.group === group}">${label} (${studyCards(group).length})</button>`).join('')}
+    </div>
+    <p class="card-progress" role="status">${cards.length ? `Card ${study.index + 1} of ${cards.length}` : 'No cards in this group'}
+      <span>Unsorted: ${count}</span></p>
+    ${!verb ? '<p id="card-title" tabindex="-1">Choose All Cards to find and sort verbs into this group.</p>' : `
     <div class="flashcard" id="flashcard">
       <h3 class="greek" id="card-title" lang="grc" tabindex="-1">${verb[0]}</h3>
       <div class="reveal-rows">${practiceParts.map(part => `
         <div class="answer-row">
           <span id="part-label-${part}">${partLabel(part)}</span>
-          <button class="reveal-row" type="button" data-part="${part}" aria-expanded="false"
+          <button class="reveal-row" type="button" data-part="${part}" aria-expanded="${shown.has(part)}"
             aria-labelledby="part-label-${part} reveal-action-${part}" aria-controls="reveal-answer-${part}">
-            <span class="visually-hidden reveal-action" id="reveal-action-${part}">Reveal Answer</span>
+            <span class="visually-hidden reveal-action" id="reveal-action-${part}">${shown.has(part) ? 'Hide Answer' : 'Reveal Answer'}</span>
             <span class="reveal-answer ${part === 6 ? '' : 'greek'}" id="reveal-answer-${part}"
-              lang="${part === 6 ? 'en' : 'grc'}" hidden>${esc(verb[part])}</span>
+              lang="${part === 6 ? 'en' : 'grc'}" ${shown.has(part) ? '' : 'hidden'}>${esc(verb[part])}</span>
             ${eyeIcon(false)}${eyeIcon(true)}
           </button>
         </div>`).join('')}</div>
     </div>
     <div class="bar"><button onclick="revealAll(true)">Reveal All</button><button onclick="revealAll(false)">Hide All</button></div>
     <small>Swipe left for Still Learning or right for Got&nbsp;It.</small>
-    <div class="bar card-sort">
-      <button onclick="sortCard(false)">Still Learning</button>
-      <button class="primary" onclick="sortCard(true)">Got It</button>
-    </div>`;
-  enableCardSwipe($('flashcard'));
-  if (moveFocus) $('card-title').focus({preventScroll: true});
+    <div class="bar card-sort" role="group" aria-label="Card Classification">
+      ${Object.entries({unsorted: 'Unsorted', learning: 'Still Learning', known: 'Got It'}).map(([state, label]) =>
+        `<button type="button" data-study-sort="${state}" aria-pressed="${(study.classifications.get(id) ?? 'unsorted') === state}">${label}</button>`).join('')}
+    </div>`}
+    <nav class="study-nav" aria-label="Card Navigation">
+      <button data-study-step="-1" ${study.index === 0 ? 'disabled' : ''}>Previous Card</button>
+      <button data-study-step="1" class="primary" ${study.index >= cards.length - 1 ? 'disabled' : ''}>Next Card</button>
+    </nav>`;
+  if (verb) enableCardSwipe($('flashcard'));
+  if (moveFocus) {
+    $('card-title').focus({preventScroll: true});
+    $('card-title').scrollIntoView({block: 'nearest'});
+  }
 }
 
+function showRevealHelp(open) {
+  revealHelpOpen = open;
+  if (!open) GreekyGuidance.dismiss(revealHelpPreference);
+  const help = $('reveal-help-button');
+  help.setAttribute('aria-expanded', open);
+  $('reveal-help').hidden = !open;
+  (open ? $('reveal-help').querySelector('button') : help).focus({preventScroll: true});
+}
+
+$('reveal-help-button').addEventListener('click', () => showRevealHelp(!revealHelpOpen));
 practice.addEventListener('click', event => {
-  const button = event.target.closest('.local-help button');
-  if (!button) return;
-  revealHelpOpen = button.dataset.action === 'help' && !revealHelpOpen;
-  if (!revealHelpOpen) GreekyGuidance.dismiss(revealHelpPreference);
-  const help = practice.querySelector('[data-action=help]');
-  help.setAttribute('aria-expanded', revealHelpOpen);
-  $('reveal-help').hidden = !revealHelpOpen;
-  (revealHelpOpen ? $('reveal-help').querySelector('button') : help).focus({preventScroll: true});
+  const button = event.target.closest('button');
+  if (!button || practiceMode !== 'reveal') return;
+  const {studyGroup, studySort, studyStep, action} = button.dataset;
+  if (action === 'close-help') showRevealHelp(false);
+  if (studyGroup) {
+    const id = studyCards()[study.index];
+    study.group = studyGroup;
+    study.index = Math.max(0, studyCards().indexOf(id));
+    drawCard();
+    practice.querySelector(`[data-study-group="${studyGroup}"]`).focus({preventScroll: true});
+  }
+  if (studySort) sortCard(studySort);
+  if (studyStep) {
+    study.index += Number(studyStep);
+    drawCard(true);
+  }
 });
 
 function eyeIcon(off) {
@@ -913,6 +985,9 @@ function eyeIcon(off) {
 
 function updateReveal(row, show) {
   const p = +row.dataset.part;
+  const id = studyCards()[study.index];
+  if (!study.revealed.has(id)) study.revealed.set(id, new Set());
+  const revealed = study.revealed.get(id);
   if (show) revealed.add(p);
   else revealed.delete(p);
   row.setAttribute('aria-expanded', show);
@@ -924,14 +999,15 @@ function revealAll(show) {
   practice.querySelectorAll('.reveal-row').forEach(row => updateReveal(row, show));
 }
 
-function sortCard(gotIt) {
-  if (cardIndex >= pool.length) return;
-  if (gotIt) learned++;
-  else missedCards.push(pool[cardIndex]);
-  cardIndex++;
-  revealed.clear();
-  drawCard(true);
-  if (unfinished) window.scrollTo(0, 0);
+function sortCard(state) {
+  const id = studyCards()[study.index];
+  if (state === 'unsorted') study.classifications.delete(id);
+  else study.classifications.set(id, state);
+  const cards = studyCards();
+  const sameCard = cards.includes(id);
+  if (!sameCard) study.index = Math.min(study.index, Math.max(0, cards.length - 1));
+  drawCard(!sameCard);
+  if (sameCard) practice.querySelector(`[data-study-sort="${state}"]`).focus({preventScroll: true});
 }
 
 function enableCardSwipe(card) {
@@ -964,11 +1040,11 @@ function enableCardSwipe(card) {
     const dx = touch.clientX - x;
     if (Math.abs(dx) < 48 || Math.abs(dx) <= Math.abs(touch.clientY - y) * 1.5) return;
     if (event.cancelable) event.preventDefault();
-    sortCard(dx > 0);
+    sortCard(dx > 0 ? 'known' : 'learning');
   });
   card.addEventListener('click', event => {
     const row = event.target.closest('.reveal-row');
-    if (row) updateReveal(row, !revealed.has(+row.dataset.part));
+    if (row) updateReveal(row, row.getAttribute('aria-expanded') !== 'true');
   });
 }
 
@@ -1043,7 +1119,7 @@ function evaluate(input, answer, context = principalPartsContext) {
   return {
     ok: otherMarks && (!checkBreathing || breathing) && accentOK && casing.ok,
     note: [
-      !spelling ? 'Check spelling.' : '',
+      !spelling ? 'This form does not match the expected answer.' : '',
       spelling && !otherMarks ? 'Check diacritics other than accents and breathing marks.' : '',
       otherMarks && checkBreathing && !breathing ? diacriticFeedback(s, t, B, 'breathing') : '',
       otherMarks && !accentOK ? (rule === 'presence' ? 'Add an accent to show an attempt.' : diacriticFeedback(s, t, A, 'accent')) : '',
@@ -1195,6 +1271,7 @@ function renderWrittenResults(answers, counts, total) {
     <label><input type="radio" name="review" value="missed"><span id="missed-filter">Missed</span></label>
   </fieldset>`, true);
 
+  $('review-controls').replaceChildren($('result-actions').querySelector('.review-filters'));
   answerReview.innerHTML = answers.map(reviewCard).join('') + '<p id="review-empty" role="status" hidden></p>';
   const cards = [...answerReview.querySelectorAll('.review-card')];
   $('retry-options').open = false;
@@ -1245,7 +1322,7 @@ const keyboard = $('keyboard');
 const greekKeyboard = new GreekKeyboard(keyboard, {
   storageKey: 'greeky-keyboard-layout',
   contextualAction: {
-    label: 'None',
+    label: 'No PP',
     accessibleLabel: 'No Principal Part',
     available: () => practiceMode === 'worksheet' || practiceMode === 'target',
     run: (field, replace) => {
@@ -1253,7 +1330,10 @@ const greekKeyboard = new GreekKeyboard(keyboard, {
       nextAnswer(field);
     }
   },
-  onAdvance: nextAnswer,
+  onAdvance: advanceFromKeyboard,
+  onTutorialChange: active => {
+    for (const id of ['lab-header', 'setup', 'session', 'session-results']) $(id).inert = active;
+  },
   onUpdate: () => showActiveField(!keyboard.hidden)
 });
 const viewport = window.visualViewport;
@@ -1331,7 +1411,8 @@ function activateAnswerField(field) {
   trackedField = field;
   clearTimeout(settleTimer);
   if (greek) {
-    greekKeyboard.open(field, followingAnswer(field) ? 'Next' : 'Done');
+    const label = nextQuestionIndex(field) !== null ? 'Next Question' : followingAnswer(field) ? 'Next' : 'Done';
+    greekKeyboard.open(field, label);
   } else {
     closeKeyboard();
     // One post-transition check covers delayed native accessory layout.
@@ -1341,8 +1422,9 @@ function activateAnswerField(field) {
 }
 
 function followingAnswer(field) {
-  // The following index is available only if it belongs to the rendered card or full worksheet.
-  return answerField(+field.dataset.answerIndex + 1);
+  if (practiceMode !== 'worksheet') return null;
+  const index = Number(field.dataset.answerIndex);
+  return questions[index + 1]?.i === questions[index].i ? answerField(index + 1) : null;
 }
 
 function nextAnswer(field) {
@@ -1353,6 +1435,17 @@ function nextAnswer(field) {
   } else {
     dismissAnswerKeyboard();
   }
+}
+
+function nextQuestionIndex(field) {
+  const next = Number(field.dataset.answerIndex) + 1;
+  return (practiceMode === 'target' || practiceMode === 'reverse') && next < questions.length ? next : null;
+}
+
+function advanceFromKeyboard(field) {
+  const next = nextQuestionIndex(field);
+  if (next === null) nextAnswer(field);
+  else goToAnswer(next);
 }
 
 practice.addEventListener('input', event => {
@@ -1373,7 +1466,7 @@ practice.addEventListener('focusout', () => {
 practice.addEventListener('keydown', event => {
   if (event.key !== 'Enter' || event.isComposing || !event.target.matches('[data-answer-index]')) return;
   event.preventDefault();
-  if (!event.repeat) nextAnswer(event.target);
+  if (!event.repeat) advanceFromKeyboard(event.target);
 });
 
 // A touch can land on an already-focused field without a focus event. Handle a

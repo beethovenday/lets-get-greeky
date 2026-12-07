@@ -7,15 +7,15 @@ class GreekKeyboard {
   };
 
   static marks = [
-    ['Acute', '\u0301', 'accent', 'αεηιουω'],
-    ['Grave', '\u0300', 'accent', 'αεηιουω'],
-    ['Circumflex', '\u0342', 'accent', 'αηιυω'],
-    ['Smooth Breathing', '\u0313', 'breathing', 'αεηιουωρ'],
-    ['Rough Breathing', '\u0314', 'breathing', 'αεηιουωρ'],
-    ['Iota Subscript', '\u0345', 'subscript', 'αηω'],
-    ['Diaeresis', '\u0308', 'diaeresis', 'ιυ'],
-    ['Macron', '\u0304', 'length', 'αιυ'],
-    ['Breve', '\u0306', 'length', 'αιυ']
+    ['Acute', '\u0301', 'accent'],
+    ['Grave', '\u0300', 'accent'],
+    ['Circumflex', '\u0342', 'accent'],
+    ['Smooth Breathing', '\u0313', 'breathing'],
+    ['Rough Breathing', '\u0314', 'breathing'],
+    ['Iota Subscript', '\u0345', 'subscript'],
+    ['Diaeresis', '\u0308', 'diaeresis'],
+    ['Macron', '\u0304', 'length'],
+    ['Breve', '\u0306', 'length']
   ];
 
   static markIcons = [
@@ -55,11 +55,12 @@ class GreekKeyboard {
     }).normalize('NFC');
   }
 
-  constructor(root, {storageKey, contextualAction, onAdvance, onUpdate = () => {}}) {
+  constructor(root, {storageKey, contextualAction, onAdvance, onUpdate = () => {}, onTutorialChange = () => {}}) {
     this.root = root;
     this.storageKey = storageKey;
     this.onAdvance = onAdvance;
     this.onUpdate = onUpdate;
+    this.onTutorialChange = onTutorialChange;
     this.layout = 'qwerty';
     this.shift = false;
     this.selected = -1;
@@ -79,13 +80,16 @@ class GreekKeyboard {
       <button type="button" data-action="hide" aria-label="Hide Keyboard"><svg viewBox="0 0 24 24" width="22" height="22"
         fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 9 7 7 7-7"/></svg></button>
     </div>
-    <div class="keyboard-tutorial" hidden>
-      <div class="tutorial-heading"><strong>Keyboard Tutorial</strong><span class="tutorial-progress"></span>
+    <section class="keyboard-tutorial" aria-label="Keyboard Tutorial" hidden>
+      <div class="tutorial-heading"><h2>Keyboard Tutorial</h2><span class="tutorial-progress"></span>
         <button type="button" data-action="dismiss-tutorial" aria-label="Close Tutorial">×</button></div>
+      <progress max="4" value="1" aria-label="Tutorial Progress"></progress>
+      <h3 class="tutorial-step"></h3>
       <p class="tutorial-instruction" aria-live="polite"></p>
       <input aria-label="Tutorial Word" class="tutorial-word greek" type="text" inputmode="none" lang="grc" autocomplete="off" spellcheck="false">
       <small class="tutorial-hint"></small>
-    </div>
+      <button type="button" data-action="dismiss-tutorial">Skip Tutorial</button>
+    </section>
     <div class="keyboard-body">
       <div class="letter-strip">
         <small class="letter-cue">Select a letter to add marks</small>
@@ -156,6 +160,7 @@ class GreekKeyboard {
     this.contextButton.hidden = Boolean(this.tutorial) || !this.contextualAction || this.contextualAction.available?.(field) === false;
     const advance = this.root.querySelector('[data-action=advance]');
     advance.textContent = advanceLabel;
+    advance.hidden = false;
     advance.disabled = false;
     const tutoring = Boolean(this.tutorial);
     this.invitation.hidden = tutoring || GreekyGuidance.dismissed(GreekKeyboard.tutorialPreference);
@@ -189,7 +194,8 @@ class GreekKeyboard {
     this.root.dataset.tutorialStep = '1';
     this.shift = false;
     this.drawKeys();
-    this.open(this.tutorialInput, 'Done');
+    this.open(this.tutorialInput, 'Return to Practice');
+    this.onTutorialChange(true);
     this.updateTutorial();
     this.tutorialInput.focus({preventScroll: true});
     this.root.scrollTop = 0;
@@ -201,6 +207,7 @@ class GreekKeyboard {
     this.tutorial = null;
     this.tutorialPanel.hidden = true;
     delete this.root.dataset.tutorialStep;
+    this.onTutorialChange(false);
     this.drawKeys();
   }
 
@@ -225,26 +232,32 @@ class GreekKeyboard {
     const word = this.field.value.normalize('NFC');
     const base = word.normalize('NFD').replace(/\p{M}/gu, '');
     let {step} = this.tutorial;
-    if (step === 1 && word === 'εσομαι') step = 2;
-    if (step === 2 && base === 'εσομαι' && this.selected === 0) step = 3;
-    if (step === 3 && word === 'ἔσομαι') step = 4;
-    if (step === 4 && word !== 'ἔσομαι') step = 3;
+    if (step === 1 && word === 'αγορα') step = 2;
+    if (step === 2 && base === 'αγορα' && this.selected === 0) step = 3;
+    if (step === 3 && word === 'ἀγορά') step = 4;
+    if (step === 4 && word !== 'ἀγορά') step = 3;
     this.tutorial.step = step;
     this.root.dataset.tutorialStep = step;
+    const initial = GreekKeyboard.letters(word)[0]?.text.normalize('NFD');
+    const initialMarked = initial === 'α\u0313';
     const instructions = [
-      'Enter εσομαι without adding any marks.',
-      'Tap ε in the letter strip.',
-      'Tap the smooth breathing and acute accent to add them to ε.',
-      'You can add, change or remove marks after typing the entire word.',
+      ['Type the Letters First', 'Enter αγορα without adding any marks.'],
+      ['Choose a Letter', 'Tap the initial α in the letter strip.'],
+      ['Add the Marks', initialMarked ? 'Select the final α in the letter strip, then tap the acute accent.'
+        : 'Select the initial α and tap the smooth breathing.'],
+      ['Tutorial Complete', 'You can add, change or remove marks after typing the entire word.'],
     ];
+    const [heading, copy] = instructions[step - 1];
     const instruction = this.tutorialPanel.querySelector('.tutorial-instruction');
-    if (instruction.textContent !== instructions[step - 1]) instruction.textContent = instructions[step - 1];
+    if (instruction.textContent !== copy) instruction.textContent = copy;
+    this.tutorialPanel.querySelector('.tutorial-step').textContent = heading;
     this.tutorialPanel.querySelector('.tutorial-progress').textContent = `Step ${step} of 4`;
-    this.tutorialPanel.querySelector('.tutorial-hint').textContent = step === 1 && word && !'εσομαι'.startsWith(word)
-      ? 'Use Backspace or select text to correct the word.' : step > 1 && base !== 'εσομαι'
-        ? 'Restore the letters εσομαι to continue.' : step === 3 && this.selection(GreekKeyboard.letters(word)) !== 0
-          ? 'Select the first ε before adding marks.' : '';
-    this.root.querySelector('[data-action=advance]').disabled = step !== 4;
+    this.tutorialPanel.querySelector('progress').value = step;
+    this.tutorialPanel.querySelector('.tutorial-hint').textContent = step === 1 && word && !'αγορα'.startsWith(word)
+      ? 'Use Backspace or select text to correct the word.' : step > 1 && base !== 'αγορα'
+        ? 'Restore the letters αγορα to continue.' : step === 3 && initial?.includes('\u0313') && !initialMarked
+          ? 'Tap an extra mark again to remove it.' : '';
+    this.root.querySelector('[data-action=advance]').hidden = step !== 4;
   }
 
   drawKeys() {
@@ -353,17 +366,12 @@ class GreekKeyboard {
     const letter = units[selected];
     if (!letter) return;
     const [base, ...existing] = letter.text.normalize('NFD');
-    const [, mark, category, allowed] = GreekKeyboard.marks[index];
+    const [, mark, category] = GreekKeyboard.marks[index];
     const removing = existing.includes(mark);
-    if (!removing && !allowed.includes(base.toLowerCase())) return;
+    if (!removing && !/\p{L}/u.test(base)) return;
     const group = GreekKeyboard.marks.filter(entry => entry[2] === category).map(entry => entry[1]);
     const updated = existing.filter(value => !group.includes(value));
-    if (!removing) {
-      updated.push(mark);
-      const has = value => updated.includes(value);
-      if ((has('\u0308') && (has('\u0313') || has('\u0314'))) ||
-          (has('\u0306') && (has('\u0342') || has('\u0345')))) return;
-    }
+    if (!removing) updated.push(mark);
     this.replace(GreekKeyboard.normalize(base + updated.join('')), letter.start, letter.end, selected);
   }
 

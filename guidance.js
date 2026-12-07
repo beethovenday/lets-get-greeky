@@ -19,12 +19,12 @@ globalThis.GreekyGuidance = (() => {
       }
     },
     // Heading and text are trusted, static application copy.
-    markup({ heading, text, open, id = 'question-help', dismissLabel = 'Got It' }) {
+    markup({ heading, text, open, id = 'question-help', dismissLabel = 'Got It', inline = false }) {
       return `<div class="local-help">
-        <button type="button" data-action="help" aria-expanded="${open}" aria-controls="${id}">Help</button>
+        ${inline ? '' : `<button type="button" data-action="help" aria-expanded="${open}" aria-controls="${id}">Help</button>`}
         <section id="${id}" aria-labelledby="${id}-heading" ${open ? '' : 'hidden'}>
           <div class="help-heading"><h3 id="${id}-heading">${heading}</h3>
-            <button type="button" data-action="close-help" aria-label="Close Guidance">×</button></div>
+            ${inline ? '' : '<button type="button" data-action="close-help" aria-label="Close Guidance">×</button>'}</div>
           <p>${text}</p>
           <button type="button" data-action="close-help">${dismissLabel}</button>
         </section>

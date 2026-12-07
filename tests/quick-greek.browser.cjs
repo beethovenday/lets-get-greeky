@@ -424,7 +424,8 @@ async function principalParts(browser) {
   await button(page, 'Reveal All').click();
   assert.ok(await page.locator('.reveal-row[aria-expanded=true]').count());
   await button(page, 'Got It').click();
-  assert.equal(await page.locator('#session-results').isVisible(), true);
+  assert.equal(await page.locator('#session-results').isVisible(), false);
+  assert.match(await page.locator('.card-progress').textContent(), /Unsorted: 0/);
   assert.deepEqual(errors, []);
   console.log('Principal Parts Lab worksheet, Greek keyboard, submission, and reveal-card smoke checks passed');
   await page.close();
