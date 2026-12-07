@@ -1,5 +1,5 @@
 export function createResponse() {
-  return { selected: [], fields: {}, position: 0, feedback: {}, attempts: {}, skipped: false };
+  return { selected: [], fields: {}, position: 0, feedback: {}, optionFeedback: {}, attempts: {}, complete: false, departure: null };
 }
 
 export function toggleSelection(response, value) {
@@ -13,7 +13,7 @@ export function toggleSelection(response, value) {
 export function grade(question, response, key, value) {
   const target = key === 'submit' ? 'choice' : key;
   if (question.kind === 'reconstruct' && response.position >= question.slots.length) return;
-  response.skipped = false;
+  response.departure = null;
   let correct;
   let finished;
   if (question.kind === 'parsing') {
@@ -34,6 +34,12 @@ export function grade(question, response, key, value) {
     response.fields[key] = value;
     finished = question.gaps.every((gap, index) =>
       !gap.missing || (String(index) === key ? correct : response.feedback[index]?.correct));
+  } else if (key === 'choice' && question.answers.length > 1) {
+    if (response.selected.includes(value)) return;
+    response.selected.push(value);
+    correct = question.answers.includes(value);
+    finished = question.answers.every(answer => response.selected.includes(answer));
+    response.optionFeedback[value] = { correct };
   } else {
     if (key !== 'submit') response.selected = [value];
     correct = response.selected.length === question.answers.length &&
@@ -47,7 +53,13 @@ export function grade(question, response, key, value) {
   record.count++;
   if (!record.firstCorrect && correct) record.corrected = true;
 
-  const message = correct ? (finished && question.explanation ? `Correct. ${question.explanation}` : 'Correct.')
+  response.complete = finished;
+  const multi = key === 'choice' && question.answers?.length > 1;
+  const message = multi
+    ? finished
+      ? `${correct ? '' : 'That choice is incorrect. '}You found all the correct answers.${question.explanation ? ` ${question.explanation}` : ''}`
+      : `${correct ? 'Correct.' : 'Try another answer.'} More correct answers remain.`
+    : correct ? (finished && question.explanation ? `Correct. ${question.explanation}` : 'Correct.')
     : question.kind === 'parsing' && question.solutions.some(row => row[key] === value)
       ? 'That choice does not fit the properties already selected. Try another option.'
       : 'Try another answer.';

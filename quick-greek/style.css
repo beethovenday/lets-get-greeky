@@ -64,22 +64,30 @@ button .greek, .slots .greek { font-size: 1.35rem; }
 .feedback.incorrect { color: var(--incorrect); }
 .answer-group { border-top: 1px solid var(--line); margin-bottom: 6px; padding-top: 8px; }
 .answer-group h3 { margin-bottom: 6px; }
-.practice { padding-bottom: 106px; }
 .practice-nav { position: fixed; inset: auto 0 0; background: var(--paper); border-top: 1px solid #ccc6b9; padding-block: 8px calc(8px + env(safe-area-inset-bottom)); z-index: 1; }
-.practice-nav .frame { display: flex; flex-wrap: wrap; gap: 6px; }
+.practice-nav .frame { display: flex; gap: 6px; }
 .practice-nav .primary { margin-left: auto; }
 .practice-nav button { padding-inline: 10px; }
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 @media (max-width: 390px) {
   .practice-nav button { font-size: .88rem; padding-inline: 7px; }
 }
-.choices + [data-action=check] { margin-top: 8px; }
-html { scroll-padding-bottom: 110px; }
 .answer-group .feedback { min-height: 1.4em; }
 @media (max-width: 390px) {
   .panel > .feedback { min-height: 4.2em; }
 }
 
-body:has(.practice) .masthead { padding-block: 4px 12px; }
-body:has(.practice) .masthead h1 { font-size: clamp(1.6rem, 5vw, 2.2rem); }
-body:has(.practice) .masthead p { display: none; }
+
+.practice { padding-bottom: calc(73px + env(safe-area-inset-bottom)); }
+html { scroll-padding-bottom: calc(73px + env(safe-area-inset-bottom)); }
+.masthead:has(#practice-back:not([hidden])) { padding-block: 5px; }
+#practice-back { border: 0; background: transparent; color: var(--gold); padding-inline: 0 12px; }
+#practice-back span { font-size: 1.45em; vertical-align: -.06em; }
+button[data-answer=choice][data-feedback][aria-disabled=true] { opacity: 1; }
+.paradigm-columns, .relationship { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-block: 12px; }
+.paradigm-columns .slots { grid-template-columns: minmax(0, 1fr); margin: 5px 0 0; }
+.paradigm-columns .slots li { min-height: 53px; }
+.relationship > div { border: 1px solid var(--line); border-radius: 7px; padding: 8px; background: var(--paper); }
+.relationship .relationship-target { border-style: dashed; border-color: #987322; background: #fff8e9; }
+.relationship dt { font-weight: 700; }
+.relationship dd { margin: 2px 0 0; font-size: 1.35rem; }

@@ -49,10 +49,14 @@ export const forms = Object.fromEntries(entries.map(
 ));
 
 const persons = ['First Singular', 'Second Singular', 'Third Singular', 'First Plural', 'Second Plural', 'Third Plural'];
+const personColumns = [
+  { label: 'Singular', positions: [0, 1, 2], labels: ['First', 'Second', 'Third'] },
+  { label: 'Plural', positions: [3, 4, 5], labels: ['First', 'Second', 'Third'] },
+];
 export const paradigms = [
-  { id: 'present-active', topic: 'verb-endings', title: 'Present Active Indicative of λύω', labels: persons,
+  { id: 'present-active', topic: 'verb-endings', title: 'Present Active Indicative of λύω', labels: persons, columns: personColumns,
     endings: ['-ω', '-εις', '-ει', '-ομεν', '-ετε', '-ουσι(ν)'], groups: [[0, 1, 2], [3, 4, 5], [0, 1, 2, 3, 4, 5]] },
-  { id: 'imperfect-active', topic: 'verb-endings', title: 'Imperfect Active Indicative of λύω', labels: persons,
+  { id: 'imperfect-active', topic: 'verb-endings', title: 'Imperfect Active Indicative of λύω', labels: persons, columns: personColumns,
     endings: ['-ον', '-ες', '-ε(ν)', '-ομεν', '-ετε', '-ον'], groups: [[0, 1, 2, 3, 4, 5]] },
   { id: 'second-masc', topic: 'declension-endings', title: 'Second Declension of λόγος', labels: ['Nominative Singular', 'Genitive Singular', 'Dative Singular', 'Accusative Singular', 'Vocative Singular', 'Nominative Plural', 'Genitive Plural', 'Dative Plural', 'Accusative Plural', 'Vocative Plural'],
     endings: ['-ος', '-ου', '-ῳ', '-ον', '-ε', '-οι', '-ων', '-οις', '-ους', '-οι'], groups: [[0, 1, 2, 3, 4], [5, 6, 7, 8, 9]] },

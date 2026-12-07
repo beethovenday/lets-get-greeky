@@ -73,10 +73,10 @@ export class PracticeSession {
     this.index = Math.max(0, this.index - 1);
   }
 
-  next(skip = false) {
-    if (skip && !Object.keys(this.current.response.attempts).length && !this.current.response.selected.length) {
-      this.current.response.skipped = true;
-    }
+  next() {
+    const { response } = this.current;
+    response.departure = response.complete ? 'complete'
+      : Object.keys(response.attempts).length || response.selected.length ? 'incomplete' : 'unanswered';
     if (this.last) {
       this.finished = true;
       return;

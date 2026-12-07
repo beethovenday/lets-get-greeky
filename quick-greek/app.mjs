@@ -1,11 +1,17 @@
 import { compatible, mechanics, topics } from './questions.mjs';
 import { PracticeSession } from './session.mjs';
-import { toggleSelection } from './grading.mjs';
 import { defaults, lengths, readPreferences, savePreferences } from './preferences.mjs';
 
 const app = document.querySelector('#app');
 const announcement = document.querySelector('#announcement');
+const back = document.querySelector('#practice-back');
+const brand = document.querySelector('#landing-brand');
 let session;
+
+function practiceHeader(active) {
+  back.hidden = !active;
+  brand.hidden = active;
+}
 
 function escape(value) {
   return String(value).replace(/[&<>"']/g, character =>
@@ -25,6 +31,7 @@ function show(html) {
 
 function landing() {
   session = undefined;
+  practiceHeader(false);
   app.className = 'frame';
   show(`
     <section class="panel start">
@@ -96,6 +103,7 @@ function updateConfiguration() {
 function start(settings) {
   session = new PracticeSession(compatible(settings.topics, settings.kinds), settings.length);
   app.className = 'frame practice';
+  practiceHeader(true);
   renderQuestion(true);
 }
 
@@ -103,15 +111,18 @@ function feedback(result) {
   return `<p class="feedback ${result ? result.correct ? 'correct' : 'incorrect' : ''}">${escape(result?.message ?? '')}</p>`;
 }
 
-function answers(key, options, selected, result) {
+function answers(key, options, selected, result, perOption) {
   return `<div class="choices">${options.map(option => {
     const value = typeof option === 'string' ? option : option.value;
+    const label = value === 'Finite verb' ? 'Finite Verb' : value;
     const pressed = selected.includes(value);
     const exhausted = typeof option !== 'string' && option.count === 0;
+    const outcome = perOption ? perOption[value] : result;
+    const unavailable = exhausted || (perOption && pressed);
     return `<button type="button" data-answer="${escape(key)}" data-value="${escape(value)}"
-      aria-pressed="${pressed}" ${exhausted ? 'aria-disabled="true"' : ''}
-      ${pressed && result ? `data-feedback="${result.correct ? 'correct' : 'incorrect'}"` : ''}>
-      ${greek(value === 'Finite verb' ? 'Finite Verb' : value)}${typeof option !== 'string' && option.count > 1 ? ` <span aria-label="${option.count} available">×${option.count}</span>` : ''}
+      aria-pressed="${pressed}" ${unavailable ? 'aria-disabled="true"' : ''}
+      ${pressed && outcome ? `data-feedback="${outcome.correct ? 'correct' : 'incorrect'}"` : ''}>
+      ${greek(label)}${pressed && perOption ? `<span class="visually-hidden">, ${outcome.correct ? 'correct' : 'incorrect'}</span>` : ''}${typeof option !== 'string' && option.count > 1 ? ` <span aria-label="${option.count} available">×${option.count}</span>` : ''}
     </button>`;
   }).join('')}</div>`;
 }
@@ -144,16 +155,27 @@ function exercise({ question, response, options }) {
       const remaining = options.map(({ value, count }) => ({
         value, count: count - placed.filter(slot => slot.answer === value).length,
       }));
-      return slotsMarkup(question.slots.map(({ label, answer }, index) => ({
+      const slots = question.slots.map(({ label, answer }, index) => ({
         label, value: index < response.position ? answer : '', current: index === response.position,
-      }))) + answers('sequence', remaining, [response.fields.sequence], response.feedback.sequence) +
+      }));
+      const positions = question.columns ? `<div class="paradigm-columns">${question.columns.map(({ label, slots: column }) =>
+        `<section aria-label="${label}"><h3>${label}</h3>${slotsMarkup(column.map(slot =>
+          ({ ...slots[slot.index], label: slot.label })))}</section>`).join('')}</div>` : slotsMarkup(slots);
+      return positions + answers('sequence', remaining, [response.fields.sequence], response.feedback.sequence) +
         feedback(response.feedback.sequence);
+    }
+    case 'corresponding': {
+      const { given, target, value } = question.relationship;
+      const result = response.feedback.choice;
+      return `<dl class="relationship">
+        <div><dt>${given}</dt><dd>${greek(value)}</dd></div>
+        <div class="relationship-target"><dt>${target}</dt><dd>${result?.correct ? greek(response.selected[0]) : '?'}</dd></div>
+      </dl>${answers('choice', options, response.selected, result)}${feedback(result)}`;
     }
     default: {
       const multi = question.answers.length > 1;
-      return `${multi ? '<p class="hint">Select all that apply, then check your answers.</p>' : ''}
-        ${answers('choice', options, response.selected, multi ? undefined : response.feedback.choice)}
-        ${multi ? `<button type="button" data-action="check" ${response.selected.length ? '' : 'disabled'}>Check Answers</button>` : ''}
+      return `${multi ? '<p class="hint">Select all that apply.</p>' : ''}
+        ${answers('choice', options, response.selected, response.feedback.choice, multi ? response.optionFeedback : undefined)}
         ${feedback(response.feedback.choice)}`;
     }
   }
@@ -162,13 +184,13 @@ function exercise({ question, response, options }) {
 function renderQuestion(navigate = false, active) {
   if (session.finished) {
     app.className = 'frame';
+    practiceHeader(false);
     show(`<section class="panel"><h2 tabindex="-1">Practice Complete</h2>
       <p>You reached the end of this ${session.length}-question session.</p>
       <button class="primary" data-action="home">Back to Quick Greek</button></section>`);
     return;
   }
-  const { question, response } = session.current;
-  const unanswered = !Object.keys(response.attempts).length && !response.selected.length;
+  const { question } = session.current;
   const html = `<section class="panel" aria-labelledby="question-heading">
     <div class="question-heading"><h2 id="question-heading" tabindex="-1">${mechanics[question.kind]}</h2>
       ${session.length ? `<span class="counter">Question ${session.index + 1} of ${session.length}</span>` : ''}
@@ -176,13 +198,10 @@ function renderQuestion(navigate = false, active) {
     ${question.context ? `<p class="context">${escape(question.context)}</p>` : ''}
     ${question.stimulus ? `<div class="stimulus">${question.stimulus.map(greek).join('')}</div>` : ''}
     <p class="prompt">${escape(question.prompt)}</p>
-    ${response.skipped ? '<p class="hint">You skipped this question. You can still answer it.</p>' : ''}
     ${exercise(session.current)}
   </section>
   <nav class="practice-nav" aria-label="Practice Navigation"><div class="frame">
-    <button data-action="home">End Session</button>
     <button data-action="previous" ${session.index ? '' : 'disabled'}>Previous</button>
-    <button data-action="skip" ${unanswered ? '' : 'disabled'}>Skip</button>
     <button class="primary" data-action="next">${session.last ? 'Finish Practice' : 'Next Question'}</button>
   </div></nav>`;
   if (navigate) show(html);
@@ -220,13 +239,9 @@ app.addEventListener('click', event => {
     start(settings);
     return;
   }
-  if (answer || action === 'check') {
-    const { question, response } = session.current;
-    if (answer === 'choice' && question.answers.length > 1) toggleSelection(response, value);
-    else {
-      session.answer(action === 'check' ? 'submit' : answer, value);
-      announcement.textContent = response.feedback[answer === 'sequence' ? 'sequence' : answer ?? 'choice']?.message ?? '';
-    }
+  if (answer) {
+    session.answer(answer, value);
+    announcement.textContent = session.current.response.feedback[answer]?.message ?? '';
     renderQuestion(false, button);
     return;
   }
@@ -235,9 +250,9 @@ app.addEventListener('click', event => {
     case 'home': landing(); break;
     case 'custom': customize(); break;
     case 'previous': session.previous(); renderQuestion(true); break;
-    case 'skip':
-    case 'next': session.next(action === 'skip'); renderQuestion(true); break;
+    case 'next': session.next(); renderQuestion(true); break;
   }
 });
 
+back.addEventListener('click', landing);
 landing();

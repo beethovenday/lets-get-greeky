@@ -98,16 +98,17 @@ test('parsing uses question-specific fields and never accepts a composite across
   assert.equal(grade(ambiguous, answer, 'number', 'Plural').correct, true);
 });
 
-test('fixed and continuous navigation preserve answers, options, feedback, and skips', () => {
+test('fixed and continuous navigation preserve answers, options, feedback, and departure state', () => {
   const q = question('recognize-omen');
   const fixed = new PracticeSession([q], 3, zero);
   fixed.answer('choice', 'First Singular');
   fixed.next();
-  fixed.next(true);
+  fixed.next();
   fixed.previous();
-  assert.equal(fixed.current.response.skipped, true);
+  assert.equal(fixed.current.response.departure, 'unanswered');
   fixed.previous();
   assert.equal(fixed.current.response.feedback.choice.correct, false);
+  assert.equal(fixed.current.response.departure, 'incomplete');
   assert.deepEqual(fixed.current.response.selected, ['First Singular']);
   fixed.next();
   fixed.next();
@@ -116,7 +117,7 @@ test('fixed and continuous navigation preserve answers, options, feedback, and s
   assert.equal(fixed.finished, true);
   assert.equal(fixed.entries.length, 3);
   const continuous = new PracticeSession(questions, null, zero);
-  for (let i = 0; i < 200; i++) continuous.next(true);
+  for (let i = 0; i < 200; i++) continuous.next();
   assert.equal(continuous.finished, false);
   assert.equal(continuous.entries.length, 201);
   assert.ok(continuous.entries.every(({ question: item }, index, entries) =>
@@ -144,4 +145,25 @@ test('first-attempt pattern errors schedule a different source after two interve
   session.previous();
   session.previous();
   assert.equal(session.current.response.attempts.voice.corrected, true);
+});
+
+test('instructional multiple choice completes once all valid options are discovered', () => {
+  const q = question('recognize-lyousin-type');
+  const session = new PracticeSession([q], null, zero);
+  const { response } = session.current;
+  session.answer('choice', 'Finite verb');
+  assert.equal(response.optionFeedback['Finite verb'].correct, true);
+  session.answer('choice', 'Infinitive');
+  assert.equal(response.optionFeedback.Infinitive.correct, false);
+  assert.equal(response.complete, false);
+  session.next();
+  session.previous();
+  assert.equal(response.departure, 'incomplete');
+  assert.match(response.feedback.choice.message, /More correct answers remain/);
+  session.answer('choice', 'Participle');
+  assert.equal(response.complete, true);
+  assert.equal(response.optionFeedback['Finite verb'].correct, true);
+  assert.match(response.feedback.choice.message, /all the correct answers/);
+  session.next();
+  assert.equal(response.departure, 'complete');
 });

@@ -1,22 +1,22 @@
-# Quick Greek v0.1
+# Quick Greek v0.2
 
 Quick Greek builds morphological recognition and parsing fluency through short, selection-based Ancient Greek exercises. It runs at [the Quick Greek route](https://beethovenday.github.io/lets-get-greeky/quick-greek/) on the same GitHub Pages site as Principal Parts Lab. GitHub Pages publishes the root of `main`. The root page remains the Lab.
 
 ## Product Requirements
 
 - **Quick Start** begins randomized continuous practice. **Focused Practice** offers Ending Patterns, Rapid Recognition, Complete Parsing, and Find the Intruder. **Customize Practice** filters by topic and question type and offers continuous sessions or sessions of 5, 10, 15, or 20 questions. A selection must produce at least one compatible question. Custom settings are saved on successful start in local storage where available.
-- Students select answers, get immediate feedback on single selections, and can retry without penalty. Multiple-answer questions use **Check Answers**. Incorrect feedback leaves the answer available to work out. Practice navigation allows students to advance with incomplete or incorrect answers, skip unanswered questions, revisit earlier questions with state intact, and end the session. Fixed sessions show a question counter.
+- Each selection receives immediate feedback. On multiple-answer questions, evaluated choices stay marked while students look for the remaining valid answers. Completion is shown when all valid choices have been found. **Next Question** advances from any answer state, **Previous** restores earlier work, and **‹ Quick Greek** in the practice header returns to the module landing page. Fixed sessions show a counter and end with **Finish Practice**.
 - Follow the [shared product standards](../PRODUCT-STANDARDS.md) for mobile-first layout, typography, capitalization, focus, touch targets, and feedback that communicates meaning beyond color. Quick Greek uses immediate feedback for individual selections as specified above. The Lab's explicit submission and keyboard behavior continue to apply to its written exercises.
 
 ## Mechanics
 
 | Mechanic | Interaction |
 | --- | --- |
-| Rapid Recognition | Choose one grammatical answer or select all valid answers and submit. |
-| Reconstruct the Set | Fill labeled positions in order. An incorrect choice leaves the position open. Identical endings share one option with multiple available copies. |
+| Rapid Recognition | Choose one grammatical answer or identify all valid answers with feedback on each selection. |
+| Reconstruct the Set | Fill labeled positions in order. An incorrect choice leaves the position open. Identical endings share one option with multiple available copies. Complete person-and-number paradigms display Singular and Plural side by side. Each column reads First, Second, Third from top to bottom. Selection moves down Singular before Plural. Reuse this layout for compatible complete paradigms. Partial paradigms use the standard slot list. |
 | Complete the Set | Fill one or more labeled gaps independently. |
 | Find the Intruder | Choose the sole item outside the stated grammatical condition. |
-| Corresponding Forms | Choose an ending or form that matches a stated paradigm relationship or agreement requirement. |
+| Corresponding Forms | Read the given form and the labeled target side by side. A correct answer fills the target position. |
 | Shared Properties | Identify a property that applies to all displayed forms. |
 | Complete Parsing | Identify the requested fields. Feedback and retries are independent by field. Whole analysis rows constrain which properties can form a valid parse. |
 
@@ -25,8 +25,8 @@ Quick Greek builds morphological recognition and parsing fluency through short, 
 - `content.mjs` stores attested forms with stable IDs, lemmas, topics, complete interpretation rows within the supported scope, explanations, and optional property-to-pattern mappings. Paradigms store ordered labeled positions separately from the exercises that use them.
 - `questions.mjs` combines curated prompts with deterministic construction and topic/mechanic compatibility filtering. Intruder and shared-property groups check the relevant interpretations during construction. Tests check answer coverage, distinct options, and repeated-ending counts.
 - `grading.mjs` validates selections and records attempts per question, property, or sequence position. Parsing checks candidate properties against the same analysis row as the other confirmed properties.
-- `session.mjs` holds randomized options, question history, skips, and reinforcement in memory. `preferences.mjs` stores customization locally under a module-specific key.
-- `app.mjs` renders the views, controls when answers are evaluated, and presents feedback. Question data does not encode feedback timing or retry policy. A future assessment workflow would need its own submission and feedback controller.
+- `session.mjs` holds randomized options, question history, departure state, and reinforcement in memory. `preferences.mjs` stores customization locally under a module-specific key.
+- `app.mjs` renders the views, controls when answers are evaluated, and presents feedback. The grading model retains whole-selection submission for prospective assessment use. A future assessment workflow would need its own submission and feedback controller.
 
 ## Reinforcement
 
@@ -59,4 +59,6 @@ The browser suite checks 320, 375, 390, 430, and 1024 CSS-pixel widths, drills t
 
 ## Deferred Work
 
-Product acceptance follows device testing and owner review. Review the content breadth and terminology against classroom usage, confirm the fixed-length presets, and evaluate the reinforcement timing during ordinary practice. Assessment, an expanded content bank, persistent session recovery, mastery tracking, reporting, games, contextual syntax, accounts, and a platform homepage remain outside v0.1.
+Product acceptance follows device testing and owner review. Review the single-row footer, the header return control, two-column paradigms, and the multiple-answer feedback on an actual iPhone in Chrome. Assessment, an expanded content bank, persistent session recovery, mastery tracking, reporting, games, contextual syntax, accounts, and a platform homepage remain outside v0.2.
+
+Site-wide Light and Dark appearance is an approved future requirement. A System option and shared theme architecture are proposals awaiting a product decision.

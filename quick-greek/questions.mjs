@@ -61,9 +61,15 @@ function paradigmQuestions(paradigm) {
     const options = unique.map(value => ({ value, count: slots.filter(slot => slot.answer === value).length }))
       .filter(option => option.count);
     const context = paradigm.title;
+    const columns = paradigm.columns?.every(column => column.positions.every(position => group.includes(position)))
+      ? paradigm.columns.map(column => ({
+          label: column.label,
+          slots: column.positions.map((position, i) => ({ index: group.indexOf(position), label: column.labels[i] })),
+        }))
+      : undefined;
     return [
       { id: `${paradigm.id}-reconstruct-${index}`, kind: 'reconstruct', topic: paradigm.topic,
-        context, prompt: 'Select endings in position order.', slots, options, source: paradigm.id,
+        context, prompt: 'Select endings in position order.', slots, columns, options, source: paradigm.id,
         explanation: new Set(slots.map(slot => slot.answer)).size < slots.length
           ? 'Some positions share the same ending. Use the position labels to tell them apart.' : undefined },
       { id: `${paradigm.id}-complete-${index}`, kind: 'complete', topic: paradigm.topic,
@@ -103,17 +109,17 @@ const questionList = [
     'case', 'Dative', 'Which case do these forms share?', ['Genitive', 'Accusative', 'Nominative']),
   formGroup('shared-gender', 'shared', 'agreement', ['logous', 'dikaious', 'autous'],
     'gender', 'Masculine', 'Which gender do these forms share?', ['Feminine', 'Neuter']),
-  choice('agreement-article', 'corresponding', 'agreement', 'Which article agrees with this noun?',
+  choice('agreement-article', 'corresponding', 'agreement', 'Choose the article that agrees with the noun.',
     ['τοῖς', 'τούς', 'τῶν', 'τάς'], ['τούς'], 'Both forms are masculine accusative plural.',
-    { stimulus: [forms.logous.text], source: 'logous', pattern: 'masculine-accusative-plural' }),
+    { relationship: { given: 'Noun', target: 'Article', value: forms.logous.text }, source: 'logous', pattern: 'masculine-accusative-plural' }),
   choice('correspond-present', 'corresponding', 'verb-endings',
-    'Which ending corresponds to the second-person plural when the second-person singular is -εις?',
+    'Complete the corresponding form.',
     ['-ετε', '-ομεν', '-ει', '-ουσι(ν)'], ['-ετε'], '-εις and -ετε both mark second person in this paradigm.',
-    { context: paradigms[0].title }),
+    { context: paradigms[0].title, relationship: { given: 'Second Singular', target: 'Second Plural', value: '-εις' } }),
   choice('correspond-declension', 'corresponding', 'declension-endings',
-    'Which ending corresponds to the accusative plural when the accusative singular is -ον?',
+    'Complete the corresponding form.',
     ['-ους', '-ων', '-οι', '-οις'], ['-ους'], 'The accusative endings are -ον in the singular and -ους in the plural.',
-    { context: paradigms[2].title }),
+    { context: paradigms[2].title, relationship: { given: 'Accusative Singular', target: 'Accusative Plural', value: '-ον' } }),
   choice('recognize-omen', 'rapid', 'verb-endings', 'Which person and number does this ending indicate?',
     ['First Singular', 'First Plural', 'Second Plural', 'Third Plural'], ['First Plural'],
     '-ομεν marks the first-person plural.', { stimulus: ['-ομεν'], context: paradigms[0].title }),
