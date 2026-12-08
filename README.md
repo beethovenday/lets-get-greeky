@@ -1,10 +1,17 @@
 # lets-get-greeky
 An interactive Ancient Greek study companion
 
-Use the canonical [design principles and product standards](PRODUCT-STANDARDS.md) when developing any module or shared component.
-
 - [Principal Parts Lab](https://beethovenday.github.io/lets-get-greeky/) v0.10 is the principal-parts practice module.
 - [Quick Greek](https://beethovenday.github.io/lets-get-greeky/quick-greek/) practices morphological recognition and parsing. See the [Quick Greek v0.5.1 requirements and implementation notes](quick-greek/README.md).
+
+## Product Documentation
+
+- [Product and Design Principles](docs/standards/design-principles.md)
+- [Product Standards Index](docs/standards/README.md)
+- [Shared Component Standards](docs/standards/components.md)
+- [Accessibility Requirements](docs/standards/accessibility.md)
+- [Module Documentation](docs/modules/README.md)
+- [Standards Changelog](docs/standards/CHANGELOG.md)
 
 ## Principal Parts Lab v0.10 and Shared Keyboard
 

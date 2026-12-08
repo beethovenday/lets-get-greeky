@@ -1,0 +1,64 @@
+# UX Writing & Terminology
+
+[Product Standards Index](README.md)
+
+#### UXW-01
+
+Title Case buttons, navigation, headings and field labels.
+#### UXW-02
+
+Sentence case instructions, descriptions, status and feedback.
+#### UXW-03
+
+Brevity without sacrificing clarity.
+#### UXW-04
+
+Contractions by default unless clarity or emphasis warrants otherwise.
+#### UXW-05
+
+Numerals preferred.
+#### UXW-06
+
+Avoid unnecessary please, thank you and filler.
+#### UXW-07
+
+Clarity over humor.
+#### UXW-08
+
+Establish context once until it changes.
+#### UXW-09
+
+Introduce unfamiliar abbreviations before independent use.
+#### UXW-10
+
+Omit redundant terminology.
+#### UXW-11
+
+Sufficient descriptions for informed choices.
+#### UXW-12
+
+Immediately relevant guidance directly in UI.
+#### UXW-13
+
+No tooltips as information-delivery pattern.
+#### UXW-14
+
+No disappearing placeholders as essential labels/instructions.
+#### UXW-15
+
+Neutral, specific, actionable confirmations and errors.
+#### UXW-16
+
+Academically appropriate consistent terminology.
+#### UXW-17
+
+Informational ordinary academic feedback.
+#### UXW-18
+
+Functional communication distinct from optional brand personality.
+
+Examples: “Select at least 1 topic.”; “Restart Worksheet?” / “Your entered answers will be cleared.” / Cancel / Restart; “2nd” rather than Principal Part 2 when context established; “This form doesn't match the expected answer.” rather than unsupported spelling diagnosis.
+
+Correct: satisfies grading criteria. Incorrect: does not satisfy criteria. Expected Answer: answer exercise designed to elicit. Accepted Answer: recognized by evaluation as satisfying criteria. Reference Answer: comparison/self-assessment. Valid Answer: linguistically defensible in context. Complete: completion requirements satisfied. Unanswered: no answer entered. Unevaluated: answer exists but not evaluated. Expected is not necessarily the only valid answer.
+
+Current grammatical order: Nominative, Genitive, Dative, Accusative, Vocative; 1st, 2nd, 3rd; Singular, Plural; Masculine, Feminine, Neuter; finite parsing Person, Number, Tense, Mood, Voice. Other categories and nonfinite schemas depend on instructional context; current scope is not exhaustive.

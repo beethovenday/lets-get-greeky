@@ -1,0 +1,180 @@
+# Shared Component Standards
+
+[Product Standards Index](README.md)
+
+### Greek keyboard
+
+#### KB-01
+
+Reusable shared keyboard.
+#### KB-02
+
+Greek QWERTY and alphabetical layouts; preserve preference.
+#### KB-03
+
+Letters first, marks retrospectively.
+#### KB-04
+
+Selectable letter strip with visible selection.
+#### KB-05
+
+Add, replace and remove diacritics retrospectively.
+#### KB-06
+
+Same accent/breathing toggles off.
+#### KB-07
+
+Different mark in same category replaces it.
+#### KB-08
+
+Preserve other diacritic categories.
+#### KB-09
+
+Allow linguistically invalid combinations and placements.
+#### KB-10
+
+Groups Accents, Breathing, Other.
+#### KB-11
+
+Legible symbols including ᾳ for iota subscript.
+#### KB-12
+
+Diaeresis and breve in More.
+#### KB-13
+
+Shift, Space, independent dismissal.
+#### KB-14
+
+Backspace ⌫ or explicit left-facing outlined key containing X; never trash can.
+#### KB-15
+
+Delete preceding character or selected text.
+#### KB-16
+
+Enlarged accessible Backspace at right end of bottom letter row.
+#### KB-17
+
+Clear in More, active field only, with Undo.
+#### KB-18
+
+Cursor-aware editing and selection.
+#### KB-19
+
+Contextual input progression, no silent assessed submission.
+#### KB-20
+
+No PP where relevant inserts em dash counted as entered.
+#### KB-21
+
+No PP availability independent of expected answer.
+#### KB-22
+
+Active input visible; avoid viewport movement and focus loss.
+#### KB-23
+
+Reliable opening on tap, including already-focused field.
+#### KB-24
+
+Native language-appropriate input for non-Greek fields where appropriate.
+
+Tutorial: actual shared keyboard, separate tutorial input, underlying session preserved; αγορα → ἀγορά via letter selection and marks. Persistent module utilities/help replaces standalone Keyboard Help. First-use experience deferred; existing tutorial needs refinement.
+
+### Answer fields
+
+#### FLD-01
+
+Persistent meaningful labels.
+#### FLD-02
+
+Essential helper text outside, preferably below field.
+#### FLD-03
+
+Compact side-by-side labels for simple one-to-one relationships where space permits.
+#### FLD-04
+
+Room for long Greek forms and polytonic marks.
+#### FLD-05
+
+Preserve original submitted answer.
+#### FLD-06
+
+Visually associate feedback with answer.
+#### FLD-07
+
+Expected Answer label above neutral expected form beneath incorrect entry.
+#### FLD-08
+
+Neutral expected/reference answers, no correctness coloring or icons implying student submission.
+#### FLD-09
+
+Distinguish correct, incorrect, unanswered and unevaluated states.
+#### FLD-10
+
+Restrained semantic emphasis, not aggressive error treatment.
+
+Illustrative pattern: ordinal at left, Greek answer in field with restrained red border and X for incorrect, separate Expected Answer label and full-width neutral form below. Correct states need accessible non-color differentiation; exact treatment and contrast unverified.
+
+### Selection controls
+
+#### SEL-01
+
+Independent configuration groups.
+#### SEL-02
+
+Select All/Clear All where appropriate, reflecting selection state.
+#### SEL-03
+
+Available options visible and interactive.
+#### SEL-04
+
+Selected options retain position and indicate selection.
+#### SEL-05
+
+Transferred/consumed content disappears from source slot while preserving footprint where relevant; content remains in destination.
+#### SEL-06
+
+Disabled options retain position and communicate unavailability.
+#### SEL-07
+
+Omit irrelevant options; preserve underlying preferences.
+#### SEL-08
+
+Repeated identical answer-bank values are separate selectable instances, evaluated by linguistic value.
+#### SEL-09
+
+Accessible non-color state differentiation.
+
+### Confirmation and Undo
+
+#### REC-01
+
+Immediate character deletion.
+#### REC-02
+
+Immediate single-field Clear with Undo.
+#### REC-03
+
+Ordinary selection changes without confirmation.
+#### REC-04
+
+State-preserving navigation without confirmation.
+#### REC-05
+
+Confirm entire worksheet clearing, restart with work, discard progress, permanent history deletion.
+#### REC-06
+
+Name operation.
+#### REC-07
+
+Explain specific consequences.
+#### REC-08
+
+Descriptive action labels, not Yes/No.
+#### REC-09
+
+Uncomplicated cancellation.
+#### REC-10
+
+Neutral action styling, not red destructive styling by default.
+
+[Future exploration and unresolved decisions](future-exploration.md).

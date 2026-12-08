@@ -9,7 +9,7 @@ Let’s Get Greeky doesn’t teach Ancient Greek. It helps students practice the
 - **Start Mixed Practice** is the primary action on Quick Start and begins randomized continuous practice using the defaults. **Customize Practice** follows immediately and filters by topic and question type and offers continuous sessions or sessions of 5, 10, 15, or 20 questions. **Focused Practice** follows customization and offers Ending Patterns, Rapid Recognition, Complete Parsing, and Find the Intruder, each with a short description. A selection must produce at least one compatible question. The Quick Greek header provides a persistent return control. The footer keeps Start Practice and compatibility feedback in view. Each selection group has an independent Select All or Clear All action. Custom settings are saved on successful start in local storage where available.
 - Multiple-answer exercises disclose the expected count, segmented progress, and the number of answers remaining. **Continue** is secondary and advances at any time. **Next Question** becomes primary when the question is complete. Both advance directly. **Previous** restores the question, slots, and selections. The practice header returns to the module landing page. Fixed sessions still show a question counter and finish after their configured number of questions.
 - Optional inline guidance opens at the first encounter with multiple parsings or either ending-pattern mechanic. **Got It** and the close control dismiss it, and **Help** reopens it. Dismissal is remembered on this browser where local storage is available. Instructions, answers, and progress remain part of the exercise.
-- Follow the [shared product standards](../PRODUCT-STANDARDS.md) for mobile-first layout, typography, capitalization, focus, touch targets, and feedback that communicates meaning beyond color. Quick Greek uses immediate feedback for individual selections as specified above. The Lab's explicit submission and keyboard behavior continue to apply to its written exercises.
+- Follow the [shared product standards](../docs/standards/README.md) for mobile-first layout, typography, capitalization, focus, touch targets, and feedback that communicates meaning beyond color. Quick Greek uses immediate feedback for individual selections as specified above. The Lab's explicit submission and keyboard behavior continue to apply to its written exercises.
 
 ## Mechanics
 
@@ -33,7 +33,7 @@ Let’s Get Greeky doesn’t teach Ancient Greek. It helps students practice the
 
 ## Quick Greek Conventions and Product-Wide Proposals
 
-Quick Greek v0.5 uses the conventions below. They are proposed for future modules where appropriate. The existing shared product standards continue to govern Principal Parts Lab.
+Quick Greek v0.5 uses the conventions below. They are proposed for future modules where appropriate. The approved platform requirements are in the [standards index](../docs/standards/README.md). The conventions here document Quick Greek; any extension beyond approved platform requirements remains proposed.
 
 - Randomize the challenge, not the interface. Randomize Greek forms and endings when they are the choices being tested. Keep grammatical property choices in the conventional order defined in `content.mjs`, including for subsets. Render case labels vertically in full-width rows with accessible touch targets.
 - Emphasize the Greek form or grammatical target first, with grammatical context supporting it. Use concise instructions.

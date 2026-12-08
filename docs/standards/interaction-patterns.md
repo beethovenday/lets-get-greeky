@@ -1,0 +1,113 @@
+# Interaction & Learning Patterns
+
+[Product Standards Index](README.md)
+
+Foundational models (not exhaustive): self-directed study (reveal/recall/self-assessment, not objective grading); immediate-feedback practice (evaluation during practice); assessed practice (explicit submission).
+
+#### INT-01
+
+Explicit assessed submission; automatic evaluation permissible in immediate-feedback exercises where appropriate.
+#### INT-02
+
+Permit incorrect academic spelling, morphology, parsing and diacritics where meaningful.
+#### INT-03
+
+Relevant grammatical options without answer leakage.
+#### INT-04
+
+Support multiple valid answers where applicable.
+#### INT-05
+
+Distinguish correctness and completion.
+#### INT-06
+
+Evaluate complete grammatical combinations when relationships are the objective.
+#### INT-07
+
+Navigation independent of correctness/completion except deliberate exercise mechanics.
+#### INT-08
+
+Preserve answers, selections, feedback and exercise state on revisit.
+#### INT-09
+
+No answer leakage through restrictions, premature feedback or unavailable options.
+#### INT-10
+
+Stable option and control positions.
+#### INT-11
+
+Preserve needed information; remove redundancy, not context.
+#### INT-12
+
+Adapt only for meaningful task changes.
+#### INT-13
+
+Scroll newly relevant content into view when necessary; avoid unnecessary movement or focus changes.
+#### INT-14
+
+Accessible alternatives to gestures.
+#### INT-15
+
+Communicate prerequisites proactively.
+#### INT-16
+
+Relevant temporarily unavailable actions remain visible, disabled, with prerequisite explanation.
+#### INT-17
+
+Omit irrelevant actions.
+#### INT-18
+
+Do not silently resolve invalid custom configurations by choosing for students.
+#### INT-19
+
+Prefer straightforward reversibility.
+#### INT-20
+
+Confirm consequential loss of work.
+#### INT-21
+
+Specific, neutral consequences.
+#### INT-22
+
+Reactive errors for problems not reasonably preventable.
+#### INT-23
+
+Informational, proportionate ordinary academic feedback.
+#### INT-24
+
+Feedback visually associated with evaluated answer.
+#### INT-25
+
+No unsupported linguistic diagnoses.
+#### INT-26
+
+Recognize meaningful accomplishments appropriately.
+#### INT-27
+
+Motivation must not unnecessarily interrupt practice.
+#### INT-28
+
+Expressive celebrations at natural stopping points and meaningful accomplishments.
+#### INT-29
+
+Respect accessibility and motivational preferences.
+#### INT-30
+
+Distinguish position, completion, correctness, accuracy, streaks, time and improvement.
+#### INT-31
+
+Contextual progress: continuous activity/optional motivation; fixed-length position/completion; exam simulation minimal orientation, optional compatible metrics.
+#### INT-32
+
+Completion is not correctness; use neutral progress styling.
+#### INT-33
+
+Immediate feedback does not imply live aggregate performance reporting.
+#### INT-34
+
+Independently configurable session structure, feedback timing, metric visibility and motivation where appropriate.
+#### INT-35
+
+No interruption merely for arbitrary checkpoints.
+
+[Future exploration and unresolved decisions](future-exploration.md).
