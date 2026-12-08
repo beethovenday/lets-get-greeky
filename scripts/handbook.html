@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Browse and search the approved Let’s Get Greeky product standards.">
+  <title>Product Handbook · Let’s Get Greeky</title>
+  <link rel="stylesheet" href="handbook.css">
+  <script src="handbook.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to Content</a>
+  <header>
+    <div class="wrap masthead">
+      <p class="brand">Let’s Get Greeky</p>
+      <h1>Product Handbook</h1>
+      <p>Design Principles &amp; Product Standards</p>
+      <p class="version">$version</p>
+    </div>
+  </header>
+  <nav aria-label="Handbook" class="tabs">
+    <div class="wrap">
+      <a href="#browse" aria-current="page">Browse</a>
+      <a href="#search">Search</a>
+      <a href="#changelog">Changelog</a>
+    </div>
+  </nav>
+  <main id="main" class="wrap" tabindex="-1">
+    <noscript><p>All documentation is available below. Search and copy actions require JavaScript.</p></noscript>
+    <section id="browse">
+      <h2 tabindex="-1">Browse</h2>
+      <div class="intro">$purpose</div>
+      <h3>Platform Standards</h3>
+      <ul class="rows">$category_rows</ul>
+      <h3>Module Requirements and Future Work</h3>
+      <ul class="rows">
+        <li><a class="row" href="#modules"><span><strong>Module Documentation</strong><small>Requirements for Principal Parts Lab and Quick Greek.</small></span></a></li>
+        <li><a class="row" href="#future-exploration"><span><strong>Future Exploration</strong><small>Deferred work, proposals, and unresolved decisions.</small></span></a></li>
+      </ul>
+    </section>
+    <section id="search" hidden>
+      <h2 tabindex="-1">Search Standards</h2>
+      <form role="search">
+        <div>
+          <label for="query">Search Standards</label>
+          <div class="query"><input type="search" id="query" autocomplete="off" aria-describedby="search-hint"><button type="button" id="clear" hidden>Clear</button></div>
+          <p class="hint" id="search-hint">Search by ID, title, or keyword.</p>
+        </div>
+        <div>
+          <label for="category-filter">Category</label>
+          <select id="category-filter"><option value="">All Categories</option>$category_options</select>
+        </div>
+      </form>
+      <p id="count" role="status" aria-atomic="true"></p>
+      <ul id="results" class="rows"></ul>
+      <p id="empty" hidden>Try a shorter term, a standard ID, or a different category.</p>
+    </section>
+    $categories
+    <section id="modules">
+      <h2 tabindex="-1">Module Documentation</h2>
+      <p>Use these module-specific requirements alongside the platform standards.</p>
+      <ul class="rows">$module_rows</ul>
+    </section>
+    $modules
+    <section id="future-exploration">
+      <a class="return" href="#browse">← Return to Browse</a>
+      <h2 tabindex="-1">Future Exploration and Unresolved Decisions</h2>
+      $future
+    </section>
+    <section id="changelog">
+      <h2 tabindex="-1">Standards Changelog</h2>
+      $changelog
+    </section>
+    <section id="standard-detail" hidden>
+      <a class="return" id="return-detail" href="#browse">← Return to Browse</a>
+      <p class="eyebrow" id="detail-category"></p>
+      <h2 tabindex="-1"></h2>
+      <p class="version">$version</p>
+      <div id="detail-requirement"></div>
+      <div class="actions"><button id="copy-standard" type="button">Copy Standard</button><button id="copy-link" type="button">Copy Link</button></div>
+      <p id="copy-status" role="status"></p>
+    </section>
+    <section id="missing" hidden>
+      <h2 tabindex="-1">Page Not Found</h2>
+      <p>This handbook link doesn’t match a page or standard.</p>
+      <a class="return" href="#browse">← Return to Browse</a>
+    </section>
+  </main>
+</body>
+</html>
