@@ -1,0 +1,113 @@
+:root {
+  color-scheme: light;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  line-height: 1.55;
+  color: #262522;
+  background: #faf9f6;
+  --surface: #fff;
+  --muted: #544f49;
+  --line: #ded9d0;
+  --accent: #78482f;
+  --focus: #1656a2;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+body { margin: 0; }
+.wrap { width: min(100% - 2rem, 46rem); margin-inline: auto; }
+
+header { background: #262523; color: #f8f5ee; }
+.masthead { padding-block: 1rem 1.1rem; }
+.masthead p { margin: .15rem 0; }
+.brand { color: #edb48f; font-weight: 700; }
+h1, h2, h3, h4 { text-wrap: pretty; line-height: 1.23; }
+h1 { margin: .15rem 0; font-size: clamp(1.6rem, 5vw, 2.3rem); }
+h2 { margin: 0 0 .8rem; font-size: clamp(1.4rem, 4vw, 1.85rem); }
+h3 { margin: 1.35rem 0 .45rem; font-size: 1.12rem; }
+h4 { margin: 0; font-size: 1rem; }
+.version { font-size: .9rem; color: var(--muted); }
+.masthead .version { color: #ded6cc; margin-top: .35rem; }
+
+a { color: var(--accent); text-underline-offset: .16em; }
+:focus-visible { outline: .16rem solid var(--focus); outline-offset: .17rem; }
+.skip { position: absolute; top: .25rem; left: .5rem; padding: .65rem; background: var(--surface); z-index: 2; }
+.skip:not(:focus) { clip-path: inset(50%); }
+
+.tabs { border-bottom: 1px solid var(--line); background: var(--surface); }
+.tabs .wrap { display: flex; flex-wrap: wrap; gap: .35rem; }
+.tabs a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.85rem;
+  padding: .4rem .72rem;
+  border-bottom: .2rem solid transparent;
+  color: inherit;
+  font-weight: 650;
+  text-decoration: none;
+}
+.tabs a[aria-current] { border-bottom-color: var(--accent); color: var(--accent); }
+
+main { padding-block: 1.4rem 3rem; overflow-wrap: anywhere; }
+main > section + section { margin-top: 1.6rem; }
+main > section[hidden] + section { margin-top: 0; }
+.intro { padding: .1rem .9rem; border-inline-start: .2rem solid #ad7656; background: #f2ede5; }
+.intro p { margin-block: .65rem; }
+
+.rows { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--line); }
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .9rem;
+  min-height: 2.75rem;
+  padding: .6rem .45rem;
+  border-bottom: 1px solid var(--line);
+  text-decoration: none;
+  color: inherit;
+}
+.row::after {
+  content: "";
+  flex: 0 0 .45rem;
+  height: .45rem;
+  margin-inline-end: .2rem;
+  border-top: 2px solid var(--accent);
+  border-right: 2px solid var(--accent);
+  transform: rotate(45deg);
+}
+.row small { display: block; font-size: .92rem; color: var(--muted); }
+.row:hover, .tabs a:hover { background: #f2ede5; }
+.return { display: inline-flex; align-items: center; min-height: 2.75rem; margin-bottom: .4rem; }
+
+.entry { padding: .4rem 0 .65rem; border-bottom: 1px solid var(--line); }
+.entry h3, .entry h4 { margin: 0; font-size: 1rem; }
+.entry h3 a, .entry h4 a { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem; min-height: 2.75rem; }
+.standard-id { color: var(--muted); font: 650 .86rem ui-monospace, monospace; }
+.requirement { margin: 0; }
+.eyebrow { margin: .4rem 0 0; color: var(--muted); font-size: .9rem; }
+#detail-requirement { font-size: 1.08rem; margin-block: 1rem; max-width: 65ch; }
+
+form { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: .75rem; align-items: start; }
+label { display: block; margin-bottom: .25rem; font-weight: 650; }
+.query, .actions { display: flex; gap: .5rem; }
+.actions { flex-wrap: wrap; }
+button, input, select {
+  font: inherit;
+  min-height: 2.75rem;
+  padding: .4rem .65rem;
+  color: inherit;
+  background: var(--surface);
+  border: 1px solid #827a70;
+  border-radius: .25rem;
+}
+input, select { width: 100%; min-width: 0; }
+input::-webkit-search-cancel-button { display: none; }
+button { cursor: pointer; font-weight: 650; }
+button:hover { background: #f2ede5; }
+.hint { color: var(--muted); margin: .35rem 0 0; font-size: .9rem; }
+.mechanics dt { font-weight: 700; }
+.mechanics dd { margin: .1rem 0 .75rem; }
+
+@media (max-width: 34rem) {
+  form { grid-template-columns: 1fr; }
+}
