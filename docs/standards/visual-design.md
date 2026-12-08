@@ -47,4 +47,8 @@ Responsive layout for space, content length, scaling and orientation.
 
 Success and error colors communicate actual states; expected answers neutral; brand colors contextual. No exact tokens approved.
 
+## Approved Future Appearance
+
+Site-wide support for both Light and Dark appearance remains a previously approved future product requirement and carries forward in v1.0. Detailed theme specifications, visual tokens, and implementation remain deferred.
+
 See [Future Exploration](future-exploration.md) for deferred visual specifications.

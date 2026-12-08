@@ -10,12 +10,14 @@ The old root standards file remains an entry point for historical links. The cat
 
 ## Discrepancies and Decisions
 
+The product owner acknowledged the module help, Expected Answer, and Clear with Undo gaps. Their implementation is outside this integration. First-use guidance and detailed Undo behavior remain deferred.
+
 | Area | Baseline observation or product decision |
 | --- | --- |
 | Module help | The Lab currently shows a standalone Keyboard Help control in typing exercises. [NAV-05](navigation.md#nav-05) and the [keyboard tutorial standard](components.md#greek-keyboard) call for persistent module-level access. |
 | Expected answers | The Lab labels expected forms **Correct Answer** in written results. The explicit **Expected Answer** label is required by [FLD-07](components.md#fld-07). |
 | Clear and Undo | The keyboard clears the active field without an Undo action. [KB-17](components.md#kb-17) and [REC-02](components.md#rec-02) require Undo. Placement, lifetime, and subsequent edits still need a decision. |
-| Theme scope | The existing Quick Greek specification records site-wide Light and Dark as an approved future requirement. v1.0 defers themes and exact visual specifications. Preserve the prior record and ask the product owner to clarify whether the future Light and Dark commitment stands independently of implementation and visual-system decisions. System selection and shared theme architecture remain proposals. |
+| Theme scope | The product owner confirmed that [site-wide Light and Dark support](visual-design.md#approved-future-appearance) remains an approved future requirement under v1.0. Detailed theme specifications, visual tokens, and implementation remain deferred. |
 | Tutorial lifecycle | The baseline documents optional first-use behavior and replay. v1.0 defers first-use design and tutorial refinement while approving persistent module help. The future first-use flow remains unresolved. |
 | Accessibility and deployment | [WCAG 2.2 AA](accessibility.md) is a target. This integration does not establish accessibility conformance, a physical-device result, or the deployed application's conformance to the standards. Quick Greek v0.5.1 still awaits product-owner verification per its specification. |
 
