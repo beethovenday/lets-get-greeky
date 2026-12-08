@@ -9,3 +9,5 @@ Implementation decisions do not establish product standards. Obtain explicit pro
 Track approval, implementation, deployment, and verification separately. Support claims about tests, deployment, and accessibility with evidence. Distinguish browser simulation from physical-device testing.
 
 Follow the root [integration and verification instructions](README.md#integration-and-verification) and the [Quick Greek testing instructions](quick-greek/README.md#testing). Principal Parts Lab uses `guidance.js` before `greek-keyboard.js`; host responsibilities and guidance storage are documented in the root README.
+
+Whenever canonical Markdown used by the handbook changes, regenerate it with `python3 scripts/build-handbook.py`, validate freshness with `python3 scripts/build-handbook.py --check`, and commit any generated changes with the source. The [handbook guide](docs/handbook.md#content-and-synchronization) documents the publication allowlist.
