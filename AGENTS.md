@@ -1,0 +1,11 @@
+# Repository Instructions
+
+The [Product Standards Index](docs/standards/README.md) is authoritative for platform-wide design and interaction. Before changing functionality, review the applicable platform standards and [module requirements](docs/modules/README.md), inspect the implementation, and identify conflicts, dependencies, and regressions. Preserve approved functionality. Surface conflicts and unresolved product decisions before proceeding.
+
+Prioritize educational value, mobile usability, and accessibility. Follow shared component requirements. Keep approved requirements and proposals distinct. Obtain authorization before implementing deferred work. Include applicable acceptance criteria and regression tests, and update technical and product documentation.
+
+Implementation decisions do not establish product standards. Obtain explicit product owner approval for changes to approved standards and record revisions in the canonical category and [standards changelog](docs/standards/CHANGELOG.md).
+
+Track approval, implementation, deployment, and verification separately. Support claims about tests, deployment, and accessibility with evidence. Distinguish browser simulation from physical-device testing.
+
+Follow the root [integration and verification instructions](README.md#integration-and-verification) and the [Quick Greek testing instructions](quick-greek/README.md#testing). Principal Parts Lab uses `guidance.js` before `greek-keyboard.js`; host responsibilities and guidance storage are documented in the root README.
