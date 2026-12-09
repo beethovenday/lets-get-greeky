@@ -178,3 +178,13 @@ Uncomplicated cancellation.
 Neutral action styling, not red destructive styling by default.
 
 [Future exploration and unresolved decisions](future-exploration.md).
+
+### Control semantics
+
+#### CTL-01
+
+Selection cards change a choice without launching an activity and provide a descriptive, persistent non-color state. Disclosure rows expand content and expose their expanded state with an indicator. Navigation rows name a destination and use a right chevron where appropriate. Explicit action buttons perform an operation, including direct launch where approved.
+
+#### CTL-02
+
+Keep review actions discoverable while students review content. When a compact persistent action area is appropriate, transition to full actions at the end. Avoid simultaneous duplicates, content obstruction, disruptive scrolling and loss of focus. Verify safe areas and reflow on the intended devices.

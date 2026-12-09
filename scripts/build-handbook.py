@@ -12,11 +12,11 @@ MODULES = ROOT / "docs/modules"
 OUTPUT = ROOT / "standards/index.html"
 CATEGORIES = {
     "design-principles": ("DP", 20),
-    "navigation": ("NAV", 10),
-    "interaction-patterns": ("INT", 35),
-    "components": ("KB", 24, "FLD", 10, "SEL", 9, "REC", 10),
+    "navigation": ("NAV", 12),
+    "interaction-patterns": ("INT", 38),
+    "components": ("KB", 24, "FLD", 10, "SEL", 9, "REC", 10, "CTL", 2),
     "visual-design": ("VIS", 14),
-    "ux-writing": ("UXW", 18),
+    "ux-writing": ("UXW", 20),
     "accessibility": ("A11Y", 18),
     "quality-and-governance": ("GOV", 20),
 }

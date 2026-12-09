@@ -8,7 +8,7 @@ An Actions-based Pages artifact could generate the handbook automatically and gi
 
 ## Content and Synchronization
 
-The original approved v1.0 requirements contain **188 distinct standards**, including **18 accessibility standards** (A11Y-01 through A11Y-18). The earlier count of 170 omitted that category from the count. The original requirements, canonical Markdown, and generated handbook contain all 188 IDs and their verbatim requirement text.
+The original approved v1.0 requirements contain **188 distinct standards**, including **18 accessibility standards** (A11Y-01 through A11Y-18). The earlier count of 170 omitted that category from the count. Version 1.1 adds nine approved standards, bringing the canonical Markdown and generated handbook to 197 IDs. The handbook retains the original 188 requirements.
 
 Run these commands at the repository root with Python 3 whenever canonical handbook source Markdown changes.
 

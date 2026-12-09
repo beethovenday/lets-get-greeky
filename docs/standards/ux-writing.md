@@ -62,3 +62,11 @@ Examples: “Select at least 1 topic.”; “Restart Worksheet?” / “Your ent
 Correct: satisfies grading criteria. Incorrect: does not satisfy criteria. Expected Answer: answer exercise designed to elicit. Accepted Answer: recognized by evaluation as satisfying criteria. Reference Answer: comparison/self-assessment. Valid Answer: linguistically defensible in context. Complete: completion requirements satisfied. Unanswered: no answer entered. Unevaluated: answer exists but not evaluated. Expected is not necessarily the only valid answer.
 
 Current grammatical order: Nominative, Genitive, Dative, Accusative, Vocative; 1st, 2nd, 3rd; Singular, Plural; Masculine, Feminine, Neuter; finite parsing Person, Number, Tense, Mood, Voice. Other categories and nonfinite schemas depend on instructional context; current scope is not exhaustive.
+
+#### UXW-19
+
+Module means a dedicated area organized around a learning objective. Mode means a method of practice. Study targets are selected content, and a study set is a saved collection of targets. Configuration customizes how a mode operates, while settings are broader standing preferences. A session uses a mode, selected targets and applicable configuration.
+
+#### UXW-20
+
+The module defines content, modes, mechanics and configuration boundaries. Learners choose targets and applicable configuration within those boundaries. The purpose of a preference distinguishes configuration from settings even when both persist. Use concrete labels such as Target Verbs, Target Words or Target Topics. A module and its signature mode may share a name.
