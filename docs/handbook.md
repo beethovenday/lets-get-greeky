@@ -8,7 +8,7 @@ An Actions-based Pages artifact could generate the handbook automatically and gi
 
 ## Content and Synchronization
 
-The original approved v1.0 requirements contain **188 distinct standards**, including **18 accessibility standards** (A11Y-01 through A11Y-18). The earlier count of 170 omitted that category from the count. Version 1.1 adds nine approved standards, bringing the canonical Markdown and generated handbook to 197 IDs. The handbook retains the original 188 requirements.
+The original approved v1.0 requirements contain **188 distinct standards**, including **18 accessibility standards** (A11Y-01 through A11Y-18). The earlier count of 170 omitted that category from the count. Version 1.1 adds ten approved standards, bringing the canonical Markdown and generated handbook to 198 IDs. The handbook retains the original 188 requirements.
 
 Run these commands at the repository root with Python 3 whenever canonical handbook source Markdown changes.
 
@@ -23,9 +23,9 @@ The publication allowlist in the generator includes the eight platform categorie
 
 The handbook artifact is limited to HTML, CSS and JavaScript in `standards/`. The existing branch-based publisher and public repository retain their current exposure of other repository files. Private or unlicensed source material does not belong in the published repository. The v0.1 review checked every changed path against the merge baseline. The new files contain the intended handbook, its generator and presentation metadata, test code, and maintenance documentation. The handbook uses only local assets and its publication allowlist excludes private observations and unauthorized instructional materials. Existing public files and publishing settings are unchanged.
 
-## Cloud Preview for Physical-Device Testing
+## Deployment and Physical-Device Testing
 
-Use the authenticated Cloud HTTP preview for pre-production testing on a physical phone. Check out the pull request head, run the freshness check, and stage only the handbook HTML, CSS, and JavaScript under `lets-get-greeky/standards/` in a separate preview directory. In the Cloud environment, enable **HTTP Previews** for port **3000** and apply the environment changes to the chat. Serve the staged directory with `python3 -m http.server 3000 --bind 0.0.0.0 --directory <preview-directory>`. Verify the route and its assets on port 3000, then open the environment's authenticated HTTPS preview URL with the path `/lets-get-greeky/standards/` in the phone browser. This workflow leaves GitHub Pages and the pull request merge state intact.
+The handbook follows the [standard workflow for unrestricted modules](standards/quality-and-governance.md#gov-21). Regenerate and verify the handbook before opening a standard pull request. After product-owner review and merge, GitHub Pages publishes the handbook. Perform ordinary physical-device checks on the deployed handbook. Use a protected preview when explicitly requested or when approved module-specific access restrictions require one.
 
 On December 8, 2026, the product owner successfully tested Product Handbook v0.1 on a physical iPhone through this Cloud preview and approved its interface and functionality. This records product-owner usability acceptance. WCAG conformance and assistive-technology testing are separate verification activities.
 

@@ -14,16 +14,16 @@ Reveal Cards, Worksheet, Targeted Recall and Reverse Recall retain their study m
 - Freeze the current Reveal Cards sequence while classifying. Preserve group study, Reveal All, Hide All, reset and inline help with remembered dismissal.
 - Focused results review uses one verb for Worksheet, one question for Targeted or Reverse Recall, and one card for Reveal Cards. Summarize objective outcomes separately from missed verbs. Reveal Cards reports classifications. Worksheet Review Missed retains the other answers belonging to an eligible verb.
 - Practice Missed retries each eligible verb once, including assessed unanswered items and self-assessed missed definitions. Use the original mode, parts and applicable configuration. Apply existing question generation to a narrowed verb set. Restart Full Set retains the original target snapshot across repeated retries.
-- Provide compact next-round actions during review and full actions at the end. Before accepting the implementation, verify adjacent Greek labels, the compact-to-full action transition, focus, safe areas and enlarged text on a physical iPhone in Chrome for iOS. Safari for iOS is a separate compatibility target.
+- Provide compact next-round actions during review and full actions at the end. After deployment, the product owner verifies adjacent Greek labels, the compact-to-full action transition, focus, safe areas and enlarged text on a physical iPhone in Chrome for iOS. Safari for iOS is a separate compatibility target.
 - Objective definition grading is deferred. It depends on shared vocabulary entries with Vocab Vortex, instructor guidance, and approved handling of synonyms, multiple glosses, formatting, spelling tolerance and additional meanings. Continue self-assessment in the interim.
 
 See the [platform standards](../standards/README.md) and [integration findings](../standards/integration-notes.md).
 
-## Review Branch Verification
+## Post-Deployment Verification
 
-1. In Chrome for iOS, open the authenticated preview at `/lets-get-greeky/`. Find Target Verbs before selecting a mode. Change modes with both disclosures open and confirm that only Configure Mode collapses. Check that switching back restores configuration and applicable targets.
+1. In Chrome for iOS, open the [deployed PP Lab](https://beethovenday.github.io/lets-get-greeky/). Find Target Verbs before selecting a mode. Change modes with both disclosures open and confirm that only Configure Mode collapses. Check that switching back restores configuration and applicable targets.
 2. In Worksheet, select at least two verbs and two principal parts. Submit one incorrect response and leave another unanswered. Check response counts, Review Missed with surrounding answers, adjacent labels with long Greek, and boundary and direct navigation.
 3. Toggle Definition Missed and switch between filters. Retry, check that each missed verb contributes all applicable fields, retry again, and restart the original full set.
 4. Scroll through results in portrait and landscape with browser controls expanded and collapsed. Check that compact actions give way to full actions, that no tap target is hidden, and that focus survives the transition. Repeat with enlarged text and VoiceOver. Check More in rounds with and without misses.
 5. Try No PP, native Definition entry, incomplete-submission recovery, Reveal All and Hide All, and both Reveal classifications. In Reveal Cards, verify that ending the study sequence provides classification-based review, group study and reset.
-6. Open `/lets-get-greeky/standards/` and find the new IDs. Record the browser, iOS version, and any viewport, accessory bar, or scrolling differences. Verify Safari for iOS separately when doing compatibility testing.
+6. Open the [deployed handbook](https://beethovenday.github.io/lets-get-greeky/standards/) and find the new IDs. Record the browser, iOS version, and any viewport, accessory bar, or scrolling differences. Verify Safari for iOS separately when doing compatibility testing.

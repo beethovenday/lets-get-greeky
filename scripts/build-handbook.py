@@ -18,7 +18,7 @@ CATEGORIES = {
     "visual-design": ("VIS", 14),
     "ux-writing": ("UXW", 20),
     "accessibility": ("A11Y", 18),
-    "quality-and-governance": ("GOV", 20),
+    "quality-and-governance": ("GOV", 21),
 }
 TITLES = {
     prefix: titles.split(" | ")

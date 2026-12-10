@@ -28,6 +28,8 @@ Reveal Cards shows Flip on concealed forms and keeps Reveal All and Hide All ins
 
 ### Integration and Verification
 
+Follow [GOV-21](docs/standards/quality-and-governance.md#gov-21) for unrestricted modules. Work on a development branch, run the checks below, and open a standard GitHub pull request. After the product owner reviews and merges, the existing GitHub Pages workflow deploys the changes. The product owner tests the deployed app on a physical device and reports findings for follow-up pull requests. A protected preview is optional by request. Preserve approved module-specific restrictions, including those for Syntax Lab.
+
 Load `guidance.js` before `greek-keyboard.js`. The host owns dock styling, viewport alignment, answer storage, and context-sensitive forward actions. The Lab makes its background views inert while the shared component presents its tutorial. Tutorial input stays inside the keyboard and uses the same editing, layout, and diacritic logic. The shared same-origin key `greeky.guidance.v1.keyboard` stores tutorial completion or explicit dismissal. Reveal Cards has a separate practice-specific key. Quick Greek keeps its existing guidance preference keys and shares the guidance markup and storage helper. Its current exercises use selection controls.
 
 With Playwright and Chromium installed, serve the repository over HTTP and run:
@@ -44,4 +46,4 @@ Physical-device acceptance should verify the keyboard dock and active answer rem
 
 ### Physical iPhone Testing
 
-Chrome for iOS is the primary physical-device testing environment. Safari for iOS is a separate compatibility target for viewport, toolbar, keyboard accessory, and scrolling behavior. Report physical-device results separately from browser simulations. See the [PP Lab verification checklist](docs/modules/principal-parts-lab.md#review-branch-verification).
+Chrome for iOS is the primary physical-device testing environment. Safari for iOS is a separate compatibility target for viewport, toolbar, keyboard accessory, and scrolling behavior. Report physical-device results separately from browser simulations. See the [PP Lab verification checklist](docs/modules/principal-parts-lab.md#post-deployment-verification).
