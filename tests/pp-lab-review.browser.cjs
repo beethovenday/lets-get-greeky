@@ -173,14 +173,14 @@ async function recallRetries(browser) {
     for (let index = 0; index < 4; index++) {
       const value = index < 2 ? 'wrong' : await page.evaluate(i => questions[i].answer, index);
       await page.locator('#a' + index).fill(value);
-      if (mode === 'target' && index < 3) await page.locator('#next-card').click();
+      if (index < 3) await page.locator('#next-card').click();
     }
     await click('Check Answers');
     assert.match(await page.locator('#result-actions').innerText(), /2 of 4 forms correct/);
     await page.getByRole('radio', {name:'Review Missed'}).check();
-    assert.equal(await page.locator('#review-position option').count(), 2);
-    await click('Next Question');
-    assert(await page.getByRole('button', {name:'Next Question', exact:true}).isDisabled());
+    assert.equal(await page.locator('#review-position option').count(), 1);
+    assert(await page.getByRole('button', {name:'Next Verb', exact:true}).isDisabled());
+    assert.equal(await page.locator('#review-item article').count(), 2);
     await page.evaluate(() => scrollTo(0, document.body.scrollHeight));
     await page.waitForFunction(() => !document.getElementById('results-nav').inert);
     await click('Practice Missed (1 Verb)');
