@@ -27,7 +27,7 @@ Applicable text and non-text contrast.
 Keyboard operation without pointer/touch dependency.
 #### A11Y-08
 
-Visible logical predictable focus.
+Visible logical predictable focus, including direct focus transfer to the next applicable answer during input progression.
 #### A11Y-09
 
 Accessible touch target size and spacing.
@@ -51,7 +51,7 @@ Applicable screen sizes, viewport changes and orientations.
 Greek and diacritic readability.
 #### A11Y-16
 
-Input and controls usable with keyboards displayed.
+Input and controls usable with keyboards displayed. Maintain input visibility and keyboard access during same-method progression.
 #### A11Y-17
 
 Acceptance criteria, automated checks and manual assistive technology testing.

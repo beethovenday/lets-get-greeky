@@ -51,6 +51,10 @@ async function verify(browser, width) {
   assert(await id('presentation-option').isHidden());
   assert.equal(await id('shuffle').isChecked(), false);
   await selectMode('target');
+  await targets.locator(':scope > summary').click();
+  assert(await id('target-compatibility').isHidden());
+  await targets.locator(':scope > summary').click();
+  assert(await id('target-compatibility').isVisible());
   assert.match(await id('target-compatibility').innerText(), /Definition is saved/);
   assert.doesNotMatch(await id('study-set-summary').innerText(), /Definition/);
   await openConfig();

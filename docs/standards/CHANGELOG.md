@@ -11,3 +11,5 @@
 - 2026-12-10 v1.1 clarification. Added GOV-21 to record the product owner's standard branch, automated testing, pull request, owner merge, GitHub Pages deployment and post-deployment device testing workflow. This supersedes wording that made authenticated previews a prerequisite for unrestricted work. Syntax Lab access restrictions still apply.
 
 - 2026-12-10 module amendment. Updated Principal Parts Lab requirements for single-question recall, optional Reverse Recall identification, curated ambiguity handling, independent scoring and per-verb review. Platform standard IDs are unchanged.
+
+- 2026-12-10 v1.1 clarification. Extended GOV-14–15 for release traceability and INT-13, KB-19, KB-22, A11Y-08 and A11Y-16 for continuous input progression. DP-06 and DP-07 continue to guide these interactions.
