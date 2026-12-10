@@ -5,3 +5,7 @@
 - 1.0 (2026-12-08): Product owner approved consolidation of original principles and subsequent design explorations. Supersessions: persistent module help replaces standalone Keyboard Help; explicit Expected Answer label; Clear with Undo; neutral specific confirmations; distinct progress/correctness metrics; noninterruptive motivation; WCAG 2.2 AA target. No application redesign authorized.
 
 - 2026-12-08 v1.0 clarification. The product owner confirmed that the [approved future Light and Dark requirement](visual-design.md#approved-future-appearance) carries forward. Detailed theme specifications, visual tokens, and implementation remain deferred.
+
+- 1.1 (2026-12-09): Approved terminology and refinements from PP Lab usability review. Added NAV-11–12, INT-36–38, CTL-01–02 and UXW-19–20. PP Lab replaces separate Study Set and Practice Settings destinations with Target Verbs and Configure Mode disclosures on Practice Modes. Focused review and mode-preserving retry replace the stacked review. Definition grading remains deferred. The compact review actions and adjacent Greek labels await physical-device validation.
+
+- 2026-12-10 v1.1 clarification. Added GOV-21 to record the product owner's standard branch, automated testing, pull request, owner merge, GitHub Pages deployment and post-deployment device testing workflow. This supersedes wording that made authenticated previews a prerequisite for unrestricted work. Syntax Lab access restrictions still apply.

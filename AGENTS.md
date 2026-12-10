@@ -8,6 +8,8 @@ Implementation decisions do not establish product standards. Obtain explicit pro
 
 Track approval, implementation, deployment, and verification separately. Support claims about tests, deployment, and accessibility with evidence. Distinguish browser simulation from physical-device testing.
 
+For unrestricted modules, follow the [standard development and deployment workflow](docs/standards/quality-and-governance.md#gov-21). Run automated checks before opening a standard GitHub pull request. The product owner reviews and merges, then tests the deployed GitHub Pages app on a physical device. Protected previews are optional by request and required only where approved module-specific restrictions apply. Preserve Syntax Lab's access restrictions.
+
 Follow the root [integration and verification instructions](README.md#integration-and-verification) and the [Quick Greek testing instructions](quick-greek/README.md#testing). Principal Parts Lab uses `guidance.js` before `greek-keyboard.js`; host responsibilities and guidance storage are documented in the root README.
 
 Whenever canonical Markdown used by the handbook changes, regenerate it with `python3 scripts/build-handbook.py`, validate freshness with `python3 scripts/build-handbook.py --check`, and commit any generated changes with the source. The [handbook guide](docs/handbook.md#content-and-synchronization) documents the publication allowlist.

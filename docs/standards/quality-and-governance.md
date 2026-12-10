@@ -63,4 +63,8 @@ Verify shared changes across affected modules.
 
 No unverified implementation, test, deployment or compliance claims.
 
+#### GOV-21
+
+For unrestricted modules, implement on a development branch, run automated and regression checks, and open a standard GitHub pull request for product-owner review and merge. Deploy through the existing GitHub Pages workflow after merge. The product owner tests the deployed app on physical devices, and follow-up findings go through new pull requests. Ordinary iterations require no protected Cloud preview or preview-specific sign-in. Use protected previews when explicitly requested by the product owner or required by approved module-specific restrictions. Preserve all Syntax Lab access restrictions and keep its restricted instructional content outside public artifacts.
+
 Product owner controls approvals. Exploratory, proposed, approved, superseded and rejected describe decision status; implemented, deployed and verified are separate evidence dimensions. GitHub becomes authoritative after integration. Stable IDs, rationale, exceptions and revision history; module docs reference shared standards. Implementation decisions do not automatically become standards. Identify conflicts before proceeding. ChatGPT for exploration and requirements; Codex for repository work and verification.

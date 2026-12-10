@@ -111,3 +111,15 @@ Independently configurable session structure, feedback timing, metric visibility
 No interruption merely for arbitrary checkpoints.
 
 [Future exploration and unresolved decisions](future-exploration.md).
+
+#### INT-36
+
+Preserve configuration across modes and sessions where applicable. Share compatible values only when their meaning is equivalent. Hide options irrelevant to the current mode without clearing their values.
+
+#### INT-37
+
+Put overall performance before focused review. Use the review unit appropriate to the mode with previous, next, and direct navigation, position, and an empty state. Filters only change the review collection. Keep the current item if still eligible. Separate response accuracy from target-level review counts and self-assessment from objective scoring.
+
+#### INT-38
+
+Retry missed content with the original mode and applicable configuration while narrowing study targets. Deduplicate targets according to the mode and preserve the original full set across successive retry rounds. Review filters do not define retry targets.

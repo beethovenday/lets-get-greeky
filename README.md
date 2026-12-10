@@ -21,12 +21,14 @@ The keyboard groups accents, breathing marks, iota subscript, and macron on the 
 
 The keyboard accepts accent and breathing combinations on any letter and uses combining Unicode sequences when needed. The grader still applies the selected settings after explicit submission. No PP enters the existing absent-form dash and advances within the current card. The primary keyboard action moves between Worksheet fields or advances directly to the next Targeted Recall or Reverse Recall question. The final Done action dismisses the keyboard.
 
-Practice Modes is a dedicated view with mode choices, a study-set summary, Edit Study Set, Practice History, and a direct Start Practice action. Practice Settings shows the controls for the selected mode. Reveal Cards hides grading settings and preserves the saved values for assessed modes. Resume Study, Resume Practice, and Return to Results restore their respective views.
+In v0.10, Practice Modes linked to separate Edit Study Set and Practice Settings destinations. The [current PP Lab requirements](docs/modules/principal-parts-lab.md) describe Target Verbs and Configure Mode. Reveal Cards hides grading settings and preserves the saved values for assessed modes. Resume Study, Resume Practice, and Return to Results restore their respective views.
 
 Reveal Cards shows Flip on concealed forms and keeps Reveal All and Hide All inside the card. Sorting advances through a stable sequence for the selected group. Each new review round takes a fresh snapshot of group membership. Independent navigation keeps sorting optional. Study Round Complete offers group reviews and an explicit reset. Classifications and revealed fields stay in memory for the study session. Saved sets still store verb and principal-part selections. Reveal Cards writes no assessed results. Assessed modes retain scoring, review, and neutral feedback for unexplained form mismatches.
 
 
 ### Integration and Verification
+
+Follow [GOV-21](docs/standards/quality-and-governance.md#gov-21) for unrestricted modules. Work on a development branch, run the checks below, and open a standard GitHub pull request. After the product owner reviews and merges, the existing GitHub Pages workflow deploys the changes. The product owner tests the deployed app on a physical device and reports findings for follow-up pull requests. A protected preview is optional by request. Preserve approved module-specific restrictions, including those for Syntax Lab.
 
 Load `guidance.js` before `greek-keyboard.js`. The host owns dock styling, viewport alignment, answer storage, and context-sensitive forward actions. The Lab makes its background views inert while the shared component presents its tutorial. Tutorial input stays inside the keyboard and uses the same editing, layout, and diacritic logic. The shared same-origin key `greeky.guidance.v1.keyboard` stores tutorial completion or explicit dismissal. Reveal Cards has a separate practice-specific key. Quick Greek keeps its existing guidance preference keys and shares the guidance markup and storage helper. Its current exercises use selection controls.
 
@@ -35,8 +37,13 @@ With Playwright and Chromium installed, serve the repository over HTTP and run:
 ```sh
 python -m http.server 3000
 GREEK_TEST_URL=http://localhost:3000/ CHROMIUM_PATH=/usr/bin/chromium node tests/greek-keyboard.browser.cjs
+GREEK_TEST_URL=http://localhost:3000/ CHROMIUM_PATH=/usr/bin/chromium node tests/pp-lab-review.browser.cjs
 GREEK_TEST_URL=http://localhost:3000/ CHROMIUM_PATH=/usr/bin/chromium node tests/quick-greek.browser.cjs
 node --test --test-reporter=spec tests/quick-greek.test.mjs
 ```
 
 Physical-device acceptance should verify the keyboard dock and active answer remain visible in iPhone Chrome, including transitions to English input, changes in browser controls, and the tutorial at a short viewport height.
+
+### Physical iPhone Testing
+
+Chrome for iOS is the primary physical-device testing environment. Safari for iOS is a separate compatibility target for viewport, toolbar, keyboard accessory, and scrolling behavior. Report physical-device results separately from browser simulations. See the [PP Lab verification checklist](docs/modules/principal-parts-lab.md#post-deployment-verification).

@@ -53,8 +53,8 @@ button { touch-action: manipulation; }
 header small { color: #f3d18c; }
 header h1 { font-size: clamp(1.75rem, 6vw, 2.5rem); }
 main { max-width: 960px; }
-#setup button, #session button, #session-results button, #setup input:not([type=radio],[type=checkbox]), #saved { min-height: 44px; }
-#setup input:not([type=radio],[type=checkbox]), #saved {
+#practice-modes-view button, #session button, #session-results button, #practice-modes-view input:not([type=radio],[type=checkbox]), #saved { min-height: 44px; }
+#practice-modes-view input:not([type=radio],[type=checkbox]), #saved {
   max-width: 100%;
   border: 1px solid #b9c3cc;
   border-radius: 7px;
@@ -62,13 +62,13 @@ main { max-width: 960px; }
   background: white;
   color: inherit;
 }
-#setup input[type=checkbox], #setup input[type=radio] { accent-color: #203047; }
-#setup details {
+#practice-modes-view input[type=checkbox], #practice-modes-view input[type=radio] { accent-color: #203047; }
+#practice-modes-view details {
   border: 1px solid #ddd9cf;
   border-radius: 10px;
   margin: 0 0 10px;
 }
-#setup summary {
+#practice-modes-view summary {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -79,8 +79,8 @@ main { max-width: 960px; }
   cursor: pointer;
   font-weight: 700;
 }
-#setup summary::-webkit-details-marker { display: none; }
-#setup summary::after {
+#practice-modes-view summary::-webkit-details-marker { display: none; }
+#practice-modes-view summary::after {
   content: "";
   flex: 0 0 9px;
   height: 9px;
@@ -88,8 +88,8 @@ main { max-width: 960px; }
   border-width: 0 2px 2px 0;
   transform: translateY(-2px) rotate(45deg);
 }
-#setup details[open] > summary::after { transform: translateY(2px) rotate(225deg); }
-#setup summary small, .option small { display: block; margin-top: 3px; font-weight: 400; }
+#practice-modes-view details[open] > summary::after { transform: translateY(2px) rotate(225deg); }
+#practice-modes-view summary small, .option small { display: block; margin-top: 3px; font-weight: 400; }
 .settings { padding: 12px 14px; border-top: 1px solid #ddd9cf; }
 .settings p { margin: 0 0 8px; }
 #verbs { grid-template-columns: repeat(auto-fit, minmax(min(100%, 155px), 1fr)); }
@@ -368,8 +368,62 @@ body:has(#keyboard[data-tutorial-step]) { overflow: hidden; }
 html:has(#practice-modes-view:not([hidden])) { scroll-padding-bottom: 62px; }
 .study-round-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-block: 14px; }
 .study-round-actions button { min-height: 44px; }
+#study-result-options { margin-top: 16px; }
 .flip-label { font-size: .9rem; font-weight: 650; }
 .reveal-row .reveal-action, .reveal-row .reveal-answer { grid-area: 1 / 1; }
+#practice-modes-view .setup-disclosure { margin: 14px 0; }
+#practice-modes-view .setup-disclosure > summary { padding-block: 14px; }
+#practice-modes-view .setup-disclosure strong { font-size: 1.05rem; }
+#target-compatibility { margin: 0 0 12px; }
+.mode-choices button strong::before { display: inline-block; width: 1.4em; content: '○'; }
+.mode-choices button[aria-pressed=true] strong::before { content: '✓'; }
+.review-filters { display: flex; flex-wrap: wrap; gap: 4px 12px; }
+.review-title { font: 700 1.65rem/1.3 Georgia, serif; overflow-wrap: anywhere; margin: 8px 0; }
+.review-navigation {
+  display: grid; grid-template-columns: minmax(44px, 1fr) minmax(0, 3fr) minmax(44px, 1fr);
+  gap: 6px; align-items: start; text-align: center; margin-bottom: 12px;
+}
+.review-navigation > div { min-width: 0; }
+.review-navigation button { width: 44px; padding: 4px; }
+.review-navigation small {
+  display: block; font: 1rem/1.2 Georgia, serif; white-space: nowrap;
+  overflow: hidden; text-overflow: ellipsis;
+}
+#review-position {
+  width: 100%; min-height: 44px; min-width: 0; padding: 6px;
+  border: 1px solid #8794a3; border-radius: 7px; color: #203047; background: white;
+}
+.review-values div { background: #f5f3ee; }
+.review-values div:last-child { background: white; border: 1px solid #ddd9cf; }
+.review-card[data-status=incorrect] .review-values { grid-template-columns: minmax(0, 1fr); }
+.reveal-reference div { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px; }
+.reveal-reference dd { margin: 0; overflow-wrap: anywhere; }
+#results-nav[inert], #results-compact[inert] { visibility: hidden; pointer-events: none; }
+html:has(#session-results:not([hidden]) #results-compact:not([inert])) {
+  scroll-padding-bottom: calc(var(--review-dock-height, 65px) + 10px);
+}
+#results-compact {
+  position: fixed; z-index: 3; inset: auto 0 0; background: #fff;
+  border-top: 1px solid #ddd9cf;
+  padding: 6px max(12px, env(safe-area-inset-right)) calc(6px + env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+}
+.compact-actions-inner { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; max-width: 900px; margin: auto; }
+.compact-actions-inner > button { flex: 1 1 10rem; }
+.compact-actions-inner details { position: relative; }
+.compact-actions-inner summary {
+  cursor: pointer; min-height: 44px; padding: 10px; border: 1px solid #b9c3cc; border-radius: 7px;
+}
+.compact-actions-inner details > div {
+  position: absolute; inset: auto 0 calc(100% + 5px) auto;
+  display: grid; gap: 6px; width: min(13rem, 70vw); padding: 8px;
+  max-height: min(14rem, 50dvh); overflow: auto;
+  border: 1px solid #b9c3cc; border-radius: 7px; background: white;
+}
+@media (max-width: 360px) {
+  .compact-actions-inner { gap: 5px; }
+  .compact-actions-inner > button { flex-basis: 0; min-width: 0; }
+}
+@media print { #results-compact { display: none; } }
 </style>
 <header id="lab-header">
   <button type="button" id="practice-modes-back" onclick="openSetup('modes')" hidden><span aria-hidden="true">‹</span> Practice Modes</button>
@@ -384,25 +438,10 @@ html:has(#practice-modes-view:not([hidden])) { scroll-padding-bottom: 62px; }
   </div>
 <section id="practice-modes-view" aria-labelledby="practice-modes-title">
   <h2 id="practice-modes-title" tabindex="-1">Practice Modes</h2>
-  <p id="study-set-summary"></p>
-  <div class="bar"><button type="button" onclick="openSetup('set')">Edit Study Set</button></div>
-  <div id="mode-choices" class="mode-choices" aria-label="Practice Modes" role="group"></div>
-  <div class="bar mode-actions">
-    <button class="primary" onclick="start()">Start Practice</button>
-    <button onclick="openSetup('settings')">Practice Settings</button>
-  </div>
-  <div id="mode-notice" role="status"></div>
-  <details id="practice-history">
-    <summary>Practice History</summary>
+  <details id="target-verbs" class="setup-disclosure">
+    <summary><span><strong>Target Verbs</strong><small id="study-set-summary"></small></span></summary>
     <div class="settings">
-      <div id="history"></div>
-      <button onclick="clearHistory()">Clear History</button>
-    </div>
-  </details>
-</section>
-<section id="setup" aria-labelledby="setup-title" onchange="updateSummaries()" hidden>
-  <h2 id="setup-title" tabindex="-1">Study Set</h2>
-  <details id="practice-settings" data-configuration="set" open>
+  <details id="verb-selection" open>
     <summary><span>Verb Selection<small id="verb-summary"></small></span></summary>
     <div class="settings">
       <p class="muted">Illustrative Attic vocabulary. Check course conventions with your instructor.</p>
@@ -419,7 +458,7 @@ html:has(#practice-modes-view:not([hidden])) { scroll-padding-bottom: 62px; }
       </div>
     </div>
   </details>
-  <details data-configuration="set">
+  <details >
     <summary><span>Principal Parts<small id="part-summary"></small></span></summary>
     <div class="settings">
       <div id="parts" role="group" aria-label="Principal Parts and Definition"></div>
@@ -430,8 +469,13 @@ html:has(#practice-modes-view:not([hidden])) { scroll-padding-bottom: 62px; }
       </div>
     </div>
   </details>
-  <details data-configuration="settings" open>
-    <summary><span>Session Options<small id="mode-summary"></small></span></summary>
+      <div class="bar"><button onclick="printSheet()">Print Worksheet + Key</button></div>
+    </div>
+  </details>
+  <p id="target-compatibility" class="muted" role="status" hidden></p>
+  <div id="mode-choices" class="mode-choices" aria-label="Practice Modes" role="group"></div>
+  <details id="mode-configuration" class="setup-disclosure">
+    <summary><span><strong id="configuration-title"></strong><small id="mode-summary"></small></span></summary>
     <div class="settings">
       <fieldset aria-label="Practice Mode" id="mode" hidden>
         <label class="option"><input type="radio" name="mode" value="reveal"><span>Reveal Cards<small>Study cards at your own pace, reveal forms when ready, and sort challenging verbs if helpful.</small></span></label>
@@ -446,10 +490,8 @@ html:has(#practice-modes-view:not([hidden])) { scroll-padding-bottom: 62px; }
         </select>
       </label>
       <label class="option shuffle"><input type="checkbox" id="shuffle" checked><span><span id="shuffle-label">Shuffle Questions</span><small>Randomize the practice order.</small></span></label>
-    </div>
-  </details>
-  <details id="grading-settings" data-configuration="settings">
-    <summary><span>Grading Settings<small id="grading-summary"></small></span></summary>
+  <details id="grading-settings">
+    <summary><span>Grading<small id="grading-summary"></small></span></summary>
     <div class="settings">
       <fieldset>
         <legend>Accents</legend>
@@ -465,11 +507,18 @@ html:has(#practice-modes-view:not([hidden])) { scroll-padding-bottom: 62px; }
       <button onclick="restoreGrading()">Restore Default Grading Settings</button>
     </div>
   </details>
-  <div class="bar">
-    <button class="primary" onclick="start()">Start Practice</button>
-    <button data-configuration="set" onclick="printSheet()">Print Worksheet + Key</button>
-  </div>
+    </div>
+  </details>
+  <div class="bar mode-actions"><button class="primary" onclick="start()">Start Practice</button></div>
+  <div id="mode-notice" role="status"></div>
   <div id="notice" role="status"></div>
+  <details id="practice-history">
+    <summary>Practice History</summary>
+    <div class="settings">
+      <div id="history"></div>
+      <button onclick="clearHistory()">Clear History</button>
+    </div>
+  </details>
 </section>
 <section id="session" aria-labelledby="session-title" hidden>
   <div class="session-nav">
@@ -477,7 +526,7 @@ html:has(#practice-modes-view:not([hidden])) { scroll-padding-bottom: 62px; }
     <div class="session-tools">
       <button type="button" id="keyboard-help" hidden>Keyboard Help</button>
       <button type="button" id="reveal-help-button" aria-expanded="false" aria-controls="reveal-help" hidden>Help</button>
-      <button type="button" onclick="openSetup('settings')">Practice Settings</button>
+      <button type="button" onclick="openSetup('settings')">Configure Mode</button>
     </div>
   </div>
   <div id="practice"></div>
@@ -485,16 +534,17 @@ html:has(#practice-modes-view:not([hidden])) { scroll-padding-bottom: 62px; }
 <section id="session-results" aria-labelledby="results-title" hidden>
   <h2 id="results-title" tabindex="-1">Session Results</h2>
   <div id="result-actions"></div>
-  <nav class="results-nav" id="results-quick" aria-label="Next Round"></nav>
   <div id="review-controls"></div>
   <div id="answer-review"></div>
+  <div id="study-result-options" hidden></div>
   <details id="retry-options" hidden>
     <summary>More Practice Options</summary>
     <div class="bar" id="repeat-round" hidden><button onclick="run(pool)">Repeat This Round’s Verbs</button></div>
     <fieldset><legend>Select Verbs to Repeat</legend><div id="retry-verbs"></div></fieldset>
     <button id="retry-selected">Repeat Selected Verbs</button>
   </details>
-  <nav class="results-nav" id="results-nav" aria-label="Results Navigation"></nav>
+  <nav class="results-nav" id="results-nav" aria-label="Next Round"></nav>
+  <nav id="results-compact" aria-label="Next Round" inert></nav>
 </section>
 <section id="keyboard" aria-label="Greek Keyboard" hidden></section>
 <dialog id="confirmation" aria-labelledby="confirmation-title" aria-describedby="confirmation-message">
@@ -554,7 +604,7 @@ $('verbs').addEventListener('change', event => {
 function selectAll(select) {
   chosen = new Set(select ? data.map((_, index) => index) : []);
   drawVerbs();
-  updateSummaries();
+  rememberSetup();
 }
 
 $('parts').innerHTML = partOptions.map(part =>
@@ -564,7 +614,7 @@ $('parts').addEventListener('click', event => {
   const button = event.target.closest('button');
   if (!button) return;
   button.setAttribute('aria-pressed', button.getAttribute('aria-pressed') !== 'true');
-  updateSummaries();
+  rememberSetup();
 });
 
 function parts() {
@@ -575,44 +625,105 @@ function selectParts(selection) {
   $('parts').querySelectorAll('button').forEach(button => {
     button.setAttribute('aria-pressed', selection.includes(+button.dataset.part));
   });
+  rememberSetup();
+}
+
+function effectiveTargets(mode) {
+  const selectedParts = parts().filter(part => part !== 6 || mode === 'worksheet' || mode === 'reveal');
+  const applies = (verb, part) => mode !== 'reverse' || data[verb][part] !== '—';
+  return {
+    selectedParts,
+    verbCount: selectedParts.length ? [...chosen].filter(verb => selectedParts.some(part => applies(verb, part))).length : 0,
+    effectiveParts: selectedParts.filter(part => [...chosen].some(verb => applies(verb, part)))
+  };
+}
+
+const setupPreferences = read('lab-setup', {}) ?? {};
+setupPreferences.shuffle = {verbs: true, questions: true, ...setupPreferences.shuffle};
+const shuffleGroup = mode => mode === 'reveal' || mode === 'worksheet' ? 'verbs' : 'questions';
+function selectRadio(name, value) {
+  for (const input of document.getElementsByName(name)) {
+    if (input.value === value) input.checked = true;
+  }
+}
+
+function rememberSetup() {
+  setupPreferences.verbs = [...chosen];
+  setupPreferences.parts = parts();
+  setupPreferences.mode = radio('mode');
+  setupPreferences.accent = radio('accent');
+  setupPreferences.breath = radio('breath');
+  setupPreferences.shuffle[shuffleGroup(setupPreferences.mode)] = $('shuffle').checked;
+  store('lab-setup', setupPreferences);
   updateSummaries();
 }
 
 function updateSummaries() {
+  const mode = radio('mode');
+  const {selectedParts, effectiveParts, verbCount} = effectiveTargets(mode);
   $('verb-summary').textContent = `${chosen.size} of ${data.length} selected`;
   $('part-summary').textContent = parts().map(partLabel).join(', ') || 'None selected';
-  const selectedMode = radio('mode');
-  $('study-set-summary').textContent = `${quantity(chosen.size, 'verb')} · ${parts().map(partLabel).join(', ') || 'No parts selected'}`;
-  for (const button of $('mode-choices').querySelectorAll('[data-mode]')) {
-    button.setAttribute('aria-pressed', button.dataset.mode === selectedMode);
+  $('study-set-summary').textContent = `${quantity(verbCount, 'verb')} · ${effectiveParts.map(partLabel).join(', ') || 'No applicable parts'}`;
+  const messages = [];
+  if (parts().includes(6) && !selectedParts.includes(6)) messages.push('Definition is saved for Worksheet and Reveal Cards.');
+  if (mode === 'reverse' && [...chosen].some(verb => selectedParts.some(part => data[verb][part] === '—'))) {
+    messages.push('Reverse Recall uses available forms only. Your stored selections are preserved.');
   }
-  $('shuffle-label').textContent = selectedMode === 'reveal' ? 'Shuffle Cards' : 'Shuffle Questions';
-  $('presentation-option').hidden = selectedMode !== 'worksheet';
-  $('grading-settings').hidden = selectedMode === 'reveal' || configurationView !== 'settings';
-  $('mode-summary').textContent = `${modeLabels[radio('mode')]} · Shuffle ${$('shuffle').checked ? 'on' : 'off'}`;
+  const compatibility = $('target-compatibility');
+  compatibility.hidden = !messages.length;
+  compatibility.textContent = messages.join(' ');
+  for (const button of $('mode-choices').querySelectorAll('[data-mode]')) {
+    button.setAttribute('aria-pressed', button.dataset.mode === mode);
+  }
+  $('configuration-title').textContent = `Configure ${modeLabels[mode]}`;
+  $('shuffle-label').textContent = {reveal: 'Shuffle Cards', worksheet: 'Shuffle Verbs'}[mode] ?? 'Shuffle Questions';
+  $('presentation-option').hidden = mode !== 'worksheet';
+  $('grading-settings').hidden = mode === 'reveal';
   const accents = {presence: 'Accent attempt', strict: 'Exact accents', ignore: 'Ignore accents'};
-  $('grading-summary').textContent = `${accents[radio('accent')]} · ${radio('breath') === 'correct' ? 'Correct breathing' : 'Ignore breathing'}`;
+  const grading = `${accents[radio('accent')]} · ${radio('breath') === 'correct' ? 'Correct breathing' : 'Ignore breathing'}`;
+  $('grading-summary').textContent = grading;
+  const presentation = $('presentation').selectedOptions[0].textContent;
+  $('mode-summary').textContent = [
+    $('shuffle').checked ? 'Shuffled order' : 'Original order',
+    mode === 'worksheet' ? presentation : '',
+    mode !== 'reveal' ? grading : ''
+  ].filter(Boolean).join(' · ');
 }
 
-let configurationView = 'set';
 $('mode-choices').innerHTML = [...document.querySelectorAll('#mode input')].map(input =>
   `<button type="button" data-mode="${input.value}" aria-label="${modeLabels[input.value]}" aria-describedby="mode-description-${input.value}">
     <strong>${modeLabels[input.value]}</strong><small id="mode-description-${input.value}">${input.closest('label').querySelector('small').textContent}</small></button>`).join('');
 $('mode-choices').addEventListener('click', event => {
   const option = event.target.closest('[data-mode]');
-  if (!option) return;
-  document.querySelector(`#mode input[value="${option.dataset.mode}"]`).checked = true;
+  if (!option || option.dataset.mode === radio('mode')) return;
+  selectRadio('mode', option.dataset.mode);
+  $('shuffle').checked = setupPreferences.shuffle[shuffleGroup(option.dataset.mode)];
+  $('mode-configuration').open = false;
   $('mode-notice').textContent = '';
-  updateSummaries();
+  rememberSetup();
 });
 
 $('presentation').value = read('written-presentation', 'focused') === 'full' ? 'full' : 'focused';
 $('presentation').addEventListener('change', event => store('written-presentation', event.target.value));
+$('mode-configuration').addEventListener('change', rememberSetup);
+$('practice-modes-view').addEventListener('change', event => {
+  if (event.target.closest('#target-verbs')) rememberSetup();
+});
+if (Array.isArray(setupPreferences.verbs)) chosen = new Set(setupPreferences.verbs.filter(id => Number.isInteger(id) && data[id]));
+if (Array.isArray(setupPreferences.parts)) {
+  for (const button of $('parts').querySelectorAll('button')) {
+    button.setAttribute('aria-pressed', setupPreferences.parts.includes(+button.dataset.part));
+  }
+}
+selectRadio('mode', setupPreferences.mode);
+selectRadio('accent', setupPreferences.accent);
+selectRadio('breath', setupPreferences.breath);
+$('shuffle').checked = setupPreferences.shuffle[shuffleGroup(radio('mode'))];
 
 function restoreGrading() {
   document.querySelector('[name="accent"][value="presence"]').checked = true;
   document.querySelector('[name="breath"][value="correct"]').checked = true;
-  updateSummaries();
+  rememberSetup();
 }
 
 function saveSet() {
@@ -648,7 +759,7 @@ function shuffled(items, shuffle) {
   return copy;
 }
 
-let practiceMode, practiceParts, practiceShuffle, accentRule, checkBreathing;
+let practiceMode, practiceParts, practiceShuffle, practicePresentation, accentRule, checkBreathing;
 let setupOrigin, pausedScroll = 0;
 let unfinished = false;
 const practice = $('practice');
@@ -661,10 +772,10 @@ function warnBeforeExit(event) {
 
 function showView(id, title, scroll = 0) {
   closeKeyboard();
-  for (const view of ['practice-modes-view', 'setup', 'session', 'session-results']) $(view).hidden = view !== id;
+  for (const view of ['practice-modes-view', 'session', 'session-results']) $(view).hidden = view !== id;
   $('practice-modes-back').hidden = id === 'practice-modes-view';
   $('lab-brand').hidden = id !== 'practice-modes-view';
-  $('resume-bar').hidden = !setupOrigin || (id !== 'practice-modes-view' && id !== 'setup');
+  $('resume-bar').hidden = !setupOrigin || id !== 'practice-modes-view';
   $('reveal-help-button').hidden = id !== 'session' || practiceMode !== 'reveal';
   updateKeyboardHelp();
   $(title).focus({preventScroll: true});
@@ -683,28 +794,25 @@ function rememberOrigin() {
 
 function openSetup(destination) {
   rememberOrigin();
-  if (destination === 'modes') {
-    updateSummaries();
-    showView('practice-modes-view', 'practice-modes-title');
-    return;
-  }
-  configurationView = destination;
-  $('setup-title').textContent = destination === 'set' ? 'Study Set' : `${modeLabels[radio('mode')]} Settings`;
-  for (const control of $('setup').querySelectorAll('[data-configuration]')) {
-    control.hidden = control.dataset.configuration !== destination;
-  }
-  $('notice').textContent = '';
   updateSummaries();
-  showView('setup', 'setup-title');
+  showView('practice-modes-view', 'practice-modes-title');
+  if (destination === 'settings') {
+    const configuration = $('mode-configuration');
+    configuration.open = true;
+    configuration.querySelector('summary').focus({preventScroll: true});
+    configuration.scrollIntoView({block: 'nearest'});
+  }
 }
 
 function resumePractice() {
   if (setupOrigin === 'session-results') {
     showView('session-results', 'results-title', pausedScroll);
+    updateResultsFooter();
     return;
   }
   if (practiceMode === 'worksheet' && writtenFocused !== ($('presentation').value === 'focused')) {
-    writtenFocused = !writtenFocused;
+    practicePresentation = $('presentation').value;
+    writtenFocused = practicePresentation === 'focused';
     renderWrittenPractice();
   }
   showView('session', 'session-title', pausedScroll);
@@ -715,35 +823,184 @@ function showResults(summary, written = false) {
   window.removeEventListener('beforeunload', warnBeforeExit);
   $('result-actions').innerHTML = summary;
   $('retry-options').hidden = !written;
-  $('results-quick').hidden = !written;
+  $('study-result-options').hidden = true;
   showView('session-results', 'results-title');
+  updateResultsFooter();
 }
 
-const resultsActions = document.querySelectorAll('.results-nav');
-for (const group of resultsActions) {
-  group.innerHTML = `<button class="primary" data-result="missed">Practice Missed Answers</button>
-    <button data-result="restart">Restart Full Set</button>
-    ${group.id === 'results-quick' ? '' : '<button data-result="setup">Practice Modes</button>'}`;
-  group.querySelector('[data-result=restart]').onclick = () => run(original);
-  group.querySelector('[data-result=setup]')?.addEventListener('click', () => openSetup('modes'));
+const reviewControls = $('review-controls');
+const resultsFooter = $('results-nav');
+const compactFooter = $('results-compact');
+const footerActions = {
+  missed: {label: '', run: null},
+  restart: {label: 'Restart Full Set', run: () => run(original)},
+  setup: {label: 'Return to Practice Modes', run: () => openSetup('modes')}
+};
+
+function resultButton(action) {
+  return `<button type="button" data-result="${action}">${esc(footerActions[action].label)}</button>`;
 }
 
-function missedAction(count, noun, retry) {
-  const label = noun[0].toUpperCase() + noun.slice(1);
-  for (const group of resultsActions) {
-    const button = group.querySelector('[data-result=missed]');
-    button.hidden = !count;
-    button.textContent = `Practice Missed ${label}${count === 1 ? '' : 's'} (${count})`;
-    button.onclick = retry;
-    group.querySelector('[data-result=restart]').classList.toggle('primary', !count);
+resultsFooter.innerHTML = ['missed', 'restart', 'setup'].map(resultButton).join('');
+compactFooter.innerHTML = `<div class="compact-actions-inner">
+  ${resultButton('missed')}${resultButton('restart')}
+  <details><summary>More</summary><div>${resultButton('restart')}${resultButton('setup')}</div></details>
+</div>`;
+for (const footer of [resultsFooter, compactFooter]) {
+  footer.addEventListener('click', event => {
+    const action = event.target.closest('[data-result]')?.dataset.result;
+    if (action) footerActions[action].run?.();
+  });
+}
+
+const resultsMore = compactFooter.querySelector('details');
+document.addEventListener('click', event => {
+  if (resultsMore.open && !compactFooter.contains(event.target)) resultsMore.open = false;
+});
+compactFooter.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && resultsMore.open) {
+    resultsMore.open = false;
+    resultsMore.querySelector('summary').focus();
   }
+});
+
+function missedAction(ids, retry = () => run(ids)) {
+  const hasMissed = ids.length > 0;
+  footerActions.missed.label = `Practice Missed (${ids.length} ${ids.length === 1 ? 'Verb' : 'Verbs'})`;
+  footerActions.missed.run = hasMissed ? retry : null;
+  for (const footer of [resultsFooter, compactFooter]) {
+    const button = footer.querySelector('[data-result=missed]');
+    const restart = footer.querySelector('[data-result=restart]');
+    const focusMissed = button === document.activeElement && !hasMissed;
+    button.textContent = footerActions.missed.label;
+    button.hidden = !hasMissed;
+    button.classList.toggle('primary', hasMissed);
+    restart.classList.toggle('primary', !hasMissed);
+    if (footer === compactFooter) {
+      restart.hidden = hasMissed;
+      footer.querySelector('details [data-result=restart]').hidden = !hasMissed;
+    }
+    if (focusMissed) restart.focus({preventScroll: true});
+  }
+}
+
+let footerFrame;
+function updateResultsFooter() {
+  if (footerFrame !== undefined) return;
+  footerFrame = requestAnimationFrame(() => {
+    footerFrame = undefined;
+    if ($('session-results').hidden) return;
+    const dockHeight = compactFooter.offsetHeight;
+    const visibleBottom = window.visualViewport
+      ? window.visualViewport.offsetTop + window.visualViewport.height : window.innerHeight;
+    const fullVisible = resultsFooter.getBoundingClientRect().top <= visibleBottom - dockHeight;
+    document.documentElement.style.setProperty('--review-dock-height', `${fullVisible ? 0 : dockHeight}px`);
+    if (compactFooter.inert === fullVisible && resultsFooter.inert !== fullVisible) return;
+    const active = document.activeElement;
+    const outgoing = fullVisible ? compactFooter : resultsFooter;
+    const incoming = fullVisible ? resultsFooter : compactFooter;
+    const transfer = outgoing.contains(active);
+    incoming.inert = false;
+    if (transfer) {
+      const action = active.dataset.result;
+      const more = compactFooter.querySelector('details');
+      if (!fullVisible && (action === 'setup' || action === 'restart')) more.open = true;
+      const equivalent = [...incoming.querySelectorAll('[data-result]')].find(button =>
+        button.dataset.result === action && !button.hidden);
+      (equivalent ?? incoming.querySelector('button:not([hidden])')).focus({preventScroll: true});
+    }
+    outgoing.inert = true;
+    if (fullVisible) compactFooter.querySelector('details').open = false;
+  });
+}
+window.addEventListener('scroll', updateResultsFooter, {passive: true});
+window.addEventListener('resize', updateResultsFooter);
+window.visualViewport?.addEventListener('resize', updateResultsFooter);
+new ResizeObserver(updateResultsFooter).observe(compactFooter);
+
+function mountReview(units, {unitLabel, missedLabel = 'Review Missed', render}) {
+  let missedOnly = false;
+  let current = units[0];
+  reviewControls.innerHTML = `<fieldset class="review-filters">
+    <legend class="visually-hidden">Review Filter</legend>
+    <label><input type="radio" name="review" value="all" checked>Review All</label>
+    <label><input type="radio" name="review" value="missed">${missedLabel}</label>
+  </fieldset>`;
+  answerReview.innerHTML = `<h3 id="review-title" class="review-title" tabindex="-1"></h3>
+    <nav class="review-navigation" aria-label="${unitLabel} Review">
+      <div><button type="button" id="review-previous" aria-label="Previous ${unitLabel}">←</button><small id="previous-review-label" aria-hidden="true"></small></div>
+      <select id="review-position" aria-label="Review ${unitLabel}"></select>
+      <div><button type="button" id="review-next" aria-label="Next ${unitLabel}">→</button><small id="next-review-label" aria-hidden="true"></small></div>
+    </nav>
+    <div id="review-item"></div>
+    <p id="review-empty" role="status" hidden></p>
+    <p id="review-position-status" class="visually-hidden" role="status"></p>`;
+  const position = $('review-position');
+  const previous = $('review-previous');
+  const next = $('review-next');
+  const title = $('review-title');
+  const nav = position.closest('nav');
+  let collection = [];
+  let rendered;
+  function refresh(focusOnMove = false) {
+    collection = missedOnly ? units.filter(unit => unit.missed()) : units;
+    if (!collection.includes(current)) current = collection[0];
+    const index = collection.indexOf(current);
+    const empty = !current;
+    for (const component of [title, nav, $('review-item')]) component.hidden = empty;
+    $('review-empty').hidden = !empty;
+    $('review-empty').textContent = missedOnly ? 'Nothing to review in this group.' : 'No items in this round.';
+    $('review-position-status').textContent = empty ? '' : `${unitLabel} ${index + 1} of ${collection.length}: ${current.title}`;
+    if (!empty) {
+      const [form, prompt] = current.title.split(' · ');
+      const greek = document.createElement('span');
+      greek.lang = 'grc';
+      greek.textContent = form;
+      title.replaceChildren(greek, prompt ? ' · ' + prompt : '');
+      position.replaceChildren(...collection.map((unit, i) =>
+        new Option(`${i + 1}/${collection.length} · ${unit.title}`, i)));
+      position.value = index;
+      previous.disabled = index === 0;
+      next.disabled = index === collection.length - 1;
+      $('previous-review-label').textContent = collection[index - 1]?.short ?? '';
+      $('next-review-label').textContent = collection[index + 1]?.short ?? '';
+      if (current !== rendered) $('review-item').innerHTML = render(current);
+    }
+    if (focusOnMove && (empty || current !== rendered)) {
+      const target = empty ? reviewControls.querySelector('input:checked') : title;
+      target.focus({preventScroll: true});
+    }
+    rendered = current;
+    updateResultsFooter();
+  }
+  function go(index) {
+    const active = document.activeElement;
+    current = collection[index];
+    refresh();
+    if ((active === previous || active === next) && active.disabled) {
+      position.focus({preventScroll: true});
+    }
+  }
+  previous.onclick = () => go(collection.indexOf(current) - 1);
+  next.onclick = () => go(collection.indexOf(current) + 1);
+  position.onchange = () => go(+position.value);
+  reviewControls.onchange = event => {
+    missedOnly = event.target.value === 'missed';
+    refresh();
+  };
+  refresh();
+  return refresh;
 }
 
 function start() {
   const mode = radio('mode');
-  const selectedParts = parts().filter(part => part !== 6 || mode === 'worksheet' || mode === 'reveal');
-  if (!chosen.size || !selectedParts.length) {
-    const notice = $('practice-modes-view').hidden ? $('notice') : $('mode-notice');
+  const {selectedParts, verbCount} = effectiveTargets(mode);
+  if (!verbCount || !selectedParts.length) {
+    const notice = $('mode-notice');
+    if (mode === 'reverse' && chosen.size && selectedParts.length) {
+      notice.textContent = 'None of the selected verbs has a form for the selected principal parts. Choose another verb or principal part.';
+      return;
+    }
     notice.textContent = mode === 'target' || mode === 'reverse'
       ? 'Select verbs and at least one of PP2–PP6.'
       : 'Select verbs and at least one principal part or Definition.';
@@ -766,6 +1023,7 @@ function beginPractice(mode, selectedParts) {
   $('mode-notice').textContent = '';
   original = [...chosen];
   practiceMode = mode;
+  practicePresentation = $('presentation').value;
   practiceParts = selectedParts;
   practiceShuffle = $('shuffle').checked;
   accentRule = radio('accent');
@@ -778,6 +1036,7 @@ function beginPractice(mode, selectedParts) {
 function run(ids) {
   pool = shuffled(ids, practiceShuffle);
   graded = false;
+  setupOrigin = null;
   round++;
   closeKeyboard();
   unfinished = true;
@@ -823,7 +1082,7 @@ function initWrittenRound() {
     }))
     : questions.map((question, index) => ({title: question.prompt, fields: [index]}));
   writtenCard = 0;
-  writtenFocused = practiceMode === 'target' || (practiceMode === 'worksheet' && $('presentation').value === 'focused');
+  writtenFocused = practiceMode === 'target' || (practiceMode === 'worksheet' && practicePresentation === 'focused');
   renderWrittenPractice();
 }
 
@@ -956,26 +1215,74 @@ function studyCards(group = study.group) {
   return group === 'all' ? pool : pool.filter(id => study.classifications.get(id) === group);
 }
 
-function studyRoundMarkup(empty) {
+function studyGroupActions() {
   const learning = studyCards('learning').length;
   const known = studyCards('known').length;
-  return `<div class="study-round">
-    <h3 id="card-title" tabindex="-1">${empty ? 'No Cards in This Group' : 'Study Round Complete'}</h3>
-    <p>${empty ? 'Choose another group to continue studying.' : `You reached the end of the ${studyGroups[study.group]} study group.`}</p>
-    <p>Still Learning: ${learning} · Got It: ${known}</p>
-    <div class="study-round-actions">
-      ${learning ? '<button class="primary" data-study-group="learning" data-review-group>Review Still Learning</button>' : ''}
-      <button ${learning ? '' : 'class="primary"'} data-study-group="all" data-review-group>Review All Cards</button>
-      ${known ? '<button data-study-group="known" data-review-group>Review Got It</button>' : ''}
-      <button data-study-reset>Reset Study Groups</button>
-    </div>
+  return `<div class="study-round-actions">
+    ${learning ? '<button class="primary" data-study-group="learning" data-review-group>Review Still Learning</button>' : ''}
+    <button ${learning ? '' : 'class="primary"'} data-study-group="all" data-review-group>Review All Cards</button>
+    ${known ? '<button data-study-group="known" data-review-group>Review Got It</button>' : ''}
+    <button data-study-reset>Reset Study Groups</button>
   </div>`;
 }
+
+function emptyStudyGroup() {
+  return `<div class="study-round">
+    <h3 id="card-title" tabindex="-1">No Cards in This Group</h3>
+    <p>Choose another group to continue studying.</p>
+    ${studyGroupActions()}
+  </div>`;
+}
+
+function renderRevealResults() {
+  const learning = studyCards('learning');
+  const known = studyCards('known');
+  const unclassified = pool.length - study.classifications.size;
+  missedAction(learning);
+  showResults(`<h3>Study Round Complete</h3>
+    <ul class="score-counts" aria-label="Card Classifications">
+      <li>Still Learning: ${learning.length}</li><li>Got It: ${known.length}</li><li>Unsorted: ${unclassified}</li>
+    </ul>`);
+  const units = pool.map(id => ({
+    id, title: data[id][0], short: data[id][0],
+    missed: () => study.classifications.get(id) === 'learning'
+  }));
+  mountReview(units, {
+    unitLabel: 'Card',
+    missedLabel: 'Review Still Learning',
+    render: unit => `<p>${studyGroups[study.classifications.get(unit.id)] ?? 'Unsorted'}</p>
+      <details class="review-card"><summary>Show Forms</summary><dl class="reveal-reference">
+        ${practiceParts.map(part => `<div><dt>${partLabel(part)}</dt>
+          <dd class="${part === 6 ? '' : 'greek'}" lang="${part === 6 ? 'en' : 'grc'}">${esc(data[unit.id][part])}</dd></div>`).join('')}
+      </dl></details>`
+  });
+  $('study-result-options').hidden = false;
+  $('study-result-options').innerHTML = studyGroupActions();
+}
+
+$('study-result-options').addEventListener('click', event => {
+  const button = event.target.closest('button');
+  if (!button) return;
+  if (button.hasAttribute('data-study-reset')) {
+    study.classifications.clear();
+    study.revealed.clear();
+  }
+  setupOrigin = null;
+  unfinished = true;
+  window.addEventListener('beforeunload', warnBeforeExit);
+  beginStudySequence(button.dataset.studyGroup ?? 'all');
+  showView('session', 'session-title');
+  drawCard();
+});
 
 function drawCard(moveFocus = false) {
   const cards = study.sequence;
   const id = cards[study.index];
   const verb = data[id];
+  if (!verb && cards.length) {
+    renderRevealResults();
+    return;
+  }
   const shown = study.revealed.get(id) ?? new Set();
   $('reveal-help-button').setAttribute('aria-expanded', revealHelpOpen);
   const count = pool.length - study.classifications.size;
@@ -990,7 +1297,7 @@ function drawCard(moveFocus = false) {
     </div>
     <p class="card-progress" role="status">${verb ? `Card ${study.index + 1} of ${cards.length}` : ''}
       <span>Unsorted: ${count}</span></p>
-    ${!verb ? studyRoundMarkup(!cards.length) : `
+    ${!verb ? emptyStudyGroup() : `
     <div class="flashcard" id="flashcard">
       <h3 class="greek" id="card-title" lang="grc" tabindex="-1">${verb[0]}</h3>
       <div class="reveal-rows">${practiceParts.map(part => `
@@ -1188,6 +1495,11 @@ function diacriticFeedback(input, answer, pattern, category) {
 }
 
 function evaluate(input, answer, context = principalPartsContext) {
+  if (Array.isArray(answer)) {
+    const comparisons = answer.map(form => evaluate(input, form, context));
+    return comparisons.find(result => result.ok) ??
+      {ok: false, note: 'This form does not match an accepted answer.'};
+  }
   const normalize = value => GreekKeyboard.normalize(value).normalize('NFD')
     .replace(/[αιυΑΙΥ]\p{M}+/gu, vowel => vowel.replace(/[\u0304\u0306]/g, ''));
   const casing = compareCapitalization(normalize(input.trim()), normalize(answer), context);
@@ -1296,8 +1608,7 @@ function grade() {
   graded = true;
   const counts = {correct: 0, incorrect: 0, unanswered: 0};
   const answers = questions.map((question, index) => {
-    const input = writtenAnswers[index];
-    const value = question.p === 6 ? input : GreekKeyboard.normalize(input);
+    const value = writtenAnswers[index];
     const blank = !value.trim();
     if (question.p === 6) {
       return {...question, value, status: blank ? 'unanswered' : 'self-assessed', missed: blank};
@@ -1318,9 +1629,7 @@ function grade() {
 
 function reviewCard(answer, index) {
   const definition = answer.p === 6;
-  const prompt = practiceMode === 'worksheet'
-    ? `${data[answer.i][0]} · ${answer.prompt}`
-    : answer.prompt;
+  const prompt = practiceMode === 'worksheet' ? answer.prompt : 'Response';
   const status = outcomes.find(([key]) => key === answer.status)?.[1] ?? 'Self-assessed';
   const language = definition ? 'en' : 'grc';
   const typography = definition ? '' : 'greek';
@@ -1330,10 +1639,10 @@ function reviewCard(answer, index) {
       <span class="review-status">${status}</span>
     </div>
     ${answer.status === 'correct' && !answer.note
-    ? `<p class="correct-form greek" lang="grc">${esc(answer.answer)}</p>`
+    ? `<p class="correct-form greek" lang="grc">${esc(answer.value)}</p>`
     : `<dl class="review-values">
       <div><dt>Your Answer</dt><dd class="${typography}" lang="${answer.value.trim() ? language : 'en'}">${answer.value.trim() ? esc(answer.value) : '<span class="blank-value">Left blank</span>'}</dd></div>
-      <div><dt>${definition ? 'Reference Answer' : 'Correct Answer'}</dt><dd class="${typography}" lang="${language}">${esc(answer.answer)}</dd></div>
+      <div><dt>${definition ? 'Reference Answer' : 'Expected Answer'}</dt><dd class="${typography}" lang="${language}">${esc([answer.answer].flat().join(' · '))}</dd></div>
     </dl>`}
     ${answer.note ? `<p class="review-note">${esc(answer.note)}</p>` : ''}
     ${definition ? `<label class="definition-toggle"><input type="checkbox" data-answer="${index}" ${answer.missed ? 'checked' : ''}>Definition Missed</label>` : ''}
@@ -1342,7 +1651,6 @@ function reviewCard(answer, index) {
 
 function renderWrittenResults(answers, counts, total) {
   const hasDefinitions = answers.some(answer => answer.p === 6);
-  missedAction(0, 'answer');
   const score = total ? `${Math.round(counts.correct / total * 100)}% correct` : 'No principal part forms to score';
   showResults(`<div class="score-heading">
     <p class="muted">Round ${round}</p>
@@ -1353,17 +1661,29 @@ function renderWrittenResults(answers, counts, total) {
     counts[key] ? `<span class="${key}" style="flex-grow:${counts[key]}"></span>` : '').join('')}</div>
   <ul class="score-counts" aria-label="Form counts">${outcomes.map(([key, label]) =>
     `<li class="${key}">${label} ${counts[key]}</li>`).join('')}</ul>
+  <p id="verbs-needing-review"></p>
   ${hasDefinitions ? '<p><small>Definitions are self-assessed and excluded from the score.</small></p>' : ''}
-  <p class="completion-message" id="perfect-round" hidden>Perfect round! May the optative be with you.</p>
-  <fieldset class="review-filters">
-    <legend>Review Answers</legend>
-    <label><input type="radio" name="review" value="all" checked>All Answers</label>
-    <label><input type="radio" name="review" value="missed"><span id="missed-filter">Missed</span></label>
-  </fieldset>`, true);
-
-  $('review-controls').replaceChildren($('result-actions').querySelector('.review-filters'));
-  answerReview.innerHTML = answers.map(reviewCard).join('') + '<p id="review-empty" role="status" hidden></p>';
-  const cards = [...answerReview.querySelectorAll('.review-card')];
+  <p class="completion-message" id="perfect-round" hidden>Perfect round! May the optative be with you.</p>`, true);
+  const groups = new Map();
+  answers.forEach((answer, index) => {
+    const key = practiceMode === 'worksheet' ? answer.i : index;
+    if (!groups.has(key)) groups.set(key, []);
+    groups.get(key).push({answer, index});
+  });
+  const units = [...groups.values()].map(entries => {
+    const {answer} = entries[0];
+    const verb = data[answer.i][0];
+    return {
+      title: practiceMode === 'worksheet' ? verb : answer.prompt,
+      short: practiceMode === 'worksheet' ? verb : '',
+      entries,
+      missed: () => entries.some(entry => entry.answer.missed)
+    };
+  });
+  const refreshReview = mountReview(units, {
+    unitLabel: practiceMode === 'worksheet' ? 'Verb' : 'Question',
+    render: unit => unit.entries.map(({answer, index}) => reviewCard(answer, index)).join('')
+  });
   $('retry-options').open = false;
   $('retry-verbs').innerHTML = pool.map(i =>
     `<label><input type="checkbox" value="${i}"><span lang="grc">${data[i][0]}</span></label>`).join('');
@@ -1372,13 +1692,9 @@ function renderWrittenResults(answers, counts, total) {
   function updateReview(changedVerb) {
     const missedAnswers = answers.filter(answer => answer.missed);
     const missedVerbs = new Set(missedAnswers.map(answer => answer.i));
-    const missedOnly = radio('review') === 'missed';
-    cards.forEach((card, index) => { card.hidden = missedOnly && !answers[index].missed; });
-    const empty = $('review-empty');
-    empty.hidden = missedOnly ? missedAnswers.length > 0 : answers.length > 0;
-    empty.textContent = missedOnly ? 'No missed answers.' : 'No answers in this round.';
-    $('missed-filter').textContent = `Missed (${missedAnswers.length})`;
-    missedAction(missedAnswers.length, 'answer', () => run([...missedVerbs]));
+    const targets = pool.filter(id => missedVerbs.has(id));
+    $('verbs-needing-review').textContent = `${quantity(targets.length, 'verb')} to review`;
+    missedAction(targets);
     $('perfect-round').hidden = !total || missedAnswers.length > 0 || answers.some(answer => !answer.value.trim());
     $('repeat-round').hidden = pool.length === original.length || missedVerbs.size === pool.length;
     retryInputs.forEach(input => {
@@ -1393,14 +1709,12 @@ function renderWrittenResults(answers, counts, total) {
     $('retry-selected').disabled = !retryInputs.some(input => input.checked);
   }
 
-  $('result-actions').onchange = () => updateReview(null);
   answerReview.onchange = event => {
+    if (!event.target.matches('[data-answer]')) return;
     const answer = answers[event.target.dataset.answer];
     answer.missed = event.target.checked;
-    if (radio('review') === 'missed' && !answer.missed) {
-      $('missed-filter').previousElementSibling.focus({preventScroll: true});
-    }
     updateReview(answer.i);
+    refreshReview(true);
   };
   $('retry-verbs').onchange = updateRetrySelected;
   $('retry-selected').onclick = () => run(retryInputs.filter(input => input.checked).map(input => +input.value));
@@ -1422,7 +1736,7 @@ const greekKeyboard = new GreekKeyboard(keyboard, {
   },
   onAdvance: advanceFromKeyboard,
   onTutorialChange: active => {
-    for (const id of ['lab-header', 'resume-bar', 'practice-modes-view', 'setup', 'session', 'session-results']) $(id).inert = active;
+    for (const id of ['lab-header', 'resume-bar', 'practice-modes-view', 'session', 'session-results']) $(id).inert = active;
     if (!active) updateKeyboardHelp();
   },
   onUpdate: () => showActiveField(!keyboard.hidden)
@@ -1611,5 +1925,5 @@ viewport?.addEventListener('resize', () => showActiveField());
 viewport?.addEventListener('scroll', () => showActiveField());
 new ResizeObserver(() => showActiveField(!keyboard.hidden)).observe(keyboard);
 
-function printSheet(){let pp=parts().filter(p=>p!==6);if(!chosen.size)return;let ids=shuffled(chosen,$('shuffle').checked);let table=key=>`<table><thead><tr><th>1st PP</th>${pp.map(p=>`<th>PP ${p+1}</th>`).join('')}<th>Definition</th></tr></thead><tbody>${ids.map(i=>`<tr><td>${data[i][0]}</td>${pp.map(p=>`<td>${key?data[i][p]:''}</td>`).join('')}<td>${key?data[i][6]:''}</td></tr>`).join('')}</tbody></table>`;$('printarea').innerHTML='<h2>Principal Parts Lab · Practice worksheet</h2><p>Supply the remaining forms and definition. Use a dash for absent forms.</p>'+table(false)+'<div class="pagebreak"><h2>Answer key</h2>'+table(true)+'</div>';window.print()}drawVerbs();savedView();historyView();updateSummaries();
+function printSheet(){let pp=parts().filter(p=>p!==6);if(!chosen.size)return;let ids=shuffled(chosen,setupPreferences.shuffle.verbs);let table=key=>`<table><thead><tr><th>1st PP</th>${pp.map(p=>`<th>PP ${p+1}</th>`).join('')}<th>Definition</th></tr></thead><tbody>${ids.map(i=>`<tr><td>${data[i][0]}</td>${pp.map(p=>`<td>${key?data[i][p]:''}</td>`).join('')}<td>${key?data[i][6]:''}</td></tr>`).join('')}</tbody></table>`;$('printarea').innerHTML='<h2>Principal Parts Lab · Practice worksheet</h2><p>Supply the remaining forms and definition. Use a dash for absent forms.</p>'+table(false)+'<div class="pagebreak"><h2>Answer key</h2>'+table(true)+'</div>';window.print()}drawVerbs();savedView();historyView();updateSummaries();
 </script></html>

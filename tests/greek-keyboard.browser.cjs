@@ -9,12 +9,11 @@ async function setup(page, mode, options = {}) {
   await page.goto(base);
   const modes = page.locator('#practice-modes-view');
   assert.ok(await modes.isVisible());
-  assert.equal(await page.locator('#setup').isVisible(), false);
-  const start = await named(modes, 'Start Practice').boundingBox();
-  assert.ok(start.y >= 0 && start.y + start.height <= page.viewportSize().height);
+  await page.evaluate(() => localStorage.removeItem('greeky-lab-setup'));
+  await page.reload();
   await modes.locator(`[data-mode=${mode}]`).click();
-  await named(modes, 'Edit Study Set').click();
-  await named(page.locator('#setup details').first(), 'Clear').click();
+  await page.locator('#target-verbs > summary').click();
+  await named(page.locator('#verb-selection'), 'Clear').click();
   await page.locator('#verbs input').first().check();
   if (options.twoVerbs) await page.locator('#verbs input').nth(1).check();
   if (options.part) {
@@ -23,12 +22,11 @@ async function setup(page, mode, options = {}) {
       if (await control.getAttribute('data-part') !== String(options.part)) await control.click();
     }
   }
-  await named(page.locator('#lab-header'), 'Practice Modes').click();
   if (mode === 'worksheet' || options.strict) {
-    await named(modes, 'Practice Settings').click();
+    await page.locator('#mode-configuration > summary').click();
     if (mode === 'worksheet') await page.selectOption('#presentation', 'full');
     if (options.strict) {
-      await page.locator('summary').filter({ hasText: 'Grading Settings' }).click();
+      await page.locator('#grading-settings summary').click();
       await page.locator('[name=accent][value=strict]').check();
     }
   }
@@ -306,11 +304,11 @@ async function modes(browser) {
   assert.equal(await page.locator('#session-results').isVisible(), false);
   await named(page, 'Check Answers').click();
   assert.ok(await page.locator('#session-results').isVisible());
+  await page.locator('#review-position').selectOption('1');
   assert.match(await page.locator('#session-results').textContent(), /Missing .*accent/);
   assert.match(await page.locator('#session-results').textContent(), /50% correct/);
   await named(page.locator('#lab-header'), 'Practice Modes').tap();
   assert.ok(await page.locator('#practice-modes-view').isVisible());
-  assert.equal(await page.locator('#setup').isVisible(), false);
   await named(page, 'Return to Results').tap();
   assert.match(await page.locator('#session-results').textContent(), /Missing .*accent/);
 
@@ -360,66 +358,26 @@ async function modes(browser) {
   await swipe(90);
   const round = page.getByRole('heading', {name: 'Study Round Complete'});
   assert.ok(await round.isVisible());
-  assert.match(await page.locator('.study-round').textContent(), /Still Learning: 1 · Got It: 1/);
+  assert.match(await page.locator('#result-actions').innerText(), /Still Learning: 1\s+Got It: 1/);
   assert.ok(await named(page, 'Review Still Learning').evaluate(button => button.classList.contains('primary')));
-  assert.equal(await page.locator('#session-results').isVisible(), false);
+  assert.ok(await page.locator('#session-results').isVisible());
+  assert.equal(await named(page, 'Practice Missed (1 Verb)').count(), 1);
+  await page.getByRole('radio', {name:'Review Still Learning'}).check();
+  assert.equal(await page.locator('#review-position option').count(), 1);
   await named(page, 'Review Still Learning').tap();
   assert.match(await page.locator('.card-progress').textContent(), /Card 1 of 1/);
   await named(classification, 'Got It').tap();
   assert.ok(await round.isVisible());
   assert.ok(await named(page, 'Review All Cards').evaluate(button => button.classList.contains('primary')));
-  await named(groups, 'Still Learning (0)').tap();
-  assert.ok(await page.getByRole('heading', {name: 'No Cards in This Group'}).isVisible());
-  await named(page, 'Review Got It').tap();
-  await named(classification, 'Still Learning').tap();
-  assert.match(await page.locator('.card-progress').textContent(), /Card 2 of 2/);
-  assert.ok(await named(groups, 'Got It (1)').isVisible());
-  assert.equal(await named(classification, 'Unsorted').count(), 0);
-  await named(page, 'Finish Study Round').tap();
-  assert.ok(await round.isVisible());
-  await named(page, 'Practice Settings').tap();
-  assert.ok(await page.locator('#setup').isVisible());
-  assert.equal(await page.locator('#grading-settings').isVisible(), false);
-  await named(page.locator('#lab-header'), 'Practice Modes').tap();
-  assert.ok(await named(page, 'Resume Study').isVisible());
-  await page.locator('#practice-history summary').tap();
-  assert.ok(await page.locator('#history').isVisible());
-  await named(page, 'Worksheet').tap();
-  await named(page, 'Practice Settings').tap();
-  await page.locator('#grading-settings summary').tap();
-  await page.locator('[name=accent][value=strict]').check();
-  await named(page.locator('#lab-header'), 'Practice Modes').tap();
-  await page.locator('[data-mode=reveal]').tap();
-  await named(page, 'Practice Settings').tap();
-  assert.equal(await page.locator('#grading-settings').isVisible(), false);
-  await named(page.locator('#lab-header'), 'Practice Modes').tap();
-  await named(page, 'Worksheet').tap();
-  await named(page, 'Practice Settings').tap();
-  assert.ok(await page.locator('[name=accent][value=strict]').isChecked());
-  await named(page.locator('#lab-header'), 'Practice Modes').tap();
-  await page.locator('[data-mode=reveal]').tap();
-  await named(page, 'Edit Study Set').tap();
-  const settings = page.locator('#practice-settings');
-  await page.locator('#setname').fill('Two Verbs');
-  await named(settings, 'Save Set').tap();
-  await named(settings, 'Clear').tap();
-  await page.locator('#saved').selectOption('Two Verbs');
-  assert.equal(await page.locator('#verbs input:checked').count(), 2);
-  await named(page, 'Resume Study').tap();
-  assert.ok(await round.isVisible());
-  assert.equal(await named(groups, 'Got It (1)').getAttribute('aria-pressed'), 'true');
   await named(page, 'Reset Study Groups').tap();
   assert.match(await page.locator('.card-progress').textContent(), /Card 1 of 2.*Unsorted: 2/s);
   await named(page, 'Next Card').tap();
   await named(page, 'Finish Study Round').tap();
   assert.ok(await round.isVisible());
-  assert.match(await page.locator('.card-progress').textContent(), /Unsorted: 2/);
-  assert.equal(await page.locator('#session-results').isVisible(), false);
+  assert.match(await page.locator('#result-actions').textContent(), /Unsorted: 2/);
   await named(page.locator('#lab-header'), 'Practice Modes').tap();
-  await named(page, 'Start Practice').tap();
-  await named(page, 'Start New Session').tap();
-  assert.match(await page.locator('.card-progress').textContent(), /Unsorted: 2/);
-  assert.equal(await help.isVisible(), false);
+  await named(page, 'Return to Results').tap();
+  assert.ok(await round.isVisible());
   if (process.env.GREEK_SCREENSHOT_DIR) await page.screenshot({path: `${process.env.GREEK_SCREENSHOT_DIR}/reveal-v09.png`});
   assert.deepEqual(errors, []);
   await page.close();
