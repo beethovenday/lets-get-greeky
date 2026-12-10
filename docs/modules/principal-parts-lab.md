@@ -22,6 +22,10 @@ Reveal Cards, Worksheet, Targeted Recall and Reverse Recall retain their study m
 - Identification accepts all positions supported by the curated forms for the lexical verb, including an equivalent form in an unselected slot. Collapse indistinguishable prompts within a verb. Skip forms shared by multiple lexical verbs and explain the exclusion in setup. Do not derive additional forms from grading tolerances or conjecture. Present the given form and both evaluations together, with accepted ordinal alternatives when applicable.
 - Recall review groups all responses by lexical verb and presents principal parts in canonical order. Either missed response qualifies the verb for a repeat round covering the originally targeted applicable parts.
 
+- No PP in Targeted Recall follows the same progression as Next Question. Retarget the open Greek keyboard for another Greek answer and dismiss it at the final question without submission. Worksheet still switches to native Definition input when applicable.
+- Keep ordinal identification controls on one row when space permits. Reflow for narrow screens and text enlargement while preserving order, selection cues, and touch target sizes. Put compatibility guidance inside Target Verbs next to the affected controls.
+- Dismissing the in-progress reminder leaves Resume Previous Session near Start Practice. Preserve the original running session configuration and responses. Starting any replacement session requires confirmation even after dismissal. Reminder dismissal lasts as long as the in-memory session.
+
 See the [platform standards](../standards/README.md) and [integration findings](../standards/integration-notes.md).
 
 ## Post-Deployment Verification
@@ -43,3 +47,5 @@ The current illustrative data has 10 verbs, 45 distinct available PP2–PP6 form
 The identification preference uses the existing setup record with a default of off when the key is absent. A round snapshots it at start, so changing configuration while paused affects future sessions. Existing study sets, history entries and the Worksheet presentation key remain readable. Unfinished rounds retain the existing in-page resume behavior. The application does not currently save unfinished rounds across reloads.
 
 Run `tests/pp-lab-recall.browser.cjs` with the browser test environment documented in the root README. It covers generation, stable navigation, response counts, ambiguity safeguards, mode-specific keyboard behavior, canonical review and repeat practice. Physical-device acceptance remains separate.
+
+For v0.11, first verify the displayed version. Try consecutive No PP actions including the final question, ordinal row reflow, mode changes with Target Verbs collapsed and expanded, and reminder dismissal followed by canceled replacement and resume.

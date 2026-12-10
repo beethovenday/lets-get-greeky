@@ -200,8 +200,11 @@ async function keyboardPractice(browser, width, height) {
   assert.equal(await next.inputValue(), '—');
   assert.equal(await page.locator('#practice .greek[type=text]').nth(2).inputValue(), '');
   const last = page.locator('#practice .greek[type=text]').last();
-  await last.tap();
   await control('Next').tap();
+  await control('Next').tap();
+  assert.ok(await last.evaluate(element => element === document.activeElement));
+  await control('No Principal Part').tap();
+  assert.equal(await last.inputValue(), '—');
   assert.ok(await page.locator('#practice input[lang=en]').evaluate(element => element === document.activeElement));
   assert.equal(await keyboard.isVisible(), false);
   assert.equal(await page.locator('#session-results').isVisible(), false);
@@ -267,13 +270,18 @@ async function modes(browser) {
   await setup(page, 'target', {part: 1, twoVerbs: true});
   const target = page.locator('#practice input[data-answer-index]');
   await target.tap();
+  await page.evaluate(() => {
+    window.dockClosed = false;
+    new MutationObserver(records => {
+      if (records.some(record => record.oldValue !== null)) window.dockClosed = true;
+    }).observe(document.getElementById('keyboard'), {attributes:true, attributeFilter:['hidden'], attributeOldValue:true});
+  });
   await named(keyboard, 'No Principal Part').tap();
-  assert.equal(await target.inputValue(), '—');
-  assert.ok(await page.locator('#next-card').isVisible());
-  await target.tap();
-  await named(keyboard, 'Next Question').tap();
+  assert.equal(await target.getAttribute('data-answer-index'), '1');
+  assert.equal(await target.inputValue(), '');
   assert.equal(await target.evaluate(element => element === document.activeElement), true);
   assert.ok(await keyboard.isVisible());
+  assert.equal(await page.evaluate(() => window.dockClosed), false);
   assert.ok(await named(keyboard, 'Done').isVisible());
   const questionIndex = await target.getAttribute('data-answer-index');
   await named(page, 'Keyboard Help').tap();
@@ -283,8 +291,12 @@ async function modes(browser) {
   await page.locator('#previous-card').click();
   assert.equal(await target.inputValue(), '—');
   await page.locator('#next-card').click();
+  await target.tap();
+  await named(keyboard, 'No Principal Part').tap();
+  assert.equal(await target.inputValue(), '—');
+  assert.equal(await keyboard.isVisible(), false);
+  assert.equal(await page.locator('#session-results').isVisible(), false);
   await named(page, 'Check Answers').click();
-  await named(page, 'Submit Anyway').click();
   assert.ok(await page.locator('#session-results').isVisible());
 
   await setup(page, 'reverse', {part: 1, strict: true, twoVerbs: true});

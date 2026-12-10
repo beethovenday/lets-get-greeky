@@ -43,10 +43,10 @@ Preserve approved functionality; prevent regressions.
 Identify dependencies, conflicts and unresolved requirements.
 #### GOV-14
 
-Maintain technical and product documentation.
+Maintain technical and product documentation. Every application-changing release increments the applicable application version, displays it from one authoritative source, and records the included changes under that version in the application changelog. Standards have separate versioning. Documentation-only changes need no application bump.
 #### GOV-15
 
-Acceptance criteria and regression tests.
+Acceptance criteria and regression tests. Verify the application version and changelog before merging an application release. After deployment, verify the displayed build version before physical-device testing. Automate release consistency checks where practical.
 #### GOV-16
 
 Observed behavior as well as reported preferences.

@@ -1,7 +1,7 @@
 # lets-get-greeky
 An interactive Ancient Greek study companion
 
-- [Principal Parts Lab](https://beethovenday.github.io/lets-get-greeky/) v0.10 is the principal-parts practice module.
+- [Principal Parts Lab](https://beethovenday.github.io/lets-get-greeky/) is the principal-parts practice module. See the [application changelog](CHANGELOG.md).
 - [Quick Greek](https://beethovenday.github.io/lets-get-greeky/quick-greek/) practices morphological recognition and parsing. See the [Quick Greek v0.5.1 requirements and implementation notes](quick-greek/README.md).
 
 ## Product Documentation
@@ -30,7 +30,9 @@ Reveal Cards shows Flip on concealed forms and keeps Reveal All and Hide All ins
 
 Follow [GOV-21](docs/standards/quality-and-governance.md#gov-21) for unrestricted modules. Work on a development branch, run the checks below, and open a standard GitHub pull request. After the product owner reviews and merges, the existing GitHub Pages workflow deploys the changes. The product owner tests the deployed app on a physical device and reports findings for follow-up pull requests. A protected preview is optional by request. Preserve approved module-specific restrictions, including those for Syntax Lab.
 
-Load `guidance.js` before `greek-keyboard.js`. The host owns dock styling, viewport alignment, answer storage, and context-sensitive forward actions. The Lab makes its background views inert while the shared component presents its tutorial. Tutorial input stays inside the keyboard and uses the same editing, layout, and diacritic logic. The shared same-origin key `greeky.guidance.v1.keyboard` stores tutorial completion or explicit dismissal. Reveal Cards has a separate practice-specific key. Quick Greek keeps its existing guidance preference keys and shares the guidance markup and storage helper. Its current exercises use selection controls.
+For every application-changing release, increment the module’s version and record the included changes in the [application changelog](CHANGELOG.md). PP Lab takes its display version from the `application-version` metadata in the same HTML document as the application. Run `python3 scripts/check-pp-lab-release.py --base origin/main` before opening a PP Lab release PR. After deployment, verify the visible version before device testing. The check currently covers PP Lab and its runtime dependencies. Apply the same release requirements to other modules when releasing them.
+
+Load `guidance.js` before `greek-keyboard.js`. The host owns dock styling, viewport alignment, answer storage, and context-sensitive forward actions. Use the same progression path for equivalent keyboard actions and retarget the open keyboard directly for same-method input. Quick Greek currently uses selection controls and has no Greek typing progression to adapt. The Lab makes its background views inert while the shared component presents its tutorial. Tutorial input stays inside the keyboard and uses the same editing, layout, and diacritic logic. The shared same-origin key `greeky.guidance.v1.keyboard` stores tutorial completion or explicit dismissal. Reveal Cards has a separate practice-specific key. Quick Greek keeps its existing guidance preference keys and shares the guidance markup and storage helper. Its current exercises use selection controls.
 
 With Playwright and Chromium installed, serve the repository over HTTP and run:
 

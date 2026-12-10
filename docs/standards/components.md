@@ -60,7 +60,7 @@ Clear in More, active field only, with Undo.
 Cursor-aware editing and selection.
 #### KB-19
 
-Contextual input progression, no silent assessed submission.
+Contextual input progression. When the next answer uses the same input method, retain the active keyboard and transfer focus directly. Dismiss or change it when requested, when the input method changes, when input is complete, or when the exercise requires it. Progression never silently submits assessed work.
 #### KB-20
 
 No PP where relevant inserts em dash counted as entered.
@@ -69,7 +69,7 @@ No PP where relevant inserts em dash counted as entered.
 No PP availability independent of expected answer.
 #### KB-22
 
-Active input visible; avoid viewport movement and focus loss.
+Keep the active input visible during entry and keyboard transitions. Avoid unnecessary dismissal, reopening, viewport movement and focus loss.
 #### KB-23
 
 Reliable opening on tap, including already-focused field.

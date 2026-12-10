@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Let's Get Greeky | Principal Parts Lab</title><style>
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="application-version" content="0.11"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Let's Get Greeky | Principal Parts Lab</title><style>
 *{box-sizing:border-box}body{margin:0;background:#f5f3ee;color:#203047;font:16px system-ui}header{background:#203047;color:#fff;padding:24px max(20px,calc((100% - 1100px)/2))}h1{margin:0;color:#f3d18c}h2{margin-top:0}main{max-width:1140px;margin:auto;padding:20px}section{background:white;border:1px solid #ddd9cf;border-radius:14px;padding:20px;margin-bottom:16px}button,input,select{font:inherit}button{cursor:pointer;border:1px solid #b9c3cc;background:white;color:#203047;border-radius:7px;padding:9px 12px}button.primary{background:#203047;color:white}button:disabled{opacity:.45;cursor:default}input[type=text]{width:100%;padding:9px;border:1px solid #b9c3cc;border-radius:6px}label{display:inline-flex;align-items:center;gap:6px;margin:5px 12px 5px 0}small,.muted{color:#65717d} .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px}.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0}.verb{border:1px solid #ddd;padding:12px;border-radius:8px;margin:10px 0}.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:8px}.good{color:#17663c}.bad{color:#a22e28}.greek{font-family:Georgia,serif;font-size:22px}#printarea{display:none}@media print{header,main>section{display:none!important}#printarea{display:block!important}body{background:white;color:black}main{max-width:none;padding:0}table{width:100%;border-collapse:collapse}td,th{border:1px solid #aaa;padding:12px 5px}td{height:55px}.pagebreak{break-before:page}}@media(max-width:600px){main{padding:10px}section{padding:13px}.fields{grid-template-columns:repeat(2,minmax(0,1fr))}}
 body { padding-bottom: var(--keyboard-height, 0px); }
 input[type=text] { color: #203047; background: white; }
@@ -427,9 +427,16 @@ html:has(#session-results:not([hidden]) #results-compact:not([inert])) {
 .recall-card .written-card-title { font-size: clamp(1.75rem, 7vw, 2.25rem); line-height: 1.35; overflow-wrap: anywhere; }
 .recall-identification { margin: 16px 0 0; min-inline-size: 0; }
 .recall-identification legend { padding: 0 4px; font-weight: 600; }
-.recall-identification .bar { margin: 6px 0; }
+.recall-identification .bar {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, max(44px, 2.8em)), 1fr));
+  gap: 5px;
+  margin: 6px 0;
+}
+.recall-identification button { min-width: 0; min-height: 44px; padding-inline: 1px; white-space: nowrap; }
+#dismiss-resume { margin-inline-start: auto; min-width: 44px; min-height: 44px; font-size: 1.25rem; }
 .recall-identification button[aria-pressed=true] { background: #fff6dd; border-color: #9a762c; font-weight: 700; }
-.recall-choice-mark { display: inline-block; width: 1.1em; }
+.recall-choice-mark { display: inline-block; width: .9em; }
 .review-given { margin: 12px 0 6px; }
 .recall-review-item { padding: 0; border: 0; margin: 0 0 12px; }
 .recall-breakdown { margin: 6px 0 10px; }
@@ -439,7 +446,7 @@ html:has(#session-results:not([hidden]) #results-compact:not([inert])) {
 </style>
 <header id="lab-header">
   <button type="button" id="practice-modes-back" onclick="openSetup('modes')" hidden><span aria-hidden="true">‹</span> Practice Modes</button>
-  <div id="lab-brand"><small>Let’s Get Greeky · v0.10</small>
+  <div id="lab-brand"><small>Let’s Get Greeky · <span data-app-version></span></small>
   <h1>Principal Parts Lab</h1>
   <div>Leaving no principal part unexamined.</div></div>
 </header>
@@ -447,6 +454,7 @@ html:has(#session-results:not([hidden]) #results-compact:not([inert])) {
   <div class="resume-bar" id="resume-bar" hidden>
     <span>Practice in progress</span>
     <button id="resume-practice" class="primary" onclick="resumePractice()">Resume Practice</button>
+    <button id="dismiss-resume" type="button" aria-label="Dismiss Session Reminder" onclick="dismissResumeReminder()">×</button>
   </div>
 <section id="practice-modes-view" aria-labelledby="practice-modes-title">
   <h2 id="practice-modes-title" tabindex="-1">Practice Modes</h2>
@@ -474,7 +482,7 @@ html:has(#session-results:not([hidden]) #results-compact:not([inert])) {
     <summary><span>Principal Parts<small id="part-summary"></small></span></summary>
     <div class="settings">
       <div id="parts" role="group" aria-label="Principal Parts and Definition"></div>
-      <small>Definition applies to Worksheet and Reveal Cards.</small>
+      <p id="target-compatibility" class="muted" role="status" hidden></p>
       <div class="bar">
         <button onclick="selectParts(partOptions)">Select All</button>
         <button onclick="selectParts([])">Clear</button>
@@ -484,7 +492,6 @@ html:has(#session-results:not([hidden]) #results-compact:not([inert])) {
       <div class="bar"><button onclick="printSheet()">Print Worksheet + Key</button></div>
     </div>
   </details>
-  <p id="target-compatibility" class="muted" role="status" hidden></p>
   <div id="mode-choices" class="mode-choices" aria-label="Practice Modes" role="group"></div>
   <details id="mode-configuration" class="setup-disclosure">
     <summary><span><strong id="configuration-title"></strong><small id="mode-summary"></small></span></summary>
@@ -524,7 +531,10 @@ html:has(#session-results:not([hidden]) #results-compact:not([inert])) {
   </details>
     </div>
   </details>
-  <div class="bar mode-actions"><button class="primary" onclick="start()">Start Practice</button></div>
+  <div class="bar mode-actions">
+    <button class="primary" onclick="start()">Start Practice</button>
+    <button id="resume-previous" type="button" onclick="resumePractice()" hidden>Resume Previous Session</button>
+  </div>
   <div id="mode-notice" role="status"></div>
   <div id="notice" role="status"></div>
   <details id="practice-history">
@@ -577,6 +587,8 @@ html:has(#session-results:not([hidden]) #results-compact:not([inert])) {
 <script>
 const data=[['λύω','λύσω','ἔλυσα','λέλυκα','λέλυμαι','ἐλύθην','loosen, release'],['παιδεύω','παιδεύσω','ἐπαίδευσα','πεπαίδευκα','πεπαίδευμαι','ἐπαιδεύθην','educate, train'],['λαμβάνω','λήψομαι','ἔλαβον','εἴληφα','εἴλημμαι','ἐλήφθην','take, receive'],['γράφω','γράψω','ἔγραψα','γέγραφα','γέγραμμαι','ἐγράφην','write'],['πέμπω','πέμψω','ἔπεμψα','πέπομφα','πέπεμμαι','ἐπέμφθην','send'],['ἄγω','ἄξω','ἤγαγον','ἦχα','ἦγμαι','ἤχθην','lead, bring'],['φέρω','οἴσω','ἤνεγκον','ἐνήνοχα','ἐνήνεγμαι','ἠνέχθην','carry, bear'],['ὁράω','ὄψομαι','εἶδον','ἑώρακα','ἑώραμαι','ὤφθην','see'],['ἀκούω','ἀκούσομαι','ἤκουσα','ἀκήκοα','—','ἠκούσθην','hear'],['εἰμί','ἔσομαι','—','—','—','—','be']];
 const $ = id => document.getElementById(id);
+const applicationVersion = document.querySelector('meta[name="application-version"]').content;
+document.querySelectorAll('[data-app-version]').forEach(element => { element.textContent = 'v' + applicationVersion; });
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
 const partOptions = [1, 2, 3, 4, 5, 6];
 const partLabel = part => part === 6 ? 'Definition' : 'PP' + (part + 1);
@@ -720,9 +732,7 @@ function updateSummaries() {
   $('study-set-summary').textContent = `${quantity(verbCount, 'verb')} · ${effectiveParts.map(partLabel).join(', ') || 'No applicable parts'}`;
   const messages = [];
   if (parts().includes(6) && !selectedParts.includes(6)) messages.push('Definition is saved for Worksheet and Reveal Cards.');
-  if (mode === 'reverse' && [...chosen].some(verb => selectedParts.some(part => data[verb][part] === '—'))) {
-    messages.push('Reverse Recall uses available forms only. Your stored selections are preserved.');
-  }
+  if (mode === 'reverse') messages.push('Only available principal parts are used as prompts.');
   if (mode === 'reverse' && [...reverseForms.values()].some(lexemes => lexemes.size > 1 &&
       [...lexemes].some(([i, form]) => chosen.has(i) && selectedParts.some(p => form.positions.has(p))))) {
     messages.push('Forms shared by different verbs are skipped in Reverse Recall.');
@@ -823,6 +833,7 @@ function shuffled(items, shuffle) {
 let practiceIdentify = false;
 let practiceMode, practiceParts, practiceShuffle, practicePresentation, accentRule, checkBreathing;
 let setupOrigin, pausedScroll = 0;
+let resumeReminderDismissed = false;
 let unfinished = false;
 const practice = $('practice');
 const answerReview = $('answer-review');
@@ -837,11 +848,26 @@ function showView(id, title, scroll = 0) {
   for (const view of ['practice-modes-view', 'session', 'session-results']) $(view).hidden = view !== id;
   $('practice-modes-back').hidden = id === 'practice-modes-view';
   $('lab-brand').hidden = id !== 'practice-modes-view';
-  $('resume-bar').hidden = !setupOrigin || id !== 'practice-modes-view';
+  renderResumeReminder(id === 'practice-modes-view');
   $('reveal-help-button').hidden = id !== 'session' || practiceMode !== 'reveal';
   updateKeyboardHelp();
   $(title).focus({preventScroll: true});
   window.scrollTo(0, scroll);
+}
+
+function renderResumeReminder(inSetup) {
+  const canResume = inSetup && setupOrigin === 'session' && unfinished;
+  $('dismiss-resume').hidden = !canResume;
+  $('resume-bar').hidden = !inSetup || (!canResume && setupOrigin !== 'session-results') ||
+    (canResume && resumeReminderDismissed);
+  $('resume-previous').hidden = !canResume || !resumeReminderDismissed;
+}
+
+function dismissResumeReminder() {
+  resumeReminderDismissed = true;
+  renderResumeReminder(true);
+  $('resume-previous').focus({preventScroll: true});
+  $('resume-previous').scrollIntoView({block: 'nearest'});
 }
 
 function rememberOrigin() {
@@ -871,11 +897,6 @@ function resumePractice() {
     showView('session-results', 'results-title', pausedScroll);
     updateResultsFooter();
     return;
-  }
-  if (practiceMode === 'worksheet' && writtenFocused !== ($('presentation').value === 'focused')) {
-    practicePresentation = $('presentation').value;
-    writtenFocused = practicePresentation === 'focused';
-    renderWrittenPractice();
   }
   showView('session', 'session-title', pausedScroll);
 }
@@ -1071,7 +1092,7 @@ function start() {
   if (unfinished) {
     confirmInApp({
       title: 'Start a New Session?',
-      message: 'Starting over discards the unfinished practice.',
+      message: 'Your unfinished session and entered answers will be discarded.',
       action: 'Start New Session',
       onConfirm: () => beginPractice(mode, selectedParts)
     });
@@ -1097,6 +1118,7 @@ function beginPractice(mode, selectedParts) {
 }
 
 function run(ids) {
+  resumeReminderDismissed = false;
   pool = shuffled(ids, practiceShuffle && (practiceMode === 'worksheet' || practiceMode === 'reveal'));
   graded = false;
   setupOrigin = null;
@@ -1859,7 +1881,7 @@ const greekKeyboard = new GreekKeyboard(keyboard, {
     available: () => practiceMode === 'worksheet' || practiceMode === 'target',
     run: (field, replace) => {
       replace('—');
-      nextAnswer(field);
+      advanceFromKeyboard(field);
     }
   },
   onAdvance: advanceFromKeyboard,

@@ -42,7 +42,7 @@ Preserve needed information; remove redundancy, not context.
 Adapt only for meaningful task changes.
 #### INT-13
 
-Scroll newly relevant content into view when necessary; avoid unnecessary movement or focus changes.
+Scroll newly relevant content into view when necessary; avoid unnecessary movement or focus changes. Keep same-method input transitions direct with stable keyboard visibility.
 #### INT-14
 
 Accessible alternatives to gestures.
