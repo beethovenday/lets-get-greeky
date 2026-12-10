@@ -200,7 +200,7 @@ main { padding-left: max(20px, env(safe-area-inset-left)); padding-right: max(20
   overflow-wrap: anywhere;
 }
 .review-heading { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; justify-content: space-between; }
-.review-heading h3 { margin: 0; font: 700 1.2rem Georgia, serif; }
+.review-heading h4, .review-heading h5 { margin: 0; font: 700 1.2rem Georgia, serif; }
 .review-values { margin: 10px 0 0; display: grid; gap: 8px; }
 .review-values div { min-width: 0; border-radius: 6px; padding: 8px; background: #f5f3ee; }
 .review-values dt { font-size: .85rem; color: #556271; }
@@ -424,6 +424,18 @@ html:has(#session-results:not([hidden]) #results-compact:not([inert])) {
   .compact-actions-inner > button { flex-basis: 0; min-width: 0; }
 }
 @media print { #results-compact { display: none; } }
+.recall-card .written-card-title { font-size: clamp(1.75rem, 7vw, 2.25rem); line-height: 1.35; overflow-wrap: anywhere; }
+.recall-identification { margin: 16px 0 0; min-inline-size: 0; }
+.recall-identification legend { padding: 0 4px; font-weight: 600; }
+.recall-identification .bar { margin: 6px 0; }
+.recall-identification button[aria-pressed=true] { background: #fff6dd; border-color: #9a762c; font-weight: 700; }
+.recall-choice-mark { display: inline-block; width: 1.1em; }
+.review-given { margin: 12px 0 6px; }
+.recall-review-item { padding: 0; border: 0; margin: 0 0 12px; }
+.recall-breakdown { margin: 6px 0 10px; }
+.recall-breakdown div { display: flex; flex-wrap: wrap; gap: 4px 12px; }
+.recall-breakdown dd { margin: 0; font-weight: 700; }
+.review-given .greek { margin-left: 4px; overflow-wrap: anywhere; }
 </style>
 <header id="lab-header">
   <button type="button" id="practice-modes-back" onclick="openSetup('modes')" hidden><span aria-hidden="true">‹</span> Practice Modes</button>
@@ -488,6 +500,9 @@ html:has(#session-results:not([hidden]) #results-compact:not([inert])) {
           <option value="focused">One Verb at a Time</option>
           <option value="full">Full Worksheet</option>
         </select>
+      </label>
+      <label id="identify-option" class="option" hidden><input type="checkbox" id="identify-parts">
+        <span>Identify Principal Parts<small>Identify the principal part of the given form in addition to recalling the 1st PP.</small></span>
       </label>
       <label class="option shuffle"><input type="checkbox" id="shuffle" checked><span><span id="shuffle-label">Shuffle Questions</span><small>Randomize the practice order.</small></span></label>
   <details id="grading-settings">
@@ -628,9 +643,47 @@ function selectParts(selection) {
   rememberSetup();
 }
 
+const ordinals = ['1st', '2nd', '3rd', '4th', '5th', '6th'];
+
+// Index only curated, visibly equivalent forms. Keep different visible diacritics distinct.
+function indexReverseForms(entries) {
+  const index = new Map();
+  entries.forEach((verb, i) => {
+    for (const p of partOptions.slice(0, -1)) {
+      for (const form of [verb[p]].flat()) {
+        if (!form || form === '—') continue;
+        const key = GreekKeyboard.normalize(form);
+        if (!index.has(key)) index.set(key, new Map());
+        const lexemes = index.get(key);
+        if (!lexemes.has(i)) lexemes.set(i, {given: form, positions: new Set()});
+        lexemes.get(i).positions.add(p);
+      }
+    }
+  });
+  return index;
+}
+
+function reverseQuestions(entries, index, verbs, targets) {
+  const byVerb = new Map(verbs.map(i => [i, []]));
+  for (const lexemes of index.values()) {
+    // An indistinguishable prompt shared by lexical verbs cannot select one expected lemma.
+    if (lexemes.size !== 1) continue;
+    const [i, form] = lexemes.entries().next().value;
+    const p = targets.find(part => form.positions.has(part));
+    if (p !== undefined && byVerb.has(i)) {
+      byVerb.get(i).push({i, p, given: form.given, positions: [...form.positions], prompt: '1st PP', answer: entries[i][0]});
+    }
+  }
+  return [...byVerb.values()].flatMap(items => items.sort((a, b) => a.p - b.p));
+}
+
+const reverseForms = indexReverseForms(data);
+const reverseTargets = (verbs, targets) => reverseQuestions(data, reverseForms, [...verbs], targets);
+
 function effectiveTargets(mode) {
   const selectedParts = parts().filter(part => part !== 6 || mode === 'worksheet' || mode === 'reveal');
-  const applies = (verb, part) => mode !== 'reverse' || data[verb][part] !== '—';
+  const eligible = mode === 'reverse' ? reverseTargets(chosen, selectedParts) : null;
+  const applies = (verb, part) => !eligible || eligible.some(q => q.i === verb && q.positions.includes(part));
   return {
     selectedParts,
     verbCount: selectedParts.length ? [...chosen].filter(verb => selectedParts.some(part => applies(verb, part))).length : 0,
@@ -653,6 +706,7 @@ function rememberSetup() {
   setupPreferences.mode = radio('mode');
   setupPreferences.accent = radio('accent');
   setupPreferences.breath = radio('breath');
+  setupPreferences.identify = $('identify-parts').checked;
   setupPreferences.shuffle[shuffleGroup(setupPreferences.mode)] = $('shuffle').checked;
   store('lab-setup', setupPreferences);
   updateSummaries();
@@ -669,6 +723,10 @@ function updateSummaries() {
   if (mode === 'reverse' && [...chosen].some(verb => selectedParts.some(part => data[verb][part] === '—'))) {
     messages.push('Reverse Recall uses available forms only. Your stored selections are preserved.');
   }
+  if (mode === 'reverse' && [...reverseForms.values()].some(lexemes => lexemes.size > 1 &&
+      [...lexemes].some(([i, form]) => chosen.has(i) && selectedParts.some(p => form.positions.has(p))))) {
+    messages.push('Forms shared by different verbs are skipped in Reverse Recall.');
+  }
   const compatibility = $('target-compatibility');
   compatibility.hidden = !messages.length;
   compatibility.textContent = messages.join(' ');
@@ -678,6 +736,7 @@ function updateSummaries() {
   $('configuration-title').textContent = `Configure ${modeLabels[mode]}`;
   $('shuffle-label').textContent = {reveal: 'Shuffle Cards', worksheet: 'Shuffle Verbs'}[mode] ?? 'Shuffle Questions';
   $('presentation-option').hidden = mode !== 'worksheet';
+  $('identify-option').hidden = mode !== 'reverse';
   $('grading-settings').hidden = mode === 'reveal';
   const accents = {presence: 'Accent attempt', strict: 'Exact accents', ignore: 'Ignore accents'};
   const grading = `${accents[radio('accent')]} · ${radio('breath') === 'correct' ? 'Correct breathing' : 'Ignore breathing'}`;
@@ -686,7 +745,8 @@ function updateSummaries() {
   $('mode-summary').textContent = [
     $('shuffle').checked ? 'Shuffled order' : 'Original order',
     mode === 'worksheet' ? presentation : '',
-    mode !== 'reveal' ? grading : ''
+    mode !== 'reveal' ? grading : '',
+    mode === 'reverse' && $('identify-parts').checked ? 'Identify principal parts' : ''
   ].filter(Boolean).join(' · ');
 }
 
@@ -715,6 +775,7 @@ if (Array.isArray(setupPreferences.parts)) {
     button.setAttribute('aria-pressed', setupPreferences.parts.includes(+button.dataset.part));
   }
 }
+$('identify-parts').checked = setupPreferences.identify === true;
 selectRadio('mode', setupPreferences.mode);
 selectRadio('accent', setupPreferences.accent);
 selectRadio('breath', setupPreferences.breath);
@@ -759,6 +820,7 @@ function shuffled(items, shuffle) {
   return copy;
 }
 
+let practiceIdentify = false;
 let practiceMode, practiceParts, practiceShuffle, practicePresentation, accentRule, checkBreathing;
 let setupOrigin, pausedScroll = 0;
 let unfinished = false;
@@ -1023,6 +1085,7 @@ function beginPractice(mode, selectedParts) {
   $('mode-notice').textContent = '';
   original = [...chosen];
   practiceMode = mode;
+  practiceIdentify = mode === 'reverse' && $('identify-parts').checked;
   practicePresentation = $('presentation').value;
   practiceParts = selectedParts;
   practiceShuffle = $('shuffle').checked;
@@ -1034,7 +1097,7 @@ function beginPractice(mode, selectedParts) {
 }
 
 function run(ids) {
-  pool = shuffled(ids, practiceShuffle);
+  pool = shuffled(ids, practiceShuffle && (practiceMode === 'worksheet' || practiceMode === 'reveal'));
   graded = false;
   setupOrigin = null;
   round++;
@@ -1055,6 +1118,7 @@ function run(ids) {
 
 // Question order and answers belong to the session. Presentations reference question indexes.
 let writtenAnswers = [];
+let identifiedParts = [];
 let writtenCards = [];
 let writtenCard = 0;
 let writtenFocused = false;
@@ -1065,50 +1129,58 @@ function initWrittenRound() {
       i, p, prompt: p === 6 ? 'Definition' : 'PP ' + (p + 1), answer: data[i][p]
     })));
   } else {
-    const reverse = practiceMode === 'reverse';
-    questions = shuffled(pool.flatMap(i => practiceParts
-      .filter(p => !reverse || data[i][p] !== '—')
-      .map(p => ({
-        i, p,
-        prompt: reverse ? data[i][p] + ' · First Principal Part' : data[i][0] + ' · PP ' + (p + 1),
-        answer: data[i][reverse ? 0 : p]
-      }))), practiceShuffle);
+    const items = practiceMode === 'reverse' ? reverseTargets(pool, practiceParts)
+      : pool.flatMap(i => practiceParts.map(p => ({
+        i, p, given: data[i][0], prompt: ordinals[p] + ' PP', answer: data[i][p]
+      })));
+    questions = shuffled(items, practiceShuffle);
   }
   writtenAnswers = questions.map(() => '');
+  identifiedParts = practiceIdentify ? questions.map(() => null) : [];
   writtenCards = practiceMode === 'worksheet'
     ? pool.map(i => ({
       title: data[i][0],
       fields: questions.flatMap((question, index) => question.i === i ? [index] : [])
     }))
-    : questions.map((question, index) => ({title: question.prompt, fields: [index]}));
+    : questions.map((question, index) => ({title: question.given, fields: [index]}));
   writtenCard = 0;
-  writtenFocused = practiceMode === 'target' || (practiceMode === 'worksheet' && practicePresentation === 'focused');
+  writtenFocused = practiceMode !== 'worksheet' || practicePresentation === 'focused';
   renderWrittenPractice();
 }
 
-function field(index, last, ownPrompt = false) {
+function field(index, last) {
   const question = questions[index];
   const attributes = question.p === 6
     ? `lang="en" inputmode="text" enterkeyhint="${last ? 'done' : 'next'}" autocorrect="off"`
     : 'class="greek" lang="grc" inputmode="none"';
-  return `<div><label class="field-label" for="a${index}">${esc(ownPrompt ? 'Answer' : question.prompt)}</label>
+  return `<div><label class="field-label" for="a${index}">${esc(question.prompt)}</label>
     <input type="text" ${attributes} id="a${index}" data-answer-index="${index}" value="${esc(writtenAnswers[index])}"
       autocomplete="off" autocapitalize="off" spellcheck="false"></div>`;
 }
 
 function cardState(card) {
-  const answered = card.fields.filter(index => writtenAnswers[index].trim()).length;
+  const answered = card.fields.filter(index => writtenAnswers[index].trim()).length +
+    (practiceIdentify && identifiedParts[card.fields[0]] !== null ? 1 : 0);
   if (!answered) return 'Not started';
-  if (answered < card.fields.length) return 'Partially answered';
-  return 'All fields answered';
+  if (answered < card.fields.length + Number(practiceIdentify)) return 'Partially answered';
+  return practiceMode === 'worksheet' ? 'All fields answered' : 'Answered';
 }
 
-function cardMarkup(card, last, focused) {
+function identificationMarkup(index) {
+  return `<fieldset id="identify-response" class="recall-identification" aria-describedby="identify-instruction">
+    <legend>Which Principal Part Is Given?</legend>
+    <small id="identify-instruction">Select your choice again to clear it.</small>
+    <div class="bar">${partOptions.slice(0, -1).map(p => `<button type="button" data-identify="${p}"
+      aria-pressed="${identifiedParts[index] === p}"><span class="recall-choice-mark" aria-hidden="true">${identifiedParts[index] === p ? '✓' : ''}</span>${ordinals[p]}</button>`).join('')}</div>
+  </fieldset>`;
+}
+
+function cardMarkup(card, last) {
   const worksheet = practiceMode === 'worksheet';
-  const useTitle = worksheet || focused;
-  return `<div class="verb">
-    ${useTitle ? `<h3 class="written-card-title" tabindex="-1"${worksheet ? ' lang="grc"' : ''}>${esc(card.title)}</h3>` : ''}
-    <div class="${worksheet ? 'fields' : ''}">${card.fields.map(index => field(index, index === last, !worksheet && focused)).join('')}</div>
+  return `<div class="verb ${worksheet ? '' : 'recall-card'}">
+    <h3 class="written-card-title" tabindex="-1" lang="grc">${esc(card.title)}</h3>
+    <div class="${worksheet ? 'fields' : ''}">${card.fields.map(index => field(index, index === last)).join('')}</div>
+    ${practiceIdentify ? identificationMarkup(card.fields[0]) : ''}
   </div>`;
 }
 
@@ -1121,7 +1193,7 @@ function renderWrittenPractice() {
   const next = writtenCard === writtenCards.length - 1 ? 'disabled' : '';
   practice.innerHTML = `<div class="practice-progress">
     <small id="completion-status" role="status"></small>
-    <progress id="completion-bar" aria-label="Session Completion" max="${questions.length || 1}"></progress>
+    <progress id="completion-bar" aria-label="Session Completion" max="${writtenAnswers.length + identifiedParts.length || 1}"></progress>
   </div>
   ${multiple ? `<nav class="card-overview" aria-label="${unit} Navigation">
     <button type="button" data-step="-1" aria-label="Go to Previous ${unit}" ${previous}>←</button>
@@ -1134,8 +1206,8 @@ function renderWrittenPractice() {
     </details>
     <button type="button" data-step="1" aria-label="Go to Next ${unit}" ${next}>→</button>
   </nav>` : ''}
-  ${focused ? cardMarkup(card, card.fields.at(-1), true)
-    : writtenCards.map(item => cardMarkup(item, item.fields.at(-1), false)).join('') || '<p>No questions match this selection.</p>'}
+  ${focused ? cardMarkup(card, card.fields.at(-1))
+    : writtenCards.map(item => cardMarkup(item, item.fields.at(-1))).join('') || '<p>No questions match this selection.</p>'}
   <nav class="written-nav" aria-label="Written Practice Navigation">
     ${multiple ? `<button id="previous-card" data-step="-1" ${previous}><span aria-hidden="true">←</span> Previous ${unit}</button>` : ''}
     ${multiple && !next
@@ -1171,7 +1243,21 @@ function goToCard(index, fromNavigator = false) {
   (fromNavigator ? $('progress-review') : practice).scrollIntoView({block: fromNavigator ? 'nearest' : 'start'});
 }
 
-function goToAnswer(index) {
+practice.addEventListener('click', event => {
+  const option = event.target.closest('[data-identify]');
+  if (!option) return;
+  const index = writtenCards[writtenCard].fields[0];
+  const part = Number(option.dataset.identify);
+  identifiedParts[index] = identifiedParts[index] === part ? null : part;
+  for (const button of $('identify-response').querySelectorAll('button')) {
+    const selected = Number(button.dataset.identify) === identifiedParts[index];
+    button.setAttribute('aria-pressed', selected);
+    button.querySelector('.recall-choice-mark').textContent = selected ? '✓' : '';
+  }
+  updateCompletion();
+});
+
+function goToAnswer(index, identification = false) {
   if (writtenFocused) {
     const card = writtenCards.findIndex(item => item.fields.includes(index));
     if (card !== writtenCard) {
@@ -1179,19 +1265,35 @@ function goToAnswer(index) {
       renderWrittenPractice();
     }
   }
+  if (identification) {
+    focusIdentification();
+    return;
+  }
   const field = answerField(index);
   field.focus({preventScroll: true});
   activateAnswerField(field);
 }
 
+function focusIdentification() {
+  dismissAnswerKeyboard();
+  const group = $('identify-response');
+  const choice = group.querySelector('[aria-pressed=true]') ?? group.querySelector('button');
+  choice.focus({preventScroll: true});
+  group.scrollIntoView({block: 'nearest'});
+}
+
 function completion() {
-  const unanswered = writtenAnswers.flatMap((value, index) => value.trim() ? [] : [index]);
-  return {answered: writtenAnswers.length - unanswered.length, unanswered};
+  const unanswered = [];
+  writtenAnswers.forEach((value, index) => {
+    if (!value.trim()) unanswered.push({index});
+    if (practiceIdentify && identifiedParts[index] === null) unanswered.push({index, identification: true});
+  });
+  const total = writtenAnswers.length + identifiedParts.length;
+  return {answered: total - unanswered.length, unanswered, total};
 }
 
 function updateCompletion() {
-  const {answered} = completion();
-  const total = writtenAnswers.length;
+  const {answered, total} = completion();
   const status = $('completion-status');
   const text = `${answered} of ${total} answered`;
   if (status.textContent !== text) {
@@ -1587,7 +1689,7 @@ function clearHistory() {
 
 function submitAnswers() {
   if (graded || $('session').hidden || practiceMode === 'reveal' || confirmation.open) return;
-  const {answered, unanswered} = completion();
+  const {answered, unanswered, total} = completion();
   dismissAnswerKeyboard();
   if (!unanswered.length) {
     grade();
@@ -1596,12 +1698,24 @@ function submitAnswers() {
   $('session-submit').focus({preventScroll: true});
   confirmInApp({
     title: 'Check Answers?',
-    counts: [['Answered', `${answered}/${questions.length}`], ['Unanswered', `${unanswered.length}/${questions.length}`]],
+    counts: [['Answered', `${answered}/${total}`], ['Unanswered', `${unanswered.length}/${total}`]],
     action: 'Submit Anyway',
     onConfirm: grade,
     cancel: 'Continue Practicing',
-    reviewUnanswered: () => goToAnswer(unanswered[0])
+    reviewUnanswered: () => goToAnswer(unanswered[0].index, unanswered[0].identification)
   });
+}
+
+function assessIdentification(positions, selected) {
+  const status = selected === null ? 'unanswered' : positions.includes(selected) ? 'correct' : 'incorrect';
+  return {
+    kind: 'identification',
+    prompt: 'Principal Part Identification',
+    answer: positions.map(part => ordinals[part]),
+    value: selected === null ? '' : ordinals[selected],
+    status,
+    missed: status !== 'correct'
+  };
 }
 
 function grade() {
@@ -1616,7 +1730,9 @@ function grade() {
     const result = blank ? {ok: false, note: ''} : evaluate(value, question.answer);
     const status = blank ? 'unanswered' : result.ok ? 'correct' : 'incorrect';
     counts[status]++;
-    return {...question, value, status, note: result.note, missed: !result.ok};
+    const identification = practiceIdentify ? assessIdentification(question.positions, identifiedParts[index]) : null;
+    if (identification) counts[identification.status]++;
+    return {...question, value, status, note: result.note, missed: !result.ok || Boolean(identification?.missed), identification};
   });
 
   const total = counts.correct + counts.incorrect + counts.unanswered;
@@ -1629,21 +1745,24 @@ function grade() {
 
 function reviewCard(answer, index) {
   const definition = answer.p === 6;
-  const prompt = practiceMode === 'worksheet' ? answer.prompt : 'Response';
+  const prompt = answer.prompt;
   const status = outcomes.find(([key]) => key === answer.status)?.[1] ?? 'Self-assessed';
-  const language = definition ? 'en' : 'grc';
-  const typography = definition ? '' : 'greek';
+  const language = definition || answer.kind === 'identification' ? 'en' : 'grc';
+  const typography = language === 'grc' ? 'greek' : '';
+  const heading = practiceMode === 'reverse' ? 'h5' : 'h4';
   return `<article class="review-card" data-status="${answer.status}" aria-labelledby="review-prompt-${index}">
     <div class="review-heading">
-      <h3 id="review-prompt-${index}">${esc(prompt)}</h3>
+      <${heading} id="review-prompt-${index}">${esc(prompt)}</${heading}>
       <span class="review-status">${status}</span>
     </div>
     ${answer.status === 'correct' && !answer.note
-    ? `<p class="correct-form greek" lang="grc">${esc(answer.value)}</p>`
+    ? `<p class="correct-form ${typography}" lang="${language}">${esc(answer.value)}</p>`
     : `<dl class="review-values">
       <div><dt>Your Answer</dt><dd class="${typography}" lang="${answer.value.trim() ? language : 'en'}">${answer.value.trim() ? esc(answer.value) : '<span class="blank-value">Left blank</span>'}</dd></div>
       <div><dt>${definition ? 'Reference Answer' : 'Expected Answer'}</dt><dd class="${typography}" lang="${language}">${esc([answer.answer].flat().join(' · '))}</dd></div>
     </dl>`}
+    ${answer.kind === 'identification' && answer.status === 'correct' && answer.answer.length > 1
+      ? `<p>Accepted positions: ${esc(answer.answer.join(' · '))}</p>` : ''}
     ${answer.note ? `<p class="review-note">${esc(answer.note)}</p>` : ''}
     ${definition ? `<label class="definition-toggle"><input type="checkbox" data-answer="${index}" ${answer.missed ? 'checked' : ''}>Definition Missed</label>` : ''}
   </article>`;
@@ -1652,37 +1771,46 @@ function reviewCard(answer, index) {
 function renderWrittenResults(answers, counts, total) {
   const hasDefinitions = answers.some(answer => answer.p === 6);
   const score = total ? `${Math.round(counts.correct / total * 100)}% correct` : 'No principal part forms to score';
+  const breakdown = practiceIdentify ? `<p>${quantity(answers.length, 'question')} · ${total} assessed answers</p>
+    <dl class="recall-breakdown">
+      <div><dt>1st PP Recall</dt><dd>${answers.filter(answer => answer.status === 'correct').length}/${answers.length}</dd></div>
+      <div><dt>Principal Part Identification</dt><dd>${answers.filter(answer => answer.identification.status === 'correct').length}/${answers.length}</dd></div>
+    </dl>` : '';
   showResults(`<div class="score-heading">
     <p class="muted">Round ${round}</p>
-    <h3>${counts.correct} of ${quantity(total, 'form')} correct</h3>
+    <h3>${counts.correct} of ${practiceIdentify ? total : quantity(total, 'form')} correct</h3>
     <p>${score}</p>
+    ${breakdown}
   </div>
   <div class="score-bar" aria-hidden="true">${outcomes.map(([key]) =>
     counts[key] ? `<span class="${key}" style="flex-grow:${counts[key]}"></span>` : '').join('')}</div>
-  <ul class="score-counts" aria-label="Form counts">${outcomes.map(([key, label]) =>
+  <ul class="score-counts" aria-label="Assessed Answer Counts">${outcomes.map(([key, label]) =>
     `<li class="${key}">${label} ${counts[key]}</li>`).join('')}</ul>
   <p id="verbs-needing-review"></p>
   ${hasDefinitions ? '<p><small>Definitions are self-assessed and excluded from the score.</small></p>' : ''}
   <p class="completion-message" id="perfect-round" hidden>Perfect round! May the optative be with you.</p>`, true);
   const groups = new Map();
   answers.forEach((answer, index) => {
-    const key = practiceMode === 'worksheet' ? answer.i : index;
-    if (!groups.has(key)) groups.set(key, []);
-    groups.get(key).push({answer, index});
+    if (!groups.has(answer.i)) groups.set(answer.i, []);
+    groups.get(answer.i).push({answer, index});
   });
-  const units = [...groups.values()].map(entries => {
-    const {answer} = entries[0];
-    const verb = data[answer.i][0];
-    return {
-      title: practiceMode === 'worksheet' ? verb : answer.prompt,
-      short: practiceMode === 'worksheet' ? verb : '',
-      entries,
-      missed: () => entries.some(entry => entry.answer.missed)
-    };
+  const verbIds = [...groups.keys()];
+  if (practiceMode !== 'worksheet') verbIds.sort((a, b) => a - b);
+  const units = verbIds.map(id => {
+    const entries = groups.get(id).sort((a, b) => a.answer.p - b.answer.p || a.index - b.index);
+    const verb = data[id][0];
+    return {title: verb, short: verb, entries, missed: () => entries.some(entry => entry.answer.missed)};
   });
   const refreshReview = mountReview(units, {
-    unitLabel: practiceMode === 'worksheet' ? 'Verb' : 'Question',
-    render: unit => unit.entries.map(({answer, index}) => reviewCard(answer, index)).join('')
+    unitLabel: 'Verb',
+    render: unit => unit.entries.map(({answer, index}) => {
+      if (practiceMode !== 'reverse') return reviewCard(answer, index);
+      return `<section class="recall-review-item" aria-label="Given Form">
+        <h4 class="review-given">Given Form <span class="greek" lang="grc">${esc(answer.given)}</span></h4>
+        ${reviewCard(answer, index)}
+        ${answer.identification ? reviewCard(answer.identification, index + '-id') : ''}
+      </section>`;
+    }).join('')
   });
   $('retry-options').open = false;
   $('retry-verbs').innerHTML = pool.map(i =>
@@ -1827,7 +1955,7 @@ function activateAnswerField(field) {
   trackedField = field;
   clearTimeout(settleTimer);
   if (greek) {
-    const label = nextQuestionIndex(field) !== null ? 'Next Question' : followingAnswer(field) ? 'Next' : 'Done';
+    const label = practiceIdentify ? 'Identify PP' : nextQuestionIndex(field) !== null ? 'Next Question' : followingAnswer(field) ? 'Next' : 'Done';
     greekKeyboard.open(field, label);
   } else {
     closeKeyboard();
@@ -1859,6 +1987,10 @@ function nextQuestionIndex(field) {
 }
 
 function advanceFromKeyboard(field) {
+  if (practiceIdentify) {
+    focusIdentification();
+    return;
+  }
   const next = nextQuestionIndex(field);
   if (next === null) nextAnswer(field);
   else goToAnswer(next);

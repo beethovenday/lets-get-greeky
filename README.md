@@ -38,6 +38,7 @@ With Playwright and Chromium installed, serve the repository over HTTP and run:
 python -m http.server 3000
 GREEK_TEST_URL=http://localhost:3000/ CHROMIUM_PATH=/usr/bin/chromium node tests/greek-keyboard.browser.cjs
 GREEK_TEST_URL=http://localhost:3000/ CHROMIUM_PATH=/usr/bin/chromium node tests/pp-lab-review.browser.cjs
+GREEK_TEST_URL=http://localhost:3000/ CHROMIUM_PATH=/usr/bin/chromium node tests/pp-lab-recall.browser.cjs
 GREEK_TEST_URL=http://localhost:3000/ CHROMIUM_PATH=/usr/bin/chromium node tests/quick-greek.browser.cjs
 node --test --test-reporter=spec tests/quick-greek.test.mjs
 ```

@@ -12,10 +12,15 @@ Reveal Cards, Worksheet, Targeted Recall and Reverse Recall retain their study m
 
 - Principal parts are case-insensitive. Optional macrons and breves do not affect grading. No PP inserts an em dash and advances the applicable field without submission.
 - Freeze the current Reveal Cards sequence while classifying. Preserve group study, Reveal All, Hide All, reset and inline help with remembered dismissal.
-- Focused results review uses one verb for Worksheet, one question for Targeted or Reverse Recall, and one card for Reveal Cards. Summarize objective outcomes separately from missed verbs. Reveal Cards reports classifications. Worksheet Review Missed retains the other answers belonging to an eligible verb.
+- Focused results review uses one lexical verb for all assessed modes, and one card for Reveal Cards. Summarize objective outcomes separately from missed verbs. Reveal Cards reports classifications. Review Missed retains the other answers belonging to an eligible verb.
 - Practice Missed retries each eligible verb once, including assessed unanswered items and self-assessed missed definitions. Use the original mode, parts and applicable configuration. Apply existing question generation to a narrowed verb set. Restart Full Set retains the original target snapshot across repeated retries.
 - Provide compact next-round actions during review and full actions at the end. After deployment, the product owner verifies adjacent Greek labels, the compact-to-full action transition, focus, safe areas and enlarged text on a physical iPhone in Chrome for iOS. Safari for iOS is a separate compatibility target.
 - Objective definition grading is deferred. It depends on shared vocabulary entries with Vocab Vortex, instructor guidance, and approved handling of synonyms, multiple glosses, formatting, spelling tolerance and additional meanings. Continue self-assessment in the interim.
+
+- Targeted Recall shows the 1st PP and asks for a labeled individual PP. Reverse Recall shows an available non-first form and asks for the 1st PP without revealing the source slot. Both modes use one question at a time, generate the round before practice, and shuffle the complete question list when enabled. Worksheet alone has a presentation preference.
+- Reverse Recall offers Identify Principal Parts, off by default. When enabled, 1st PP recall and one ordinal selection contribute independent assessed responses. Keep both responses through navigation, count partial answers individually, and send Review Unanswered to the first missing input or selection. The keyboard leads to identification before leaving the question. Results reconcile separate recall and identification scores with the overall breakdown.
+- Identification accepts all positions supported by the curated forms for the lexical verb, including an equivalent form in an unselected slot. Collapse indistinguishable prompts within a verb. Skip forms shared by multiple lexical verbs and explain the exclusion in setup. Do not derive additional forms from grading tolerances or conjecture. Present the given form and both evaluations together, with accepted ordinal alternatives when applicable.
+- Recall review groups all responses by lexical verb and presents principal parts in canonical order. Either missed response qualifies the verb for a repeat round covering the originally targeted applicable parts.
 
 See the [platform standards](../standards/README.md) and [integration findings](../standards/integration-notes.md).
 
@@ -27,3 +32,14 @@ See the [platform standards](../standards/README.md) and [integration findings](
 4. Scroll through results in portrait and landscape with browser controls expanded and collapsed. Check that compact actions give way to full actions, that no tap target is hidden, and that focus survives the transition. Repeat with enlarged text and VoiceOver. Check More in rounds with and without misses.
 5. Try No PP, native Definition entry, incomplete-submission recovery, Reveal All and Hide All, and both Reveal classifications. In Reveal Cards, verify that ending the study sequence provides classification-based review, group study and reset.
 6. Open the [deployed handbook](https://beethovenday.github.io/lets-get-greeky/standards/) and find the new IDs. Record the browser, iOS version, and any viewport, accessory bar, or scrolling differences. Verify Safari for iOS separately when doing compatibility testing.
+
+7. Practice both recall modes with one and several verbs. Check Greek prompt prominence, field labels, navigation, keyboard advancement, No PP behavior, saved Worksheet presentation and reshuffling between rounds.
+8. Enable Identify Principal Parts in Reverse Recall. Leave either response blank, review the unanswered response, and confirm that the keyboard dismisses before focusing ordinal controls. Verify selection at narrow widths and enlarged text, with VoiceOver and external keyboard where available. Confirm per-verb response breakdowns, retry on either missed response, and full-set restart.
+
+## Implementation and Automated Coverage
+
+The current illustrative data has 10 verbs, 45 distinct available PP2–PP6 forms, and five absent slots. It has no repeated visible forms across slots or verbs, and its entries are single strings. Synthetic tests cover multiple curated forms, shared slots and cross-verb collisions without changing instructional data. Duplicate detection uses the keyboard's Unicode normalization for the displayed form. Accent and breathing preferences continue to govern Greek responses only.
+
+The identification preference uses the existing setup record with a default of off when the key is absent. A round snapshots it at start, so changing configuration while paused affects future sessions. Existing study sets, history entries and the Worksheet presentation key remain readable. Unfinished rounds retain the existing in-page resume behavior. The application does not currently save unfinished rounds across reloads.
+
+Run `tests/pp-lab-recall.browser.cjs` with the browser test environment documented in the root README. It covers generation, stable navigation, response counts, ambiguity safeguards, mode-specific keyboard behavior, canonical review and repeat practice. Physical-device acceptance remains separate.

@@ -304,7 +304,7 @@ async function modes(browser) {
   assert.equal(await page.locator('#session-results').isVisible(), false);
   await named(page, 'Check Answers').click();
   assert.ok(await page.locator('#session-results').isVisible());
-  await page.locator('#review-position').selectOption('1');
+  await page.getByRole('radio', {name:'Review Missed'}).check();
   assert.match(await page.locator('#session-results').textContent(), /Missing .*accent/);
   assert.match(await page.locator('#session-results').textContent(), /50% correct/);
   await named(page.locator('#lab-header'), 'Practice Modes').tap();
