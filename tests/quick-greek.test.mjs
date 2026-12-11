@@ -40,7 +40,13 @@ test('single-answer mechanics grade immediately and retain first error and event
     const response = createResponse();
     const wrong = q.options.find(value => !q.answers.includes(value));
     assert.equal(grade(q, response, 'choice', wrong).correct, false);
-    assert.equal(response.feedback.choice.message, 'Not quite. Try again.');
+    const corrective = {
+      rapid: /selected voice does not match/,
+      intruder: /shares the group’s property/,
+      corresponding: /article does not agree/,
+      shared: /does not apply to all/
+    };
+    assert.match(response.feedback.choice.message, corrective[kind]);
     assert.equal(grade(q, response, 'choice', q.answers[0]).correct, true);
     assert.deepEqual(response.attempts.choice, { firstCorrect: false, corrected: true, count: 2 });
   }
@@ -234,7 +240,7 @@ test('instructional multiple choice completes once all valid options are discove
   session.next();
   session.previous();
   assert.equal(response.departure, 'incomplete');
-  assert.match(response.feedback.choice.message, /Not quite/);
+  assert.match(response.feedback.choice.message, /selected verb type does not match/);
   session.answer('choice', 'Participle');
   assert.equal(response.complete, true);
   assert.equal(response.optionFeedback['Finite verb'].correct, true);
@@ -266,4 +272,31 @@ test('isolated parsing preserves real ambiguity and scopes grammatically possibl
   assert.deepEqual(question('parse-lysai').solutions.map(({ voice, type }) => [voice, type]),
     [['Active', 'Infinitive'], ['Middle', 'Finite verb']]);
   assert.deepEqual(question('parse-toutois').solutions.map(row => row.gender), ['Masculine', 'Neuter']);
+});
+
+test('feedback adds evidence only when useful and keeps outstanding answers undisclosed', () => {
+  const examples = [
+    ['agreement-article', 'τούς', /Both forms are masculine accusative plural/],
+    ['shared-case', 'Dative', /^Correct[.]$/],
+    ['correspond-present', '-ετε', /^Correct[.]$/],
+    ['recognize-omen', 'First Plural', /^Correct[.]$/]
+  ];
+  for (const [id, answer, expected] of examples) {
+    const response = createResponse();
+    grade(question(id), response, 'choice', answer);
+    assert.match(response.feedback.choice.message, expected);
+  }
+  const multi = question('recognize-lyousin-type');
+  const response = createResponse();
+  grade(multi, response, 'choice', 'Finite verb');
+  assert.deepEqual(questionProgress(multi, response), {expected: 2, found: 1});
+  assert.doesNotMatch(response.feedback.choice.message, /Participle|dative/i);
+  for (const kind of ['complete', 'reconstruct']) {
+    const q = compatible(undefined, [kind])[0];
+    const draft = createResponse();
+    const slot = (q.gaps ?? q.slots)[activePosition(q, draft)];
+    const wrong = q.options.find(option => option.value !== slot.answer);
+    grade(q, draft, 'sequence', wrong.value, wrong.id);
+    assert.equal(draft.feedback.sequence.message, `That ending does not fit the ${slot.label.toLowerCase()} slot.`);
+  }
 });

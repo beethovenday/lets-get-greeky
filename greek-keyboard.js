@@ -55,9 +55,10 @@ class GreekKeyboard {
     }).normalize('NFC');
   }
 
-  constructor(root, {storageKey, contextualAction, onAdvance, onUpdate = () => {}, onTutorialChange = () => {}}) {
+  constructor(root, {storageKey, contextualAction, singleAccent = false, onAdvance, onUpdate = () => {}, onTutorialChange = () => {}}) {
     this.root = root;
     this.storageKey = storageKey;
+    this.singleAccent = singleAccent;
     this.onAdvance = onAdvance;
     this.onUpdate = onUpdate;
     this.onTutorialChange = onTutorialChange;
@@ -326,8 +327,9 @@ class GreekKeyboard {
     }
   }
 
-  replace(value, start, end, selected = -1) {
+  replace(value, start, end, selected = -1, caret = start + value.length) {
     this.field.setRangeText(value, start, end, 'end');
+    if (caret !== start + value.length) this.field.setSelectionRange(caret, caret);
     this.field.dispatchEvent(new Event('input', {bubbles: true}));
     if (selected >= 0) {
       this.selected = selected;
@@ -368,7 +370,30 @@ class GreekKeyboard {
     const group = GreekKeyboard.marks.filter(entry => entry[2] === category).map(entry => entry[1]);
     const updated = existing.filter(value => !group.includes(value));
     if (!removing) updated.push(mark);
-    this.replace(GreekKeyboard.normalize(base + updated.join('')), letter.start, letter.end, selected);
+    const marked = GreekKeyboard.normalize(base + updated.join(''));
+    if (this.singleAccent && category === 'accent' && !removing && !existing.some(value => group.includes(value))) {
+      this.moveAccent(units, selected, marked, group);
+    } else {
+      this.replace(marked, letter.start, letter.end, selected);
+    }
+  }
+
+  moveAccent(units, selected, marked, accents) {
+    // Only a deliberate accent addition affects other letters in this word.
+    const isLetter = unit => /^\p{L}/u.test(unit?.text ?? '');
+    let first = selected;
+    let last = selected;
+    while (isLetter(units[first - 1])) first--;
+    while (isLetter(units[last + 1])) last++;
+    const word = units.slice(first, last + 1).map(({text}, index) => {
+      if (first + index === selected) return marked;
+      const decomposed = [...text.normalize('NFD')];
+      if (!decomposed.some(value => accents.includes(value))) return text;
+      return GreekKeyboard.normalize(decomposed.filter(value => !accents.includes(value)).join(''));
+    });
+    const start = units[first].start;
+    const caret = start + word.slice(0, selected - first + 1).join('').length;
+    this.replace(word.join(''), start, units[last].end, selected, caret);
   }
 
   press(event) {

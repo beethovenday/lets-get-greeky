@@ -13,3 +13,5 @@
 - 2026-12-10 module amendment. Updated Principal Parts Lab requirements for single-question recall, optional Reverse Recall identification, curated ambiguity handling, independent scoring and per-verb review. Platform standard IDs are unchanged.
 
 - 2026-12-10 v1.1 clarification. Extended GOV-14–15 for release traceability and INT-13, KB-19, KB-22, A11Y-08 and A11Y-16 for continuous input progression. DP-06 and DP-07 continue to guide these interactions.
+
+- 1.2 (2026-12-10): Revised KB-07 and KB-09 for exercise-selected single- and multiple-accent editing. Recorded approved long-term directions separately from implementation requirements. The educational feedback standards clarification remains proposed.

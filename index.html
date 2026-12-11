@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="application-version" content="0.11"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Let's Get Greeky | Principal Parts Lab</title><style>
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="application-version" content="0.12"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Let's Get Greeky | Principal Parts Lab</title><style>
 *{box-sizing:border-box}body{margin:0;background:#f5f3ee;color:#203047;font:16px system-ui}header{background:#203047;color:#fff;padding:24px max(20px,calc((100% - 1100px)/2))}h1{margin:0;color:#f3d18c}h2{margin-top:0}main{max-width:1140px;margin:auto;padding:20px}section{background:white;border:1px solid #ddd9cf;border-radius:14px;padding:20px;margin-bottom:16px}button,input,select{font:inherit}button{cursor:pointer;border:1px solid #b9c3cc;background:white;color:#203047;border-radius:7px;padding:9px 12px}button.primary{background:#203047;color:white}button:disabled{opacity:.45;cursor:default}input[type=text]{width:100%;padding:9px;border:1px solid #b9c3cc;border-radius:6px}label{display:inline-flex;align-items:center;gap:6px;margin:5px 12px 5px 0}small,.muted{color:#65717d} .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px}.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0}.verb{border:1px solid #ddd;padding:12px;border-radius:8px;margin:10px 0}.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:8px}.good{color:#17663c}.bad{color:#a22e28}.greek{font-family:Georgia,serif;font-size:22px}#printarea{display:none}@media print{header,main>section{display:none!important}#printarea{display:block!important}body{background:white;color:black}main{max-width:none;padding:0}table{width:100%;border-collapse:collapse}td,th{border:1px solid #aaa;padding:12px 5px}td{height:55px}.pagebreak{break-before:page}}@media(max-width:600px){main{padding:10px}section{padding:13px}.fields{grid-template-columns:repeat(2,minmax(0,1fr))}}
 body { padding-bottom: var(--keyboard-height, 0px); }
 input[type=text] { color: #203047; background: white; }
@@ -1875,6 +1875,7 @@ function historyView(){$('history').innerHTML=read('history',[]).slice(0,5).map(
 const keyboard = $('keyboard');
 const greekKeyboard = new GreekKeyboard(keyboard, {
   storageKey: 'greeky-keyboard-layout',
+  singleAccent: true,
   contextualAction: {
     label: 'No PP',
     accessibleLabel: 'No Principal Part',

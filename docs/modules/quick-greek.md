@@ -5,3 +5,11 @@ The [full Quick Greek specification](../../quick-greek/README.md) remains with t
 The earlier shared standards also specify plausible curriculum-aligned distractors, stationary controls during feedback, deferred grading on explicit submission where offered, expected and remaining answer counts independent of feedback, and feedback tied to the active or completed slot. Keep the usual grammatical ordering, including full-width case rows, and keep validation alongside the primary action in long configurations. Consult the [interaction](../standards/interaction-patterns.md), [selection](../standards/components.md#sel-01), and [terminology](../standards/ux-writing.md) standards when changing these behaviors.
 
 The full specification also records approved future Light and Dark appearance and proposed System selection and shared theme architecture. See the [approved future appearance requirement](../standards/visual-design.md#approved-future-appearance) for its v1.0 status.
+
+## December 10 Decisions
+
+Quick Greek v0.5.2 reduces repetitive success explanations and uses concise, answer-specific feedback where it adds value. Retain the expected and remaining answer counts, application guidance and reinforcement. The exercise explains evaluated answers without general analytical procedures. The broader wording remains a [platform proposal](../standards/future-exploration.md#proposed-educational-feedback-clarification).
+
+The approved direction is for Quick Greek to become the broad practice entry point. Dedicated modules continue to offer specialized practice. The [approved strategic direction](../standards/future-exploration.md#approved-strategy-for-integrated-practice) and shared vocabulary model are future work. The December 10 landing prototypes and broader parsing changes remain deferred.
+
+After deployment, verify v0.5.2 on Chrome for iOS. Try one correct and incorrect answer for each mechanic, then leave and return to a partially completed multi-answer parsing. Check that feedback remains near the response and that progress and interaction guidance remain visible at enlarged text sizes.

@@ -24,17 +24,17 @@ function field(key, analyses = []) {
 }
 
 const personNumber = properties.number.flatMap(number => properties.person.map(person => `${person} ${number}`));
-const choice = (id, kind, topic, prompt, options, answers, explanation, extra = {}) =>
+const choice = (id, kind, topic, prompt, options, answers, successFeedback, extra = {}) =>
   ({ id, kind, topic, prompt,
     options: extra.order?.filter(value => options.includes(value)) ?? options,
-    answers, explanation, ...extra });
+    answers, successFeedback, ...extra });
 
 function recognition(form, key) {
   const answers = [...new Set(form.analyses.map(row => row[key]))];
   const { options } = field(key, form.analyses);
   return choice(`recognize-${form.id}-${key}`, 'rapid', form.topic,
     key === 'type' ? 'Which verb types can this form represent?' : `Identify the ${key}.`,
-    options, answers, form.explanation,
+    options, answers, key === 'voice' && ['epaideuthesan', 'elythesan'].includes(form.id) ? 'The -θη- marks the aorist passive.' : undefined,
     { stimulus: [form.text], source: form.id, pattern: form.patterns[key], property: key, order: properties[key] });
 }
 
@@ -45,7 +45,8 @@ function parsing(id, keys) {
   const solutions = [...new Map(readings.map(row => [JSON.stringify(row), row])).values()];
   return { id: `parse-${id}`, kind: 'parsing', topic: form.topic, source: id,
     stimulus: [form.text], prompt: solutions.length > 1 ? 'Identify the valid parsings.' : 'Identify each property listed below.',
-    fields, solutions, patterns: form.patterns, explanation: form.explanation };
+    fields, solutions, patterns: form.patterns,
+    successFeedback: id === 'epaideuthesan' || id === 'elythesan' ? form.explanation : undefined };
 }
 
 function formGroup(id, kind, topic, ids, key, value, prompt, alternatives) {
@@ -62,7 +63,7 @@ function formGroup(id, kind, topic, ids, key, value, prompt, alternatives) {
   if (!items.every(matches) || alternatives.some(option => items.every(form =>
     form.analyses.some(row => row[key] === option)))) throw new Error(`Invalid shared property: ${id}`);
   return choice(id, kind, topic, prompt, [value, ...alternatives], [value],
-    `All three forms share the ${key} ${value.toLowerCase()}.`, { stimulus: items.map(form => form.text), property: key, order: properties[key] });
+    undefined, { stimulus: items.map(form => form.text), property: key, order: properties[key] });
 }
 
 function paradigmQuestions(paradigm) {
@@ -88,9 +89,7 @@ function paradigmQuestions(paradigm) {
     };
     return [
       { id: `${paradigm.id}-reconstruct-${index}`, kind: 'reconstruct', topic: paradigm.topic,
-        ...presentation, prompt: 'Select the endings in order.', slots, options, source: paradigm.id,
-        explanation: new Set(slots.map(slot => slot.answer)).size < slots.length
-          ? 'Some positions share the same ending. Use the position labels to tell them apart.' : undefined },
+        ...presentation, prompt: 'Select the endings in order.', slots, options, source: paradigm.id },
       { id: `${paradigm.id}-complete-${index}`, kind: 'complete', topic: paradigm.topic,
         ...presentation, prompt: 'Fill in the missing endings.', gaps, options: completionOptions, source: paradigm.id },
     ];
@@ -107,7 +106,7 @@ const questionList = [
   ...['elyon', 'elabon'].map(id => choice(`person-number-${id}`, 'rapid', 'verbs',
     'Identify the valid combinations.',
     ['First Singular', 'Second Singular', 'Third Singular', 'First Plural', 'Second Plural', 'Third Plural'],
-    forms[id].analyses.map(row => `${row.person} ${row.number}`), forms[id].explanation,
+    forms[id].analyses.map(row => `${row.person} ${row.number}`), undefined,
     { stimulus: [forms[id].text], source: id, order: personNumber })),
   ...['epaideuthesan', 'elythesan', 'didomen', 'elabon'].map(id => parsing(id, ['person', 'number', 'tense', 'mood', 'voice'])),
   parsing('lyein', ['tense', 'voice', 'type']),
@@ -132,15 +131,15 @@ const questionList = [
     { relationship: { given: 'Noun', target: 'Article', value: forms.logous.text }, source: 'logous', pattern: 'masculine-accusative-plural' }),
   choice('correspond-present', 'corresponding', 'verb-endings',
     'Complete the corresponding form.',
-    ['-ετε', '-ομεν', '-ει', '-ουσι(ν)'], ['-ετε'], '-εις and -ετε both mark second person in this paradigm.',
+    ['-ετε', '-ομεν', '-ει', '-ουσι(ν)'], ['-ετε'], undefined,
     { context: `${paradigms[0].title} of ${paradigms[0].lemma}`, relationship: { given: 'Second Singular', target: 'Second Plural', value: '-εις' } }),
   choice('correspond-declension', 'corresponding', 'declension-endings',
     'Complete the corresponding form.',
-    ['-ους', '-ων', '-οι', '-οις'], ['-ους'], 'The accusative endings are -ον in the singular and -ους in the plural.',
+    ['-ους', '-ων', '-οι', '-οις'], ['-ους'], undefined,
     { context: `${paradigms[2].title} of ${paradigms[2].lemma}`, relationship: { given: 'Accusative Singular', target: 'Accusative Plural', value: '-ον' } }),
   choice('recognize-omen', 'rapid', 'verb-endings', 'Which person and number does this ending indicate?',
     ['First Singular', 'First Plural', 'Second Plural', 'Third Plural'], ['First Plural'],
-    '-ομεν marks the first-person plural.', { stimulus: ['-ομεν'], context: `${paradigms[0].title} of ${paradigms[0].lemma}`, order: personNumber }),
+    undefined, { stimulus: ['-ομεν'], context: `${paradigms[0].title} of ${paradigms[0].lemma}`, order: personNumber }),
 ];
 
 export const questions = questionList;

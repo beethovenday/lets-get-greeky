@@ -26,6 +26,8 @@ Reveal Cards, Worksheet, Targeted Recall and Reverse Recall retain their study m
 - Keep ordinal identification controls on one row when space permits. Reflow for narrow screens and text enlargement while preserving order, selection cues, and touch target sizes. Put compatibility guidance inside Target Verbs next to the affected controls.
 - Dismissing the in-progress reminder leaves Resume Previous Session near Start Practice. Preserve the original running session configuration and responses. Starting any replacement session requires confirmation even after dismissal. Reminder dismissal lasts as long as the in-memory session.
 
+- Use single-accent editing in Greek answer fields and in the isolated-word keyboard tutorial. Moving an accent affects only the current word during a deliberate edit. Preserve unrelated marks and allow learning errors under KB-07 and KB-09.
+
 See the [platform standards](../standards/README.md) and [integration findings](../standards/integration-notes.md).
 
 ## Post-Deployment Verification
@@ -49,3 +51,5 @@ The identification preference uses the existing setup record with a default of o
 Run `tests/pp-lab-recall.browser.cjs` with the browser test environment documented in the root README. It covers generation, stable navigation, response counts, ambiguity safeguards, mode-specific keyboard behavior, canonical review and repeat practice. Physical-device acceptance remains separate.
 
 For v0.11, first verify the displayed version. Try consecutive No PP actions including the final question, ordinal row reflow, mode changes with Target Verbs collapsed and expanded, and reminder dismissal followed by canceled replacement and resume.
+
+For v0.12, verify the version and move the acute from υ to ω in λύω. Check that another word and any breathing or iota subscript stay intact. Repeat in Worksheet, Targeted Recall and Reverse Recall. Check the tutorial, keyboard focus, and No PP progression.

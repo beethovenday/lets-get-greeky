@@ -67,6 +67,7 @@ async function quickGreek(browser) {
     await page.addInitScript(() => { Math.random = () => .999; });
     await page.goto(new URL('quick-greek/', base).href);
     assert.equal(await heading(page, 'Quick Greek').count(), 1);
+    assert.equal(await page.locator('[data-app-version]').textContent(), 'v0.5.2');
     await layout(page);
     assert.deepEqual(await page.locator('#app h2').allTextContents(), ['Quick Start', 'Customize Practice', 'Focused Practice']);
     await button(page, 'Start Mixed Practice').click();
@@ -88,7 +89,7 @@ async function quickGreek(browser) {
     const recognitionBounds = await bounds(page);
     await page.locator('[data-value=Active]').focus();
     await page.keyboard.press('Enter');
-    assert.equal(await page.locator('.feedback.incorrect').textContent(), 'Not quite. Try again.');
+    assert.equal(await page.locator('.feedback.incorrect').textContent(), 'The selected voice does not match this form.');
     assert.deepEqual(await bounds(page), recognitionBounds);
     await layout(page);
     await button(page, 'Next Question').click();
@@ -231,7 +232,7 @@ async function quickGreek(browser) {
       assert.match(await progress.textContent(), /Question complete/);
       assert.equal(await forward.textContent(), 'Next Question');
       await resultInView(page, '.answer-progress', '.parse-slot:last-child');
-      assert.equal(await progress.evaluate(element => document.activeElement === element), true);
+      await page.waitForFunction(() => document.activeElement.matches('.answer-progress'));
       await layout(page);
       if (process.env.GREEK_SCREENSHOT_DIR) {
         await page.screenshot({ path: `${process.env.GREEK_SCREENSHOT_DIR}/greek-parsing-slots-${width}.png` });
@@ -251,7 +252,7 @@ async function quickGreek(browser) {
       const invalidParsingBounds = await bounds(page);
       await checkWithoutScrolling(page);
       assert.deepEqual(await bounds(page), invalidParsingBounds);
-      assert.match(await page.locator('.parse-slot .feedback').textContent(), /Not quite/);
+      assert.match(await page.locator('.parse-slot .feedback').textContent(), /does not match a valid parsing/);
       assert.equal(await draftChoice('number', 'Plural').getAttribute('aria-pressed'), 'true');
       await button(page, 'Singular').click();
       await button(page, 'Check Parsing').click();
@@ -273,7 +274,8 @@ async function quickGreek(browser) {
       const multiBounds = await bounds(page);
       await button(page, 'Finite Verb').click();
       assert.deepEqual(await bounds(page), multiBounds);
-      assert.match(await page.locator('.feedback.correct').textContent(), /Correct answer identified/);
+      assert.equal(await page.locator('.feedback.correct').count(), 0);
+      assert.match(await page.locator('#announcement').textContent(), /Correct answer identified/);
       assert.match(await progress.textContent(), /1 more answer remains/);
       assert.equal(await page.locator('.progress-segments .filled').count(), 1);
       await button(page, 'Infinitive').click();
@@ -281,10 +283,10 @@ async function quickGreek(browser) {
       assert.equal(await page.locator('[data-value=Infinitive]').getAttribute('data-feedback'), 'incorrect');
       await button(page, 'Continue').click();
       await button(page, 'Previous').click();
-      assert.match(await page.locator('.feedback.incorrect').textContent(), /Not quite/);
+      assert.match(await page.locator('.feedback.incorrect').textContent(), /selected verb type does not match/);
       assert.match(await progress.textContent(), /1 of 2/);
       await button(page, 'Participle').click();
-      assert.match(await page.locator('.feedback.correct').textContent(), /Question complete/);
+      assert.match(await progress.textContent(), /Question complete/);
       assert.equal(await forward.textContent(), 'Next Question');
       assert.deepEqual(await bounds(page), multiBounds);
       assert.equal(await page.locator('button[data-feedback=correct]').count(), 2);

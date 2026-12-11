@@ -6,6 +6,8 @@ Prioritize educational value, mobile usability, and accessibility. Follow shared
 
 Implementation decisions do not establish product standards. Obtain explicit product owner approval for changes to approved standards and record revisions in the canonical category and [standards changelog](docs/standards/CHANGELOG.md).
 
+Record transferable module decisions and follow-up in the [cross-module decision record](docs/standards/integration-notes.md#cross-module-decision-tracking). Evaluate applicability without adopting changes elsewhere before approval.
+
 Track approval, implementation, deployment, and verification separately. Support claims about tests, deployment, and accessibility with evidence. Distinguish browser simulation from physical-device testing.
 
 For unrestricted modules, follow the [standard development and deployment workflow](docs/standards/quality-and-governance.md#gov-21). Run automated checks before opening a standard GitHub pull request. The product owner reviews and merges, then tests the deployed GitHub Pages app on a physical device. Protected previews are optional by request and required only where approved module-specific restrictions apply. Preserve Syntax Lab's access restrictions. For application releases, verify the version and changelog under GOV-14 and GOV-15 before review.

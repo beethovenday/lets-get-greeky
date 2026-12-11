@@ -2,7 +2,7 @@
 
 [Product Standards Index](README.md)
 
-These items identify exploratory or unresolved work. The individual requirements in the standards index carry the v1.0 approval.
+These items identify exploratory or unresolved work. The standards index records approved requirements. The sections below distinguish strategic approvals from proposals and implementation decisions.
 
 Visual tokens, typography, detailed theme specifications and implementation, component dimensions, icon library, responsive specs; learning accommodations; first-use guidance and tutorial lifecycle; Undo placement/persistence/subsequent edits; streak eligibility, thresholds, reset rules, haptics, animations and mascot; module-specific configuration defaults and compatibility; alternative forms, dialects, ambiguous interpretations and diagnostics; variable Quick Greek parsing schemas and automatic evaluation; mastery, spaced repetition, history and improvement metrics; syntax methodology and permissions; repository structure and handbook publishing mechanism.
 
@@ -13,3 +13,25 @@ Undo placement, persistence and subsequent-edit behavior remain unresolved.
 Future learning accessibility research: adjustable typography/spacing, dyslexia, attention, working memory, focus modes, persistent instructions, pacing, session length and motivation. No specific accommodation approved; evaluate Greek typography rather than assuming effectiveness.
 
 Typography, Greek fonts, sizes, spacing, radii, shadows, breakpoints, icon library and motion specifications remain deferred. A System appearance option and shared theme architecture remain proposals. Site-wide Light and Dark support is an [approved future requirement](visual-design.md#approved-future-appearance).
+
+### Proposed Educational Feedback Clarification
+
+Proposal for INT-23, INT-24, INT-25 and UXW-17, pending product-owner approval as platform wording. Confirm success and explain a specific evaluated answer when the explanation adds value. Put feedback with the evaluated response. Preserve remaining-answer information without revealing outstanding answers. Explain evidence from the form or relationship and avoid general analytical procedures or diagnoses of student reasoning. Quick Greek applies this direction to its existing mechanics. A wider module audit remains open.
+
+### Approved Strategy for Integrated Practice
+
+Quick Greek is where you go when you want to practice Greek. The dedicated modules are where you go when you know what you want to practice.
+
+Quick Greek should eventually combine compatible morphology, vocabulary, principal-parts, and syntax practice. Dedicated modules retain specialized depth. Students should be able to start broad practice, focus temporarily, and return without losing work or repeating configuration. Explore shared capabilities, content and grading, student-directed transitions, and distinctions among topics, skills, targets, mechanics and practice environments. Review UXW-19 and UXW-20 before changing terminology. Mega Kleos may become a collaborative consumer. This is strategic approval. Interfaces and architecture remain deferred.
+
+### Approved Strategy for Shared Vocabulary
+
+Preserve an active vocabulary pool that the student customizes across compatible activities. Practice refinements add activity-specific choices without replacing the original pool. The effective practice pool contains eligible curated content for the chosen learning objective. These are conceptual responsibilities. The vocabulary pool provides material for practice and may serve objectives other than vocabulary recall.
+
+Check eligibility and educational variety before starting. Allow practice with sufficient content. For limited content, explain the limitation and let students adjust or deliberately proceed. With no compatible content, explain the prerequisite and prevent starting. Never silently change selections. Distinguish eligibility from suitability when suggesting additions. Students accept suggestions or manually select eligible words from a collection or the wider pool. Allow temporary additions and saved refinements for educationally compatible activities without clearing the active pool. A familiar item excluded from recall can remain suitable for a different skill.
+
+Open questions include shared architecture for lexical entries, forms, principal parts and curated exercises, eligibility and variety thresholds, suggestion criteria, management and removal of refinements, applicability beyond the originating mode, and how fixed passages fit. Distinguish vocabulary familiarity, mastery and suitability. Clarify shared vocabulary management and Vocab Vortex’s dedicated practice role. A visit may contain several practice activities, and an activity may eventually resume across visits. Keep student-facing session semantics separate from storage, authentication and cross-device implementation. Algorithms, persistence, accounts and integration remain deferred.
+
+### Future Personalized Practice
+
+Explore recommendations and review sets based on demonstrated performance and student-identified needs. Direct students toward practice. Performance tracking, mastery models and automated recommendation or review-set generation remain deferred. Preserve Quick Greek’s existing reinforcement. The December 10 landing-page prototypes, multiple-parsing redesign, automatic parsing submission, and expanded parsing schemas also remain deferred.

@@ -57,10 +57,9 @@ function gradeParsing(question, response, key, value) {
   response.departure = null;
   if (correct) response.completedParsings.push(solution);
   response.complete = response.completedParsings.length === question.solutions.length;
-  let message = 'Not quite. Try again.';
+  let message = 'This combination does not match a valid parsing of the form.';
   if (duplicate) message = 'You’ve already identified this parsing. Find another valid interpretation.';
   if (correct) message = response.complete ? 'Question complete.' : 'Correct answer identified.';
-  if (response.complete && question.explanation) message += ` ${question.explanation}`;
   response.feedback[key] = { correct, message };
 
   const patterns = Object.entries(question.patterns ?? {})
@@ -126,13 +125,26 @@ export function grade(question, response, key, value, optionId) {
 
   response.complete = finished;
   const multi = key === 'choice' && question.answers?.length > 1;
-  let message = 'Not quite. Try again.';
+  let message;
   if (correct) {
     const completions = { reconstruct: 'You completed the set.', complete: 'You filled in all the missing endings.' };
     message = question.kind === 'parsing' ? ''
       : multi ? finished ? 'Question complete.' : 'Correct answer identified.'
       : (finished && completions[question.kind]) || 'Correct.';
-    if (finished && question.explanation && question.kind !== 'parsing') message += ` ${question.explanation}`;
+    if (finished && question.kind !== 'parsing' && question.successFeedback) message += ` ${question.successFeedback}`;
+  } else if (question.kind === 'parsing') {
+    const label = question.fields.find(field => field.key === key).label.toLowerCase();
+    message = `The selected ${label} does not match this form.`;
+  } else if (key === 'sequence') {
+    const slot = (question.gaps ?? question.slots)[position];
+    message = `That ending does not fit the ${slot.label.toLowerCase()} slot.`;
+  } else {
+    message = {
+      rapid: question.property ? `The selected ${question.property === 'type' ? 'verb type' : question.property} does not match this form.` : 'That combination does not match this form.',
+      intruder: 'That form shares the group’s property.',
+      shared: 'That property does not apply to all the given forms.',
+      corresponding: question.topic === 'agreement' ? 'That article does not agree with the given noun.' : 'That ending does not match the requested form.'
+    }[question.kind];
   }
   response.feedback[target] = { correct, message };
   return { correct, firstAttempt: record.count === 1,
