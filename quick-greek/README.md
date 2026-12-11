@@ -1,10 +1,14 @@
-# Quick Greek v0.5.1
+# Quick Greek v0.5.2
 
-Targeted usability patch following product-owner testing of v0.5 on iPhone Chrome. v0.5.1 is pending product-owner verification. Quick Greek v0.4 achieved initial product acceptance.
+v0.5.2 refines educational feedback in the existing mechanics. See the [application changelog](../CHANGELOG.md).
+
+v0.5.1 was a targeted usability patch following product-owner testing of v0.5 on iPhone Chrome. v0.5.1 is pending product-owner verification. Quick Greek v0.4 achieved initial product acceptance.
 
 Let’s Get Greeky doesn’t teach Ancient Greek. It helps students practice the Ancient Greek they’ve already learned. Quick Greek builds morphological recognition and parsing fluency through short, selection-based exercises. It runs at [the Quick Greek route](https://beethovenday.github.io/lets-get-greeky/quick-greek/) on the same GitHub Pages site as Principal Parts Lab. GitHub Pages publishes the root of `main`. The root page remains the Lab.
 
 ## Product Requirements
+- Confirm successful answers concisely and retain answer-specific explanations when they add evidence. Use corrective feedback tied to the evaluated selection or slot without revealing unselected valid answers or teaching general procedures. Preserve answer counts, completion and exercise interaction guidance.
+
 
 - **Start Mixed Practice** is the primary action on Quick Start and begins randomized continuous practice using the defaults. **Customize Practice** follows immediately and filters by topic and question type and offers continuous sessions or sessions of 5, 10, 15, or 20 questions. **Focused Practice** follows customization and offers Ending Patterns, Rapid Recognition, Complete Parsing, and Find the Intruder, each with a short description. A selection must produce at least one compatible question. The Quick Greek header provides a persistent return control. The footer keeps Start Practice and compatibility feedback in view. Each selection group has an independent Select All or Clear All action. Custom settings are saved on successful start in local storage where available.
 - Multiple-answer exercises disclose the expected count, segmented progress, and the number of answers remaining. **Continue** is secondary and advances at any time. **Next Question** becomes primary when the question is complete. Both advance directly. **Previous** restores the question, slots, and selections. The practice header returns to the module landing page. Fixed sessions still show a question counter and finish after their configured number of questions.

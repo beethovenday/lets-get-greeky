@@ -8,6 +8,8 @@ const app = document.querySelector('#app');
 const announcement = document.querySelector('#announcement');
 const back = document.querySelector('#practice-back');
 const brand = document.querySelector('#landing-brand');
+const version = document.querySelector('meta[name="application-version"]').content;
+brand.querySelector('[data-app-version]').textContent = 'v' + version;
 let session;
 
 function practiceHeader(active) {
@@ -187,7 +189,7 @@ function paradigmExercise(question, response, options) {
 }
 
 function parsingCompletion(question) {
-  return { correct: true, message: `Parsing complete.${question.explanation ? ` ${question.explanation}` : ''}` };
+  return {correct: true, message: ['Parsing complete.', question.successFeedback].filter(Boolean).join(' ')};
 }
 
 function parsingSlots(question, response) {
@@ -205,7 +207,7 @@ function parsingSlots(question, response) {
           ${feedback(result?.correct ? undefined : result)}
           <button class="primary" data-action="check-parsing">Check Parsing</button>` : ''}
     </li>`;
-  }).join('')}</ol>${response.complete ? feedback(result) : ''}`;
+  }).join('')}</ol>`;
 }
 
 function progressMarkup({ expected, found }) {
@@ -240,7 +242,7 @@ function exercise({ question, response, options }) {
     default: {
       const multi = question.answers.length > 1;
       return `${answers('choice', options, response.selected, response.feedback.choice, multi ? response.optionFeedback : undefined, question.property)}
-        ${feedback(response.feedback.choice)}`;
+        ${feedback(multi && response.feedback.choice?.correct ? undefined : response.feedback.choice)}`;
     }
   }
 }

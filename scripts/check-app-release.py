@@ -1,0 +1,53 @@
+"""Check a module’s application version and changelog against an optional release base."""
+import argparse
+from pathlib import Path
+import re
+import subprocess
+
+root = Path(__file__).resolve().parents[1]
+
+
+def at_base(base, path):
+    return subprocess.check_output(["git", "show", f"{base}:{path}"], cwd=root, text=True)
+
+
+def version(html, legacy_text=""):
+    match = re.search(r'<meta name="application-version" content="(\d+\.\d+(?:\.\d+)?)">', html)
+    if match is None and legacy_text:
+        match = re.search(r"(?:Let’s Get Greeky · v|^# Quick Greek v)(\d+\.\d+(?:\.\d+)?)", legacy_text, re.M)
+    if match is None:
+        raise SystemExit("Missing application version metadata.")
+    return match[1]
+
+
+def number(value):
+    components = tuple(map(int, value.split(".")))
+    return components + (0,) * (3 - len(components))
+
+
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument("--base", help="Git ref to compare with the working tree")
+parser.add_argument("--module", choices=("pp-lab", "quick-greek"), default="pp-lab")
+args = parser.parse_args()
+if args.module == "pp-lab":
+    module = "Principal Parts Lab"
+    entry = "index.html"
+    runtime = (entry, "greek-keyboard.js", "guidance.js")
+else:
+    module = "Quick Greek"
+    entry = "quick-greek/index.html"
+    runtime = (entry, "quick-greek/style.css", "guidance.js",
+               *(p.relative_to(root).as_posix() for p in (root / "quick-greek").glob("*.mjs")))
+current = version((root / entry).read_text())
+log = (root / "CHANGELOG.md").read_text()
+entries = re.findall(rf"^## {module} v([\d.]+).*\n([\s\S]*?)(?=^## |\Z)", log, re.M)
+if not entries or entries[0][0] != current or not entries[0][1].strip():
+    raise SystemExit(f"The latest {module} changelog entry must match the application version and contain release notes.")
+if args.base:
+    before = {path: at_base(args.base, path) for path in runtime}
+    changed = any((root / path).read_text() != before[path] for path in runtime)
+    if changed:
+        legacy_text = before[entry] if args.module == "pp-lab" else at_base(args.base, "quick-greek/README.md")
+        if number(current) <= number(version(before[entry], legacy_text)):
+            raise SystemExit(f"{module} application changes require an incremented version and matching release notes.")
+print(f"{module} v{current} matches the application changelog.")

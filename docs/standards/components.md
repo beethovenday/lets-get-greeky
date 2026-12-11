@@ -24,13 +24,13 @@ Add, replace and remove diacritics retrospectively.
 Same accent/breathing toggles off.
 #### KB-07
 
-Different mark in same category replaces it.
+A different mark in the same category replaces the selected letter’s mark. In single-accent contexts, adding an accent to a different letter moves the accent within that word. Multiple-accent contexts retain accents on other letters. The exercise selects the editing context.
 #### KB-08
 
 Preserve other diacritic categories.
 #### KB-09
 
-Allow linguistically invalid combinations and placements.
+Allow linguistically invalid combinations, placements and accent types without consulting expected answers. Single-accent editing limits accent accumulation only during an intentional accent addition to a different letter in the same word. Preserve pasted, restored and saved text until the student edits it.
 #### KB-10
 
 Groups Accents, Breathing, Other.

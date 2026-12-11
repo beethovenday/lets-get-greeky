@@ -1,6 +1,6 @@
 # Product Standards Index
 
-Version 1.1 · Approved by the product owner on December 9, 2026.
+Version 1.2 · Approved by the product owner on December 10, 2026.
 
 The platform standards govern Let's Get Greeky and its shared components. Approval, implementation, deployment, and verification are separate statuses. Use the standard ID as the reference and the lowercase ID as its GitHub fragment, for example [KB-17](components.md#kb-17).
 
@@ -19,4 +19,4 @@ The platform standards govern Let's Get Greeky and its shared components. Approv
 - [Future Exploration](future-exploration.md) tracks deferred work and unresolved decisions.
 - [Standards Changelog](CHANGELOG.md) records approved revisions and supersessions.
 - [Legacy Cross-Reference](legacy-cross-reference.md) maps earlier principle titles and records retained requirements.
-- [Integration Notes](integration-notes.md) records repository findings, implementation discrepancies, and the handbook publishing recommendation.
+- [Integration Notes](integration-notes.md) records repository findings, cross-module decisions, permissions, and follow-up considerations.

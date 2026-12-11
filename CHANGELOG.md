@@ -2,6 +2,15 @@
 
 Application versions are module-specific and separate from product standards and handbook versions.
 
+## Principal Parts Lab v0.12
+
+- Apply single-accent editing to typed principal parts and the isolated-word keyboard tutorial. Preserve other marks, pasted text, input progression and grading.
+
+## Quick Greek v0.5.2
+
+- Reduce repetitive success explanations in the seven existing exercise mechanics. Keep useful answer-specific explanations, improve corrective feedback, and retain completion counts, guidance and reinforcement.
+- Display the build version using application document metadata.
+
 ## Principal Parts Lab v0.11
 
 - Keep the Greek keyboard open when No PP advances to another Targeted Recall question. Final No PP finishes input and leaves assessment to Check Answers.
@@ -14,3 +23,7 @@ Application versions are module-specific and separate from product standards and
 - [`d349f4d`](https://github.com/beethovenday/lets-get-greeky/commit/d349f4d) introduced v0.10 keyboard ergonomics, Reveal Cards group study, and shared navigation.
 - [PR #3](https://github.com/beethovenday/lets-get-greeky/pull/3), merged December 9, 2026 in the product owner's time zone, added Target Verbs, contextual mode configuration, focused results, and mode-preserving retries. The application continued to display v0.10.
 - [PR #4](https://github.com/beethovenday/lets-get-greeky/pull/4), merged December 10, 2026, added single-question recall, optional Reverse Recall identification, and per-verb review. The application continued to display v0.10.
+
+## Quick Greek v0.5.1 · verified history
+
+- [`8eec88f`](https://github.com/beethovenday/lets-get-greeky/commit/8eec88f) recorded the v0.5.1 parsing and configuration-navigation changes in the module documentation.
