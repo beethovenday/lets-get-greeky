@@ -73,3 +73,14 @@ After deployment, verify v0.13 in Chrome for iOS, including a normal refresh fro
 The product owner reported substantial improvement in v0.13 and approved three remaining nonblocking refinements. The tutorial used compact fixed spacing on all viewports. Worksheet’s action switching read the visual viewport, while its fixed dock position used a separate boundary and did not react to offset-only visual-viewport events. A browser fixture reproduces that geometry mismatch. The exact iPhone browser-toolbar sequence still needs physical verification.
 
 After deployment, verify v0.14 in Chrome for iOS. Replace a marked letter and edit its diacritics without reselecting it, then place the caret directly and confirm ordinary insertion. Replay all four tutorial steps at regular and enlarged text sizes and rotate the device. In Worksheet results, expand and collapse browser controls while scrolling and check the dock boundary, More and the transition to full actions. Check Greek input progression, No PP, native Definition input and session resumption again. Record physical verification and explicit owner acceptance separately. Vocab Vortex requires a later handoff.
+
+
+## v0.15 Editing Transitions and Targeted Recall
+
+The product owner reported that v0.14 Worksheet practice, the Worksheet results footer, tutorial spacing and selected-letter replacement were acceptable. Targeted Recall still showed viewport instability, and retrospective letter selection interfered with ordinary caret editing. The owner observed one transient scroll bounce that could not be reproduced.
+
+PP Lab distinguishes explicit strip selection from the ordinary caret used to apply diacritics. Direct field interaction exits retrospective editing without moving the caret on the student’s behalf. The strip’s end target exits retrospective editing and moves the caret to the end without changing the answer. The target stays available beside long, horizontally scrollable answers.
+
+In a short visual viewport, the keyboard could leave too little space to fit an enlarged Targeted Recall input, so the visibility adjustment stopped before scrolling it into view. The Targeted Recall keyboard now reserves space for the active answer before measuring the dock. This geometry is browser-tested with synthetic visual viewport changes. The exact Chrome for iOS toolbar behavior and the transient bounce remain unverified.
+
+After deployment, verify both exits with long marked answers in Chrome for iOS. Check ordinary selection, insertion and Backspace, then advance through consecutive Targeted Recall questions with Next and No PP as the browser toolbar expands or collapses. Confirm that the final key does not submit and that native Definition and Reverse Recall identification transitions remain usable. Record physical verification and owner acceptance separately.

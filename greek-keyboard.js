@@ -90,7 +90,10 @@ class GreekKeyboard {
     <div class="keyboard-body">
       <div class="letter-strip">
         <small class="letter-cue">Select a letter to add marks</small>
-        <div class="letter-editor" role="group" aria-label="Select a letter to add marks"></div>
+        <div class="letter-editor" role="group" aria-label="Edit Answer Letters">
+          <div class="letter-scroll"></div>
+          <button type="button" class="letter-end" data-action="end" aria-label="Move Caret to End">End</button>
+        </div>
       </div>
       <div class="letter-keys"></div>
       <div class="mark-keys">${[['Accents', [0, 1, 2]], ['Breathing', [3, 4]], ['Other', [5, 7]]].map(([label, indices]) =>
@@ -114,7 +117,7 @@ class GreekKeyboard {
     this.contextButton.textContent = contextualAction?.label ?? '';
     if (contextualAction?.accessibleLabel) this.contextButton.setAttribute('aria-label', contextualAction.accessibleLabel);
     this.more = root.querySelector('.keyboard-more');
-    this.editor = root.querySelector('.letter-editor');
+    this.editor = root.querySelector('.letter-scroll');
     this.tutorialPanel = root.querySelector('.keyboard-tutorial');
     this.tutorialInput = root.querySelector('.tutorial-word');
     root.addEventListener('pointerdown', event => {
@@ -150,7 +153,17 @@ class GreekKeyboard {
       field.addEventListener('input', event => {
         if (event !== this.editEvent) reset();
       }, options);
-      field.addEventListener('click', reset, options);
+      field.addEventListener('pointerdown', () => {
+        if (this.selected >= 0) reset();
+      }, options);
+      field.addEventListener('click', () => {
+        if (this.selected >= 0) reset();
+      }, options);
+      field.addEventListener('select', () => {
+        if (this.selected < 0) return;
+        const letter = GreekKeyboard.letters(field.value)[this.selected];
+        if (field.selectionStart !== letter?.end || field.selectionEnd !== letter?.end) reset();
+      }, options);
       field.addEventListener('keyup', event => {
         if (['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) reset();
       }, options);
@@ -308,7 +321,7 @@ class GreekKeyboard {
 
   drawLetters() {
     const units = GreekKeyboard.letters(this.field.value);
-    const selected = this.selection(units);
+    const selected = this.selected;
     const buttons = units.map(({text}, index) => {
       const button = document.createElement('button');
       button.type = 'button';
@@ -386,7 +399,7 @@ class GreekKeyboard {
     if (this.singleAccent && category === 'accent' && !removing && !existing.some(value => group.includes(value))) {
       this.moveAccent(units, selected, marked, group);
     } else {
-      this.replace(marked, letter.start, letter.end, selected);
+      this.replace(marked, letter.start, letter.end, this.selected);
     }
   }
 
@@ -405,7 +418,7 @@ class GreekKeyboard {
     });
     const start = units[first].start;
     const caret = start + word.slice(0, selected - first + 1).join('').length;
-    this.replace(word.join(''), start, units[last].end, selected, caret);
+    this.replace(word.join(''), start, units[last].end, this.selected, caret);
   }
 
   press(event) {
@@ -419,6 +432,12 @@ class GreekKeyboard {
       this.drawLetters();
       this.updateTutorial();
       if (event.detail === 0) this.editor.children[+letter].focus({preventScroll: true});
+    } else if (action === 'end') {
+      const end = this.field.value.length;
+      this.selected = -1;
+      this.field.setSelectionRange(end, end);
+      this.drawLetters();
+      this.editor.scrollLeft = this.editor.scrollWidth;
     } else if (key) {
       this.enterLetter(key);
       if (this.shift) {

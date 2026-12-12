@@ -90,6 +90,59 @@ async function keyboardPractice(browser, width, height) {
     JSON.stringify(await keyboard.evaluate(node => ({ scroll: node.scrollHeight, height: node.clientHeight, sizes: [...node.children, ...node.querySelector(".keyboard-body").children].map(child => [child.className, child.getBoundingClientRect().height]) }))));
 
   const letter = index => keyboard.locator(`[data-letter="${index}"]`);
+  const end = control('Move Caret to End');
+  const noRetrospectiveSelection = () => keyboard.locator('[data-letter][aria-pressed=true]').first().waitFor({state: 'detached'});
+  await type('λυω');
+  await letter(1).tap();
+  await control('Acute').tap();
+  await end.tap();
+  assert.equal(await field.inputValue(), 'λύω');
+  await noRetrospectiveSelection();
+  await type('μεν');
+  assert.equal(await field.inputValue(), 'λύωμεν');
+  await letter(0).tap();
+  await end.tap();
+  await control('Backspace').tap();
+  await control('Backspace').tap();
+  assert.equal(await field.inputValue(), 'λύωμ');
+
+  // Place the native caret by tapping directly inside a monospace answer.
+  await field.fill('λυω');
+  await field.evaluate(input => { input.style.fontFamily = 'monospace'; });
+  await letter(2).tap();
+  const firstCharacterEnd = await field.evaluate(input => {
+    const style = getComputedStyle(input);
+    const context = document.createElement('canvas').getContext('2d');
+    context.font = style.font;
+    return parseFloat(style.paddingLeft) + context.measureText('λ').width;
+  });
+  await field.tap({position: {x: Math.round(firstCharacterEnd), y: 18}});
+  assert.equal(await field.evaluate(input => input.selectionStart), 1);
+  await noRetrospectiveSelection();
+  await type('α');
+  assert.equal(await field.inputValue(), 'λαυω');
+  await letter(1).tap();
+  await field.tap({position: {x: 110, y: 18}});
+  await control('Backspace').tap();
+  assert.equal(await field.inputValue(), 'λαυ');
+
+  await field.fill('ἄνθρωπός τις '.repeat(5).trimEnd());
+  const longAnswer = await field.inputValue();
+  await letter(0).tap();
+  await end.tap();
+  assert.equal(await field.inputValue(), longAnswer);
+  assert.equal(await field.evaluate(input => input.selectionStart), longAnswer.length);
+  await noRetrospectiveSelection();
+  await type('α');
+  assert.equal(await field.inputValue(), longAnswer + 'α');
+  await keyboard.locator('.letter-scroll').evaluate(strip => { strip.scrollLeft = 0; });
+  await letter(0).tap();
+  await field.evaluate(input => input.setSelectionRange(0, 3));
+  await noRetrospectiveSelection();
+  await type('β');
+  assert.equal(await field.inputValue(), 'β' + longAnswer.slice(3) + 'α');
+  await field.evaluate(input => { input.style.removeProperty('font-family'); });
+
   const pasted = 'ἄλφά λυ\u0301ω';
   await field.fill(pasted);
   await letter(3).tap();
@@ -470,7 +523,7 @@ async function stabilization(browser) {
   page.on('pageerror', error => errors.push(error));
   // The old URL must never be requested by a new application document.
   await page.route('**/greek-keyboard.js', route => route.abort());
-  const keyboardURL = page.waitForRequest(request => request.url() === new URL('greek-keyboard.js?v=0.14', base).href);
+  const keyboardURL = page.waitForRequest(request => request.url() === new URL('greek-keyboard.js?v=0.15', base).href);
   await page.addInitScript(() => {
     const viewport = new EventTarget();
     Object.assign(viewport, {scale: 1, offsetTop: 0, height: 640});
@@ -478,7 +531,7 @@ async function stabilization(browser) {
   });
   await setup(page, 'target');
   await keyboardURL;
-  assert.equal(await page.locator('[data-app-version]').innerText(), 'v0.14');
+  assert.equal(await page.locator('[data-app-version]').innerText(), 'v0.15');
   const dock = page.locator('#keyboard');
   const field = page.locator('#practice input[data-answer-index]');
   await field.tap();
@@ -516,6 +569,7 @@ async function stabilization(browser) {
     }});
   });
   await named(dock, 'Next Question').tap();
+  assert.equal(await dock.locator('[data-letter][aria-pressed=true]').count(), 0);
   await named(dock, 'No Principal Part').tap();
   await named(dock, 'No Principal Part').tap();
   assert.equal(await field.getAttribute('data-answer-index'), '3');
@@ -533,6 +587,21 @@ async function stabilization(browser) {
   await page.waitForFunction(() => document.activeElement.getBoundingClientRect().top >= 58);
   const active = await field.boundingBox();
   assert(active.y + active.height < (await dock.boundingBox()).y);
+  await page.evaluate(() => {
+    document.activeElement.style.minHeight = '82px';
+    visualViewport.height = 195;
+    visualViewport.dispatchEvent(new Event('resize'));
+  });
+  await page.waitForFunction(() => {
+    const bounds = document.activeElement.getBoundingClientRect();
+    return bounds.top >= visualViewport.offsetTop && bounds.bottom <= document.querySelector('#keyboard').getBoundingClientRect().top;
+  }, null, {timeout: 3000});
+  await page.evaluate(() => {
+    document.activeElement.style.removeProperty('min-height');
+    visualViewport.offsetTop = 0;
+    visualViewport.height = 640;
+    visualViewport.dispatchEvent(new Event('resize'));
+  });
   await named(dock, 'Hide Keyboard').tap();
   assert(await dock.isHidden());
   await field.tap();
@@ -542,7 +611,7 @@ async function stabilization(browser) {
   assert(await page.locator('#session-results').isHidden());
   assert.deepEqual(errors, []);
   await page.close();
-  console.log('Versioned asset, restored accents, focus handoff and offset-only viewport adjustment passed');
+  console.log('Versioned asset, restored accents, focus handoff and short/offset visual viewport adjustments passed');
 }
 
 (async () => {
