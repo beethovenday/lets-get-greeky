@@ -6,7 +6,7 @@ Application versions are module-specific and separate from product standards and
 
 - Add a practice-first vocabulary module with Mixed Practice, Complete Lexical Entry, Definition Recall and Preposition Practice.
 - Add an illustrative vocabulary resource, vocabulary selection and personal sets, objective grading, local resumption, grouped results and retry.
-- Reuse the accepted production keyboard and tutorial. Original grading fixture reconciliation and physical-device acceptance remain pending.
+- Reuse the accepted production keyboard and tutorial. Reconcile the 47 grading scenarios and eight follow-ups. Physical-device acceptance remains pending.
 
 ## Principal Parts Lab v0.15.1
 

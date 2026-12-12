@@ -53,9 +53,9 @@ function toEnglish(item) {
     : question(item,'Recall a meaning.',[labeled('Definition',item.definition)]);
 }
 
-function toGreek(item, pool) {
+function toGreek(item, pool, caseIndex = 0) {
   if (item.category === 'Preposition') {
-    const [name,glosses] = Object.entries(item.components[0].cases)[0];
+    const [name,glosses] = Object.entries(item.components[0].cases)[caseIndex];
     const meaning = glosses[0];
     const alternatives = pool.filter(candidate => candidate.category === 'Preposition' &&
       candidate.components[0].cases[name]?.includes(meaning)).flatMap(candidate => candidate.forms);
@@ -70,6 +70,7 @@ function toGreek(item, pool) {
   const alternatives = pool.filter(candidate => candidate.category !== 'Preposition' && candidate.definition.glosses.some(gloss => gloss.toLowerCase() === normalized)).flatMap(candidate => candidate.forms);
   return question(item,'Recall the Greek headword.',[{
     label:'Greek Headword',kind:'greek',groups:[[...new Set(alternatives)]],
+    showFormSet:item.showHeadwordAlternatives, displaySeparator:item.showHeadwordAlternatives ? ' / ' : undefined,
   }],meaning,false);
 }
 
@@ -108,7 +109,8 @@ export function generate(ids, mode, config, random = Math.random) {
     if (mode === 'preposition') return prepositionQuestions(item,config.prepositionTask);
     if (mode === 'definition') return [
       ...(config.direction !== 'greek' ? item.category === 'Preposition' ? prepositionQuestions(item,'meaning') : [toEnglish(item)] : []),
-      ...(config.direction !== 'english' ? [toGreek(item,pool)] : []),
+      ...(config.direction !== 'english' ? item.category === 'Preposition' ?
+        Object.keys(item.components[0].cases).map((_,i) => toGreek(item,pool,i)) : [toGreek(item,pool)] : []),
     ];
     if (mode === 'complete') return [item.category === 'Preposition' ? associations(item) :
       question(item,'Complete the lexical entry.',[...item.components,labeled('Definition',item.definition)])];

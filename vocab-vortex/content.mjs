@@ -25,10 +25,10 @@ const nouns = [
   ['mother','μήτηρ','μητρός','ἡ','mother','third'],
   ['man','ἀνήρ','ἀνδρός','ὁ','man','third'],
   ['woman','γυνή','γυναικός','ἡ','woman|wife','third'],
-  ['contest','ἀγών','ἀγῶνος','ὁ','contest|competition','third'],
+  ['contest','ἀγών','ἀγῶνος','ὁ','assembly|gathering|contest|competition|struggle|trial|lawsuit','third'],
   ['horse','ἵππος','ἵππου','ὁ','horse','second'],
   ['house','οἶκος','οἴκου','ὁ','house|household','second'],
-  ['son','υἱός','υἱοῦ','ὁ','son','second','ὑός'],
+  ['son','υἱός','υἱοῦ|ὑοῦ','ὁ','son','second','ὑός'],
   ['person','ἄνθρωπος','ἀνθρώπου','ὁ|ἡ','human being|person','second'],
   ['book','βιβλίον','βιβλίου','τό','book|scroll','second'],
 ];
@@ -49,8 +49,8 @@ const adjectives = [
   ['entire','πᾶς','πᾶσα','πᾶν','all|every|whole','three'],
 ];
 const verbs = [
-  ['have','ἔχω','σχήσω+ἕξω','ἔσχον','ἔσχηκα','ἔσχημαι','ἐσχέθην','have|hold'],
-  ['persuade','πείθω','πείσω','ἔπεισα','πέπεικα','πέπεισμαι','ἐπείσθην','persuade'],
+  ['have','ἔχω','ἕξω+σχήσω','ἔσχον','ἔσχηκα','ἔσχημαι','ἐσχέθην','have|hold|possess'],
+  ['persuade','πείθω','πείσω','ἔπεισα','πέπεικα+πέποιθα','πέπεισμαι','ἐπείσθην','persuade'],
   ['need','δέω','δεήσω','ἐδέησα','δεδέηκα','δεδέημαι','ἐδεήθην','need|lack'],
   ['loosen','λύω','λύσω','ἔλυσα','λέλυκα','λέλυμαι','ἐλύθην','loosen|release'],
   ['write','γράφω','γράψω','ἔγραψα','γέγραφα','γέγραμμαι','ἐγράφην','write'],
@@ -71,13 +71,13 @@ const prepositions = [
   ['with','σύν',{Dative:'with|together with'}],
   ['through','διά',{Genitive:'through',Accusative:'because of|on account of'}],
   ['after','μετά',{Genitive:'with|among',Accusative:'after'}],
-  ['upon','ἐπί',{Genitive:'on|upon',Dative:'on|at',Accusative:'onto|toward'},"ἐπ’|ἐφ’"],
+  ['upon','ἐπί',{Genitive:'on|upon',Dative:'on|at|by',Accusative:'onto|toward'},"ἐπ’|ἐφ’"],
   ['under','ὑπό',{Genitive:'by',Dative:'under|beneath',Accusative:'under|beneath'}],
   ['around','περί',{Genitive:'about|concerning',Dative:'around',Accusative:'around'}],
 ];
 const expressions = [
   ['although','καίπερ','although|even though','particle'],
-  ['truly','τῇ ἀληθείᾳ','in truth|truly','expression'],
+  ['truly','τῇ ἀληθείᾳ','in truth|truly|really','expression'],
   ['grateful','χάριν ἔχειν','be grateful|feel gratitude','expression'],
   ['for-example','οἷον','for example|such as','adverb'],
   ['together','ἅμα','at the same time|together','adverb'],
@@ -119,7 +119,16 @@ byId.have.definition.constructions = [
   {meaning:'be', slots:[['adverb']]},
   {meaning:'be able', slots:[['infinitive']]},
 ];
-byId.persuade.definition.constructions = [{meaning:'obey', slots:[['middle','middle voice'],['dative']]}];
+byId.persuade.definition.constructions = [
+  {meaning:'obey', slots:[['middle','middle voice'],['dative']]},
+  ...['trust','trust in','rely on'].map(meaning => ({meaning, slots:[['πέποιθα'],['dative']]})),
+];
+for (const [id,index] of [['have',0],['persuade',2],['son',0]]) {
+  Object.assign(byId[id].components[index],{showFormSet:true, displaySeparator:' / '});
+}
+byId.son.showHeadwordAlternatives = true;
+byId.truly.definition.feedbackVariants = {'for the truth':'As an idiom, this means “in truth.”'};
+byId.although.reference = 'Often used with a participle.';
 // LSJ δέω (B), impersonal δεῖ: infinitive, with an accusative subject where expressed.
 byId.need.definition.constructions = [{meaning:'it is necessary', slots:[['infinitive']], optional:['accusative','accusative subject']}];
 

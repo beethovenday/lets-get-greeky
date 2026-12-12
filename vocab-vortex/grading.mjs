@@ -47,7 +47,7 @@ function greekComparison(answer, expected, policy) {
 
 const english = value => value.normalize('NFKC').toLowerCase().trim().replace(/[.!?]+$/u,'')
   .replace(/^(?:the|a|an|to)\s+/u,'').replace(/\s+/gu,' ');
-const spellings = new Map([['in teuth','in truth'],['persaude','persuade']]);
+const spellings = new Map([['in teuth','in truth'],['persaude','persuade'],['competiton','competition']]);
 const englishEquals = (answer, expected) => (spellings.get(english(answer)) ?? english(answer)) === english(expected);
 const parts = value => value.split(/[;,](?![^()]*\))|\s+\/\s+/u).map(part => part.trim()).filter(Boolean);
 
@@ -55,7 +55,14 @@ function definition(answer, spec) {
   const accepted = [];
   const incomplete = [];
   const invalid = [];
+  const feedback = new Set();
   for (const part of parts(answer)) {
+    const variant = spec.feedbackVariants?.[english(part)];
+    if (typeof variant === 'string') {
+      accepted.push(part);
+      feedback.add(variant);
+      continue;
+    }
     if (spec.glosses.some(gloss => englishEquals(part, gloss))) {
       accepted.push(part);
       continue;
@@ -72,6 +79,7 @@ function definition(answer, spec) {
     else incomplete.push(`“${meaning}” needs ${construction.slots.map(slot => slot[0]).join(' and ')}.`);
   }
   const note = [
+    ...feedback,
     ...(accepted.length && spec.note ? [spec.note] : []),
     ...(invalid.length && accepted.length ? [`Accepted meaning: ${accepted.join('; ')}.`] : []),
     ...incomplete,
@@ -84,7 +92,7 @@ export function expectedAnswer(spec) {
   if (spec.kind === 'english') return [...spec.glosses, ...(spec.constructions ?? []).filter(rule => rule.slots.length).map(rule => `${rule.meaning} (${rule.slots.map(slot => slot[0]).join(' + ')})`)].join('; ');
   if (spec.kind === 'associations') return Object.entries(spec.cases).map(([name,glosses]) => `${name}: ${glosses.join(' or ')}`).join('; ');
   if (spec.kind === 'choice' || spec.kind === 'multiple') return spec.correct.join(', ');
-  return spec.groups.map(group => group.join(' or ')).join('; ');
+  return spec.groups.map(group => group.join(spec.displaySeparator ?? ' or ')).join(spec.displaySeparator ?? '; ');
 }
 
 export function evaluate(spec, submitted, policy = defaults) {
@@ -96,13 +104,14 @@ export function evaluate(spec, submitted, policy = defaults) {
   if (empty) return {status:'unanswered', original, expected, note:''};
   let result;
   if (spec.kind === 'english') result = definition(text, spec);
-  else if (spec.kind === 'missing') result = {ok:/^(?:—|–|-|n\/?a)$/iu.test(text), note:''};
+  else if (spec.kind === 'missing') result = {ok:/^(?:[—–]+|-+|n\/?a|blank|no (?:pp|principal part))$/iu.test(text), note:''};
   else if (spec.kind === 'choice' || spec.kind === 'multiple') {
     const selected = Array.isArray(original) ? original : [text];
     result = {ok:spec.correct.every(value => selected.includes(value)) && selected.every(value => spec.correct.includes(value)),note:''};
   } else if (spec.kind === 'associations') {
     const valid = new Set();
-    const details = original.filter(row => row.case || row.meaning.trim()).map(row => {
+    const rows = typeof original === 'string' ? [{case:'',meaning:text}] : original;
+    const details = rows.filter(row => row.case || row.meaning.trim()).map(row => {
       const ok = (spec.cases[row.case] ?? []).some(gloss => englishEquals(row.meaning, gloss));
       if (ok) valid.add(row.case);
       return {...row,status:ok ? 'correct' : 'incorrect',expected:spec.cases[row.case]?.join(' or ') ?? 'A governed case'};
@@ -116,7 +125,8 @@ export function evaluate(spec, submitted, policy = defaults) {
     let valid = true;
     const separator = spec.groups.length > 1 && spec.groups.flat().every(form => !/\s/u.test(form))
       ? /[\s,;\/|+]+/u : /\s*[,;\/|+]\s*/u;
-    for (const form of text.split(separator).filter(Boolean)) {
+    const forms = text.split(separator).filter(Boolean);
+    for (const form of forms) {
       const matches = spec.groups.map(group => group.map(expected => greekComparison(form,expected,policy)));
       const group = matches.findIndex(comparisons => comparisons.some(match => match.ok));
       if (group < 0) {
@@ -132,6 +142,10 @@ export function evaluate(spec, submitted, policy = defaults) {
           : matches[group][matchIndex].note;
         if (conventional) notes.add(conventional);
       }
+    }
+    if (valid && found.size === spec.groups.length && spec.showFormSet &&
+        (spec.groups.length === 1 || text.normalize('NFC') !== expected.normalize('NFC'))) {
+      notes.add(`Conventional form: ${expected}.`);
     }
     if (valid && found.size < spec.groups.length) notes.add('Supply every required form.');
     result = {ok:valid && found.size === spec.groups.length,note:[...notes].join(' ')};
