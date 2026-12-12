@@ -28,6 +28,8 @@ Reveal Cards, Worksheet, Targeted Recall and Reverse Recall retain their study m
 
 - Use single-accent editing in Greek answer fields and in the isolated-word keyboard tutorial. Moving an accent affects only the current word during a deliberate edit. Preserve unrelated marks and allow learning errors under KB-07 and KB-09.
 
+- Keep keyboard ownership during transitions to another Greek answer. Recheck active-field visibility when the Greek dock moves with the visual viewport. Apply input-method changes only when the next interaction requires them. Verify the displayed build and its versioned keyboard request before using it for shared-component acceptance.
+
 See the [platform standards](../standards/README.md) and [integration findings](../standards/integration-notes.md).
 
 ## Post-Deployment Verification
@@ -53,3 +55,13 @@ Run `tests/pp-lab-recall.browser.cjs` with the browser test environment document
 For v0.11, first verify the displayed version. Try consecutive No PP actions including the final question, ordinal row reflow, mode changes with Target Verbs collapsed and expanded, and reminder dismissal followed by canceled replacement and resume.
 
 For v0.12, verify the version and move the acute from υ to ω in λύω. Check that another word and any breathing or iota subscript stay intact. Repeat in Worksheet, Targeted Recall and Reverse Recall. Check the tutorial, keyboard focus, and No PP progression.
+
+## v0.13 Keyboard Stabilization
+
+The product owner did not accept v0.12 following December 11 testing on a physical iPhone. Reported failures included continued accent accumulation, interrupted keyboard progression, unnecessary dismissal and reopening, and poorer viewport stability and control visibility. Retrospective selection and cursor behavior were verification targets rather than separately established device defects.
+
+A browser reproduction served v0.12 HTML with the v0.11 keyboard script. The old constructor ignored the new single-accent option, producing λύώ instead of λυώ. Matching v0.12 files moved the accent correctly in the same test. The phone’s asset versions were not captured. The consolidation changed only the Lab boot configuration and shared mark handling. It did not replace the Lab’s progression handlers. The correction closes the reproducible mixed-version path, consolidates edit notifications, guards against incidental focus changes during Greek-to-Greek card replacement, and checks visibility when the viewport offset changes. The host no longer requests forced alignment on every edit.
+
+Earlier automated runs served matching assets, checked final focus, and covered selected dock visibility transitions. They did not exercise a stale asset URL, intermediate focus during card replacement, or a viewport offset change without a resize. The corrective browser tests add those checks. The desktop browser’s mobile emulation cannot establish the cause or resolution of the reported iPhone viewport behavior.
+
+After deployment, verify v0.13 in Chrome for iOS, including a normal refresh from a previously loaded build. Move the acute in λύω and confirm unrelated diacritics, other words, and cursor selection are preserved. In Worksheet, try consecutive Greek fields and the transition to Definition. In Targeted Recall, try consecutive No PP actions and the final field without submitting. In Reverse Recall, test Greek-to-Greek progression and the optional identification transition. Open and dismiss the keyboard, replay the tutorial, and verify field and control visibility as browser bars, orientation and text size change. Confirm return and resume preserve answers. Vocab Vortex implementation remains gated on separate product-owner acceptance and handoff.

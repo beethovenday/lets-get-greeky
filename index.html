@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="application-version" content="0.12"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Let's Get Greeky | Principal Parts Lab</title><style>
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="application-version" content="0.13"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Let's Get Greeky | Principal Parts Lab</title><style>
 *{box-sizing:border-box}body{margin:0;background:#f5f3ee;color:#203047;font:16px system-ui}header{background:#203047;color:#fff;padding:24px max(20px,calc((100% - 1100px)/2))}h1{margin:0;color:#f3d18c}h2{margin-top:0}main{max-width:1140px;margin:auto;padding:20px}section{background:white;border:1px solid #ddd9cf;border-radius:14px;padding:20px;margin-bottom:16px}button,input,select{font:inherit}button{cursor:pointer;border:1px solid #b9c3cc;background:white;color:#203047;border-radius:7px;padding:9px 12px}button.primary{background:#203047;color:white}button:disabled{opacity:.45;cursor:default}input[type=text]{width:100%;padding:9px;border:1px solid #b9c3cc;border-radius:6px}label{display:inline-flex;align-items:center;gap:6px;margin:5px 12px 5px 0}small,.muted{color:#65717d} .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px}.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0}.verb{border:1px solid #ddd;padding:12px;border-radius:8px;margin:10px 0}.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:8px}.good{color:#17663c}.bad{color:#a22e28}.greek{font-family:Georgia,serif;font-size:22px}#printarea{display:none}@media print{header,main>section{display:none!important}#printarea{display:block!important}body{background:white;color:black}main{max-width:none;padding:0}table{width:100%;border-collapse:collapse}td,th{border:1px solid #aaa;padding:12px 5px}td{height:55px}.pagebreak{break-before:page}}@media(max-width:600px){main{padding:10px}section{padding:13px}.fields{grid-template-columns:repeat(2,minmax(0,1fr))}}
 body { padding-bottom: var(--keyboard-height, 0px); }
 input[type=text] { color: #203047; background: white; }
@@ -583,7 +583,7 @@ html:has(#session-results:not([hidden]) #results-compact:not([inert])) {
 </dialog>
 <div id="printarea"></div></main>
 <script src="guidance.js"></script>
-<script src="greek-keyboard.js"></script>
+<script src="greek-keyboard.js?v=0.13"></script>
 <script>
 const data=[['λύω','λύσω','ἔλυσα','λέλυκα','λέλυμαι','ἐλύθην','loosen, release'],['παιδεύω','παιδεύσω','ἐπαίδευσα','πεπαίδευκα','πεπαίδευμαι','ἐπαιδεύθην','educate, train'],['λαμβάνω','λήψομαι','ἔλαβον','εἴληφα','εἴλημμαι','ἐλήφθην','take, receive'],['γράφω','γράψω','ἔγραψα','γέγραφα','γέγραμμαι','ἐγράφην','write'],['πέμπω','πέμψω','ἔπεμψα','πέπομφα','πέπεμμαι','ἐπέμφθην','send'],['ἄγω','ἄξω','ἤγαγον','ἦχα','ἦγμαι','ἤχθην','lead, bring'],['φέρω','οἴσω','ἤνεγκον','ἐνήνοχα','ἐνήνεγμαι','ἠνέχθην','carry, bear'],['ὁράω','ὄψομαι','εἶδον','ἑώρακα','ἑώραμαι','ὤφθην','see'],['ἀκούω','ἀκούσομαι','ἤκουσα','ἀκήκοα','—','ἠκούσθην','hear'],['εἰμί','ἔσομαι','—','—','—','—','be']];
 const $ = id => document.getElementById(id);
@@ -1279,21 +1279,27 @@ practice.addEventListener('click', event => {
   updateCompletion();
 });
 
+let transferringAnswerFocus = false;
 function goToAnswer(index, identification = false) {
-  if (writtenFocused) {
-    const card = writtenCards.findIndex(item => item.fields.includes(index));
-    if (card !== writtenCard) {
-      writtenCard = card;
-      renderWrittenPractice();
+  transferringAnswerFocus = !keyboard.hidden && !identification && questions[index].p !== 6;
+  try {
+    if (writtenFocused) {
+      const card = writtenCards.findIndex(item => item.fields.includes(index));
+      if (card !== writtenCard) {
+        writtenCard = card;
+        renderWrittenPractice();
+      }
     }
+    if (identification) {
+      focusIdentification();
+      return;
+    }
+    const field = answerField(index);
+    field.focus({preventScroll: true});
+    activateAnswerField(field);
+  } finally {
+    transferringAnswerFocus = false;
   }
-  if (identification) {
-    focusIdentification();
-    return;
-  }
-  const field = answerField(index);
-  field.focus({preventScroll: true});
-  activateAnswerField(field);
 }
 
 function focusIdentification() {
@@ -1890,7 +1896,7 @@ const greekKeyboard = new GreekKeyboard(keyboard, {
     for (const id of ['lab-header', 'resume-bar', 'practice-modes-view', 'session', 'session-results']) $(id).inert = active;
     if (!active) updateKeyboardHelp();
   },
-  onUpdate: () => showActiveField(!keyboard.hidden)
+  onUpdate: () => showActiveField()
 });
 const viewport = window.visualViewport;
 let keyboardFrame;
@@ -1898,6 +1904,7 @@ let settleTimer;
 let alignmentRequested = false;
 let trackedField;
 let lastVisibleHeight;
+let lastVisibleTop;
 
 function updateKeyboardHelp() {
   const button = $('keyboard-help');
@@ -1929,10 +1936,12 @@ function showActiveField(align = false) {
       ? document.activeElement : null;
     const field = greekKeyboard.field || nativeField;
     const sizeChanged = visibleHeight !== lastVisibleHeight;
+    const dockMoved = !keyboard.hidden && visibleTop !== lastVisibleTop;
     lastVisibleHeight = visibleHeight;
+    lastVisibleTop = visibleTop;
     const style = document.body.style;
     setViewportLength(style, '--visible-height', visibleHeight);
-    if (!field || $('session').hidden || confirmation.open) {
+    if (!field?.isConnected || $('session').hidden || confirmation.open) {
       style.removeProperty('--keyboard-height');
       return;
     }
@@ -1943,7 +1952,7 @@ function showActiveField(align = false) {
     const accessory = nativeField && hiddenHeight > 80 ? 44 : 0;
     const reserved = nativeField ? hiddenHeight + accessory : inset + greekHeight;
     setViewportLength(style, '--keyboard-height', reserved);
-    if (greekKeyboard.tutorial || (!alignField && !sizeChanged)) return;
+    if (greekKeyboard.tutorial || (!alignField && !sizeChanged && !dockMoved)) return;
 
     const bounds = field.getBoundingClientRect();
     const labelTop = field.labels[0]?.getBoundingClientRect().top ?? bounds.top;
@@ -2061,7 +2070,7 @@ practice.addEventListener('click', event => {
   if (event.target.matches('input.greek')) activateAnswerField(event.target);
 });
 document.addEventListener('focusin', event => {
-  if (greekKeyboard.field && !keyboard.contains(event.target) && !event.target.matches('#practice input.greek, #keyboard-help')) {
+  if (!transferringAnswerFocus && greekKeyboard.field && !keyboard.contains(event.target) && !event.target.matches('#practice input.greek, #keyboard-help')) {
     closeKeyboard();
   }
 });

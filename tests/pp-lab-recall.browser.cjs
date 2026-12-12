@@ -8,7 +8,7 @@ async function verify(browser, width) {
   const errors = [];
   page.on('pageerror', error => errors.push(error.message));
   await page.goto(base);
-  assert.equal(await page.locator('[data-app-version]').innerText(), 'v0.12');
+  assert.equal(await page.locator('[data-app-version]').innerText(), 'v0.13');
   const id = name => page.locator('#' + name);
   const button = (name, context = page) => context.getByRole('button', {name, exact:true});
   const click = name => button(name).click();

@@ -2,7 +2,14 @@
 
 Application versions are module-specific and separate from product standards and handbook versions.
 
+## Principal Parts Lab v0.13
+
+- Request the shared keyboard using the PP Lab build version so a refreshed app requests a different asset URL.
+- Stabilize deliberate single-accent edits, keep keyboard ownership during Greek question changes, and check active-field visibility on viewport offset changes.
+
 ## Principal Parts Lab v0.12
+
+Deployed from PR #6. The product owner did not accept this build after physical-device testing on December 11, 2026. Reports included failed accent movement, keyboard dismissal and reopening, interrupted progression, and degraded viewport stability and control visibility.
 
 - Apply single-accent editing to typed principal parts and the isolated-word keyboard tutorial. Preserve other marks, pasted text, input progression and grading.
 
