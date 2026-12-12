@@ -51,3 +51,12 @@ The product owner reported a December 10 discussion with Dr. Daniel Vorhis. He i
 Dr. Vorhis offered time in the first Spring 2027 class to introduce the platform. The agreed next step is to provide the website for his own testing and feedback first. Classroom sharing depends on his comfort with the platform. Student use remains optional supplemental practice. He also expressed interest in understanding AI’s role as development progresses.
 
 Under GOV-01 through GOV-08, this discussion records limited development permission and interest. Formal academic validation, comprehensive module review, institutional endorsement, blanket content permission and final classroom distribution approval remain unestablished. Syntax Lab restrictions still apply.
+
+
+## Vocab Vortex Initial Integration
+
+The approved v0.1 direction prioritizes immediate practice while preserving an independent active vocabulary pool, temporary additions, effective targets and mode preferences. The illustrative vocabulary resource separates lexical identity, classifications and grammatical attributes, source references, required and alternative forms, missing and unknown slots, and construction-dependent meanings. Context-sensitive filters prioritize relevant academic attributes; personalized academic-context preferences remain deferred.
+
+The initial grading rules cover independent Greek spelling and mark settings, supported diphthong placement, explicit missing principal parts, conservative English grading, case–meaning association and component-specific feedback. The rules apply to Vocab Vortex. Broader adoption, shared lexical migration and replacement of PP Lab definition self-assessment require separate approval. The platform educational feedback clarification is approved in INT-23–25 and UXW-17.
+
+The accepted PP Lab v0.15 keyboard is the integration baseline. Its oversized End target remains functional; the intermittent scroll bounce with the keyboard open remains unresolved. Treat contextual dismissal as future shared exploration. Keep PP Lab definition grading and Quick Greek feedback follow-up in the outstanding cross-module review, without folding those changes into this release. Record the original Vocab Vortex acceptance fixture reconciliation and Chrome for iOS verification separately from implementation and deployment.

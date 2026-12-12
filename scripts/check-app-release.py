@@ -8,7 +8,12 @@ root = Path(__file__).resolve().parents[1]
 
 
 def at_base(base, path):
-    return subprocess.check_output(["git", "show", f"{base}:{path}"], cwd=root, text=True)
+    ref = subprocess.run(["git", "show", f"{base}:{path}"], cwd=root, text=True, capture_output=True)
+    if ref.returncode == 0:
+        return ref.stdout
+    if path not in subprocess.check_output(["git", "ls-tree", "-r", "--name-only", base, "--", path], cwd=root, text=True).splitlines():
+        return None
+    raise SystemExit(ref.stderr)
 
 
 def version(html, legacy_text=""):
@@ -27,17 +32,22 @@ def number(value):
 
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument("--base", help="Git ref to compare with the working tree")
-parser.add_argument("--module", choices=("pp-lab", "quick-greek"), default="pp-lab")
+parser.add_argument("--module", choices=("pp-lab", "quick-greek", "vocab-vortex"), default="pp-lab")
 args = parser.parse_args()
 if args.module == "pp-lab":
     module = "Principal Parts Lab"
     entry = "index.html"
     runtime = (entry, "greek-keyboard.js", "guidance.js")
-else:
+elif args.module == "quick-greek":
     module = "Quick Greek"
     entry = "quick-greek/index.html"
     runtime = (entry, "quick-greek/style.css", "guidance.js",
                *(p.relative_to(root).as_posix() for p in (root / "quick-greek").glob("*.mjs")))
+else:
+    module = "Vocab Vortex"
+    entry = "vocab-vortex/index.html"
+    runtime = (entry, "vocab-vortex/style.css", "guidance.js", "greek-keyboard.js",
+               *(p.relative_to(root).as_posix() for p in (root / "vocab-vortex").glob("*.mjs")))
 html = (root / entry).read_text()
 current = version(html)
 if args.module == "pp-lab" and f'src="greek-keyboard.js?v={current}"' not in html:
@@ -49,8 +59,8 @@ if not entries or entries[0][0] != current or not entries[0][1].strip():
 if args.base:
     before = {path: at_base(args.base, path) for path in runtime}
     changed = any((root / path).read_text() != before[path] for path in runtime)
-    if changed:
-        legacy_text = before[entry] if args.module == "pp-lab" else at_base(args.base, "quick-greek/README.md")
+    if changed and before[entry] is not None:
+        legacy_text = at_base(args.base, "quick-greek/README.md") if args.module == "quick-greek" else before[entry]
         if number(current) <= number(version(before[entry], legacy_text)):
             raise SystemExit(f"{module} application changes require an incremented version and matching release notes.")
 print(f"{module} v{current} matches the application changelog.")

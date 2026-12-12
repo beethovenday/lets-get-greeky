@@ -149,6 +149,10 @@ def generate():
             approved_sections(MODULES / "principal-parts-lab.md", ("Approved Module Summary", "Retained Requirements"))
             .split("\n\nSee the [platform standards]", 1)[0],
         ),
+        "vocab-vortex": (
+            "Vocab Vortex",
+            approved_sections(MODULES / "vocab-vortex.md", ("Approved Module Summary", "Initial Release")),
+        ),
         "quick-greek": (
             "Quick Greek",
             approved_sections(ROOT / "quick-greek/README.md", ("Product Requirements", "Mechanics", "Reinforcement")),

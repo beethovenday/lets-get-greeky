@@ -72,13 +72,13 @@ Specific, neutral consequences.
 Reactive errors for problems not reasonably preventable.
 #### INT-23
 
-Informational, proportionate ordinary academic feedback.
+Confirm success, explain errors when useful, and preserve momentum. Keep useful explanations of why this particular answer is correct or incorrect. Omit redundant confirmation and general procedures for arriving at an answer.
 #### INT-24
 
-Feedback visually associated with evaluated answer.
+Keep feedback visually associated with the evaluated answer or component. Keep remaining-answer and completion information visible without disclosing unentered answers during practice.
 #### INT-25
 
-No unsupported linguistic diagnoses.
+Avoid unsupported linguistic diagnoses and assumptions about the student’s reasoning. Preserve guidance on how to use the exercise.
 #### INT-26
 
 Recognize meaningful accomplishments appropriately.
