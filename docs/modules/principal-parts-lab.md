@@ -30,6 +30,8 @@ Reveal Cards, Worksheet, Targeted Recall and Reverse Recall retain their study m
 
 - Keep keyboard ownership during transitions to another Greek answer. Recheck active-field visibility when the Greek dock moves with the visual viewport. Apply input-method changes only when the next interaction requires them. Verify the displayed build and its versioned keyboard request before using it for shared-component acceptance.
 
+- A Greek letter key replaces an explicitly selected retrospective letter, retaining its marks and selection. The four-step tutorial uses responsive spacing and preserves the underlying practice session. Worksheet review keeps compact actions aligned with the visible viewport until full actions take over.
+
 See the [platform standards](../standards/README.md) and [integration findings](../standards/integration-notes.md).
 
 ## Post-Deployment Verification
@@ -65,3 +67,9 @@ A browser reproduction served v0.12 HTML with the v0.11 keyboard script. The old
 Earlier automated runs served matching assets, checked final focus, and covered selected dock visibility transitions. They did not exercise a stale asset URL, intermediate focus during card replacement, or a viewport offset change without a resize. The corrective browser tests add those checks. The desktop browser’s mobile emulation cannot establish the cause or resolution of the reported iPhone viewport behavior.
 
 After deployment, verify v0.13 in Chrome for iOS, including a normal refresh from a previously loaded build. Move the acute in λύω and confirm unrelated diacritics, other words, and cursor selection are preserved. In Worksheet, try consecutive Greek fields and the transition to Definition. In Targeted Recall, try consecutive No PP actions and the final field without submitting. In Reverse Recall, test Greek-to-Greek progression and the optional identification transition. Open and dismiss the keyboard, replay the tutorial, and verify field and control visibility as browser bars, orientation and text size change. Confirm return and resume preserve answers. Vocab Vortex implementation remains gated on separate product-owner acceptance and handoff.
+
+## v0.14 Pre-Vocab Vortex Verification
+
+The product owner reported substantial improvement in v0.13 and approved three remaining nonblocking refinements. The tutorial used compact fixed spacing on all viewports. Worksheet’s action switching read the visual viewport, while its fixed dock position used a separate boundary and did not react to offset-only visual-viewport events. A browser fixture reproduces that geometry mismatch. The exact iPhone browser-toolbar sequence still needs physical verification.
+
+After deployment, verify v0.14 in Chrome for iOS. Replace a marked letter and edit its diacritics without reselecting it, then place the caret directly and confirm ordinary insertion. Replay all four tutorial steps at regular and enlarged text sizes and rotate the device. In Worksheet results, expand and collapse browser controls while scrolling and check the dock boundary, More and the transition to full actions. Check Greek input progression, No PP, native Definition input and session resumption again. Record physical verification and explicit owner acceptance separately. Vocab Vortex requires a later handoff.

@@ -346,6 +346,16 @@ class GreekKeyboard {
     this.replace(key, start, end);
   }
 
+  enterLetter(key) {
+    const letter = this.selected < 0 ? null : GreekKeyboard.letters(this.field.value)[this.selected];
+    if (!letter || !/^\p{L}/u.test(letter.text)) {
+      this.edit(key);
+      return;
+    }
+    const [, ...marks] = letter.text.normalize('NFD');
+    this.replace(GreekKeyboard.normalize(key + marks.join('')), letter.start, letter.end, this.selected);
+  }
+
   backspace() {
     const value = this.field.value;
     const {selectionStart: start, selectionEnd: end} = this.field;
@@ -410,7 +420,7 @@ class GreekKeyboard {
       this.updateTutorial();
       if (event.detail === 0) this.editor.children[+letter].focus({preventScroll: true});
     } else if (key) {
-      this.edit(key);
+      this.enterLetter(key);
       if (this.shift) {
         this.shift = false;
         this.drawKeys();

@@ -1,6 +1,6 @@
 # Product Standards Index
 
-Version 1.2 · Approved by the product owner on December 10, 2026.
+Version 1.3 · Approved by the product owner on December 11, 2026.
 
 The platform standards govern Let's Get Greeky and its shared components. Approval, implementation, deployment, and verification are separate statuses. Use the standard ID as the reference and the lowercase ID as its GitHub fragment, for example [KB-17](components.md#kb-17).
 

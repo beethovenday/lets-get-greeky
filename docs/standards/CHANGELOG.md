@@ -17,3 +17,5 @@
 - 1.2 (2026-12-10): Revised KB-07 and KB-09 for exercise-selected single- and multiple-accent editing. Recorded approved long-term directions separately from implementation requirements. The educational feedback standards clarification remains proposed.
 
 - 2026-12-11 implementation follow-up. Recorded PP Lab v0.12 device rejection and the focused v0.13 keyboard stabilization. Existing standard IDs and v1.2 requirements still apply.
+
+- 1.3 (2026-12-11): Extended KB-04 and KB-18 for retrospective letter replacement with retained marks and selection. The responsive tutorial and Worksheet footer changes implement existing requirements.
