@@ -18,4 +18,5 @@
 
 - 2026-12-11 implementation follow-up. Recorded PP Lab v0.12 device rejection and the focused v0.13 keyboard stabilization. Existing standard IDs and v1.2 requirements still apply.
 
+- 1.4 (2026-12-11): Clarified KB-04 and KB-18 to specify both exits from retrospective editing, accessible end-of-answer placement, and ordinary editing after either transition.
 - 1.3 (2026-12-11): Extended KB-04 and KB-18 for retrospective letter replacement with retained marks and selection. The responsive tutorial and Worksheet footer changes implement existing requirements.

@@ -15,7 +15,7 @@ Greek QWERTY and alphabetical layouts; preserve preference.
 Letters first, marks retrospectively.
 #### KB-04
 
-Selectable letter strip with visible selection. Tapping a Greek letter key replaces the letter explicitly selected in the strip, preserving its marks, surrounding text and retrospective selection.
+Selectable letter strip with visible selection. Tapping a Greek letter key replaces the letter explicitly selected in the strip, preserving its marks, surrounding text and retrospective selection. Direct answer-field interaction clears retrospective selection and honors the intended caret or ordinary text selection. The empty space after the last strip letter is an accessible end-of-answer target, including for horizontally scrolling answers. Using that target clears retrospective selection and puts the caret at the end without changing or evaluating the answer. Changing fields clears the prior retrospective selection.
 #### KB-05
 
 Add, replace and remove diacritics retrospectively.
@@ -57,7 +57,7 @@ Enlarged accessible Backspace at right end of bottom letter row.
 Clear in More, active field only, with Undo.
 #### KB-18
 
-Cursor-aware editing and selection. Without an active retrospective letter selection, letter keys insert at the cursor or replace the ordinary text selection.
+Cursor-aware editing and selection. Without an active retrospective letter selection, letter keys insert at the cursor or replace the ordinary text selection. After either exit in KB-04, Backspace again acts on the ordinary caret or text selection.
 #### KB-19
 
 Contextual input progression. When the next answer uses the same input method, retain the active keyboard and transfer focus directly. Dismiss or change it when requested, when the input method changes, when input is complete, or when the exercise requires it. Progression never silently submits assessed work.

@@ -2,6 +2,11 @@
 
 Application versions are module-specific and separate from product standards and handbook versions.
 
+## Principal Parts Lab v0.15
+
+- Return to ordinary editing by tapping in the answer or using the letter strip’s end target. Keep that target accessible when the strip scrolls.
+- Reserve space for the active Targeted Recall answer when the visual viewport is short. Preserve continuous keyboard progression.
+
 ## Principal Parts Lab v0.14
 
 - Replace a retrospectively selected letter while preserving its marks and selection. The build requests the updated shared keyboard asset.
