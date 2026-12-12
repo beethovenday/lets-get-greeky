@@ -429,12 +429,94 @@ async function modes(browser) {
   console.log('Worksheet, Targeted Recall, Reverse Recall, and Reveal Cards passed');
 }
 
+async function stabilization(browser) {
+  const page = await browser.newPage({viewport: {width: 390, height: 740}, isMobile: true, hasTouch: true});
+  const errors = [];
+  page.on('pageerror', error => errors.push(error));
+  // The old URL must never be requested by a new application document.
+  await page.route('**/greek-keyboard.js', route => route.abort());
+  const keyboardURL = page.waitForRequest(request => request.url() === new URL('greek-keyboard.js?v=0.13', base).href);
+  await page.addInitScript(() => {
+    const viewport = new EventTarget();
+    Object.assign(viewport, {scale: 1, offsetTop: 0, height: 640});
+    Object.defineProperty(window, 'visualViewport', {value: viewport});
+  });
+  await setup(page, 'target');
+  await keyboardURL;
+  assert.equal(await page.locator('[data-app-version]').innerText(), 'v0.13');
+  const dock = page.locator('#keyboard');
+  const field = page.locator('#practice input[data-answer-index]');
+  await field.tap();
+  await field.fill('λύώ λύω');
+  await dock.locator('[data-letter="2"]').tap();
+  // Replacing a mark on an accented letter leaves other restored text intact.
+  await named(dock, 'Grave').tap();
+  assert.equal(nfd(await field.inputValue()), nfd('λύὼ λύω'));
+  await named(dock, 'Grave').tap();
+  await named(dock, 'Grave').tap();
+  assert.equal(nfd(await field.inputValue()), nfd('λυὼ λύω'));
+  assert.equal(await field.evaluate(el => el.selectionStart), 3);
+  await field.evaluate(el => el.setSelectionRange(0, 2));
+  await named(dock, 'Backspace').tap();
+  assert.equal(nfd(await field.inputValue()), nfd('ὼ λύω'));
+  await field.fill('λύω');
+  await dock.locator('[data-letter="2"]').tap();
+  await named(dock, 'Acute').tap();
+  assert.equal(await field.inputValue(), 'λυώ');
+
+  await page.evaluate(() => {
+    window.closedDuringHandoff = false;
+    new MutationObserver(records => {
+      if (records.some(record => record.oldValue !== null)) window.closedDuringHandoff = true;
+    }).observe(document.getElementById('keyboard'), {attributes: true, attributeFilter: ['hidden'], attributeOldValue: true});
+    const practice = document.getElementById('practice');
+    const setter = Object.getOwnPropertyDescriptor(Element.prototype, 'innerHTML').set;
+    const intermediate = document.createElement('button');
+    document.body.append(intermediate);
+    Object.defineProperty(practice, 'innerHTML', {configurable: true, set(html) {
+      delete practice.innerHTML;
+      intermediate.focus({preventScroll: true});
+      setter.call(practice, html);
+      intermediate.remove();
+    }});
+  });
+  await named(dock, 'Next Question').tap();
+  await named(dock, 'No Principal Part').tap();
+  await named(dock, 'No Principal Part').tap();
+  assert.equal(await field.getAttribute('data-answer-index'), '3');
+  assert(await field.evaluate(el => el === document.activeElement));
+  assert.equal(await page.evaluate(() => window.closedDuringHandoff), false);
+  assert.equal(await page.locator('#completion-status').innerText(), '3 of 5 answered');
+
+  // Simulate a vertical viewport offset change without a resize.
+  await page.evaluate(() => {
+    const field = document.activeElement;
+    scrollBy(0, field.getBoundingClientRect().top - 30);
+    visualViewport.offsetTop = 52;
+    visualViewport.dispatchEvent(new Event('scroll'));
+  });
+  await page.waitForFunction(() => document.activeElement.getBoundingClientRect().top >= 58);
+  const active = await field.boundingBox();
+  assert(active.y + active.height < (await dock.boundingBox()).y);
+  await named(dock, 'Hide Keyboard').tap();
+  assert(await dock.isHidden());
+  await field.tap();
+  assert(await dock.isVisible());
+  await page.locator('#previous-card').click();
+  assert.equal(await field.inputValue(), '—');
+  assert(await page.locator('#session-results').isHidden());
+  assert.deepEqual(errors, []);
+  await page.close();
+  console.log('Versioned asset, restored accents, focus handoff and offset-only viewport adjustment passed');
+}
+
 (async () => {
   const browser = await chromium.launch({executablePath: process.env.CHROMIUM_PATH});
   try {
     await keyboardPractice(browser, 320, 568);
     await keyboardPractice(browser, 390, 740);
     await modes(browser);
+    await stabilization(browser);
   } finally {
     await browser.close();
   }

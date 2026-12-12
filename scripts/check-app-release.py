@@ -38,7 +38,10 @@ else:
     entry = "quick-greek/index.html"
     runtime = (entry, "quick-greek/style.css", "guidance.js",
                *(p.relative_to(root).as_posix() for p in (root / "quick-greek").glob("*.mjs")))
-current = version((root / entry).read_text())
+html = (root / entry).read_text()
+current = version(html)
+if args.module == "pp-lab" and f'src="greek-keyboard.js?v={current}"' not in html:
+    raise SystemExit("PP Lab must request the keyboard asset using the application version.")
 log = (root / "CHANGELOG.md").read_text()
 entries = re.findall(rf"^## {module} v([\d.]+).*\n([\s\S]*?)(?=^## |\Z)", log, re.M)
 if not entries or entries[0][0] != current or not entries[0][1].strip():

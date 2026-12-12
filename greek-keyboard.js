@@ -147,7 +147,9 @@ class GreekKeyboard {
         this.updateTutorial();
       };
       const options = {signal: this.fieldEvents.signal};
-      field.addEventListener('input', reset, options);
+      field.addEventListener('input', event => {
+        if (event !== this.editEvent) reset();
+      }, options);
       field.addEventListener('click', reset, options);
       field.addEventListener('keyup', event => {
         if (['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) reset();
@@ -330,13 +332,13 @@ class GreekKeyboard {
   replace(value, start, end, selected = -1, caret = start + value.length) {
     this.field.setRangeText(value, start, end, 'end');
     if (caret !== start + value.length) this.field.setSelectionRange(caret, caret);
-    this.field.dispatchEvent(new Event('input', {bubbles: true}));
-    if (selected >= 0) {
-      this.selected = selected;
-      this.drawLetters();
-    }
+    this.selected = selected;
+    this.drawLetters();
     this.updateTutorial();
     this.onUpdate();
+    this.editEvent = new Event('input', {bubbles: true});
+    this.field.dispatchEvent(this.editEvent);
+    this.editEvent = null;
   }
 
   edit(key) {
