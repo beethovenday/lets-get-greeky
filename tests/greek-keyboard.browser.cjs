@@ -111,6 +111,22 @@ async function keyboardPractice(browser, width, height) {
   await control('Acute').tap();
   assert.equal(await field.inputValue(), 'λυώ');
   assert.equal(await page.locator('#session-results').isVisible(), false);
+  await field.fill('ᾅλφά λύω');
+  await letter(0).tap();
+  await type('β');
+  assert.equal(nfd(await field.inputValue()), nfd('β\u0314\u0301\u0345λφά λύω'));
+  assert.equal(await letter(0).getAttribute('aria-pressed'), 'true');
+  await control('Shift').tap();
+  await type('Β');
+  assert.equal(nfd(await field.inputValue()), nfd('Β\u0314\u0301\u0345λφά λύω'));
+  assert.equal(await letter(0).getAttribute('aria-pressed'), 'true');
+  await control('Acute').tap();
+  assert.equal(nfd(await field.inputValue()), nfd('Β\u0314\u0345λφά λύω'));
+  await field.fill('λύω');
+  await field.evaluate(el => el.setSelectionRange(1, 1));
+  await type('β');
+  assert.equal(await field.inputValue(), 'λβύω');
+  assert(await keyboard.isVisible());
   await field.fill('');
   await type('ηι');
   await keyboard.locator('[data-letter="0"]').tap();
@@ -161,7 +177,26 @@ async function keyboardPractice(browser, width, height) {
   const instructions = await keyboard.locator('.keyboard-tutorial').boundingBox();
   const keyboardTools = await keyboard.locator('.keyboard-tools').boundingBox();
   assert.ok(keyboardTools.y - instructions.y - instructions.height <= 8);
-  if (height >= 700) assert.ok(instructions.y > 100);
+  const roomyGap = await keyboard.locator('.keyboard-tutorial').evaluate(el => parseFloat(getComputedStyle(el).rowGap));
+  assert(roomyGap >= (height >= 700 ? 12 : 4));
+  assert.equal(await tutorial.evaluate(el => el === document.activeElement), true);
+  assert((await tutorial.boundingBox()).height >= 44);
+  assert((await tutorial.boundingBox()).y >= 0);
+  assert((await tutorial.boundingBox()).y + (await tutorial.boundingBox()).height <= height);
+  if (width === 320) {
+    await page.setViewportSize({width: 568, height: 360});
+    const tightGap = await keyboard.locator('.keyboard-tutorial').evaluate(el => parseFloat(getComputedStyle(el).rowGap));
+    assert(tightGap <= roomyGap);
+    await page.evaluate(() => {document.documentElement.style.fontSize = '200%';});
+    await tutorial.scrollIntoViewIfNeeded();
+    assert(await tutorial.isVisible());
+    await control('Space').scrollIntoViewIfNeeded();
+    const space = await control('Space').boundingBox();
+    assert(space.y >= 0 && space.y + space.height <= 360);
+    await page.evaluate(() => {document.documentElement.style.fontSize = '';});
+    await page.setViewportSize({width, height});
+    await tutorial.scrollIntoViewIfNeeded();
+  }
   assert.ok((await control('Backspace').boundingBox()).y < height);
   assert.equal(await page.locator('#session').evaluate(element => element.inert), true);
   await type('ε');
@@ -435,7 +470,7 @@ async function stabilization(browser) {
   page.on('pageerror', error => errors.push(error));
   // The old URL must never be requested by a new application document.
   await page.route('**/greek-keyboard.js', route => route.abort());
-  const keyboardURL = page.waitForRequest(request => request.url() === new URL('greek-keyboard.js?v=0.13', base).href);
+  const keyboardURL = page.waitForRequest(request => request.url() === new URL('greek-keyboard.js?v=0.14', base).href);
   await page.addInitScript(() => {
     const viewport = new EventTarget();
     Object.assign(viewport, {scale: 1, offsetTop: 0, height: 640});
@@ -443,7 +478,7 @@ async function stabilization(browser) {
   });
   await setup(page, 'target');
   await keyboardURL;
-  assert.equal(await page.locator('[data-app-version]').innerText(), 'v0.13');
+  assert.equal(await page.locator('[data-app-version]').innerText(), 'v0.14');
   const dock = page.locator('#keyboard');
   const field = page.locator('#practice input[data-answer-index]');
   await field.tap();

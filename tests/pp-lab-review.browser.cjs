@@ -7,6 +7,13 @@ async function verify(browser, width) {
   page.setDefaultTimeout(7000);
   const errors = [];
   page.on('pageerror', error => errors.push(error.message));
+  await page.addInitScript(() => {
+    const viewport = new EventTarget();
+    viewport.scale = 1;
+    viewport.offsetTop = 0;
+    Object.defineProperty(viewport, 'height', {get: () => viewport.testHeight ?? innerHeight});
+    Object.defineProperty(window, 'visualViewport', {value: viewport});
+  });
   await page.goto(base);
   const id = value => page.locator('#' + value);
   const button = (name, scope = page) => scope.getByRole('button', {name, exact: true});
@@ -121,6 +128,37 @@ async function verify(browser, width) {
   await page.evaluate(() => window.scrollTo(0, 0));
   await page.waitForFunction(() => !document.querySelector('#results-compact').inert);
   assert(await id('results-nav').evaluate(el => el.inert));
+  const assertFooterBoundary = () => page.waitForFunction(() => {
+    const footer = document.getElementById('results-compact');
+    return !footer.inert && Math.abs(footer.getBoundingClientRect().bottom -
+      (visualViewport.offsetTop + visualViewport.height)) <= 1;
+  });
+  // Exercise both contraction and expansion of the visual viewport and an
+  // offset change without a resize, as when browser controls move.
+  await page.evaluate(() => {
+    visualViewport.testHeight = innerHeight - 72;
+    visualViewport.dispatchEvent(new Event('resize'));
+  });
+  await assertFooterBoundary();
+  await page.evaluate(() => {
+    visualViewport.offsetTop = 24;
+    visualViewport.dispatchEvent(new Event('scroll'));
+  });
+  await assertFooterBoundary();
+  await page.evaluate(() => {
+    visualViewport.testHeight = undefined;
+    visualViewport.offsetTop = 0;
+    visualViewport.dispatchEvent(new Event('resize'));
+  });
+  await assertFooterBoundary();
+  // Exercise a rendering offset in the other direction so the footer can
+  // recover when the fixed edge moves above the visible bottom.
+  await id('results-compact').evaluate(el => {el.style.transform = 'translateY(-20px)';});
+  await page.evaluate(() => visualViewport.dispatchEvent(new Event('scroll')));
+  await assertFooterBoundary();
+  await id('results-compact').evaluate(el => {el.style.transform = '';});
+  await page.evaluate(() => visualViewport.dispatchEvent(new Event('scroll')));
+  await assertFooterBoundary();
   const more = id('results-compact').locator('summary');
   await more.click();
   assert(await footerButton('Return to Practice Modes').isVisible());

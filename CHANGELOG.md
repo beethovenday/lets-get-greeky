@@ -2,6 +2,12 @@
 
 Application versions are module-specific and separate from product standards and handbook versions.
 
+## Principal Parts Lab v0.14
+
+- Replace a retrospectively selected letter while preserving its marks and selection. The build requests the updated shared keyboard asset.
+- Give the existing four-step keyboard tutorial responsive spacing and a larger input.
+- Align Worksheet’s compact review actions with the visible viewport during toolbar transitions.
+
 ## Principal Parts Lab v0.13
 
 - Request the shared keyboard using the PP Lab build version so a refreshed app requests a different asset URL.
