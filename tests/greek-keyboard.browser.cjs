@@ -523,7 +523,7 @@ async function stabilization(browser) {
   page.on('pageerror', error => errors.push(error));
   // The old URL must never be requested by a new application document.
   await page.route('**/greek-keyboard.js', route => route.abort());
-  const keyboardURL = page.waitForRequest(request => request.url() === new URL('greek-keyboard.js?v=0.15', base).href);
+  const keyboardURL = page.waitForRequest(request => request.url() === new URL('greek-keyboard.js?v=0.15.1', base).href);
   await page.addInitScript(() => {
     const viewport = new EventTarget();
     Object.assign(viewport, {scale: 1, offsetTop: 0, height: 640});
@@ -531,7 +531,7 @@ async function stabilization(browser) {
   });
   await setup(page, 'target');
   await keyboardURL;
-  assert.equal(await page.locator('[data-app-version]').innerText(), 'v0.15');
+  assert.equal(await page.locator('[data-app-version]').innerText(), 'v0.15.1');
   const dock = page.locator('#keyboard');
   const field = page.locator('#practice input[data-answer-index]');
   await field.tap();

@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="application-version" content="0.1">
+<title>Let’s Get Greeky | Vocab Vortex</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="brand">Let’s Get Greeky · <span data-app-version></span></div>
+  <h1>Vocab Vortex</h1>
+  <nav aria-label="Resources"><a href="../">Principal Parts Lab</a> <a href="https://logeion.uchicago.edu/">Logeion Lexicon</a></nav>
+</header>
+<main id="main">
+  <p id="storage-status" role="status" hidden></p>
+  <section id="home" aria-labelledby="home-title">
+    <h2 id="home-title">Vocabulary Practice</h2>
+    <div class="selection-summary"><strong id="active-summary"></strong> <button id="change-selection">Change Selection</button></div>
+    <button class="primary" id="start-mixed">Start Mixed Practice</button>
+    <details id="choose-mode"><summary>Choose Practice Mode</summary><div id="mode-options"></div>
+      <details><summary>Configure Practice</summary><div id="preferences"></div></details>
+      <p id="mode-availability"></p>
+      <div class="actions"><button class="primary" id="start-selected">Start Practice</button><button id="refine-mode">Choose Temporary Additions</button></div>
+    </details>
+    <div id="resume-list"></div>
+    <p><button id="manage">Vocabulary and Saved Sets</button></p>
+    <label for="appearance">Appearance</label>
+    <select id="appearance"><option value="auto">System</option><option value="light">Light</option><option value="dark">Dark</option></select>
+  </section>
+  <section id="library" aria-labelledby="library-title" hidden>
+    <button data-home>Back to Vocab Vortex</button>
+    <h2 id="library-title">Vocabulary and Saved Sets</h2>
+    <div id="refinement-context" hidden></div>
+    <fieldset id="collections"><legend>Collections</legend>
+      <div id="collection-options"></div>
+      <button id="add-collections">Add Selected Collections</button>
+      <button id="launch-collections">Start Mixed Practice From Collections</button>
+    </fieldset>
+    <label for="query">Search Greek, English, or Transliteration</label>
+    <div class="actions"><input type="search" id="query"><button id="clear-search">Clear Search</button></div>
+    <details><summary>Filters</summary><div id="filters"></div><button id="clear-filters">Clear Filters</button></details>
+    <div class="actions">
+      <button id="select-all">Select All Shown</button><button id="clear-selection">Clear Selection</button>
+      <button id="view-selected" aria-pressed="false">View Selected</button>
+    </div>
+    <p id="library-count" role="status"></p>
+    <div id="entry-list"></div>
+    <div class="actions"><button class="primary" id="apply-selection">Use Selection</button><button id="launch-selection">Start Mixed Practice With Selection</button></div>
+    <form id="save-set"><label for="set-name">Personal Set Name</label><input id="set-name" required maxlength="60">
+      <button type="submit">Save Selection as Personal Set</button>
+    </form>
+    <div id="set-management"></div>
+  </section>
+  <section id="practice" aria-labelledby="practice-title" hidden>
+    <div class="actions"><button data-home>Back to Vocab Vortex</button><button id="keyboard-help" hidden>Keyboard Help</button></div>
+    <h2 id="practice-title"></h2>
+    <p id="progress" role="status"></p>
+    <progress id="completion" aria-label="Questions checked"></progress>
+    <div id="question"></div>
+    <p id="answer-status" role="status" hidden></p>
+    <div class="actions" id="practice-actions"></div>
+  </section>
+  <section id="results" aria-labelledby="results-title" hidden>
+    <h2 id="results-title">Practice Results</h2>
+    <div id="results-summary"></div>
+    <div id="review-options"></div>
+    <div id="review"></div>
+    <div id="result-actions" class="actions"></div>
+  </section>
+</main>
+<section id="keyboard" aria-label="Greek Keyboard" hidden></section>
+<dialog id="dialog" aria-labelledby="dialog-title"><h2 id="dialog-title"></h2><div id="dialog-body"></div><div id="dialog-actions" class="actions"></div></dialog>
+<script src="../guidance.js"></script>
+<script src="../greek-keyboard.js?v=0.15"></script>
+<script type="module" src="app.mjs"></script>
+</body>
+</html>

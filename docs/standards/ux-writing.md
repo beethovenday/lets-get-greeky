@@ -52,7 +52,7 @@ Neutral, specific, actionable confirmations and errors.
 Academically appropriate consistent terminology.
 #### UXW-17
 
-Informational ordinary academic feedback.
+Use concise ordinary academic feedback that explains a specific evaluated answer when useful. Keep exercise interaction guidance available and omit general instructional walkthroughs.
 #### UXW-18
 
 Functional communication distinct from optional brand personality.

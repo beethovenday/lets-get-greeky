@@ -35,3 +35,12 @@ Open questions include shared architecture for lexical entries, forms, principal
 ### Future Personalized Practice
 
 Explore recommendations and review sets based on demonstrated performance and student-identified needs. Direct students toward practice. Performance tracking, mastery models and automated recommendation or review-set generation remain deferred. Preserve Quick Greek’s existing reinforcement. The December 10 landing-page prototypes, multiple-parsing redesign, automatic parsing submission, and expanded parsing schemas also remain deferred.
+
+
+## Academic References and Practice Follow-Up
+
+Explore appropriate academic references and approved instructor-aligned textbook links. Explore student-controlled practice summaries for focused instructor conversations and performance-informed practice recommendations that do not diagnose a student’s reasoning. No reference integration, summary sharing or recommendation engine is approved for implementation here.
+
+## Contextual Dismissal
+
+Explore consistent contextual dismissal for keyboards, menus and popovers. Track the accepted keyboard End target size and the intermittent scroll bounce as separate findings. The technical cause of the bounce remains unverified.

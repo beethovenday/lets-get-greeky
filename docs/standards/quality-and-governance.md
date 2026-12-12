@@ -34,13 +34,13 @@ Separate content, presentation, session state and grading logic.
 Reuse genuinely shared components.
 #### GOV-11
 
-Iterative development over premature complexity.
+Favor iterative development over premature complexity. Keep each release focused on its authorized objective. Before new exploration, check outstanding issues and record which need attention, which can wait and which require a separate decision.
 #### GOV-12
 
 Preserve approved functionality; prevent regressions.
 #### GOV-13
 
-Identify dependencies, conflicts and unresolved requirements.
+Identify dependencies, conflicts and unresolved requirements. Record potential cross-module applicability without treating it as authorization to deploy a change elsewhere.
 #### GOV-14
 
 Maintain technical and product documentation. Every application-changing release increments the applicable application version, displays it from one authoritative source, and records the included changes under that version in the application changelog. Standards have separate versioning. Documentation-only changes need no application bump.
@@ -55,7 +55,7 @@ Observed behavior as well as reported preferences.
 Distinguish interface confusion from knowledge gaps.
 #### GOV-18
 
-Distinguish simulation from physical-device testing.
+Distinguish approval, implementation, testing, deployment, verification and owner acceptance. Record simulation and physical-device evidence separately.
 #### GOV-19
 
 Verify shared changes across affected modules.

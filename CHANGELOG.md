@@ -2,6 +2,16 @@
 
 Application versions are module-specific and separate from product standards and handbook versions.
 
+## Vocab Vortex v0.1
+
+- Add a practice-first vocabulary module with Mixed Practice, Complete Lexical Entry, Definition Recall and Preposition Practice.
+- Add an illustrative vocabulary resource, vocabulary selection and personal sets, objective grading, local resumption, grouped results and retry.
+- Reuse the accepted production keyboard and tutorial. Reconcile the 47 grading scenarios and eight follow-ups. Physical-device acceptance remains pending.
+
+## Principal Parts Lab v0.15.1
+
+- Link to Vocab Vortex from the Practice Modes screen.
+
 ## Principal Parts Lab v0.15
 
 - Return to ordinary editing by tapping in the answer or using the letter strip’s end target. Keep that target accessible when the strip scrolls.

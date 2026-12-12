@@ -50,3 +50,8 @@ Physical-device acceptance should verify the keyboard dock and active answer rem
 ### Physical iPhone Testing
 
 Chrome for iOS is the primary physical-device testing environment. Safari for iOS is a separate compatibility target for viewport, toolbar, keyboard accessory, and scrolling behavior. Report physical-device results separately from browser simulations. See the [PP Lab verification checklist](docs/modules/principal-parts-lab.md#post-deployment-verification).
+
+
+[Vocab Vortex](vocab-vortex/) uses the production Greek keyboard and an independent illustrative lexical resource. See the [module requirements](docs/modules/vocab-vortex.md) for provenance, grading and storage decisions.
+
+Run Vocab Vortex checks with `node --test tests/vocab-vortex.test.mjs`, `GREEK_TEST_URL=http://localhost:3000/ CHROMIUM_PATH=/usr/bin/chromium node tests/vocab-vortex.browser.cjs`, and `python3 scripts/check-app-release.py --module vocab-vortex --base origin/main`.
