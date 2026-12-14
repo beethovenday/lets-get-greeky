@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>Syntax Lab | Let’s Get Greeky</title>
+  <link rel="stylesheet" href="../quick-greek/style.css">
+  <link rel="stylesheet" href="../greek-keyboard.css">
+  <link rel="stylesheet" href="style.css">
+  <script src="../guidance.js" defer></script>
+  <script src="../greek-keyboard.js" defer></script>
+  <script type="module" src="app.mjs"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="frame module-header">
+      <a href="../">‹ Return to Home</a>
+      <details id="help">
+        <summary>Help</summary>
+        <button type="button" id="tutorial" disabled>Keyboard Tutorial</button>
+      </details>
+      <h1>Syntax Lab</h1>
+    </div>
+  </header>
+  <main class="frame">
+    <p id="loading" role="status">Loading exercise…</p>
+    <article id="exercise" class="panel" hidden>
+      <details id="full-passage">
+        <summary>Full Passage</summary>
+        <p id="source" class="hint"></p>
+        <div id="full-text"></div>
+      </details>
+      <section aria-labelledby="excerpt-heading" class="excerpt">
+        <h2 id="excerpt-heading">Working Excerpt</h2>
+        <div id="excerpt-text"></div>
+      </section>
+      <h2 id="question"></h2>
+      <div id="parsing"></div>
+      <section id="agreement-group" aria-labelledby="agreement-label">
+        <label id="agreement-label" for="agreement">Agreeing Noun/Pronoun</label>
+        <input id="agreement" type="text" autocomplete="off" autocapitalize="off" spellcheck="false"
+          aria-describedby="agreement-hint">
+        <p id="agreement-hint" class="hint">Tap a word in either passage view or enter your answer.</p>
+        <div class="actions" id="agreement-actions">
+          <button type="button" id="greek-input" aria-controls="keyboard" aria-expanded="false">Greek Keyboard</button>
+          <button type="button" id="undo" aria-label="Undo Agreement Edit">Undo</button>
+          <button type="button" id="clear" aria-label="Clear Agreement">Clear</button>
+        </div>
+        <div id="agreement-feedback"></div>
+      </section>
+      <div id="participle"></div>
+      <p id="prerequisite" class="hint">Answer all 7 components to check your answer.</p>
+      <div class="actions">
+        <button type="button" id="check" class="primary" aria-describedby="prerequisite" disabled>Check Answer</button>
+        <button type="button" id="restart">Restart Exercise</button>
+      </div>
+      <p id="result" role="status" tabindex="-1"></p>
+    </article>
+  </main>
+  <section id="keyboard" aria-label="Greek Keyboard" hidden></section>
+  <dialog id="confirmation" aria-labelledby="restart-title" aria-describedby="restart-message">
+    <h2 id="restart-title">Restart Exercise?</h2>
+    <p id="restart-message">Your entered answers and feedback will be cleared.</p>
+    <form method="dialog" class="actions">
+      <button value="cancel" autofocus>Cancel</button>
+      <button value="restart">Restart</button>
+    </form>
+  </dialog>
+</body>
+</html>
