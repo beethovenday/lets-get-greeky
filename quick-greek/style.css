@@ -132,3 +132,35 @@ html:has(.configure) { scroll-padding-top: calc(64px + env(safe-area-inset-top))
 
 .header-controls { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .5rem; }
 .masthead :focus-visible { outline-color: var(--brand-accent); }
+
+/* Grid spacing, controls and feedback use the shared study treatments. */
+.qg-module main { padding-block-start: var(--section-gap); }
+.qg-module .panel { border-radius: var(--control-radius); margin-block-end: var(--section-gap); }
+.qg-module .practice > .panel { border: 0; background: transparent; padding-inline: 0; }
+.qg-module .practice .stimulus { font-size: var(--type-prompt); line-height: 1.3; }
+.qg-module .practice .panel > .prompt { color: var(--ink); font-size: var(--type-body); margin-block: .5rem var(--group-gap); }
+.qg-module .question-heading h2 { font-size: var(--type-label); color: var(--ink); }
+.qg-module .choices .study-choice {
+  display: inline-grid; grid-template-columns: auto minmax(0, 1fr) 1em; gap: .4rem;
+  min-width: 0; max-width: 100%; text-align: start;
+}
+.qg-module .choice-label { overflow-wrap: anywhere; }
+.qg-module .answer-icon { margin: 0; }
+.qg-module .choices { gap: .5rem; }
+.qg-module .answer-group { margin-block-start: var(--group-gap); }
+.qg-module .answer-group h3 { font-size: var(--type-label); }
+.qg-module .checks .study-choice { padding-inline: .65rem; }
+.qg-module .configure fieldset { padding-block-end: var(--group-gap); border-block-end: 1px solid var(--line); }
+.qg-module .practice-nav .study-action { font-size: clamp(1rem, 4.5vw, var(--type-action)); }
+.qg-module .header-controls a.study-utility { color: var(--brand-accent); }
+.qg-module .header-controls { justify-content: flex-start; gap: .25rem; }
+.qg-module .header-controls [data-appearance-toggle] { margin-inline-start: auto; }
+.qg-module .progress-segments .filled { background: var(--selection); color: var(--ink); border-color: var(--focus); }
+.qg-module .feedback { font-size: var(--type-support); overflow-wrap: anywhere; }
+.qg-module .feedback:empty { min-height: 0; margin: 0; }
+.qg-module .feedback.correct:not(:empty) { border-inline-start: 3px solid var(--correct); padding-inline-start: .55rem; }
+.qg-module .feedback.incorrect:not(:empty) { border-inline-start: 3px solid var(--incorrect); padding-inline-start: .55rem; }
+.qg-module .practice-nav .forward { min-inline-size: 0; }
+@media (max-width: 30rem) {
+  html:has(.qg-module .configure) { scroll-padding-top: 112px; }
+}

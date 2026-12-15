@@ -41,12 +41,12 @@ function landing() {
     <section class="panel start">
       <h2 tabindex="-1">Quick Start</h2>
       <p>A continuous mix of grammar questions. No setup needed.</p>
-      <button class="primary" data-start="all">Start Mixed Practice</button>
+      <button class="primary study-action" data-start="all">Start Mixed Practice</button>
     </section>
     <section class="panel">
       <h2>Customize Practice</h2>
       <p>Choose topics, question types and session length.</p>
-      <button data-action="custom">Customize Practice</button>
+      <button class="study-action" data-action="custom">Customize Practice</button>
     </section>
     <section class="panel">
       <h2>Focused Practice</h2>
@@ -58,7 +58,7 @@ function landing() {
           ['parsing', 'Complete Parsing', 'Identify all required properties of a form.'],
           ['intruder', 'Find the Intruder', 'Spot the form that doesn’t belong.'],
         ].map(([key, label, description]) => `
-          <button data-start="${key}" aria-labelledby="focus-${key}" aria-describedby="description-${key}">
+          <button class="study-action" data-start="${key}" aria-labelledby="focus-${key}" aria-describedby="description-${key}">
             <strong id="focus-${key}">${label}</strong><span id="description-${key}">${description}</span>
           </button>`).join('')}
       </div>
@@ -66,7 +66,7 @@ function landing() {
 }
 
 function checkboxes(name, items, selected) {
-  return Object.entries(items).map(([id, label]) => `<label>
+  return Object.entries(items).map(([id, label]) => `<label class="study-choice">
     <input type="checkbox" name="${name}" value="${id}" ${selected.includes(id) ? 'checked' : ''}> ${label}
   </label>`).join('');
 }
@@ -77,10 +77,10 @@ function customize() {
   practiceHeader(true);
   show(`<section class="panel">
     <h2 tabindex="-1">Customize Practice</h2>
-    <p>Choose at least one topic and one question type that work together.</p>
+    <p>Choose at least one compatible topic and question type.</p>
     <form id="practice-settings">
-      <fieldset><legend>Grammatical Topics</legend><button type="button" data-bulk="topic" aria-label="Clear All Grammatical Topics">Clear All</button><div class="checks">${checkboxes('topic', topics, settings.topics)}</div></fieldset>
-      <fieldset><legend>Question Types</legend><button type="button" data-bulk="kind" aria-label="Clear All Question Types">Clear All</button><div class="checks">${checkboxes('kind', mechanics, settings.kinds)}</div></fieldset>
+      <fieldset><legend>Grammatical Topics</legend><button type="button" class="study-utility" data-bulk="topic" aria-label="Clear All Grammatical Topics">Clear All</button><div class="checks">${checkboxes('topic', topics, settings.topics)}</div></fieldset>
+      <fieldset><legend>Question Types</legend><button type="button" class="study-utility" data-bulk="kind" aria-label="Clear All Question Types">Clear All</button><div class="checks">${checkboxes('kind', mechanics, settings.kinds)}</div></fieldset>
       <fieldset><legend><label for="length">Session Length</label></legend>
         <select name="length" id="length">
           <option value="">Continuous</option>
@@ -92,7 +92,7 @@ function customize() {
   </section>
   <nav class="practice-nav config-footer" aria-label="Customize Practice Navigation"><div class="frame">
     <p class="hint" id="config-error" role="status"></p>
-    <button class="primary" type="submit" form="practice-settings" aria-describedby="config-error">Start Practice</button>
+    <button class="primary study-action" type="submit" form="practice-settings" aria-describedby="config-error">Start Practice</button>
   </div></nav>`);
   updateConfiguration();
 }
@@ -144,11 +144,11 @@ function answers(key, options, selected, result, perOption, property) {
     const outcome = perOption ? perOption[value] : result;
     const unavailable = exhausted || (perOption && pressed && (key === 'choice' || outcome?.correct));
     const status = pressed && outcome ? outcome.correct ? 'correct' : 'incorrect' : '';
-    return `<button type="button" data-answer="${escape(key)}" data-value="${escape(value)}"
+    return `<button type="button" class="study-choice" data-answer="${escape(key)}" data-value="${escape(value)}"
       ${instance === undefined ? '' : `data-instance="${instance}"`}
       aria-pressed="${pressed}" ${unavailable ? 'aria-disabled="true"' : ''}
       ${status ? `data-feedback="${status}"` : ''}>
-      ${greek(label)}<span class="answer-icon" aria-hidden="true">${status === 'correct' ? '✓' : status === 'incorrect' ? '×' : ''}</span>
+      <span class="choice-indicator" aria-hidden="true">${pressed ? '●' : '○'}</span><span class="choice-label">${greek(label)}</span><span class="answer-icon" aria-hidden="true">${status === 'correct' ? '✓' : status === 'incorrect' ? '×' : ''}</span>
       ${status ? `<span class="visually-hidden">, ${status}</span>` : ''}
     </button>`;
   }).join('')}</div>`;
@@ -205,7 +205,7 @@ function parsingSlots(question, response) {
         `<div><dt>${field.label}</dt><dd>${escape(completed[field.key] === 'Finite verb' ? 'Finite Verb' : completed[field.key])}</dd></div>`).join('')}</dl>`
         : current ? `${question.fields.map(({ key, label, options }) => answerGroup(key, label, options, response, true)).join('')}
           ${feedback(result?.correct ? undefined : result)}
-          <button class="primary" data-action="check-parsing">Check Parsing</button>` : ''}
+          <button class="primary study-action" data-action="check-parsing">Check Parsing</button>` : ''}
     </li>`;
   }).join('')}</ol>`;
 }
@@ -253,7 +253,7 @@ function renderQuestion(navigate = false, active) {
     practiceHeader(false);
     show(`<section class="panel"><h2 tabindex="-1">Practice Complete</h2>
       <p>You reached the end of this ${session.length}-question session.</p>
-      <button class="primary" data-action="home">Back to Quick Greek</button></section>`);
+      <button class="primary study-action" data-action="home">Back to Quick Greek</button></section>`);
     return;
   }
   const { question, response } = session.current;
@@ -275,9 +275,9 @@ function renderQuestion(navigate = false, active) {
     ${exercise(session.current)}
     ${help && finishedParsings ? guidanceMarkup(help) : ''}
   </section>
-  <nav class="practice-nav" aria-label="Practice Navigation"><div class="frame">
-    <button data-action="previous" ${session.index ? '' : 'disabled'}>Previous</button>
-    <button class="forward ${incomplete ? '' : 'primary'}" data-action="next">${forward}</button>
+  <nav class="practice-nav" aria-label="Practice Navigation"><div class="frame study-pair">
+    <button class="study-action" data-action="previous" ${session.index ? '' : 'disabled'}>Previous</button>
+    <button class="forward study-action ${incomplete ? '' : 'primary'}" data-action="next">${forward}</button>
   </div></nav>`;
   if (navigate) show(html);
   else {

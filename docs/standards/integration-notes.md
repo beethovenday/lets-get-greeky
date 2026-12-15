@@ -65,3 +65,8 @@ The accepted PP Lab v0.15 keyboard is the integration baseline. Its oversized En
 ## Initial branded release
 
 Option B includes Principal Parts Lab and Quick Greek. Vocab Vortex remains outside the public artifact until it passes its own alignment, session recovery and verification gates. The owner accepts the existing keyboard Clear/Undo gap for this release only. Track the outstanding correction under KB-17 and REC-02. A new domain starts with fresh browser-local storage. Preserve existing origin data and in-app behavior. The current Pages deployment remains in place until the owner authorizes transition. Keep Syntax Lab outside builds and previews.
+
+
+## Option B corrective component adoption
+
+The branded release applies the existing approved shared treatments within practice modules. Principal Parts Lab exposes its existing tutorial in the header. Quick Greek opens that tutorial in a separate tab, keeping active practice available in its original tab. Review feedback retains existing scoring, accepted answers and definition self-assessment. The revised visual fields and actions do not change parsing rules, Reveal sorting, results behavior, keyboard editing or the initial-release Clear/Undo exception. Device and student-sharing acceptance remain separate.

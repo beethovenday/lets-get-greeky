@@ -8,7 +8,7 @@ async function verify(browser, width) {
   const errors = [];
   page.on('pageerror', error => errors.push(error.message));
   await page.goto(new URL("principal-parts.html", base).href);
-  assert.equal(await page.locator('[data-app-version]').innerText(), 'v0.16');
+  assert.equal(await page.locator('[data-app-version]').innerText(), 'v0.17');
   const id = name => page.locator('#' + name);
   const button = (name, context = page) => context.getByRole('button', {name, exact:true});
   const click = name => button(name).click();
@@ -70,14 +70,14 @@ async function verify(browser, width) {
   assert.deepEqual(await roundQuestions(),[[0,1,'λύω'],[0,2,'λύω'],[1,1,'παιδεύω'],[1,2,'παιδεύω']]);
   assert.equal(await current().count(),1);
   assert.equal(await page.locator('.recall-card h3').innerText(),'λύω');
-  assert.equal(await page.locator('.field-label').innerText(),'2nd PP');
+  assert.equal(await page.locator('.field-label').innerText(),'2nd Principal Part');
   await current().focus();
   await button('No Principal Part',id('keyboard')).click();
   assert.equal(await current().inputValue(),'');
   assert(await current().evaluate(field => field === document.activeElement));
   assert(await id('keyboard').isVisible());
   assert.match(await id('completion-status').innerText(),/1 of 4 answered/);
-  assert.equal(await page.locator('.field-label').innerText(),'3rd PP');
+  assert.equal(await page.locator('.field-label').innerText(),'3rd Principal Part');
   await button('No Principal Part',id('keyboard')).click();
   assert.equal(await current().getAttribute('data-answer-index'),'2');
   assert(await current().evaluate(field => field === document.activeElement));
@@ -108,7 +108,7 @@ async function verify(browser, width) {
   await click('Start New Session');
   assert.equal(await current().count(),1);
   assert.equal(await page.locator('.recall-card h3').innerText(),'λύσω');
-  assert.equal(await page.locator('.field-label').innerText(),'1st PP');
+  assert.equal(await page.locator('.field-label').innerText(),'1st Principal Part');
   assert.deepEqual(await id('identify-response').locator('button').allTextContents(),['2nd','3rd','4th','5th','6th']);
   const positions = () => id('identify-response').locator('button').evaluateAll(buttons =>
     buttons.map(button => {const {x,y,width,height} = button.getBoundingClientRect(); return [x,y,width,height];}));

@@ -27,6 +27,11 @@ async function checkAppearance(page, theme) {
       await checkAppearance(page,'dark');
       await link(page,'Open Principal Parts Lab').click();
       await checkAppearance(page,'dark');
+      const help = button(page, 'Keyboard Help');
+      await help.click();
+      assert(await page.locator('#keyboard').isVisible());
+      await button(page, 'Close Tutorial').click();
+      assert(await help.evaluate(node => node === document.activeElement));
       await page.locator('[data-mode=worksheet]').click();
       await button(page,'Start Practice').click();
       const answer = page.locator('#session input[type=text]').first();
@@ -43,6 +48,13 @@ async function checkAppearance(page, theme) {
       await checkAppearance(page,'light');
       await button(page,'Start Mixed Practice').click();
       const heading = await page.locator('#question-heading').textContent();
+      const [tutorial] = await Promise.all([
+        page.waitForEvent('popup'),
+        page.getByRole('link', {name:/^Keyboard Help/}).click(),
+      ]);
+      await tutorial.locator('#keyboard').waitFor();
+      await tutorial.close();
+      assert.equal(await page.locator('#question-heading').textContent(),heading);
       await toggle(page).click();
       await checkAppearance(page,'dark');
       assert.equal(await page.locator('#question-heading').textContent(),heading);
