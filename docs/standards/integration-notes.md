@@ -60,3 +60,8 @@ The approved v0.1 direction prioritizes immediate practice while preserving an i
 The initial grading rules cover independent Greek spelling and mark settings, supported diphthong placement, explicit missing principal parts, conservative English grading, case–meaning association and component-specific feedback. The rules apply to Vocab Vortex. Broader adoption, shared lexical migration and replacement of PP Lab definition self-assessment require separate approval. The platform educational feedback clarification is approved in INT-23–25 and UXW-17.
 
 The accepted PP Lab v0.15 keyboard is the integration baseline. Its oversized End target remains functional; the intermittent scroll bounce with the keyboard open remains unresolved. Treat contextual dismissal as future shared exploration. Keep PP Lab definition grading and Quick Greek feedback follow-up in the outstanding cross-module review, without folding those changes into this release. Record the original Vocab Vortex acceptance fixture reconciliation and Chrome for iOS verification separately from implementation and deployment.
+
+
+## Initial branded release
+
+Option B includes Principal Parts Lab and Quick Greek. Vocab Vortex remains outside the public artifact until it passes its own alignment, session recovery and verification gates. The owner accepts the existing keyboard Clear/Undo gap for this release only. Track the outstanding correction under KB-17 and REC-02. A new domain starts with fresh browser-local storage. Preserve existing origin data and in-app behavior. The current Pages deployment remains in place until the owner authorizes transition. Keep Syntax Lab outside builds and previews.

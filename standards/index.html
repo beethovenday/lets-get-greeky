@@ -15,7 +15,7 @@
       <p class="brand">Let’s Get Greeky</p>
       <h1>Product Handbook</h1>
       <p>Design Principles &amp; Product Standards</p>
-      <p class="version">Standards v1.5 · Approved December 11, 2026</p>
+      <p class="version">Standards v1.6 · Approved December 14, 2026</p>
     </div>
   </header>
   <nav aria-label="Handbook" class="tabs">
@@ -230,7 +230,7 @@
 <article class="entry" id="vis-14" data-standard="VIS-14"><h3><a href="#vis-14"><span class="standard-id">VIS-14</span> <span class="standard-title">Responsive Layout</span></a></h3><p class="requirement">Responsive layout for space, content length, scaling and orientation.</p></article>
 <p>Success and error colors communicate actual states; expected answers neutral; brand colors contextual. No exact tokens approved.</p>
 <h3>Approved Future Appearance</h3>
-<p>Site-wide support for both Light and Dark appearance remains a previously approved future product requirement and carries forward in v1.0. Detailed theme specifications, visual tokens, and implementation remain deferred.</p>
+<p>The initial branded release uses shared, explicit Light and Dark choices independent of device appearance. Changing the choice preserves active practice. Preserve the choice across included modules when browser storage is available. Exact visual tokens remain implementation references subject to contrast and usability verification.</p>
 <p>See <a href="#future-exploration">Future Exploration</a> for deferred visual specifications.</p></section>
 <section id="ux-writing"><a class="return" href="#browse">← Return to Browse</a><h2 tabindex="-1">UX Writing &amp; Terminology</h2><p><a href="#browse">Product Standards Index</a></p>
 <article class="entry" id="uxw-01" data-standard="UXW-01"><h3><a href="#uxw-01"><span class="standard-id">UXW-01</span> <span class="standard-title">Title Case</span></a></h3><p class="requirement">Title Case buttons, navigation, headings and field labels.</p></article>
@@ -298,7 +298,7 @@
 <article class="entry" id="gov-18" data-standard="GOV-18"><h3><a href="#gov-18"><span class="standard-id">GOV-18</span> <span class="standard-title">Device Testing</span></a></h3><p class="requirement">Distinguish approval, implementation, testing, deployment, verification and owner acceptance. Record simulation and physical-device evidence separately.</p></article>
 <article class="entry" id="gov-19" data-standard="GOV-19"><h3><a href="#gov-19"><span class="standard-id">GOV-19</span> <span class="standard-title">Cross-Module Verification</span></a></h3><p class="requirement">Verify shared changes across affected modules.</p></article>
 <article class="entry" id="gov-20" data-standard="GOV-20"><h3><a href="#gov-20"><span class="standard-id">GOV-20</span> <span class="standard-title">Evidence for Claims</span></a></h3><p class="requirement">No unverified implementation, test, deployment or compliance claims.</p></article>
-<article class="entry" id="gov-21" data-standard="GOV-21"><h3><a href="#gov-21"><span class="standard-id">GOV-21</span> <span class="standard-title">Development and Deployment Workflow</span></a></h3><p class="requirement">For unrestricted modules, implement on a development branch, run automated and regression checks, and open a standard GitHub pull request for product-owner review and merge. Deploy through the existing GitHub Pages workflow after merge. The product owner tests the deployed app on physical devices, and follow-up findings go through new pull requests. Ordinary iterations require no protected Cloud preview or preview-specific sign-in. Use protected previews when explicitly requested by the product owner or required by approved module-specific restrictions. Preserve all Syntax Lab access restrictions and keep its restricted instructional content outside public artifacts.</p></article>
+<article class="entry" id="gov-21" data-standard="GOV-21"><h3><a href="#gov-21"><span class="standard-id">GOV-21</span> <span class="standard-title">Development and Deployment Workflow</span></a></h3><p class="requirement">For unrestricted modules, implement on a development branch, run automated and regression checks, and open a standard GitHub pull request for product-owner review and merge. Until the owner approves transition, retain the existing GitHub Pages workflow. After separately authorized setup and verified cutover, deploy the allowlisted public artifact through Amplify from owner-authorized merges to main. Keep restricted branches outside public builds and previews. The product owner tests the deployed app on physical devices, and follow-up findings go through new pull requests. Ordinary iterations require no protected Cloud preview or preview-specific sign-in. Use protected previews when explicitly requested by the product owner or required by approved module-specific restrictions. Preserve all Syntax Lab access restrictions and keep its restricted instructional content outside public artifacts.</p></article>
 <p>Product owner controls approvals. Exploratory, proposed, approved, superseded and rejected describe decision status; implemented, deployed and verified are separate evidence dimensions. GitHub becomes authoritative after integration. Stable IDs, rationale, exceptions and revision history; module docs reference shared standards. Implementation decisions do not automatically become standards. Identify conflicts before proceeding. ChatGPT for exploration and requirements; Codex for repository work and verification.</p></section>
     <section id="modules">
       <h2 tabindex="-1">Module Documentation</h2>
@@ -371,12 +371,13 @@
 <ul><li>1.2 (2026-12-10): Revised KB-07 and KB-09 for exercise-selected single- and multiple-accent editing. Recorded approved long-term directions separately from implementation requirements. The educational feedback standards clarification remains proposed.</li></ul>
 <ul><li>2026-12-11 implementation follow-up. Recorded PP Lab v0.12 device rejection and the focused v0.13 keyboard stabilization. Existing standard IDs and v1.2 requirements still apply.</li></ul>
 <ul><li>1.5 (2026-12-11): Clarified answer-specific educational feedback in INT-23–25 and UXW-17 and recorded focused releases, cross-module awareness and evidence checkpoints in GOV-11, GOV-13 and GOV-18.</li><li>1.4 (2026-12-11): Clarified KB-04 and KB-18 to specify both exits from retrospective editing, accessible end-of-answer placement, and ordinary editing after either transition.</li><li>1.3 (2026-12-11): Extended KB-04 and KB-18 for retrospective letter replacement with retained marks and selection. The responsive tutorial and Worksheet footer changes implement existing requirements.</li></ul>
+<ul><li>1.6 (2026-12-14): Record the shared explicit Light and Dark requirement and owner-controlled Amplify publication after verified cutover. The initial release accepts the existing keyboard Clear recovery gap temporarily. KB-17 and REC-02 remain in force.</li></ul>
     </section>
     <section id="standard-detail" hidden>
       <a class="return" id="return-detail" href="#browse">← Return to Browse</a>
       <p class="eyebrow" id="detail-category"></p>
       <h2 tabindex="-1"></h2>
-      <p class="version">Standards v1.5 · Approved December 11, 2026</p>
+      <p class="version">Standards v1.6 · Approved December 14, 2026</p>
       <div id="detail-requirement"></div>
       <div class="actions"><button id="copy-standard" type="button">Copy Standard</button><button id="copy-link" type="button">Copy Link</button></div>
       <p id="copy-status" role="status"></p>

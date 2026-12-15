@@ -6,7 +6,7 @@ const named = (root, name) => root.getByRole('button', { name, exact: true });
 const nfd = value => value.normalize('NFD');
 
 async function setup(page, mode, options = {}) {
-  await page.goto(base);
+  await page.goto(new URL("principal-parts.html", base).href);
   const modes = page.locator('#practice-modes-view');
   assert.ok(await modes.isVisible());
   await page.evaluate(() => localStorage.removeItem('greeky-lab-setup'));
@@ -63,6 +63,7 @@ async function keyboardPractice(browser, width, height) {
   assert.equal(await keyboard.isVisible(), false);
   assert.equal(await keyboardHelp.getAttribute('data-unseen'), null);
   await field.tap();
+  assert.equal(await field.inputValue(), '', 'Opening the keyboard must not type a key');
   assert.equal(await control('Keyboard Help').count(), 0);
   assert.equal(await control('Try Tutorial').count(), 0);
   const backspaceSpansRow = async () => {
@@ -523,7 +524,7 @@ async function stabilization(browser) {
   page.on('pageerror', error => errors.push(error));
   // The old URL must never be requested by a new application document.
   await page.route('**/greek-keyboard.js', route => route.abort());
-  const keyboardURL = page.waitForRequest(request => request.url() === new URL('greek-keyboard.js?v=0.15.1', base).href);
+  const keyboardURL = page.waitForRequest(request => request.url() === new URL('greek-keyboard.js?v=0.16', base).href);
   await page.addInitScript(() => {
     const viewport = new EventTarget();
     Object.assign(viewport, {scale: 1, offsetTop: 0, height: 640});
@@ -531,7 +532,7 @@ async function stabilization(browser) {
   });
   await setup(page, 'target');
   await keyboardURL;
-  assert.equal(await page.locator('[data-app-version]').innerText(), 'v0.15.1');
+  assert.equal(await page.locator('[data-app-version]').innerText(), 'v0.16');
   const dock = page.locator('#keyboard');
   const field = page.locator('#practice input[data-answer-index]');
   await field.tap();

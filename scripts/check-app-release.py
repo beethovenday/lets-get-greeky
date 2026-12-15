@@ -36,12 +36,12 @@ parser.add_argument("--module", choices=("pp-lab", "quick-greek", "vocab-vortex"
 args = parser.parse_args()
 if args.module == "pp-lab":
     module = "Principal Parts Lab"
-    entry = "index.html"
-    runtime = (entry, "greek-keyboard.js", "guidance.js")
+    entry = "principal-parts.html"
+    runtime = (entry, "greek-keyboard.js", "guidance.js", "foundation.css", "appearance.js")
 elif args.module == "quick-greek":
     module = "Quick Greek"
     entry = "quick-greek/index.html"
-    runtime = (entry, "quick-greek/style.css", "guidance.js",
+    runtime = (entry, "quick-greek/style.css", "guidance.js", "foundation.css", "appearance.js",
                *(p.relative_to(root).as_posix() for p in (root / "quick-greek").glob("*.mjs")))
 else:
     module = "Vocab Vortex"
@@ -58,6 +58,8 @@ if not entries or entries[0][0] != current or not entries[0][1].strip():
     raise SystemExit(f"The latest {module} changelog entry must match the application version and contain release notes.")
 if args.base:
     before = {path: at_base(args.base, path) for path in runtime}
+    if args.module == "pp-lab" and before[entry] is None:
+        before[entry] = at_base(args.base, "index.html")
     changed = any((root / path).read_text() != before[path] for path in runtime)
     if changed and before[entry] is not None:
         legacy_text = at_base(args.base, "quick-greek/README.md") if args.module == "quick-greek" else before[entry]

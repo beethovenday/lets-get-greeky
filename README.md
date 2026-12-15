@@ -1,7 +1,7 @@
 # lets-get-greeky
 An interactive Ancient Greek study companion
 
-- [Principal Parts Lab](https://beethovenday.github.io/lets-get-greeky/) is the principal-parts practice module. See the [application changelog](CHANGELOG.md).
+- [Principal Parts Lab](principal-parts.html) is the principal-parts practice module. See the [application changelog](CHANGELOG.md).
 - [Quick Greek](https://beethovenday.github.io/lets-get-greeky/quick-greek/) practices morphological recognition and parsing. See the [Quick Greek requirements and implementation notes](quick-greek/README.md).
 
 ## Product Documentation
@@ -55,3 +55,8 @@ Chrome for iOS is the primary physical-device testing environment. Safari for iO
 [Vocab Vortex](vocab-vortex/) uses the production Greek keyboard and an independent illustrative lexical resource. See the [module requirements](docs/modules/vocab-vortex.md) for provenance, grading and storage decisions.
 
 Run Vocab Vortex checks with `node --test tests/vocab-vortex.test.mjs`, `GREEK_TEST_URL=http://localhost:3000/ CHROMIUM_PATH=/usr/bin/chromium node tests/vocab-vortex.browser.cjs`, and `python3 scripts/check-app-release.py --module vocab-vortex --base origin/main`.
+
+
+The branded release entry is index.html. It links to Principal Parts Lab and Quick Greek. Foundation assets share an explicit Light/Dark preference without changing grading or session state. Vocab Vortex remains in source. The separate Option B delivery change defines the allowed deployment files. Existing GitHub Pages remains the current deployment until separately authorized cutover.
+
+Run the shared entry and appearance check with the same browser environment using node tests/foundation.browser.cjs.

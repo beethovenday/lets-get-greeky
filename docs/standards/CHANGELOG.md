@@ -21,3 +21,5 @@
 - 1.5 (2026-12-11): Clarified answer-specific educational feedback in INT-23–25 and UXW-17 and recorded focused releases, cross-module awareness and evidence checkpoints in GOV-11, GOV-13 and GOV-18.
 - 1.4 (2026-12-11): Clarified KB-04 and KB-18 to specify both exits from retrospective editing, accessible end-of-answer placement, and ordinary editing after either transition.
 - 1.3 (2026-12-11): Extended KB-04 and KB-18 for retrospective letter replacement with retained marks and selection. The responsive tutorial and Worksheet footer changes implement existing requirements.
+
+- 1.6 (2026-12-14): Record the shared explicit Light and Dark requirement and owner-controlled Amplify publication after verified cutover. The initial release accepts the existing keyboard Clear recovery gap temporarily. KB-17 and REC-02 remain in force.

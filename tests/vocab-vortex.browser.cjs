@@ -170,9 +170,8 @@ async function mixed(browser) {
     const page = await browser.newPage({viewport:{width:320,height:600},isMobile:true,hasTouch:true,colorScheme:'dark'});
     const errors = [];
     page.on('pageerror',error=>errors.push(error));
-    await page.goto(base);
-    await page.getByRole('link',{name:'Vocab Vortex'}).click();
-    assert.equal(await page.locator('[data-app-version]').innerText(),'v0.1');
+    await page.goto(url);
+    assert.equal(await page.locator('[data-app-version]').innerText(),'v0.1.1');
     assert.equal(await page.locator('html').getAttribute('data-appearance'),'dark');
     await audit(page,'Dark Home');
     await library(page);

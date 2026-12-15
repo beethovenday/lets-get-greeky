@@ -2,6 +2,22 @@
 
 Application versions are module-specific and separate from product standards and handbook versions.
 
+## Let’s Get Greeky — Option B candidate
+
+- Add a public entry with Principal Parts Lab and Quick Greek, and a shared Light/Dark appearance preference.
+
+## Principal Parts Lab v0.16
+
+- Apply shared visual foundations and move the practice entry to principal-parts.html. Preserve practice mechanics and session behavior.
+
+## Quick Greek v0.6
+
+- Apply shared visual foundations and appearance controls without changing practice mechanics.
+
+## Vocab Vortex v0.1.1
+
+- Keep the Principal Parts Lab link working at its new path. This module remains outside the Option B artifact.
+
 ## Vocab Vortex v0.1
 
 - Add a practice-first vocabulary module with Mixed Practice, Complete Lexical Entry, Definition Recall and Preposition Practice.
