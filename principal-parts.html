@@ -175,18 +175,18 @@ main { padding-left: max(var(--outer-gap), env(safe-area-inset-left)); padding-r
   padding-right: max(8px, env(safe-area-inset-right), calc((100% - 570px) / 2));
   max-height: min(calc(var(--visible-height, 100dvh) * .62), var(--targeted-dock-limit, 100dvh));
 }
-.score-heading p { margin: 0 0 6px; }
-.score-heading h3 { margin: 0 0 4px; font-size: clamp(1.35rem, 5vw, 1.8rem); }
-.score-bar { display: flex; height: 12px; overflow: hidden; border-radius: 20px; background: var(--line); margin-top: 14px; }
+.score-heading p { margin: 0 0 var(--label-gap); }
+.score-heading h3 { margin: 0; font-size: clamp(2rem, 8vw, 3rem); }
+.score-bar { display: flex; height: 8px; overflow: hidden; border-radius: 20px; background: var(--line); margin-block-start: var(--section-gap); }
 .score-bar .correct { background: var(--score-correct); }
 .score-bar .incorrect { background: var(--score-incorrect); }
-.score-bar .unanswered { background: var(--score-unanswered); }
-.score-counts { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 10px 0 16px; padding: 0; }
-.score-counts li, .review-status { border-radius: 6px; padding: 4px 8px; font-size: .85rem; font-weight: 700; }
-.score-counts .correct, [data-status=correct] .review-status { background: var(--correct-fill); color: var(--correct); }
-.score-counts .incorrect, [data-status=incorrect] .review-status { background: var(--incorrect-fill); color: var(--incorrect); }
-.score-counts .unanswered, [data-status=unanswered] .review-status { background: var(--surface); color: var(--unanswered); }
-[data-status=self-assessed] .review-status { background: var(--paper); }
+.score-bar .unanswered { background: var(--reference-line); }
+.score-counts { display: flex; flex-wrap: wrap; gap: var(--option-gap) var(--group-gap); list-style: none; margin-block: var(--label-gap) var(--group-gap); padding: 0; }
+.score-counts li { font-size: var(--type-support); }
+.verb-results { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--group-gap); margin-block: var(--group-gap); }
+.verb-results dt { font-size: var(--type-support); }
+.verb-results dd { margin: 0; font-size: var(--type-prompt); font-weight: 700; }
+.verb-results > div { display: flex; flex-direction: column-reverse; }
 .review-filters label, .definition-toggle { min-height: 44px; cursor: pointer; }
 .review-filters input, .definition-toggle input { accent-color: var(--ink); }
 .review-card {
@@ -196,16 +196,39 @@ main { padding-left: max(var(--outer-gap), env(safe-area-inset-left)); padding-r
   margin-bottom: 10px;
   overflow-wrap: anywhere;
 }
-.review-heading { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; justify-content: space-between; }
-.review-heading h4, .review-heading h5 { margin: 0; font: 700 1.2rem Georgia, serif; }
-.review-values { margin: 10px 0 0; display: grid; gap: 8px; }
-.review-values div { min-width: 0; border-radius: 6px; padding: 8px; background: var(--paper); }
-.review-values dt { font-size: .85rem; color: var(--muted); }
-.review-values dd { margin: 3px 0 0; }
-.blank-value { font: italic 1rem system-ui; color: var(--muted); }
-.review-note { margin: 8px 0 0; }
+.review-row {
+  display: grid;
+  grid-template-columns: minmax(0, 5.25rem) minmax(0, 1fr);
+  align-items: baseline;
+  gap: var(--label-gap) var(--option-gap);
+  margin-block: var(--option-gap);
+}
+.review-row h4, .review-row h5 { margin: 0; font: 600 var(--type-support)/1.3 system-ui, sans-serif; }
+.review-response { min-width: 0; overflow-wrap: anywhere; }
+.review-answer {
+  min-height: var(--field-min);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--option-gap);
+  margin: 0;
+  padding: var(--option-gap) .625rem;
+  border: 1px solid var(--control-line);
+  border-radius: var(--control-radius);
+  background: var(--surface);
+}
+.review-response .greek { font: 400 var(--type-greek)/1.3 Georgia, serif; }
+.review-answer .study-evaluation-mark { font-family: system-ui, sans-serif; }
+.review-values { display: grid; gap: var(--option-gap); margin: var(--option-gap) 0 0; }
+.review-values .study-reference { border-radius: var(--control-radius); padding: var(--option-gap) .625rem; }
+.review-values dt { font-size: var(--type-support); color: var(--muted); }
+.review-values dd { margin: var(--label-gap) 0 0; }
+.review-note { margin: var(--label-gap) 0 0; font-size: var(--type-support); }
+@media (max-width: 22rem) {
+  .review-row { grid-template-columns: minmax(0, 4.25rem) minmax(0, 1fr); }
+}
 #retry-options { margin: 16px 0 0; }
-#retry-options summary { cursor: pointer; }
+#retry-options > summary { background: transparent; border-color: transparent; font-size: var(--type-support); }
 .results-nav { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 12px; }
 .results-nav button { padding: 5px 10px; font-size: .9rem; }
 @media (min-width: 420px) {
@@ -386,20 +409,77 @@ html:has(#practice-modes-view:not([hidden])) { scroll-padding-bottom: var(--laun
   font-size: 1.75rem;
 }
 #review-disclosure { border-block-start: var(--divider) solid var(--line); }
-#review-disclosure > summary {
+.results-disclosure > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--option-gap);
   min-height: 44px;
-  padding-block: var(--group-gap);
+  padding: var(--option-gap) .625rem;
+  border: 1px solid var(--control-line);
+  border-radius: var(--control-radius);
+  background: var(--surface);
   cursor: pointer;
   font-weight: 700;
+  list-style: none;
 }
+.results-disclosure > summary::-webkit-details-marker { display: none; }
+.results-disclosure > summary::after, #review-position::after {
+  content: '';
+  flex: 0 0 auto;
+  width: .5em;
+  height: .5em;
+  margin-inline-end: .2em;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: translateY(-.12em) rotate(45deg);
+}
+.results-disclosure[open] > summary::after,
+#review-position[aria-expanded=true]::after { transform: translateY(.12em) rotate(225deg); }
+#review-disclosure > summary { margin-block: var(--group-gap); }
+.review-picker { position: relative; min-width: 0; }
 #review-position {
-  width: 100%; min-height: var(--action-min); min-width: 0; padding: 6px;
-  font-family: Georgia, serif;
-  border: 1px solid var(--control-line); border-radius: 7px; color: var(--ink); background: var(--surface);
+  display: flex;
+  align-items: center;
+  gap: var(--option-gap);
+  width: 100%;
+  min-height: var(--action-min);
+  padding: var(--option-gap) .625rem;
+  border: 1px solid var(--control-line);
+  border-radius: var(--control-radius);
+  color: var(--ink);
+  background: var(--surface);
+  font: inherit;
 }
-.review-values div { background: var(--paper); }
-.review-values div:last-child { background: var(--surface); border: 1px solid var(--line); }
-.review-card[data-status=incorrect] .review-values { grid-template-columns: minmax(0, 1fr); }
+#review-headword { flex: 1; min-width: 0; font: 400 var(--type-greek)/1.3 Georgia, serif; overflow-wrap: anywhere; text-align: start; }
+#review-index { font-size: var(--type-support); }
+#review-options {
+  position: absolute;
+  z-index: 4;
+  inset: 100% 0 auto;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: var(--label-gap);
+  border: 1px solid var(--control-line);
+  border-radius: var(--control-radius);
+  background: var(--surface);
+}
+#review-options[data-above] { inset-block: auto 100%; }
+#review-options:not([hidden]) { display: grid; gap: var(--label-gap); }
+#review-options button {
+  width: 100%;
+  min-height: 44px;
+  padding: var(--label-gap);
+  border: 1px solid var(--control-line);
+  background: var(--surface);
+  font: inherit;
+  text-align: start;
+  overflow-wrap: anywhere;
+}
+#review-options button[aria-current=true] { border-color: var(--focus); }
+.review-option-status { float: inline-end; font-size: var(--type-support); }
+.review-option-status[data-result=correct] { color: var(--correct); }
+.review-option-status[data-result=incorrect] { color: var(--incorrect); }
 .reveal-reference div { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px; }
 .reveal-reference dd { margin: 0; overflow-wrap: anywhere; }
 #results-nav[inert], #results-compact[inert] { visibility: hidden; pointer-events: none; }
@@ -452,9 +532,9 @@ html:has(#session-results:not([hidden]) #results-compact:not([inert])) {
 .recall-identification button > .study-selection-mark { font-size: .7em; margin-inline-end: .16em; }
 .review-given { margin: 12px 0 6px; }
 .recall-review-item { padding: 0; border: 0; margin: 0 0 12px; }
-.recall-breakdown { margin: 6px 0 10px; }
-.recall-breakdown div { display: flex; flex-wrap: wrap; gap: 4px 12px; }
-.recall-breakdown dd { margin: 0; font-weight: 700; }
+.parts-breakdown, .recall-breakdown { margin: 6px 0 10px; }
+.parts-breakdown div, .recall-breakdown div { display: flex; flex-wrap: wrap; gap: 4px 12px; }
+.parts-breakdown dd, .recall-breakdown dd { margin: 0; font-weight: 700; }
 .review-given .greek { margin-left: 4px; overflow-wrap: anywhere; }
 
 #lab-header .header-controls { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; justify-content: space-between; }
@@ -482,12 +562,9 @@ html:has(#session-results:not([hidden]) #results-compact:not([inert])) {
 @media (min-width: 48rem) {
   #practice .fields .written-field { grid-template-columns: max-content minmax(0, 1fr); align-items: center; gap: .625rem; }
 }
-#session-results .review-values { grid-template-columns: minmax(0, 1fr); }
-#session-results .review-values dd { overflow-wrap: anywhere; }
-[data-status=incorrect] .submitted-answer { background: var(--incorrect-fill); color: var(--incorrect); border: 1px solid var(--incorrect); }
-[data-status=correct] .correct-form { background: var(--correct-fill); color: var(--correct); border: 1px solid var(--correct); border-radius: 8px; padding: .5rem; }
-#session-results .review-heading { row-gap: .25rem; }
-#session-results .review-card { margin-block-end: var(--group-gap); }
+[data-status=incorrect] .review-answer { background: var(--incorrect-fill); color: var(--incorrect); border-color: var(--incorrect); }
+[data-status=correct] .review-answer { background: var(--correct-fill); color: var(--correct); border-color: var(--correct); }
+[data-status=unanswered] .review-answer { color: var(--muted); }
 #practice-modes-view .mode-actions { display: grid; gap: .5rem; }
 
 #lab-header #keyboard-help[data-unseen] { background: transparent; color: var(--brand-accent); border-color: var(--brand-accent); }
@@ -659,13 +736,13 @@ html:has(#session-results:not([hidden]) #results-compact:not([inert])) {
 <section id="session-results" aria-labelledby="results-title" hidden>
   <h2 id="results-title" tabindex="-1">Practice Results</h2>
   <div id="result-actions"></div>
-  <details id="review-disclosure">
+  <details id="review-disclosure" class="results-disclosure">
     <summary id="review-summary">Review Answers</summary>
     <div id="review-controls"></div>
     <div id="answer-review"></div>
     <div id="study-result-options" hidden></div>
   </details>
-  <details id="retry-options" hidden>
+  <details id="retry-options" class="results-disclosure" hidden>
     <summary>Practice Options</summary>
     <div class="bar" id="repeat-round" hidden><button onclick="run(pool)">Repeat This Round’s Verbs</button></div>
     <fieldset><legend>Select Verbs to Repeat</legend><div id="retry-verbs"></div></fieldset>
@@ -1047,9 +1124,10 @@ function renderResultActions(retries = []) {
     const active = footer.contains(document.activeElement) ? document.activeElement.dataset.result : null;
     const button = key => {
       const label = compact && key === 'setup' ? 'Practice Modes' : footerActions[key].label;
+      const visibleLabel = key === 'missed' ? 'Practice Missed' : label;
       const treatment = key === primary ? 'study-action primary'
         : compact || (key === 'setup' && retries.length) ? 'study-utility' : 'study-action';
-      return `<button type="button" class="${treatment}" data-result="${key}">${esc(label)}</button>`;
+      return `<button type="button" class="${treatment}" data-result="${key}" aria-label="${esc(label)}">${esc(visibleLabel)}</button>`;
     };
     const row = keys => `<div class="result-action-row">${keys.map(button).join('')}</div>`;
     footer.innerHTML = compact
@@ -1110,6 +1188,12 @@ function updateResultsFooter() {
   });
 }
 reviewDisclosure.addEventListener('toggle', updateResultsFooter);
+document.addEventListener('pointerdown', event => {
+  const trigger = $('review-position');
+  if (trigger?.getAttribute('aria-expanded') === 'true' && !trigger.parentElement.contains(event.target)) {
+    trigger.click();
+  }
+});
 $('session-results').addEventListener('focusin', event => {
   if (compactFooter.inert || !reviewDisclosure.contains(event.target)) return;
   if (event.target.getBoundingClientRect().bottom > compactFooter.getBoundingClientRect().top) {
@@ -1134,13 +1218,20 @@ function mountReview(units, {unitLabel, filters = [['missed', 'Missed Verbs', un
   answerReview.innerHTML = `<h3 id="review-title" class="visually-hidden"></h3>
     <nav class="review-navigation" aria-label="${unitLabel} Review">
       <button type="button" id="review-previous" aria-label="Previous ${unitLabel}">‹</button>
-      <select id="review-position" aria-label="Review ${unitLabel}"></select>
+      <div class="review-picker">
+        <button type="button" id="review-position" aria-label="Review ${unitLabel}" aria-expanded="false" aria-controls="review-options">
+          <span lang="grc" id="review-headword"></span><span id="review-index"></span>
+        </button>
+        <div id="review-options" role="group" aria-label="Choose ${unitLabel}" hidden></div>
+      </div>
       <button type="button" id="review-next" aria-label="Next ${unitLabel}">›</button>
     </nav>
     <div id="review-item"></div>
     <p id="review-empty" role="status" hidden></p>
     <p id="review-position-status" class="visually-hidden" role="status"></p>`;
   const position = $('review-position');
+  const options = $('review-options');
+  const picker = position.parentElement;
   const previous = $('review-previous');
   const next = $('review-next');
   const title = $('review-title');
@@ -1169,9 +1260,19 @@ function mountReview(units, {unitLabel, filters = [['missed', 'Missed Verbs', un
       greek.lang = 'grc';
       greek.textContent = form;
       title.replaceChildren(greek, prompt ? ' · ' + prompt : '');
-      position.replaceChildren(...collection.map((unit, i) =>
-        new Option(`${i + 1}/${collection.length} · ${unit.title}`, i)));
-      position.value = index;
+      $('review-headword').textContent = current.title;
+      $('review-index').textContent = `${index + 1} of ${collection.length}`;
+      position.setAttribute('aria-describedby', 'review-position-status');
+      options.innerHTML = collection.map((unit, i) => {
+        const status = unit.outcome();
+        const mark = status === 'correct' ? '✓' : status === 'incorrect' ? '×' : '—';
+        return `<button type="button" data-review-index="${i}" aria-current="${i === index}">
+          <span aria-hidden="true">${i + 1}/${collection.length} · </span><span lang="grc">${esc(unit.title)}</span>
+          ${unitLabel === 'Card' ? `<span class="review-option-status">${esc(status)}</span>`
+            : `<span class="review-option-status" data-result="${status}" aria-hidden="true">${mark}</span>
+              <span class="visually-hidden">${status}</span>`}
+        </button>`;
+      }).join('');
       previous.disabled = index === 0;
       next.disabled = index === collection.length - 1;
       if (current !== rendered) $('review-item').innerHTML = render(current);
@@ -1193,7 +1294,47 @@ function mountReview(units, {unitLabel, filters = [['missed', 'Missed Verbs', un
   }
   previous.onclick = () => go(collection.indexOf(current) - 1);
   next.onclick = () => go(collection.indexOf(current) + 1);
-  position.onchange = () => go(+position.value);
+  function closePicker(restoreFocus = false) {
+    options.hidden = true;
+    position.setAttribute('aria-expanded', 'false');
+    if (restoreFocus) position.focus({preventScroll: true});
+  }
+  position.onclick = () => {
+    if (!options.hidden) {
+      closePicker();
+      return;
+    }
+    const anchor = position.getBoundingClientRect();
+    const top = window.visualViewport?.offsetTop ?? 0;
+    const viewportBottom = top + (window.visualViewport?.height ?? innerHeight);
+    const bottom = compactFooter.inert ? viewportBottom : compactFooter.getBoundingClientRect().top;
+    const above = anchor.top - top;
+    const below = bottom - anchor.bottom;
+    options.toggleAttribute('data-above', above > below);
+    options.style.maxHeight = `${Math.min(240, Math.max(44, above, below) - 4)}px`;
+    options.hidden = false;
+    position.setAttribute('aria-expanded', 'true');
+    const selected = options.querySelector('[aria-current=true]');
+    selected.focus({preventScroll: true});
+    options.scrollTop = selected.offsetTop;
+  };
+  options.onclick = event => {
+    const choice = event.target.closest('[data-review-index]');
+    if (!choice) return;
+    closePicker(true);
+    go(Number(choice.dataset.reviewIndex));
+  };
+  picker.onkeydown = event => {
+    if (event.key === 'Escape' && !options.hidden) {
+      event.preventDefault();
+      closePicker(true);
+    }
+  };
+  picker.onfocusout = event => {
+    if (event.relatedTarget && !picker.contains(event.relatedTarget)) closePicker();
+  };
+  reviewDisclosure.ontoggle = () => { if (!reviewDisclosure.open) closePicker(); };
+
   reviewControls.onchange = event => {
     filter = event.target.value;
     refresh();
@@ -1504,7 +1645,8 @@ function renderRevealResults() {
     <ul class="score-counts" aria-label="Card Classifications">
       <li>Still Learning: ${learning.length}</li><li>Got It: ${known.length}</li><li>Unsorted: ${unclassified}</li>
     </ul>`);
-  const units = pool.map(id => ({id, title: data[id][0]}));
+  const units = pool.map(id => ({id, title: data[id][0],
+    outcome: () => studyGroups[study.classifications.get(id)] ?? 'Unsorted'}));
   mountReview(units, {
     unitLabel: 'Card',
     filters: [
@@ -1905,49 +2047,61 @@ function grade() {
 
 function reviewCard(answer, index) {
   const definition = answer.p === 6;
-  const prompt = answer.prompt;
+  const prompt = !definition && answer.kind !== 'identification' && Number.isInteger(answer.p)
+    ? `${ordinals[practiceMode === 'reverse' ? 0 : answer.p]} PP` : answer.prompt;
   const status = outcomes.find(([key]) => key === answer.status)?.[1] ?? 'Self-assessed';
   const language = definition || answer.kind === 'identification' ? 'en' : 'grc';
-  const typography = language === 'grc' ? 'greek' : '';
   const heading = practiceMode === 'reverse' ? 'h5' : 'h4';
-  return `<article class="review-card" data-status="${answer.status}" aria-labelledby="review-prompt-${index}">
-    <div class="review-heading">
-      <${heading} id="review-prompt-${index}">${esc(prompt)}</${heading}>
-      <span class="review-status">${status}<span class="study-evaluation-mark" aria-hidden="true">${answer.status === 'correct' ? ' ✓' : answer.status === 'incorrect' ? ' ×' : ''}</span></span>
+  const mark = answer.status === 'correct' ? '✓' : answer.status === 'incorrect' ? '×' : '—';
+  return `<article class="review-row" data-status="${answer.status}" aria-labelledby="review-prompt-${index}">
+    <${heading} id="review-prompt-${index}">${esc(prompt)}</${heading}>
+    <div class="review-response">
+      <p class="review-answer">
+        <span class="visually-hidden">${status}: </span>
+        ${answer.value.trim() ? `<span class="${language === 'grc' ? 'greek' : ''}" lang="${language}">${esc(answer.value)}</span>` : '<span>Left blank</span>'}
+        ${definition ? '' : `<span class="study-evaluation-mark" aria-hidden="true">${mark}</span>`}
+      </p>
+      ${answer.status === 'correct' && !answer.note ? '' : `<dl class="review-values">
+        <div class="study-reference"><dt>${definition ? 'Reference Answer' : 'Expected Answer'}</dt><dd class="${language === 'grc' ? 'greek' : ''}" lang="${language}">${esc([answer.answer].flat().join(' · '))}</dd></div>
+      </dl>`}
+      ${answer.kind === 'identification' && answer.status === 'correct' && answer.answer.length > 1
+        ? `<p class="review-note">Accepted positions: ${esc(answer.answer.join(' · '))}</p>` : ''}
+      ${answer.note ? `<p class="review-note">${esc(answer.note)}</p>` : ''}
+      ${definition ? `<label class="definition-toggle study-choice"><input class="study-choice-input" type="checkbox" data-answer="${index}" ${answer.missed ? 'checked' : ''}>Definition Missed</label>` : ''}
     </div>
-    ${answer.status === 'correct' && !answer.note
-    ? `<p class="correct-form ${typography}" lang="${language}">${esc(answer.value)}</p>`
-    : `<dl class="review-values">
-      <div class="submitted-answer"><dt>Your Answer</dt><dd class="${typography}" lang="${answer.value.trim() ? language : 'en'}">${answer.value.trim() ? esc(answer.value) : '<span class="blank-value">Left blank</span>'}</dd></div>
-      <div class="study-reference"><dt>${definition ? 'Reference Answer' : 'Expected Answer'}</dt><dd class="${typography}" lang="${language}">${esc([answer.answer].flat().join(' · '))}</dd></div>
-    </dl>`}
-    ${answer.kind === 'identification' && answer.status === 'correct' && answer.answer.length > 1
-      ? `<p>Accepted positions: ${esc(answer.answer.join(' · '))}</p>` : ''}
-    ${answer.note ? `<p class="review-note">${esc(answer.note)}</p>` : ''}
-    ${definition ? `<label class="definition-toggle study-choice"><input class="study-choice-input" type="checkbox" data-answer="${index}" ${answer.missed ? 'checked' : ''}>Definition Missed</label>` : ''}
   </article>`;
 }
 
 function renderWrittenResults(answers, counts, total) {
   const hasDefinitions = answers.some(answer => answer.p === 6);
-  const score = total ? `${Math.round(counts.correct / total * 100)}% correct` : 'No principal part forms to score';
-  const breakdown = practiceIdentify ? `<p>${quantity(answers.length, 'question')} · ${total} assessed answers</p>
+  const score = total ? Math.round(counts.correct / total * 100) + '%' : 'No principal part forms to score';
+  const recallBreakdown = practiceIdentify ? `<p>${quantity(answers.length, 'question')} · ${total} assessed answers</p>
     <dl class="recall-breakdown">
       <div><dt>1st PP Recall</dt><dd>${answers.filter(answer => answer.status === 'correct').length}/${answers.length}</dd></div>
       <div><dt>Principal Part Identification</dt><dd>${answers.filter(answer => answer.identification.status === 'correct').length}/${answers.length}</dd></div>
     </dl>` : '';
+  const partsToShow = [...new Set(answers.filter(answer => answer.p !== 6)
+    .map(answer => practiceMode === 'reverse' ? 0 : answer.p))].sort((a, b) => a - b);
+  const breakdown = recallBreakdown || partsToShow.map(part => {
+    const entries = answers.filter(answer => answer.p !== 6 && (practiceMode === 'reverse' || answer.p === part));
+    return `<div><dt>${ordinals[part]} PP</dt><dd>${entries.filter(answer => answer.status === 'correct').length}/${entries.length}</dd></div>`;
+  }).join('');
   showResults(`<div class="score-heading">
     <p class="muted">Round ${round}</p>
-    <h3>${score}</h3>
+    <h3>${score}${total ? '<span class="visually-hidden"> correct</span>' : ''}</h3>
     <p>${counts.correct} of ${practiceIdentify ? total : quantity(total, 'form')} correct</p>
   </div>
   <div class="score-bar" aria-hidden="true">${outcomes.map(([key]) =>
     counts[key] ? `<span class="${key}" style="flex-grow:${counts[key]}"></span>` : '').join('')}</div>
   <ul class="score-counts" aria-label="Assessed Answer Counts">${outcomes.map(([key, label]) =>
     `<li class="${key}">${label} ${counts[key]}</li>`).join('')}</ul>
-  ${breakdown ? `<details><summary>Principal Parts Breakdown</summary>${breakdown}</details>` : ''}
-  <p id="verbs-needing-review"></p>
+  <dl class="verb-results">
+    ${total ? '<div><dt>Correct Verbs</dt><dd id="correct-verbs"></dd></div>' : ''}
+    <div><dt>Missed Verbs</dt><dd id="missed-verbs"></dd></div>
+  </dl>
+  <p id="verbs-needing-review" class="visually-hidden"></p>
   ${hasDefinitions ? '<p><small>Definitions are self-assessed and excluded from the score.</small></p>' : ''}
+  ${breakdown ? `<details class="results-disclosure"><summary>Principal Parts Breakdown</summary>${recallBreakdown || `<dl class="parts-breakdown">${breakdown}</dl>`}</details>` : ''}
   <p class="completion-message" id="perfect-round" hidden>Perfect round! May the optative be with you.</p>`, true);
   const groups = new Map();
   answers.forEach((answer, index) => {
@@ -1958,7 +2112,12 @@ function renderWrittenResults(answers, counts, total) {
   const units = verbIds.map(id => {
     const entries = groups.get(id).sort((a, b) => a.answer.p - b.answer.p || a.index - b.index);
     const verb = data[id][0];
-    return {title: verb, entries, missed: () => entries.some(entry => entry.answer.missed)};
+    const assessed = entries.filter(({answer}) => answer.p !== 6)
+      .flatMap(({answer}) => [answer, answer.identification].filter(Boolean));
+    const outcome = assessed.some(answer => answer.status === 'incorrect') ? 'incorrect'
+      : assessed.some(answer => answer.status === 'unanswered') ? 'unanswered'
+      : assessed.length ? 'correct' : 'self-assessed';
+    return {title: verb, entries, missed: () => entries.some(entry => entry.answer.missed), outcome: () => outcome};
   });
   const refreshReview = mountReview(units, {
     unitLabel: 'Verb',
@@ -1980,6 +2139,9 @@ function renderWrittenResults(answers, counts, total) {
     const missedAnswers = answers.filter(answer => answer.missed);
     const missedVerbs = new Set(missedAnswers.map(answer => answer.i));
     const targets = pool.filter(id => missedVerbs.has(id));
+    if (total) $('correct-verbs').textContent = verbIds.filter(id =>
+      !missedVerbs.has(id) && groups.get(id).some(entry => entry.answer.status === 'correct')).length;
+    $('missed-verbs').textContent = targets.length;
     $('verbs-needing-review').textContent = `${quantity(targets.length, 'verb')} to review`;
     missedAction(targets);
     $('perfect-round').hidden = !total || missedAnswers.length > 0 || answers.some(answer => !answer.value.trim());

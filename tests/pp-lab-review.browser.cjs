@@ -127,7 +127,8 @@ async function verify(browser, width) {
   };
   const enable = async (name, value) => page.locator(`[name=${name}][value=${value}]`).check();
   const review = value => page.getByRole('radio', {name: new RegExp('^' + value)}).check();
-  const options = () => id('review-position').locator('option').allTextContents();
+  const options = () => id('review-options').locator('[data-review-index]').evaluateAll(items =>
+    items.map(button => button.firstElementChild.textContent.trimEnd() + ' ' + button.querySelector('[lang=grc]').textContent));
   const result = () => id('result-actions').innerText();
 
   assert(await targets.evaluate((element, modes) => !!(element.compareDocumentPosition(document.getElementById(modes)) & Node.DOCUMENT_POSITION_FOLLOWING), 'mode-choices'));
@@ -215,15 +216,24 @@ async function verify(browser, width) {
   await review('Missed Verbs');
   assert.deepEqual(await options(), ['1/2 · λύω','2/2 · εἰμί']);
   assert.equal(await id('review-title').innerText(), 'λύω');
-  await id('review-position').selectOption('1');
+  await id('review-position').click();
+  assert.equal(await id('review-position').getAttribute('aria-expanded'), 'true');
+  await page.keyboard.press('Escape');
+  assert(await id('review-options').isHidden());
+  assert(await id('review-position').evaluate(el => el === document.activeElement));
+  await id('review-position').click();
+  await id('review-options').locator('[data-review-index="1"]').click();
   assert(await button('Next Verb').isDisabled());
   assert.match(await id('review-item').innerText(), /Left blank/);
   await review('All Verbs');
   assert.equal(await id('review-title').innerText(), 'εἰμί');
-  await id('review-position').selectOption('1');
+  await id('review-position').click();
+  await id('review-options').locator('[data-review-index="1"]').click();
   await page.getByRole('checkbox', {name:'Definition Missed'}).check();
   assert.match(await result(), /3 verbs to review/);
+  assert.equal(await id('correct-verbs').innerText(), '0');
   await page.getByRole('checkbox', {name:'Definition Missed'}).uncheck();
+  assert.equal(await id('correct-verbs').innerText(), '1');
   assert.match(await result(), /2 verbs to review/);
   const magnify = size => page.evaluate(n => document.body.style.fontSize = n, size);
   await magnify('150%');
@@ -274,7 +284,7 @@ async function verify(browser, width) {
   await id('review-summary').click();
   assert(await id('review-item').isHidden());
   await id('review-summary').click();
-  assert.equal(await id('review-position').inputValue(), '1');
+  assert.equal(await id('review-index').innerText(), '2 of 3');
   await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
   await page.waitForFunction(() => !document.querySelector('#results-nav').inert);
   await footerButton('Practice Missed (2 Verbs)').click();
@@ -329,7 +339,7 @@ async function recallRetries(browser) {
     assert.match(await page.locator('#result-actions').innerText(), /2 of 4 forms correct/);
     await page.locator('#review-summary').click();
     await page.getByRole('radio', {name:/Missed Verbs/}).check();
-    assert.equal(await page.locator('#review-position option').count(), 1);
+    assert.equal(await page.locator('#review-options [data-review-index]').count(), 1);
     assert(await page.getByRole('button', {name:'Next Verb', exact:true}).isDisabled());
     assert.equal(await page.locator('#review-item article').count(), 2);
     await page.evaluate(() => scrollTo(0, document.body.scrollHeight));
@@ -359,7 +369,7 @@ async function verifyResultComposition(browser, {width, height, appearance, scal
     }
     await page.getByRole('button', {name:'Check Answers', exact:true}).click();
     const status = await page.locator('#result-actions').innerText();
-    assert.match(status, correct ? /100% correct/ : /0% correct/);
+    assert.match(status, correct ? /100%/ : /0%/);
     assert(await page.locator('#review-item').isHidden());
     assert(await page.locator('#results-compact').evaluate(footer => footer.inert));
     assert.equal(await page.getByRole('button', {name:'Restart Full Set', exact:true}).count(), 1);
@@ -368,7 +378,7 @@ async function verifyResultComposition(browser, {width, height, appearance, scal
     assert(await page.locator('#review-item').isVisible());
     assert(await page.getByRole('button', {name:'Previous Verb', exact:true}).isDisabled());
     assert(await page.getByRole('button', {name:'Next Verb', exact:true}).isDisabled());
-    assert.equal(await page.locator('#review-position option').count(), 1);
+    assert.equal(await page.locator('#review-options [data-review-index]').count(), 1);
     assert.equal(await page.getByRole('radio', {name:/Missed Verbs/}).isDisabled(), correct);
     assert(await page.evaluate(() => document.documentElement.scrollWidth === innerWidth));
     const reviewTop = await page.locator('.review-navigation').evaluate(el => el.offsetTop);

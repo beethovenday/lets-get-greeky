@@ -497,7 +497,7 @@ async function modes(browser) {
   assert.equal(await named(page, 'Practice Still Learning').count(), 1);
   await page.locator('#review-summary').click();
   await page.getByRole('radio', {name:/^Still Learning/}).check();
-  assert.equal(await page.locator('#review-position option').count(), 1);
+  assert.equal(await page.locator('#review-options [data-review-index]').count(), 1);
   await named(page, 'Review Still Learning').tap();
   assert.match(await page.locator('.card-progress').textContent(), /Card 1 of 1/);
   await named(classification, 'Got It').tap();
