@@ -4,7 +4,7 @@
 
 These items identify exploratory or unresolved work. The standards index records approved requirements. The sections below distinguish strategic approvals from proposals and implementation decisions.
 
-Visual tokens, typography, detailed theme specifications and implementation, component dimensions, icon library, responsive specs; learning accommodations; first-use guidance and tutorial lifecycle; Undo placement/persistence/subsequent edits; streak eligibility, thresholds, reset rules, haptics, animations and mascot; module-specific configuration defaults and compatibility; alternative forms, dialects, ambiguous interpretations and diagnostics; variable Quick Greek parsing schemas and automatic evaluation; mastery, spaced repetition, history and improvement metrics; syntax methodology and permissions; repository structure and handbook publishing mechanism.
+Context-specific layout and component specifications, icon library, responsive behavior; learning accommodations; first-use guidance and tutorial lifecycle; Undo placement/persistence/subsequent edits; streak eligibility, thresholds, reset rules, haptics, animations and mascot; module-specific configuration defaults and compatibility; alternative forms, dialects, ambiguous interpretations and diagnostics; variable Quick Greek parsing schemas and automatic evaluation; mastery, spaced repetition, history and improvement metrics; syntax methodology and permissions; repository structure and handbook publishing mechanism.
 
 Streaks, haptics and mascot celebrations are future concepts. Exact metric defaults and configuration options are module-specific.
 
@@ -12,7 +12,9 @@ Undo placement, persistence and subsequent-edit behavior remain unresolved.
 
 Future learning accessibility research: adjustable typography/spacing, dyslexia, attention, working memory, focus modes, persistent instructions, pacing, session length and motivation. No specific accommodation approved; evaluate Greek typography rather than assuming effectiveness.
 
-Typography, Greek fonts, sizes, spacing, radii, shadows, breakpoints, icon library and motion specifications remain deferred. A System appearance option and shared theme architecture remain proposals. Site-wide Light and Dark support is an [approved future requirement](visual-design.md#approved-future-appearance).
+The [accepted Stage 01 foundation references](visual-design.md) specify functional colors in Light and Dark, English and Greek type roles, spacing, radii, borders and control sizes. Principal Parts Lab and Quick Greek are the initial adoption scope. Broader production adoption, review of local overrides and physical-device and VoiceOver verification remain open.
+
+Context-specific layout, breakpoints, elevation, icon library and motion specifications remain deferred. Stage 02 work on buttons, icons and selection controls requires Stage 01 owner acceptance. A System appearance option and broader theme architecture remain proposals. [Explicit Light and Dark choices](visual-design.md#approved-future-appearance) are an approved platform requirement.
 
 ### Proposed Educational Feedback Clarification
 

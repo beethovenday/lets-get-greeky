@@ -60,3 +60,9 @@ Run Vocab Vortex checks with `node --test tests/vocab-vortex.test.mjs`, `GREEK_T
 The branded release entry is index.html. It links to Principal Parts Lab and Quick Greek. Foundation assets share an explicit Light/Dark preference without changing grading or session state. Vocab Vortex remains in source. The separate Option B delivery change defines the allowed deployment files. Existing GitHub Pages remains the current deployment until separately authorized cutover.
 
 Run the shared entry and appearance check with the same browser environment using node tests/foundation.browser.cjs.
+
+## Local visual foundation gallery
+
+Run `python3 -m http.server 3000` from the repository root and open
+`http://localhost:3000/dev/foundation-gallery.html`. The gallery uses the live production
+styles and Light/Dark preference. It is excluded from public packaging.
