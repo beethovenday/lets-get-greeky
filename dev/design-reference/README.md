@@ -8,5 +8,7 @@ Development-only. The library distinguishes decisions from deployment and verifi
 | [Composed experiences](compositions.md) | PP Lab 08A–08E, status, approved behaviors and verification |
 | [Provenance manifest](provenance.md) | Source types, archived evidence names and hashes, pinned commits and missing originals |
 | [08A configuration reconciliation](08a-reconciliation.md) | Newly recovered screenshot inventory, production differences and proposed corrective verification |
+| [Recovered evidence manifest](LGG-DRL-02-Received-Evidence-Manifest-2026-12-15-r01.md) | Received ZIP checksums, source classifications and absent inventory entries |
+| [Recovered evidence reconciliation](LGG-DRL-03-Decision-Reconciliation-2026-12-15-r01.md) | PDF pages, recording time ranges and current source comparison |
 
 Review new evidence using its source ID, revision or checksum, approval scope, applicable standards, fixture and viewport, Light/Dark state, and outstanding verification. Label any future reconstruction explicitly. Place permissions-uncertain evidence in the owner-held archive. Use unrestricted illustrative data and exclude the development tree from the public package.
