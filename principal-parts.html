@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="application-version" content="0.16"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Let's Get Greeky | Principal Parts Lab</title><link rel="stylesheet" href="foundation.css?v=1"><script src="appearance.js?v=1"></script><style>
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="application-version" content="0.17"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Let's Get Greeky | Principal Parts Lab</title><link rel="stylesheet" href="foundation.css?v=2"><script src="appearance.js?v=1"></script><style>
 *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px system-ui}header{background:var(--brand);color:#fff;padding:24px max(20px,calc((100% - 1100px)/2))}h1{margin:0;color:var(--brand-accent)}h2{margin-top:0}main{max-width:1140px;margin:auto;padding:20px}section{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:16px}button,input,select{font:inherit}button{cursor:pointer;border:1px solid var(--control-line);background:var(--surface);color:var(--ink);border-radius:7px;padding:9px 12px}button.primary{background:var(--primary);color:var(--on-primary)}button:disabled{opacity:.45;cursor:default}input[type=text]{width:100%;padding:9px;border:1px solid var(--control-line);border-radius:6px}label{display:inline-flex;align-items:center;gap:6px;margin:5px 12px 5px 0}small,.muted{color:var(--muted)} .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px}.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0}.verb{border:1px solid var(--line);padding:12px;border-radius:8px;margin:10px 0}.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:8px}.good{color:var(--correct)}.bad{color:var(--incorrect)}.greek{font-family:Georgia,serif;font-size:22px}#printarea{display:none}@media print{header,main>section{display:none!important}#printarea{display:block!important}body{background:white;color:black}main{max-width:none;padding:0}table{width:100%;border-collapse:collapse}td,th{border:1px solid #aaa;padding:12px 5px}td{height:55px}.pagebreak{break-before:page}}@media(max-width:600px){main{padding:10px}section{padding:13px}.fields{grid-template-columns:repeat(2,minmax(0,1fr))}}
 body { padding-bottom: var(--keyboard-height, 0px); }
 input[type=text] { color: var(--ink); background: var(--surface); }
@@ -451,10 +451,69 @@ html:has(#session-results:not([hidden]) #results-compact:not([inert])) {
 .review-given .greek { margin-left: 4px; overflow-wrap: anywhere; }
 
 #lab-header .header-controls { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; justify-content: space-between; }
+
+/* PP Lab adaptations of the shared practice component treatments. */
+#lab-header .study-utility { color: var(--brand-accent); }
+#lab-header .study-utility:focus-visible { outline-color: var(--brand-accent); }
+#lab-header .header-controls { justify-content: flex-start; }
+#lab-header [data-appearance-toggle] { margin-inline-start: auto; }
+#practice-modes-view > h2 { margin-block-end: var(--group-gap); }
+#practice-modes-view .mode-choices { gap: var(--group-gap); }
+#practice-modes-view .mode-choices .study-choice { padding: .8rem; }
+#practice-modes-view .mode-choices strong { font-size: var(--type-label); }
+#practice-modes-view .mode-choices small { font-size: var(--type-support); line-height: 1.4; }
+#practice-modes-view details.study-disclosure { border-color: var(--control-line); }
+#practice-modes-view details[open] > summary small { display: none; }
+#practice-modes-view :is(#verb-summary,#part-summary,#study-set-summary,#mode-summary) { font-size: var(--type-support); }
+#practice .field-label { font-size: var(--type-label); font-weight: 600; margin: 0; }
+#practice .written-field { display: grid; align-content: start; gap: .25rem; min-width: 0; }
+#practice .fields { gap: var(--group-gap); grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.5rem), 1fr)); }
+#practice .verb:has(.fields) { border: 0; border-block-end: 1px solid var(--line); border-radius: 0; padding: var(--group-gap) 0; }
+#practice .written-card-title { margin-block-end: .625rem; }
+#practice input.study-field:focus { outline: 2px solid var(--focus); outline-offset: -2px; }
+@media (min-width: 48rem) {
+  #practice .fields .written-field { grid-template-columns: max-content minmax(0, 1fr); align-items: center; gap: .625rem; }
+}
+#session-results .review-values { grid-template-columns: minmax(0, 1fr); }
+#session-results .review-values .study-reference {
+  border: 2px dashed var(--reference-line);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: .5rem;
+}
+#session-results .study-reference dt { grid-column: 2; grid-row: 1; }
+#session-results .study-reference dd { grid-column: 1; grid-row: 1; }
+@media (max-width: 23rem) {
+  #session-results .review-values .study-reference { display: block; }
+}
+#session-results .review-values dd { overflow-wrap: anywhere; }
+[data-status=incorrect] .submitted-answer { background: var(--incorrect-fill); color: var(--incorrect); border: 1px solid var(--incorrect); }
+[data-status=correct] .correct-form { background: var(--correct-fill); color: var(--correct); border: 1px solid var(--correct); border-radius: 8px; padding: .5rem; }
+#session-results .review-heading { row-gap: .25rem; }
+#session-results .review-card { margin-block-end: var(--group-gap); }
+#practice-modes-view .mode-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: .5rem; }
+
+#lab-header #keyboard-help[data-unseen] { background: transparent; color: var(--brand-accent); border-color: var(--brand-accent); }
+#keyboard { background: var(--surface); border-top-color: var(--line); box-shadow: none; }
+#keyboard .keyrow button, #keyboard .mark-buttons button { background: var(--paper); border-color: var(--control-line); }
+#keyboard .letter-editor { background: var(--paper); border-color: var(--control-line); }
+#keyboard .letter[aria-pressed=true] { background: var(--primary); color: var(--on-primary); }
+#keyboard [data-action=context] { background: var(--surface); border-color: var(--control-line); }
+#keyboard .keyrow [data-action=shift][aria-pressed=true] { border-color: var(--focus); box-shadow: inset 0 0 0 1px var(--focus); }
+#session-results .review-filters .study-choice { padding: .25rem .65rem; }
+#session-results .review-navigation { margin-block: var(--group-gap); }
+#results-nav { justify-content: flex-end; }
+#results-nav button { min-height: 50px; font-size: var(--type-body); }
+.flashcard .reveal-row { background: var(--surface); }
+.flashcard .reveal-row[aria-expanded=true] { background: var(--surface); border-color: var(--control-line); }
+
 </style>
+<body class="study-module pp-module">
 <header id="lab-header">
   <div class="header-controls"><button type="button" id="practice-modes-back" onclick="openSetup('modes')" hidden><span aria-hidden="true">‹</span> Practice Modes</button>
-  <button type="button" data-appearance-toggle aria-label="Dark Appearance" aria-pressed="false">Dark Appearance</button></div>
+  <button type="button" data-appearance-toggle aria-label="Dark Appearance" aria-pressed="false">Dark Appearance</button>
+  <button type="button" id="keyboard-help" class="study-utility">Keyboard Help</button></div>
   <div id="lab-brand"><div class="module-utilities"><a href="./">Let’s Get Greeky</a><small data-app-version></small></div>
   <h1>Principal Parts Lab</h1>
   <div>Leaving no principal part unexamined.</div></div>
@@ -467,10 +526,10 @@ html:has(#session-results:not([hidden]) #results-compact:not([inert])) {
   </div>
 <section id="practice-modes-view" aria-labelledby="practice-modes-title">
   <h2 id="practice-modes-title" tabindex="-1">Practice Modes</h2>
-  <details id="target-verbs" class="setup-disclosure">
+  <details id="target-verbs" class="setup-disclosure study-disclosure">
     <summary><span><strong>Target Verbs</strong><small id="study-set-summary"></small></span></summary>
     <div class="settings">
-  <details id="verb-selection" open>
+  <details id="verb-selection" class="study-disclosure" open>
     <summary><span>Verb Selection<small id="verb-summary"></small></span></summary>
     <div class="settings">
       <p class="muted">Illustrative Attic vocabulary. Check course conventions with your instructor.</p>
@@ -487,7 +546,7 @@ html:has(#session-results:not([hidden]) #results-compact:not([inert])) {
       </div>
     </div>
   </details>
-  <details >
+  <details class="study-disclosure">
     <summary><span>Principal Parts<small id="part-summary"></small></span></summary>
     <div class="settings">
       <div id="parts" role="group" aria-label="Principal Parts and Definition"></div>
@@ -502,7 +561,7 @@ html:has(#session-results:not([hidden]) #results-compact:not([inert])) {
     </div>
   </details>
   <div id="mode-choices" class="mode-choices" aria-label="Practice Modes" role="group"></div>
-  <details id="mode-configuration" class="setup-disclosure">
+  <details id="mode-configuration" class="setup-disclosure study-disclosure">
     <summary><span><strong id="configuration-title"></strong><small id="mode-summary"></small></span></summary>
     <div class="settings">
       <fieldset aria-label="Practice Mode" id="mode" hidden>
@@ -558,7 +617,6 @@ html:has(#session-results:not([hidden]) #results-compact:not([inert])) {
   <div class="session-nav">
     <h2 id="session-title" tabindex="-1"></h2>
     <div class="session-tools">
-      <button type="button" id="keyboard-help" hidden>Keyboard Help</button>
       <button type="button" id="reveal-help-button" aria-expanded="false" aria-controls="reveal-help" hidden>Help</button>
       <button type="button" onclick="openSetup('settings')">Configure Mode</button>
     </div>
@@ -592,7 +650,7 @@ html:has(#session-results:not([hidden]) #results-compact:not([inert])) {
 </dialog>
 <div id="printarea"></div></main>
 <script src="guidance.js"></script>
-<script src="greek-keyboard.js?v=0.16"></script>
+<script src="greek-keyboard.js?v=0.17"></script>
 <script>
 const data=[['λύω','λύσω','ἔλυσα','λέλυκα','λέλυμαι','ἐλύθην','loosen, release'],['παιδεύω','παιδεύσω','ἐπαίδευσα','πεπαίδευκα','πεπαίδευμαι','ἐπαιδεύθην','educate, train'],['λαμβάνω','λήψομαι','ἔλαβον','εἴληφα','εἴλημμαι','ἐλήφθην','take, receive'],['γράφω','γράψω','ἔγραψα','γέγραφα','γέγραμμαι','ἐγράφην','write'],['πέμπω','πέμψω','ἔπεμψα','πέπομφα','πέπεμμαι','ἐπέμφθην','send'],['ἄγω','ἄξω','ἤγαγον','ἦχα','ἦγμαι','ἤχθην','lead, bring'],['φέρω','οἴσω','ἤνεγκον','ἐνήνοχα','ἐνήνεγμαι','ἠνέχθην','carry, bear'],['ὁράω','ὄψομαι','εἶδον','ἑώρακα','ἑώραμαι','ὤφθην','see'],['ἀκούω','ἀκούσομαι','ἤκουσα','ἀκήκοα','—','ἠκούσθην','hear'],['εἰμί','ἔσομαι','—','—','—','—','be']];
 const $ = id => document.getElementById(id);
@@ -770,7 +828,7 @@ function updateSummaries() {
 }
 
 $('mode-choices').innerHTML = [...document.querySelectorAll('#mode input')].map(input =>
-  `<button type="button" data-mode="${input.value}" aria-label="${modeLabels[input.value]}" aria-describedby="mode-description-${input.value}">
+  `<button type="button" class="study-choice" data-mode="${input.value}" aria-label="${modeLabels[input.value]}" aria-describedby="mode-description-${input.value}">
     <strong>${modeLabels[input.value]}</strong><small id="mode-description-${input.value}">${input.closest('label').querySelector('small').textContent}</small></button>`).join('');
 $('mode-choices').addEventListener('click', event => {
   const option = event.target.closest('[data-mode]');
@@ -933,7 +991,7 @@ function resultButton(action) {
   return `<button type="button" data-result="${action}">${esc(footerActions[action].label)}</button>`;
 }
 
-resultsFooter.innerHTML = ['missed', 'restart', 'setup'].map(resultButton).join('');
+resultsFooter.innerHTML = ['setup', 'restart', 'missed'].map(resultButton).join('');
 compactFooter.innerHTML = `<div class="compact-actions-inner">
   ${resultButton('missed')}${resultButton('restart')}
   <details><summary>More</summary><div>${resultButton('restart')}${resultButton('setup')}</div></details>
@@ -1027,8 +1085,8 @@ function mountReview(units, {unitLabel, missedLabel = 'Review Missed', render}) 
   let current = units[0];
   reviewControls.innerHTML = `<fieldset class="review-filters">
     <legend class="visually-hidden">Review Filter</legend>
-    <label><input type="radio" name="review" value="all" checked>Review All</label>
-    <label><input type="radio" name="review" value="missed">${missedLabel}</label>
+    <label class="study-choice"><input type="radio" name="review" value="all" checked>Review All</label>
+    <label class="study-choice"><input type="radio" name="review" value="missed">${missedLabel}</label>
   </fieldset>`;
   answerReview.innerHTML = `<h3 id="review-title" class="review-title" tabindex="-1"></h3>
     <nav class="review-navigation" aria-label="${unitLabel} Review">
@@ -1194,9 +1252,10 @@ function initWrittenRound() {
 function field(index, last) {
   const question = questions[index];
   const attributes = question.p === 6
-    ? `lang="en" inputmode="text" enterkeyhint="${last ? 'done' : 'next'}" autocorrect="off"`
-    : 'class="greek" lang="grc" inputmode="none"';
-  return `<div><label class="field-label" for="a${index}">${esc(question.prompt)}</label>
+    ? `class="study-field" lang="en" inputmode="text" enterkeyhint="${last ? 'done' : 'next'}" autocorrect="off"`
+    : 'class="greek study-field" lang="grc" inputmode="none"';
+  const label = practiceMode === 'worksheet' ? question.prompt : question.prompt.replace(/ PP$/, ' Principal Part');
+  return `<div class="written-field"><label class="field-label" for="a${index}">${esc(label)}</label>
     <input type="text" ${attributes} id="a${index}" data-answer-index="${index}" value="${esc(writtenAnswers[index])}"
       autocomplete="off" autocapitalize="off" spellcheck="false"></div>`;
 }
@@ -1221,7 +1280,7 @@ function identificationMarkup(index) {
 function cardMarkup(card, last) {
   const worksheet = practiceMode === 'worksheet';
   return `<div class="verb ${worksheet ? '' : 'recall-card'}">
-    <h3 class="written-card-title" tabindex="-1" lang="grc">${esc(card.title)}</h3>
+    <h3 class="written-card-title study-prompt" tabindex="-1" lang="grc">${esc(card.title)}</h3>
     <div class="${worksheet ? 'fields' : ''}">${card.fields.map(index => field(index, index === last)).join('')}</div>
     ${practiceIdentify ? identificationMarkup(card.fields[0]) : ''}
   </div>`;
@@ -1251,11 +1310,11 @@ function renderWrittenPractice() {
   </nav>` : ''}
   ${focused ? cardMarkup(card, card.fields.at(-1))
     : writtenCards.map(item => cardMarkup(item, item.fields.at(-1))).join('') || '<p>No questions match this selection.</p>'}
-  <nav class="written-nav" aria-label="Written Practice Navigation">
-    ${multiple ? `<button id="previous-card" data-step="-1" ${previous}><span aria-hidden="true">←</span> Previous ${unit}</button>` : ''}
+  <nav class="written-nav study-pair" aria-label="Written Practice Navigation">
+    ${multiple ? `<button class="study-action" id="previous-card" data-step="-1" ${previous}><span aria-hidden="true">←</span> Previous ${unit}</button>` : ''}
     ${multiple && !next
-      ? `<button class="primary" id="next-card" data-step="1">Next ${unit} <span aria-hidden="true">→</span></button>`
-      : '<button class="primary" id="session-submit">Check Answers</button>'}
+      ? `<button class="primary study-action" id="next-card" data-step="1">Next ${unit} <span aria-hidden="true">→</span></button>`
+      : '<button class="primary study-action" id="session-submit">Check Answers</button>'}
   </nav>`;
   practice.querySelectorAll('[data-step]').forEach(button => {
     button.onclick = () => goToCard(writtenCard + +button.dataset.step);
@@ -1456,7 +1515,7 @@ function drawCard(moveFocus = false) {
           <span id="part-label-${part}">${partLabel(part)}</span>
           <button class="reveal-row" type="button" data-part="${part}" aria-expanded="${shown.has(part)}"
             aria-labelledby="part-label-${part} reveal-action-${part}" aria-controls="reveal-answer-${part}">
-            <span class="reveal-action" id="reveal-action-${part}"><span class="flip-label" ${shown.has(part) ? 'hidden' : ''}>Flip</span>
+            <span class="reveal-action" id="reveal-action-${part}"><span class="flip-label" ${shown.has(part) ? 'hidden' : ''}>Reveal</span>
               <span class="visually-hidden flip-conceal" ${shown.has(part) ? '' : 'hidden'}>Conceal Answer</span></span>
             <span class="reveal-answer ${part === 6 ? '' : 'greek'}" id="reveal-answer-${part}"
               lang="${part === 6 ? 'en' : 'grc'}" ${shown.has(part) ? '' : 'hidden'}>${esc(verb[part])}</span>
@@ -1802,13 +1861,13 @@ function reviewCard(answer, index) {
   return `<article class="review-card" data-status="${answer.status}" aria-labelledby="review-prompt-${index}">
     <div class="review-heading">
       <${heading} id="review-prompt-${index}">${esc(prompt)}</${heading}>
-      <span class="review-status">${status}</span>
+      <span class="review-status"><span aria-hidden="true">${answer.status === 'correct' ? '✓ ' : answer.status === 'incorrect' ? '× ' : ''}</span>${status}</span>
     </div>
     ${answer.status === 'correct' && !answer.note
     ? `<p class="correct-form ${typography}" lang="${language}">${esc(answer.value)}</p>`
     : `<dl class="review-values">
-      <div><dt>Your Answer</dt><dd class="${typography}" lang="${answer.value.trim() ? language : 'en'}">${answer.value.trim() ? esc(answer.value) : '<span class="blank-value">Left blank</span>'}</dd></div>
-      <div><dt>${definition ? 'Reference Answer' : 'Expected Answer'}</dt><dd class="${typography}" lang="${language}">${esc([answer.answer].flat().join(' · '))}</dd></div>
+      <div class="submitted-answer"><dt>Your Answer</dt><dd class="${typography}" lang="${answer.value.trim() ? language : 'en'}">${answer.value.trim() ? esc(answer.value) : '<span class="blank-value">Left blank</span>'}</dd></div>
+      <div class="study-reference"><dt>${definition ? 'Reference Answer' : 'Expected Answer'}</dt><dd class="${typography}" lang="${language}">${esc([answer.answer].flat().join(' · '))}</dd></div>
     </dl>`}
     ${answer.kind === 'identification' && answer.status === 'correct' && answer.answer.length > 1
       ? `<p>Accepted positions: ${esc(answer.answer.join(' · '))}</p>` : ''}
@@ -1929,13 +1988,17 @@ let lastVisibleTop;
 
 function updateKeyboardHelp() {
   const button = $('keyboard-help');
-  button.hidden = $('session').hidden || practiceMode === 'reveal' || !practice.querySelector('input.greek');
   button.toggleAttribute('data-unseen', !GreekyGuidance.dismissed(GreekKeyboard.tutorialPreference));
 }
 
 $('keyboard-help').addEventListener('click', () => {
   const button = $('keyboard-help');
-  greekKeyboard.startTutorial(greekKeyboard.field ?? practice.querySelector('input.greek'), button);
+  const answer = !$('session').hidden && practiceMode !== 'reveal'
+    ? (greekKeyboard.field ?? practice.querySelector('input.greek')) : null;
+  // The tutorial copies the selection and uses its own input. A detached
+  // field anchors Help outside written practice without creating an answer.
+  const field = answer ?? document.createElement('input');
+  greekKeyboard.startTutorial(field, button);
 });
 
 function showActiveField(align = false) {
@@ -2128,5 +2191,6 @@ viewport?.addEventListener('resize', () => showActiveField());
 viewport?.addEventListener('scroll', () => showActiveField());
 new ResizeObserver(() => showActiveField(!keyboard.hidden)).observe(keyboard);
 
-function printSheet(){let pp=parts().filter(p=>p!==6);if(!chosen.size)return;let ids=shuffled(chosen,setupPreferences.shuffle.verbs);let table=key=>`<table><thead><tr><th>1st PP</th>${pp.map(p=>`<th>PP ${p+1}</th>`).join('')}<th>Definition</th></tr></thead><tbody>${ids.map(i=>`<tr><td>${data[i][0]}</td>${pp.map(p=>`<td>${key?data[i][p]:''}</td>`).join('')}<td>${key?data[i][6]:''}</td></tr>`).join('')}</tbody></table>`;$('printarea').innerHTML='<h2>Principal Parts Lab · Practice worksheet</h2><p>Supply the remaining forms and definition. Use a dash for absent forms.</p>'+table(false)+'<div class="pagebreak"><h2>Answer key</h2>'+table(true)+'</div>';window.print()}drawVerbs();savedView();historyView();updateSummaries();
-</script></html>
+function printSheet(){let pp=parts().filter(p=>p!==6);if(!chosen.size)return;let ids=shuffled(chosen,setupPreferences.shuffle.verbs);let table=key=>`<table><thead><tr><th>1st PP</th>${pp.map(p=>`<th>PP ${p+1}</th>`).join('')}<th>Definition</th></tr></thead><tbody>${ids.map(i=>`<tr><td>${data[i][0]}</td>${pp.map(p=>`<td>${key?data[i][p]:''}</td>`).join('')}<td>${key?data[i][6]:''}</td></tr>`).join('')}</tbody></table>`;$('printarea').innerHTML='<h2>Principal Parts Lab · Practice worksheet</h2><p>Supply the remaining forms and definition. Use a dash for absent forms.</p>'+table(false)+'<div class="pagebreak"><h2>Answer key</h2>'+table(true)+'</div>';window.print()}drawVerbs();savedView();historyView();updateSummaries();updateKeyboardHelp();
+if (new URLSearchParams(location.search).get('help') === 'keyboard') $('keyboard-help').click();
+</script></body></html>

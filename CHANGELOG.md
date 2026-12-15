@@ -2,6 +2,16 @@
 
 Application versions are module-specific and separate from product standards and handbook versions.
 
+## Principal Parts Lab v0.17
+
+- Align setup, practice controls, fields and review presentation with the shared practice foundations.
+- Make the existing keyboard tutorial available from the module header, including outside written practice.
+
+## Quick Greek v0.7
+
+- Align configuration, answer selection, feedback and progression with the shared practice foundations.
+- Provide access to the shared keyboard tutorial in a separate tab so practice remains available.
+
 ## Let’s Get Greeky — Option B candidate
 
 - Add a public entry with Principal Parts Lab and Quick Greek, and a shared Light/Dark appearance preference.

@@ -459,12 +459,12 @@ async function modes(browser) {
   const classification = page.getByRole('group', {name: 'Card Classification'});
   assert.ok(await help.isVisible());
   assert.match(await help.textContent(), /before flipping it/);
-  assert.equal(await named(page, 'Keyboard Help').isVisible(), false);
+  assert.equal(await named(page, 'Keyboard Help').isVisible(), true);
   assert.equal(await help.locator('button').count(), 1);
-  assert.ok(await named(page, 'PP2 Flip').isVisible());
+  assert.ok(await named(page, 'PP2 Reveal').isVisible());
   assert.ok(await named(page.locator('#flashcard'), 'Reveal All').isVisible());
   assert.ok(await named(page.locator('#flashcard'), 'Hide All').isVisible());
-  await named(page, 'PP2 Flip').tap();
+  await named(page, 'PP2 Reveal').tap();
   assert.equal(await page.locator('.reveal-row').first().getAttribute('aria-expanded'), 'true');
   await named(help, 'Dismiss').tap();
   await named(page, 'Next Card').tap();
@@ -524,7 +524,7 @@ async function stabilization(browser) {
   page.on('pageerror', error => errors.push(error));
   // The old URL must never be requested by a new application document.
   await page.route('**/greek-keyboard.js', route => route.abort());
-  const keyboardURL = page.waitForRequest(request => request.url() === new URL('greek-keyboard.js?v=0.16', base).href);
+  const keyboardURL = page.waitForRequest(request => request.url() === new URL('greek-keyboard.js?v=0.17', base).href);
   await page.addInitScript(() => {
     const viewport = new EventTarget();
     Object.assign(viewport, {scale: 1, offsetTop: 0, height: 640});
@@ -532,7 +532,7 @@ async function stabilization(browser) {
   });
   await setup(page, 'target');
   await keyboardURL;
-  assert.equal(await page.locator('[data-app-version]').innerText(), 'v0.16');
+  assert.equal(await page.locator('[data-app-version]').innerText(), 'v0.17');
   const dock = page.locator('#keyboard');
   const field = page.locator('#practice input[data-answer-index]');
   await field.tap();

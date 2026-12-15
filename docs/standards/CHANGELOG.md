@@ -23,3 +23,6 @@
 - 1.3 (2026-12-11): Extended KB-04 and KB-18 for retrospective letter replacement with retained marks and selection. The responsive tutorial and Worksheet footer changes implement existing requirements.
 
 - 1.6 (2026-12-14): Record the shared explicit Light and Dark requirement and owner-controlled Amplify publication after verified cutover. The initial release accepts the existing keyboard Clear recovery gap temporarily. KB-17 and REC-02 remain in force.
+
+
+- 1.7 (2026-12-14): Record the required component relationships for the initial branded release and persistent keyboard tutorial access across both included modules. Preserve the existing Clear/Undo exception and deferred behavior changes.
