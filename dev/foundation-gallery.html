@@ -15,7 +15,10 @@ label { display: grid; gap: var(--label-gap); max-width: 26rem; }
 input { width: 100%; }
 .palette { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: var(--option-gap); }
 .swatch { display: inline-block; width: 1em; height: 1em; border: var(--functional-border) solid var(--control-line); vertical-align: middle; }
-.samples > span { display: inline-flex; align-items: center; }
+.samples > [data-feedback] {
+  display: inline-flex; align-items: center; justify-content: space-between;
+  gap: var(--group-gap); padding-inline: var(--option-gap);
+}
 .study-reference { padding: var(--group-gap); }
 </style>
 </head>
@@ -49,11 +52,11 @@ input { width: 100%; }
       <a class="study-utility" href="../quick-greek/">Quick Greek</a>
     </p>
     <p class="samples">
-      <button type="button" class="study-choice" aria-pressed="false">○ Available</button>
-      <button type="button" class="study-choice" aria-pressed="true">✓ Selected</button>
+      <button type="button" class="study-choice" aria-pressed="false"><span class="choice-indicator" aria-hidden="true">○</span> Available</button>
+      <button type="button" class="study-choice" aria-pressed="true"><span class="choice-indicator" aria-hidden="true">●</span> Selected</button>
       <button type="button" class="study-choice" disabled>Unavailable</button>
-      <span class="study-choice" data-feedback="correct">✓ Correct</span>
-      <span class="study-choice" data-feedback="incorrect">× Incorrect</span>
+      <span class="study-choice" data-feedback="correct"><span>Correct</span><span aria-hidden="true">✓</span></span>
+      <span class="study-choice" data-feedback="incorrect"><span>Incorrect</span><span aria-hidden="true">×</span></span>
     </p>
     <p class="study-reference"><strong>Expected Answer</strong> <span lang="grc">ἔρχομαι</span></p>
     <p class="study-support">The actions and states illustrate production visual treatments. Practice interactions and evaluation run in the modules.</p>

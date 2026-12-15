@@ -59,7 +59,15 @@ const type = {
         assert.equal(await style(selected, 'backgroundColor'), await style(available, 'backgroundColor'));
         assert.equal(await style(selected, 'borderTopWidth'), '1px');
         assert.match(await style(selected, 'boxShadow'), /1px inset/);
-        assert.match(await selected.innerText(), /✓/);
+        assert.equal(await available.locator('.choice-indicator').innerText(), '○');
+        assert.equal(await selected.locator('.choice-indicator').innerText(), '●');
+        for (const [state, label, symbol] of [['correct', 'Correct', '✓'], ['incorrect', 'Incorrect', '×']]) {
+          const specimen = page.locator(`.study-choice[data-feedback="${state}"]`);
+          assert.equal(await specimen.locator('span').first().innerText(), label);
+          const indicator = specimen.locator('span[aria-hidden="true"]');
+          assert.equal(await indicator.innerText(), symbol);
+          assert((await indicator.boundingBox()).x > (await specimen.locator('span').first().boundingBox()).x);
+        }
         for (const [selector, [size, weight]] of Object.entries(type)) {
           const example = page.locator(selector).first();
           assert.equal(await style(example, 'fontSize'), size, selector);
