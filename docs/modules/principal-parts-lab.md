@@ -88,3 +88,7 @@ After deployment, verify both exits with long marked answers in Chrome for iOS. 
 ## Stage 02 controls
 
 Mode, target, ordinal and review choices use the shared selection treatments. Shuffle and Identify Principal Parts use the joined On/Off control and retain their existing preferences. Still Learning and Got It remain neutral classifications. A separate Card Sorting preference is deferred. Still Learning, Got It and swipe classification remain available.
+
+### Stage 02R setup verification
+
+Grading retains its own disclosure within Configure Mode. Its radio choices use the shared option spacing reference, padded labels and stable selected boundaries. Verify this in the actual module with narrow and enlarged layouts. Start Practice retains its existing placement, validation and session-replacement behavior.

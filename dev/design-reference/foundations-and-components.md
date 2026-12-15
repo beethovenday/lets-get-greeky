@@ -1,0 +1,13 @@
+# Foundations and components
+
+The December 12 Foundational Reference preserves exploratory exports. The later Stage 01 approval applies to the functional references in [VIS-01–14](../../docs/standards/visual-design.md). See [foundation.css](../../foundation.css) for current tokens and the [gallery](../foundation-gallery.html) for isolated states. Default-size setup references include 14px outer, 10px section, 12px group, 6px option and 4px label spacing. Container boundaries and elevation carry meaning in context. An exploratory elevation sample does not establish a rule for every container.
+
+| Family | Approved reference and current use | Earlier or outstanding treatments |
+| --- | --- | --- |
+| Actions | Stage 02 and CTL-01. Filled primary, neutral bordered secondary, subordinate utility. Primary right in a horizontal pair where space permits. Gallery uses equal-width wrapping specimens. PP Lab launch retains its own placement policy. | A universal fixed-width ratio and the final header appearance control are outside the accepted treatment. |
+| Selection and evaluation | SEL-04/06/09. Neutral ordinary choices with leading radio circles or squares, copper selected boundary within the footprint. Correct and Incorrect use trailing check/cross and semantic colors. PP Lab grading uses native radios with legends. | Filled primary-style ordinary selection and checkmarks used as ordinary selection cues are superseded. Self-assessment remains neutral. |
+| Binary configuration | C §02/08A and Stage 02. Joined On/Off with a filled selected segment and selected typography. PP Lab uses it for Shuffle and Identify Principal Parts. | Separate prototype radio cards are superseded for binary settings. Card Sorting preference is deferred. Keep Still Learning, Got It and swipe classification. |
+| Disclosures | C §03/08A, NAV-12 and VIS-03/04. Preserve disclosure semantics, collapsed summaries and independent groups. Use visible boundaries to communicate grouping. | Exact original 08A presentation is missing. Long disclosure bottom closure remains deferred. |
+| Written feedback and keyboard | Keep canonical expected-answer, editing and explicit submission behavior. See 08B/08C. | Focus, field preferences and keyboard exploration carry their own provisional decisions. The temporary Clear/Undo exception remains in force. |
+
+State and accessibility verification includes non-color distinctions, stable control bounds, keyboard focus, 44px control reference where applicable, Light/Dark contrast, narrow and enlarged layouts. Physical-device and VoiceOver verification remain open.

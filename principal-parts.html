@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="application-version" content="0.19"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Let's Get Greeky | Principal Parts Lab</title><link rel="stylesheet" href="foundation.css?v=4"><script src="appearance.js?v=1"></script><style>
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="application-version" content="0.19.1"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Let's Get Greeky | Principal Parts Lab</title><link rel="stylesheet" href="foundation.css?v=4"><script src="appearance.js?v=1"></script><style>
 *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:400 var(--type-body)/var(--study-leading) var(--english-family)}header{background:var(--brand);color:#fff;padding:24px max(20px,calc((100% - 1100px)/2))}h1{margin:0;color:var(--brand-accent)}h2{margin-top:0}main{max-width:1140px;margin:auto;padding:var(--outer-gap)}section{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:16px}button,input,select{font:inherit}button{cursor:pointer;border:1px solid var(--control-line);background:var(--surface);color:var(--ink);border-radius:7px;padding:9px 12px}button.primary{background:var(--primary);color:var(--on-primary)}button:disabled{opacity:.45;cursor:default}input[type=text]{width:100%;padding:9px;border:1px solid var(--control-line);border-radius:6px}label{display:inline-flex;align-items:center;gap:6px;margin:5px 12px 5px 0}small,.muted{color:var(--muted)} .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px}.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0}.verb{border:1px solid var(--line);padding:12px;border-radius:8px;margin:10px 0}.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:8px}.good{color:var(--correct)}.bad{color:var(--incorrect)}.greek{font-family:Georgia,serif;font-size:22px}#printarea{display:none}@media print{header,main>section{display:none!important}#printarea{display:block!important}body{background:white;color:black}main{max-width:none;padding:0}table{width:100%;border-collapse:collapse}td,th{border:1px solid #aaa;padding:12px 5px}td{height:55px}.pagebreak{break-before:page}}@media(max-width:600px){main{padding:var(--outer-gap)}section{padding:13px}.fields{grid-template-columns:repeat(2,minmax(0,1fr))}}
 body { padding-bottom: var(--keyboard-height, 0px); }
 input[type=text] { color: var(--ink); background: var(--surface); }
@@ -510,6 +510,21 @@ html:has(#session-results:not([hidden]) #results-compact:not([inert])) {
 #practice-modes-view .study-action, #session .study-action { min-height: var(--action-min); }
 #practice-modes-view .study-disclosure { margin-block: var(--section-gap); }
 #practice-modes-view .settings { border-block-start-width: var(--divider); }
+/* The outer configuration disclosure supplies the panel boundary. */
+#practice-modes-view #grading-settings {
+  border: 0;
+  border-block-start: var(--divider) solid var(--line);
+  border-radius: 0;
+  margin-block: var(--section-gap) 0;
+}
+#grading-settings > summary { padding-inline: 0; }
+.grading-options legend { margin-block-end: var(--label-gap); }
+.grading-options .option {
+  padding-inline: .625rem;
+  gap: var(--option-gap);
+}
+.grading-options .option + .option { margin-block-start: var(--option-gap); }
+.grading-options .option > span { min-inline-size: 0; overflow-wrap: anywhere; }
 #practice-modes-view .mode-choices small { line-height: var(--study-leading); }
 #keyboard :is(.keyrow,.mark-buttons) button { border-radius: 6px; }
 .recall-identification button[aria-pressed=true],
@@ -598,23 +613,23 @@ html:has(#session-results:not([hidden]) #results-compact:not([inert])) {
           <label><input type="radio" name="shuffle-binary" value="off">Off</label>
         </div>
       </div>
-  <details id="grading-settings">
-    <summary><span>Grading<small id="grading-summary"></small></span></summary>
-    <div class="settings">
-      <fieldset>
-        <legend>Accents</legend>
-        <label class="option study-choice"><input class="study-choice-input" type="radio" name="accent" value="presence" checked><span>Require an Attempt (Default)<small>An accent must be present, but its type and placement are not graded.</small></span></label>
-        <label class="option study-choice"><input class="study-choice-input" type="radio" name="accent" value="strict"><span>Require Exact Accents<small>Accent type and placement must match an accepted answer.</small></span></label>
-        <label class="option study-choice"><input class="study-choice-input" type="radio" name="accent" value="ignore"><span>Ignore Accents<small>Accents are not considered when grading.</small></span></label>
-      </fieldset>
-      <fieldset>
-        <legend>Breathing Marks</legend>
-        <label class="option study-choice"><input class="study-choice-input" type="radio" name="breath" value="correct" checked><span>Require Correct Breathing (Default)<small>Breathing marks must be present where required, with the correct type and placement.</small></span></label>
-        <label class="option study-choice"><input class="study-choice-input" type="radio" name="breath" value="ignore"><span>Ignore Breathing Marks<small>Breathing marks are not considered when grading.</small></span></label>
-      </fieldset>
-      <button onclick="restoreGrading()">Restore Default Grading Settings</button>
-    </div>
-  </details>
+      <details id="grading-settings">
+        <summary><span>Grading<small id="grading-summary"></small></span></summary>
+        <div class="grading-options">
+          <fieldset>
+            <legend>Accents</legend>
+            <label class="option study-choice"><input class="study-choice-input" type="radio" name="accent" value="presence" checked><span>Require an Attempt (Default)<small>An accent must be present, but its type and placement are not graded.</small></span></label>
+            <label class="option study-choice"><input class="study-choice-input" type="radio" name="accent" value="strict"><span>Require Exact Accents<small>Accent type and placement must match an accepted answer.</small></span></label>
+            <label class="option study-choice"><input class="study-choice-input" type="radio" name="accent" value="ignore"><span>Ignore Accents<small>Accents are not considered when grading.</small></span></label>
+          </fieldset>
+          <fieldset>
+            <legend>Breathing Marks</legend>
+            <label class="option study-choice"><input class="study-choice-input" type="radio" name="breath" value="correct" checked><span>Require Correct Breathing (Default)<small>Breathing marks must be present where required, with the correct type and placement.</small></span></label>
+            <label class="option study-choice"><input class="study-choice-input" type="radio" name="breath" value="ignore"><span>Ignore Breathing Marks<small>Breathing marks are not considered when grading.</small></span></label>
+          </fieldset>
+          <button onclick="restoreGrading()">Restore Default Grading Settings</button>
+        </div>
+      </details>
     </div>
   </details>
   <div class="bar mode-actions">
@@ -668,7 +683,7 @@ html:has(#session-results:not([hidden]) #results-compact:not([inert])) {
 </dialog>
 <div id="printarea"></div></main>
 <script src="guidance.js"></script>
-<script src="greek-keyboard.js?v=0.19"></script>
+<script src="greek-keyboard.js?v=0.19.1"></script>
 <script>
 const data=[['λύω','λύσω','ἔλυσα','λέλυκα','λέλυμαι','ἐλύθην','loosen, release'],['παιδεύω','παιδεύσω','ἐπαίδευσα','πεπαίδευκα','πεπαίδευμαι','ἐπαιδεύθην','educate, train'],['λαμβάνω','λήψομαι','ἔλαβον','εἴληφα','εἴλημμαι','ἐλήφθην','take, receive'],['γράφω','γράψω','ἔγραψα','γέγραφα','γέγραμμαι','ἐγράφην','write'],['πέμπω','πέμψω','ἔπεμψα','πέπομφα','πέπεμμαι','ἐπέμφθην','send'],['ἄγω','ἄξω','ἤγαγον','ἦχα','ἦγμαι','ἤχθην','lead, bring'],['φέρω','οἴσω','ἤνεγκον','ἐνήνοχα','ἐνήνεγμαι','ἠνέχθην','carry, bear'],['ὁράω','ὄψομαι','εἶδον','ἑώρακα','ἑώραμαι','ὤφθην','see'],['ἀκούω','ἀκούσομαι','ἤκουσα','ἀκήκοα','—','ἠκούσθην','hear'],['εἰμί','ἔσομαι','—','—','—','—','be']];
 const $ = id => document.getElementById(id);

@@ -2,6 +2,77 @@ const assert = require('node:assert/strict');
 const { chromium } = require('playwright');
 const base = process.env.GREEK_TEST_URL ?? 'http://localhost:3000/';
 
+async function verifyGradingLayout(browser, {width, height, scale, appearance}) {
+  const page = await browser.newPage({viewport: {width, height}, isMobile: width < 800});
+  try {
+    await page.addInitScript(theme => localStorage.setItem('greeky.appearance.v1', theme), appearance);
+    await page.goto(new URL('principal-parts.html', base).href);
+    assert.equal(await page.locator('html').getAttribute('data-appearance'), appearance);
+    await page.locator('html').evaluate((element, size) => { element.style.fontSize = size; }, scale);
+    await page.locator('#target-verbs > summary').click();
+    await page.locator('#mode-configuration > summary').click();
+    const grading = page.locator('#grading-settings');
+    await grading.locator('summary').click();
+    assert(await page.locator('#grading-summary').isHidden());
+    assert.equal(await page.locator('#target-verbs').getAttribute('open'), '');
+    assert(await grading.getByRole('group', {name: 'Accents'}).isVisible());
+    assert(await grading.getByRole('group', {name: 'Breathing Marks'}).isVisible());
+
+    const measure = () => grading.evaluate(disclosure => {
+      const rect = node => {
+        const box = node.getBoundingClientRect();
+        return {x: box.x + scrollX, y: box.y + scrollY, w: box.width, h: box.height};
+      };
+      return {
+        groups: [...disclosure.querySelectorAll('fieldset')].map(group =>
+          [...group.querySelectorAll('label')].map(label => ({
+            card: rect(label),
+            indicator: rect(label.querySelector('input')),
+            text: rect(label.querySelector('span')),
+            description: rect(label.querySelector('small')),
+            padding: parseFloat(getComputedStyle(label).paddingInlineStart)
+          }))
+        ),
+        contentWidth: disclosure.parentElement.clientWidth -
+          parseFloat(getComputedStyle(disclosure.parentElement).paddingInlineStart) -
+          parseFloat(getComputedStyle(disclosure.parentElement).paddingInlineEnd)
+      };
+    });
+    const before = await measure();
+    for (const group of before.groups) {
+      for (const [index, {card, indicator, text, description, padding}] of group.entries()) {
+        assert.equal(padding, scale === '150%' ? 15 : 10);
+        assert.equal(card.w, before.contentWidth);
+        assert(indicator.x >= card.x + padding && indicator.x + indicator.w <= text.x);
+        for (const content of [text, description]) {
+          assert(content.x + content.w <= card.x + card.w - padding);
+          assert(content.y >= card.y && content.y + content.h <= card.y + card.h);
+        }
+        if (index) {
+          const previous = group[index - 1].card;
+          assert.equal(card.y - previous.y - previous.h, scale === '150%' ? 9 : 6);
+        }
+      }
+    }
+    const defaultAccent = grading.getByRole('radio', {name: /Require an Attempt/});
+    const exactAccent = grading.getByRole('radio', {name: /Require Exact Accents/});
+    await defaultAccent.focus();
+    await page.keyboard.press('ArrowDown');
+    assert(await exactAccent.isChecked());
+    assert(await exactAccent.evaluate(input => document.activeElement === input));
+    assert.deepEqual(await measure(), before);
+    await grading.getByRole('button', {name: 'Restore Default Grading Settings'}).click();
+    assert(await defaultAccent.isChecked());
+    await grading.locator('summary').click();
+    assert(await page.locator('#grading-summary').isVisible());
+    assert(await page.locator('#target-verbs').evaluate(details => details.open));
+    assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    assert(await page.locator('#session').isHidden());
+  } finally {
+    await page.close();
+  }
+}
+
 async function verify(browser, width) {
   const page = await browser.newPage({viewport: {width, height: 720}, isMobile: true, hasTouch: true});
   page.setDefaultTimeout(7000);
@@ -237,6 +308,13 @@ async function recallRetries(browser) {
   try {
     for (const width of [320, 390]) await verify(browser, width);
     await recallRetries(browser);
+    for (const appearance of ['light', 'dark']) {
+      for (const [width, height, scale] of [[320, 720, '100%'], [390, 844, '100%'],
+        [390, 844, '150%'], [568, 320, '150%'], [1024, 768, '100%']]) {
+        await verifyGradingLayout(browser, {width, height, scale, appearance});
+      }
+    }
+    console.log('PP Lab grading spacing, bounds, keyboard selection and disclosure composition passed.');
     console.log('PP Lab setup, focused review, footer and mode-preserving retries passed.');
   } finally { await browser.close(); }
 })().catch(error => {console.error(error); process.exitCode = 1;});
