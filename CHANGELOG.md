@@ -2,6 +2,11 @@
 
 Application versions are module-specific and separate from product standards and handbook versions.
 
+## Principal Parts Lab v0.19.2
+
+- Restore aligned configuration disclosures, an independent Saved Study Sets section, visible Worksheet presentation choices and a full-width Start Practice action.
+- Join the breathing preference and keep all three accent policies within mode configuration.
+
 ## Principal Parts Lab v0.19.1
 
 - Restore grading option spacing and internal padding, and simplify the nested Grading disclosure boundary while preserving setup behavior.

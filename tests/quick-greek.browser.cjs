@@ -404,7 +404,7 @@ async function principalParts(browser) {
   await page.locator('#verb-selection').getByRole('button', { name: 'Clear', exact: true }).click();
   await page.locator('#verbs input').first().check();
   await page.locator('#mode-configuration > summary').click();
-  await page.selectOption('#presentation', 'full');
+  await page.locator('[name=presentation][value=full]').check();
   await button(page, 'Start Practice').click();
   const answer = page.locator('#session input[type=text]').first();
   await answer.tap();

@@ -54,3 +54,7 @@ Explore appropriate academic references and approved instructor-aligned textbook
 ## Contextual Dismissal
 
 Explore consistent contextual dismissal for keyboards, menus and popovers. Track the accepted keyboard End target size and the intermittent scroll bounce as separate findings. The technical cause of the bounce remains unverified.
+
+### PP Lab configuration follow-up
+
+Retain the combined worksheet and answer-key print workflow pending a decision about separate action destinations. Verify full-width sticky launch, validation and focus on physical devices. Consider wider adoption of aligned disclosure composition only after PP Lab verification and separate authorization.

@@ -92,3 +92,5 @@ The 08D review composition and viewport investigation remain separate follow-ups
 ## Stage 02R-B configuration reconciliation
 
 The owner accepted the deployed Stage 02R spacing correction following physical-device review. Overall 08A composition fidelity remains open. Recovered static screenshots support standalone disclosure headers and a common content alignment in PP Lab. These are potential reusable patterns after PP Lab verification and separate adoption review. Joined binary controls already apply under SEL-04. Quick Greek and Vocab Vortex receive no configuration adoption authorization from this record. Stage 03 remains paused.
+
+The Stage 02R-B candidate adopts standalone disclosure headers and common alignment in PP Lab, with independent saved-set controls and shared joined binary treatment. Worksheet and answer key still print together pending separate interaction decisions. Shared disclosure adoption in other modules requires separate scope review. Consult the development evidence inventory for matching production captures and current exceptions.
