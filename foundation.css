@@ -11,6 +11,7 @@
   --focus: #96572f;
   --keyboard-selected: #96572f;
   --on-keyboard-selected: #ffffff;
+  --on-selection: #ffffff;
   --primary: #192f44;
   --on-primary: #ffffff;
   --correct: #106427;
@@ -34,6 +35,7 @@
   --focus: #d39568;
   --keyboard-selected: #d39568;
   --on-keyboard-selected: #14283f;
+  --on-selection: #14283f;
   --primary: #d39568;
   --on-primary: #14283f;
   --correct: #8af3a7;
@@ -195,11 +197,6 @@
   background: var(--incorrect-fill);
   box-shadow: none;
 }
-.choice-indicator {
-  flex: none;
-  width: 1.15em;
-  color: var(--focus);
-}
 .study-module .study-disclosure {
   border: var(--functional-border) solid var(--control-line);
   border-radius: var(--control-radius);
@@ -241,4 +238,88 @@
 .study-module .study-choice:is(:disabled,[aria-disabled="true"]):not([data-feedback]) {
   color: var(--muted);
   cursor: default;
+}
+
+/* Native inputs keep their names, form values and keyboard behavior. */
+.study-choice-input,
+.study-selection-mark {
+  appearance: none;
+  box-sizing: border-box;
+  display: inline-grid;
+  place-items: center;
+  flex: 0 0 auto;
+  inline-size: .9em;
+  block-size: .9em;
+  margin: 0;
+  border: 1px solid var(--control-line);
+  color: var(--focus);
+  background: var(--surface);
+  vertical-align: -.05em;
+}
+.study-choice-input[type="radio"],
+.study-selection-mark { border-radius: 50%; }
+.study-selection-mark.multiple { border-radius: 0; }
+.study-choice-input::after,
+.study-selection-mark::after {
+  content: "";
+  inline-size: 65%;
+  block-size: 65%;
+  border-radius: inherit;
+}
+.study-choice-input:checked,
+[aria-pressed="true"] > .study-selection-mark { border-color: currentColor; }
+.study-choice-input:checked::after,
+[aria-pressed="true"] > .study-selection-mark::after { background: currentColor; }
+.study-choice:has(.study-choice-input:focus-visible),
+.study-choice:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+.study-choice:has(.study-choice-input:disabled) { color: var(--muted); }
+.study-choice[data-feedback] > .study-selection-mark { visibility: hidden; }
+
+.study-binary {
+  display: inline-grid;
+  grid-template-columns: repeat(2, max(44px, 3.25rem));
+  border: var(--functional-border) solid var(--control-line);
+  border-radius: var(--control-radius);
+  background: var(--surface);
+  color: var(--ink);
+}
+.study-binary > label {
+  position: relative;
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  min-inline-size: 0;
+  min-block-size: var(--target-min);
+  padding: .25rem .65rem;
+  margin: 0;
+  font-weight: 400;
+  cursor: pointer;
+}
+.study-binary > label + label { border-inline-start: 1px solid var(--control-line); }
+.study-binary > label:first-child { border-radius: 7px 0 0 7px; }
+.study-binary > label:last-child { border-radius: 0 7px 7px 0; }
+.study-binary input {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  opacity: 0;
+}
+.study-binary > label:has(:checked) {
+  background: var(--focus);
+  color: var(--on-selection);
+  font-weight: 700;
+}
+.study-binary > label:has(:focus-visible) {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+  z-index: 1;
+}
+.study-evaluation-mark { justify-self: end; flex: none; }
+@media (forced-colors: active) {
+  .study-choice-input:checked::after,
+  [aria-pressed="true"] > .study-selection-mark::after { background: Highlight; forced-color-adjust: none; }
+  .study-binary > label:has(:checked) { text-decoration: underline; }
 }

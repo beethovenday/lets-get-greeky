@@ -13,3 +13,7 @@ Quick Greek v0.5.2 reduces repetitive success explanations and uses concise, ans
 The approved direction is for Quick Greek to become the broad practice entry point. Dedicated modules continue to offer specialized practice. The [approved strategic direction](../standards/future-exploration.md#approved-strategy-for-integrated-practice) and shared vocabulary model are future work. The December 10 landing prototypes and broader parsing changes remain deferred.
 
 After deployment, verify v0.5.2 on Chrome for iOS. Try one correct and incorrect answer for each mechanic, then leave and return to a partially completed multi-answer parsing. Check that feedback remains near the response and that progress and interaction guidance remain visible at enlarged text sizes.
+
+## Stage 02 controls
+
+Topic and question-type groups retain independent selections and explicit Select All and Clear All actions. Question choices keep their established evaluation timing and grading. Leading markers represent selection and trailing checks or crosses represent academic evaluation.

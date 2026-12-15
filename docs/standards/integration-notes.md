@@ -75,4 +75,10 @@ The branded release applies the existing approved shared treatments within pract
 
 The owner authorized restoring the accepted Foundation Reference and Component Checkpoint assignments in Principal Parts Lab and Quick Greek. [Visual Design System](visual-design.md#stage-01-foundation-references) records the applicable VIS-01–14 references. Ordinary selection uses a neutral surface and preserves its non-color cues. Semantic evaluation, reference and brand treatments retain their distinct roles.
 
-The local reference gallery uses the production foundation stylesheet and appearance controller. It remains outside the release allowlist. Stage 02 adoption requires owner acceptance. The temporary KB-17 and REC-02 Clear/Undo exception and existing behavior deferrals carry forward. Physical-device acceptance remains outstanding for the candidate.
+The local reference gallery uses the production foundation stylesheet and appearance controller. It remains outside the release allowlist. Stage 01 owner acceptance authorized Stage 02 implementation. Stage 03 requires Stage 02 owner acceptance. The temporary KB-17 and REC-02 Clear/Undo exception and existing behavior deferrals carry forward. Physical-device acceptance remains outstanding for the candidate.
+
+## Stage 02 controls
+
+Principal Parts Lab and Quick Greek adopt shared choice marks, action treatments and evaluation cues through the production foundation stylesheet. The gallery exercises the same styles with native selections, bulk operations and joined binary segments. Principal Parts Lab uses joined settings for Shuffle and Identify Principal Parts. Reveal Cards has classification actions and no separate Card Sorting preference at the implementation baseline. Confirm the intended lifecycle and effect before introducing that preference. Classification remains neutral self-assessment.
+
+Vocab Vortex remains a future consumer. Review its collection bulk actions, topic modes, session launch and answer evaluation against these families when its integration is authorized. The existing production appearance button remains in place pending Stage 03. The current keyboard, Clear/Undo exception and PP Lab viewport and intermittent scroll-bounce observations carry forward. Physical-device and VoiceOver verification remain open.

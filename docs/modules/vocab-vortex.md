@@ -46,3 +46,7 @@ Defer linked course copies and exclusions, saved dynamic combinations, vocabular
 - In Complete Lexical Entry, edit a marked letter, tap the answer or use End to resume ordinary entry, and advance through Greek fields to native English. Enter No PP, check field visibility as the toolbar moves, and resume a partly completed round after reload.
 - Try both definition directions and the three preposition tasks. Review submitted values and expected forms. Confirm incorrect and unanswered responses stay distinct, missed-entry practice narrows the pool, and Restart Full Set restores the original targets.
 - Spot-check canonical principal-part feedback, the case-and-meaning requirement, and unobtrusive acceptance of approved English typos. Record any Chrome for iOS findings independently of Chromium and axe results.
+
+## Stage 02 controls
+
+Stage 02 defines shared controls for later adoption. Audit selection scope, bulk actions, indication of incompatible options, and the boundary between choosing a mode and launching it before integrating these components.

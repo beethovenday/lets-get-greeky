@@ -84,3 +84,7 @@ PP Lab distinguishes explicit strip selection from the ordinary caret used to ap
 In a short visual viewport, the keyboard could leave too little space to fit an enlarged Targeted Recall input, so the visibility adjustment stopped before scrolling it into view. The Targeted Recall keyboard now reserves space for the active answer before measuring the dock. This geometry is browser-tested with synthetic visual viewport changes. The exact Chrome for iOS toolbar behavior and the transient bounce remain unverified.
 
 After deployment, verify both exits with long marked answers in Chrome for iOS. Check ordinary selection, insertion and Backspace, then advance through consecutive Targeted Recall questions with Next and No PP as the browser toolbar expands or collapses. Confirm that the final key does not submit and that native Definition and Reverse Recall identification transitions remain usable. Record physical verification and owner acceptance separately.
+
+## Stage 02 controls
+
+Mode, target, ordinal and review choices use the shared selection treatments. Shuffle and Identify Principal Parts use the joined On/Off control and retain their existing preferences. Still Learning and Got It remain neutral classifications. The current module has no separate Card Sorting preference. Its introduction needs confirmation of how it would affect study and review.

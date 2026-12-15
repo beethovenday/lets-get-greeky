@@ -45,7 +45,7 @@ async function verify(browser, width) {
   await button('Save Set').click();
   await openConfig();
   await id('presentation').selectOption('full');
-  await id('shuffle').uncheck();
+  await page.locator('[data-binary="shuffle"] label:has([value="off"])').click();
   await id('grading-settings').locator('summary').click();
   await enable('accent', 'strict');
   await selectMode('worksheet');
@@ -66,7 +66,7 @@ async function verify(browser, width) {
   assert.doesNotMatch(await id('study-set-summary').innerText(), /Definition/);
   await openConfig();
   assert.equal(await id('shuffle').isChecked(), true);
-  await id('shuffle').uncheck();
+  await page.locator('[data-binary="shuffle"] label:has([value="off"])').click();
   await selectMode('worksheet');
   await openConfig();
   assert.equal(await id('presentation').inputValue(), 'full');
@@ -210,7 +210,7 @@ async function recallRetries(browser) {
     for (const part of [3,4,5,6]) await page.locator(`#parts [data-part="${part}"]`).click();
     await page.locator(`[data-mode="${mode}"]`).click();
     await page.locator('#mode-configuration > summary').click();
-    await page.locator('#shuffle').uncheck();
+    await page.locator('[data-binary=shuffle] label:has([value=off])').click();
     await click('Start Practice');
     for (let index = 0; index < 4; index++) {
       const value = index < 2 ? 'wrong' : await page.evaluate(i => questions[i].answer, index);
