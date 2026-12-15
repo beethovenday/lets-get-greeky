@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="application-version" content="0.18"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Let's Get Greeky | Principal Parts Lab</title><link rel="stylesheet" href="foundation.css?v=3"><script src="appearance.js?v=1"></script><style>
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="application-version" content="0.19"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Let's Get Greeky | Principal Parts Lab</title><link rel="stylesheet" href="foundation.css?v=4"><script src="appearance.js?v=1"></script><style>
 *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:400 var(--type-body)/var(--study-leading) var(--english-family)}header{background:var(--brand);color:#fff;padding:24px max(20px,calc((100% - 1100px)/2))}h1{margin:0;color:var(--brand-accent)}h2{margin-top:0}main{max-width:1140px;margin:auto;padding:var(--outer-gap)}section{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:16px}button,input,select{font:inherit}button{cursor:pointer;border:1px solid var(--control-line);background:var(--surface);color:var(--ink);border-radius:7px;padding:9px 12px}button.primary{background:var(--primary);color:var(--on-primary)}button:disabled{opacity:.45;cursor:default}input[type=text]{width:100%;padding:9px;border:1px solid var(--control-line);border-radius:6px}label{display:inline-flex;align-items:center;gap:6px;margin:5px 12px 5px 0}small,.muted{color:var(--muted)} .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px}.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0}.verb{border:1px solid var(--line);padding:12px;border-radius:8px;margin:10px 0}.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:8px}.good{color:var(--correct)}.bad{color:var(--incorrect)}.greek{font-family:Georgia,serif;font-size:22px}#printarea{display:none}@media print{header,main>section{display:none!important}#printarea{display:block!important}body{background:white;color:black}main{max-width:none;padding:0}table{width:100%;border-collapse:collapse}td,th{border:1px solid #aaa;padding:12px 5px}td{height:55px}.pagebreak{break-before:page}}@media(max-width:600px){main{padding:var(--outer-gap)}section{padding:13px}.fields{grid-template-columns:repeat(2,minmax(0,1fr))}}
 body { padding-bottom: var(--keyboard-height, 0px); }
 input[type=text] { color: var(--ink); background: var(--surface); }
@@ -98,14 +98,10 @@ main { max-width: 960px; }
   margin: 0;
   padding: 8px;
   min-height: 56px;
-  border: 1px solid var(--line);
-  border-radius: 8px;
   cursor: pointer;
 }
-#verbs label:has(:checked) { background: var(--surface); border-color: var(--focus); box-shadow: inset 0 0 0 var(--selection-inset) var(--focus); }
 #parts { display: flex; flex-wrap: wrap; gap: 8px; }
-#parts button { border-color: var(--ink); white-space: nowrap; font-weight: 600; }
-#parts button[aria-pressed=true] { background: var(--primary); color: var(--on-primary); }
+#parts button { white-space: nowrap; }
 fieldset { min-inline-size: 0; border: 0; margin: 0 0 12px; padding: 0; }
 legend { font-weight: 700; padding: 0; }
 .option {
@@ -119,7 +115,6 @@ legend { font-weight: 700; padding: 0; }
 }
 .option input { flex: none; width: 18px; height: 18px; margin: 2px 0 0; }
 .option small { line-height: 1.4; }
-.shuffle { border-top: 1px solid var(--line); padding-top: 12px; }
 .resume-bar {
   display: flex;
   align-items: center;
@@ -165,6 +160,7 @@ legend { font-weight: 700; padding: 0; }
   white-space: nowrap;
 }
 .card-sort button { flex: 1; }
+.card-sort button[aria-pressed=true] { text-decoration: underline; text-underline-offset: .2em; }
 header {
   padding-left: max(20px, calc((100% - 1100px) / 2), env(safe-area-inset-left));
   padding-right: max(20px, calc((100% - 1100px) / 2), env(safe-area-inset-right));
@@ -363,9 +359,12 @@ body:has(#keyboard[data-tutorial-step]) { overflow: hidden; }
 #keyboard-help[data-unseen] { background: var(--surface); border-color: var(--focus); }
 #keyboard-help { min-height: 44px; }
 .mode-choices { display: grid; gap: 8px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); }
-.mode-choices button { display: grid; gap: 4px; text-align: start; }
+.mode-choices button { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: baseline; gap: var(--label-gap) var(--option-gap); text-align: start; }
+.mode-choices button small { grid-column: 2; }
 .mode-choices small { color: var(--muted); font-weight: 400; }
 .mode-choices button[aria-pressed=true] { border-color: var(--focus); background: var(--surface); }
+.binary-option { margin-block: var(--section-gap); }
+.binary-option > small { display: block; margin-block-end: var(--label-gap); }
 .mode-actions { position: sticky; bottom: 0; z-index: 1; background: var(--surface);
   padding-block: 6px max(6px, env(safe-area-inset-bottom)); }
 html:has(#practice-modes-view:not([hidden])) { scroll-padding-bottom: 62px; }
@@ -378,8 +377,6 @@ html:has(#practice-modes-view:not([hidden])) { scroll-padding-bottom: 62px; }
 #practice-modes-view .setup-disclosure > summary { padding-block: 14px; }
 #practice-modes-view .setup-disclosure strong { font-size: 1.05rem; }
 #target-compatibility { margin: 0 0 12px; }
-.mode-choices button strong::before { display: inline-block; width: 1.4em; content: '○'; }
-.mode-choices button[aria-pressed=true] strong::before { content: '✓'; }
 .review-filters { display: flex; flex-wrap: wrap; gap: 4px 12px; }
 .review-title { font: 700 1.65rem/1.3 Georgia, serif; overflow-wrap: anywhere; margin: 8px 0; }
 .review-navigation {
@@ -438,8 +435,7 @@ html:has(#session-results:not([hidden]) #results-compact:not([inert])) {
 }
 .recall-identification button { min-width: 0; min-height: 44px; padding-inline: 1px; white-space: nowrap; }
 #dismiss-resume { margin-inline-start: auto; min-width: 44px; min-height: 44px; font-size: 1.25rem; }
-.recall-identification button[aria-pressed=true] { background: var(--surface); border-color: var(--focus); font-weight: 700; }
-.recall-choice-mark { display: inline-block; width: .9em; }
+.recall-identification button > .study-selection-mark { font-size: .7em; margin-inline-end: .16em; }
 .review-given { margin: 12px 0 6px; }
 .recall-review-item { padding: 0; border: 0; margin: 0 0 12px; }
 .recall-breakdown { margin: 6px 0 10px; }
@@ -510,7 +506,8 @@ html:has(#session-results:not([hidden]) #results-compact:not([inert])) {
 #practice-modes-view > h2, #session-title, #results-title {
   font: 700 var(--type-section)/var(--study-leading) var(--english-family);
 }
-#practice-modes-view .mode-choices .study-choice { min-height: var(--action-min); }
+#practice-modes-view .mode-choices .study-choice,
+#practice-modes-view .study-action, #session .study-action { min-height: var(--action-min); }
 #practice-modes-view .study-disclosure { margin-block: var(--section-gap); }
 #practice-modes-view .settings { border-block-start-width: var(--divider); }
 #practice-modes-view .mode-choices small { line-height: var(--study-leading); }
@@ -530,7 +527,7 @@ html:has(#session-results:not([hidden]) #results-compact:not([inert])) {
 <main>
   <div class="resume-bar" id="resume-bar" hidden>
     <span>Practice in progress</span>
-    <button id="resume-practice" class="primary" onclick="resumePractice()">Resume Practice</button>
+    <button id="resume-practice" class="primary study-action" onclick="resumePractice()">Resume Practice</button>
     <button id="dismiss-resume" type="button" aria-label="Dismiss Session Reminder" onclick="dismissResumeReminder()">×</button>
   </div>
 <section id="practice-modes-view" aria-labelledby="practice-modes-title">
@@ -543,8 +540,8 @@ html:has(#session-results:not([hidden]) #results-compact:not([inert])) {
     <div class="settings">
       <p class="muted">Illustrative Attic vocabulary. Check course conventions with your instructor.</p>
       <div class="bar">
-        <button onclick="selectAll(true)">Select All</button>
-        <button onclick="selectAll(false)">Clear</button>
+        <button class="study-utility" onclick="selectAll(true)">Select All</button>
+        <button class="study-utility" onclick="selectAll(false)">Clear</button>
         <input id="search" type="search" aria-label="Find a Verb" placeholder="Find a Verb" oninput="drawVerbs()">
       </div>
       <div id="verbs" class="grid"></div>
@@ -561,8 +558,8 @@ html:has(#session-results:not([hidden]) #results-compact:not([inert])) {
       <div id="parts" role="group" aria-label="Principal Parts and Definition"></div>
       <p id="target-compatibility" class="muted" role="status" hidden></p>
       <div class="bar">
-        <button onclick="selectParts(partOptions)">Select All</button>
-        <button onclick="selectParts([])">Clear</button>
+        <button class="study-utility" onclick="selectParts(partOptions)">Select All</button>
+        <button class="study-utility" onclick="selectParts([])">Clear</button>
       </div>
     </div>
   </details>
@@ -585,23 +582,35 @@ html:has(#session-results:not([hidden]) #results-compact:not([inert])) {
           <option value="full">Full Worksheet</option>
         </select>
       </label>
-      <label id="identify-option" class="option" hidden><input type="checkbox" id="identify-parts">
-        <span>Identify Principal Parts<small>Identify the principal part of the given form in addition to recalling the 1st PP.</small></span>
-      </label>
-      <label class="option shuffle"><input type="checkbox" id="shuffle" checked><span><span id="shuffle-label">Shuffle Questions</span><small>Randomize the practice order.</small></span></label>
+      <div id="identify-option" hidden class="binary-option">
+        <span id="identify-parts-label">Identify Principal Parts</span><small>Identify the principal part of the given form in addition to recalling the 1st PP.</small>
+        <input type="checkbox" id="identify-parts" hidden>
+        <div class="study-binary" role="group" aria-labelledby="identify-parts-label" data-binary="identify-parts">
+          <label><input type="radio" name="identify-parts-binary" value="on">On</label>
+          <label><input type="radio" name="identify-parts-binary" value="off">Off</label>
+        </div>
+      </div>
+      <div class="binary-option">
+        <span id="shuffle-label">Shuffle Questions</span><small>Randomize the practice order.</small>
+        <input type="checkbox" id="shuffle" hidden>
+        <div class="study-binary" role="group" aria-labelledby="shuffle-label" data-binary="shuffle">
+          <label><input type="radio" name="shuffle-binary" value="on">On</label>
+          <label><input type="radio" name="shuffle-binary" value="off">Off</label>
+        </div>
+      </div>
   <details id="grading-settings">
     <summary><span>Grading<small id="grading-summary"></small></span></summary>
     <div class="settings">
       <fieldset>
         <legend>Accents</legend>
-        <label class="option"><input type="radio" name="accent" value="presence" checked><span>Require an Attempt (Default)<small>An accent must be present, but its type and placement are not graded.</small></span></label>
-        <label class="option"><input type="radio" name="accent" value="strict"><span>Require Exact Accents<small>Accent type and placement must match an accepted answer.</small></span></label>
-        <label class="option"><input type="radio" name="accent" value="ignore"><span>Ignore Accents<small>Accents are not considered when grading.</small></span></label>
+        <label class="option study-choice"><input class="study-choice-input" type="radio" name="accent" value="presence" checked><span>Require an Attempt (Default)<small>An accent must be present, but its type and placement are not graded.</small></span></label>
+        <label class="option study-choice"><input class="study-choice-input" type="radio" name="accent" value="strict"><span>Require Exact Accents<small>Accent type and placement must match an accepted answer.</small></span></label>
+        <label class="option study-choice"><input class="study-choice-input" type="radio" name="accent" value="ignore"><span>Ignore Accents<small>Accents are not considered when grading.</small></span></label>
       </fieldset>
       <fieldset>
         <legend>Breathing Marks</legend>
-        <label class="option"><input type="radio" name="breath" value="correct" checked><span>Require Correct Breathing (Default)<small>Breathing marks must be present where required, with the correct type and placement.</small></span></label>
-        <label class="option"><input type="radio" name="breath" value="ignore"><span>Ignore Breathing Marks<small>Breathing marks are not considered when grading.</small></span></label>
+        <label class="option study-choice"><input class="study-choice-input" type="radio" name="breath" value="correct" checked><span>Require Correct Breathing (Default)<small>Breathing marks must be present where required, with the correct type and placement.</small></span></label>
+        <label class="option study-choice"><input class="study-choice-input" type="radio" name="breath" value="ignore"><span>Ignore Breathing Marks<small>Breathing marks are not considered when grading.</small></span></label>
       </fieldset>
       <button onclick="restoreGrading()">Restore Default Grading Settings</button>
     </div>
@@ -609,7 +618,7 @@ html:has(#session-results:not([hidden]) #results-compact:not([inert])) {
     </div>
   </details>
   <div class="bar mode-actions">
-    <button class="primary" onclick="start()">Start Practice</button>
+    <button class="primary study-action" onclick="start()">Start Practice</button>
     <button id="resume-previous" type="button" onclick="resumePractice()" hidden>Resume Previous Session</button>
   </div>
   <div id="mode-notice" role="status"></div>
@@ -659,7 +668,7 @@ html:has(#session-results:not([hidden]) #results-compact:not([inert])) {
 </dialog>
 <div id="printarea"></div></main>
 <script src="guidance.js"></script>
-<script src="greek-keyboard.js?v=0.18"></script>
+<script src="greek-keyboard.js?v=0.19"></script>
 <script>
 const data=[['λύω','λύσω','ἔλυσα','λέλυκα','λέλυμαι','ἐλύθην','loosen, release'],['παιδεύω','παιδεύσω','ἐπαίδευσα','πεπαίδευκα','πεπαίδευμαι','ἐπαιδεύθην','educate, train'],['λαμβάνω','λήψομαι','ἔλαβον','εἴληφα','εἴλημμαι','ἐλήφθην','take, receive'],['γράφω','γράψω','ἔγραψα','γέγραφα','γέγραμμαι','ἐγράφην','write'],['πέμπω','πέμψω','ἔπεμψα','πέπομφα','πέπεμμαι','ἐπέμφθην','send'],['ἄγω','ἄξω','ἤγαγον','ἦχα','ἦγμαι','ἤχθην','lead, bring'],['φέρω','οἴσω','ἤνεγκον','ἐνήνοχα','ἐνήνεγμαι','ἠνέχθην','carry, bear'],['ὁράω','ὄψομαι','εἶδον','ἑώρακα','ἑώραμαι','ὤφθην','see'],['ἀκούω','ἀκούσομαι','ἤκουσα','ἀκήκοα','—','ἠκούσθην','hear'],['εἰμί','ἔσομαι','—','—','—','—','be']];
 const $ = id => document.getElementById(id);
@@ -693,7 +702,7 @@ function store(key, value) {
 function drawVerbs() {
   $('verbs').innerHTML = data.map((verb, index) =>
     [verb[0], verb[6]].join(' ').includes($('search').value)
-      ? `<label><input type="checkbox" value="${index}" ${chosen.has(index) ? 'checked' : ''}>
+      ? `<label class="study-choice"><input class="study-choice-input" type="checkbox" value="${index}" ${chosen.has(index) ? 'checked' : ''}>
         <span><span class="greek" lang="grc">${verb[0]}</span><br><small>${verb[6]}</small></span></label>`
       : '').join('');
 }
@@ -711,7 +720,7 @@ function selectAll(select) {
 }
 
 $('parts').innerHTML = partOptions.map(part =>
-  `<button type="button" data-part="${part}" aria-pressed="true">${partLabel(part)}</button>`).join('');
+  `<button type="button" class="study-choice" data-part="${part}" aria-pressed="true"><span class="study-selection-mark multiple" aria-hidden="true"></span> ${partLabel(part)}</button>`).join('');
 
 $('parts').addEventListener('click', event => {
   const button = event.target.closest('button');
@@ -823,6 +832,10 @@ function updateSummaries() {
   $('shuffle-label').textContent = {reveal: 'Shuffle Cards', worksheet: 'Shuffle Verbs'}[mode] ?? 'Shuffle Questions';
   $('presentation-option').hidden = mode !== 'worksheet';
   $('identify-option').hidden = mode !== 'reverse';
+  for (const control of document.querySelectorAll('[data-binary]')) {
+    const value = $(control.dataset.binary).checked ? 'on' : 'off';
+    control.querySelector(`[value="${value}"]`).checked = true;
+  }
   $('grading-settings').hidden = mode === 'reveal';
   const accents = {presence: 'Accent attempt', strict: 'Exact accents', ignore: 'Ignore accents'};
   const grading = `${accents[radio('accent')]} · ${radio('breath') === 'correct' ? 'Correct breathing' : 'Ignore breathing'}`;
@@ -838,7 +851,7 @@ function updateSummaries() {
 
 $('mode-choices').innerHTML = [...document.querySelectorAll('#mode input')].map(input =>
   `<button type="button" class="study-choice" data-mode="${input.value}" aria-label="${modeLabels[input.value]}" aria-describedby="mode-description-${input.value}">
-    <strong>${modeLabels[input.value]}</strong><small id="mode-description-${input.value}">${input.closest('label').querySelector('small').textContent}</small></button>`).join('');
+    <span class="study-selection-mark" aria-hidden="true"></span><strong>${modeLabels[input.value]}</strong><small id="mode-description-${input.value}">${input.closest('label').querySelector('small').textContent}</small></button>`).join('');
 $('mode-choices').addEventListener('click', event => {
   const option = event.target.closest('[data-mode]');
   if (!option || option.dataset.mode === radio('mode')) return;
@@ -851,7 +864,11 @@ $('mode-choices').addEventListener('click', event => {
 
 $('presentation').value = read('written-presentation', 'focused') === 'full' ? 'full' : 'focused';
 $('presentation').addEventListener('change', event => store('written-presentation', event.target.value));
-$('mode-configuration').addEventListener('change', rememberSetup);
+$('mode-configuration').addEventListener('change', event => {
+  const binary = event.target.closest('[data-binary]');
+  if (binary) $(binary.dataset.binary).checked = event.target.value === 'on';
+  rememberSetup();
+});
 $('practice-modes-view').addEventListener('change', event => {
   if (event.target.closest('#target-verbs')) rememberSetup();
 });
@@ -1094,8 +1111,8 @@ function mountReview(units, {unitLabel, missedLabel = 'Review Missed', render}) 
   let current = units[0];
   reviewControls.innerHTML = `<fieldset class="review-filters">
     <legend class="visually-hidden">Review Filter</legend>
-    <label class="study-choice"><input type="radio" name="review" value="all" checked>Review All</label>
-    <label class="study-choice"><input type="radio" name="review" value="missed">${missedLabel}</label>
+    <label class="study-choice"><input class="study-choice-input" type="radio" name="review" value="all" checked>Review All</label>
+    <label class="study-choice"><input class="study-choice-input" type="radio" name="review" value="missed">${missedLabel}</label>
   </fieldset>`;
   answerReview.innerHTML = `<h3 id="review-title" class="review-title" tabindex="-1"></h3>
     <nav class="review-navigation" aria-label="${unitLabel} Review">
@@ -1281,8 +1298,8 @@ function identificationMarkup(index) {
   return `<fieldset id="identify-response" class="recall-identification" aria-describedby="identify-instruction">
     <legend>Which Principal Part Is Given?</legend>
     <small id="identify-instruction">Select your choice again to clear it.</small>
-    <div class="bar">${partOptions.slice(0, -1).map(p => `<button type="button" data-identify="${p}"
-      aria-pressed="${identifiedParts[index] === p}"><span class="recall-choice-mark" aria-hidden="true">${identifiedParts[index] === p ? '✓' : ''}</span>${ordinals[p]}</button>`).join('')}</div>
+    <div class="bar">${partOptions.slice(0, -1).map(p => `<button type="button" class="study-choice" data-identify="${p}"
+      aria-pressed="${identifiedParts[index] === p}"><span class="study-selection-mark" aria-hidden="true"></span>${ordinals[p]}</button>`).join('')}</div>
   </fieldset>`;
 }
 
@@ -1363,7 +1380,6 @@ practice.addEventListener('click', event => {
   for (const button of $('identify-response').querySelectorAll('button')) {
     const selected = Number(button.dataset.identify) === identifiedParts[index];
     button.setAttribute('aria-pressed', selected);
-    button.querySelector('.recall-choice-mark').textContent = selected ? '✓' : '';
   }
   updateCompletion();
 });
@@ -1511,8 +1527,8 @@ function drawCard(moveFocus = false) {
     open: revealHelpOpen, id: 'reveal-help', dismissLabel: 'Dismiss', inline: true,
   })}
     <div class="bar study-groups" aria-label="Study Groups" role="group">
-      ${Object.entries(studyGroups).map(([group, label]) => `<button type="button" data-study-group="${group}"
-        aria-pressed="${study.group === group}">${label} (${studyCards(group).length})</button>`).join('')}
+      ${Object.entries(studyGroups).map(([group, label]) => `<button type="button" class="study-choice" data-study-group="${group}"
+        aria-pressed="${study.group === group}"><span class="study-selection-mark" aria-hidden="true"></span> ${label} (${studyCards(group).length})</button>`).join('')}
     </div>
     <p class="card-progress" role="status">${verb ? `Card ${study.index + 1} of ${cards.length}` : ''}
       <span>Unsorted: ${count}</span></p>
@@ -1531,7 +1547,7 @@ function drawCard(moveFocus = false) {
             ${eyeIcon(false)}${eyeIcon(true)}
           </button>
         </div>`).join('')}</div>
-      <div class="bar"><button onclick="revealAll(true)">Reveal All</button><button onclick="revealAll(false)">Hide All</button></div>
+      <div class="bar"><button class="study-utility" onclick="revealAll(true)">Reveal All</button><button class="study-utility" onclick="revealAll(false)">Hide All</button></div>
     </div>
     <small>Swipe left for Still Learning or right for Got&nbsp;It.</small>
     <div class="bar card-sort" role="group" aria-label="Card Classification">
@@ -1539,8 +1555,8 @@ function drawCard(moveFocus = false) {
         `<button type="button" data-study-sort="${state}" aria-pressed="${study.classifications.get(id) === state}">${label}</button>`).join('')}
     </div>`}
     ${cards.length ? `<nav class="study-nav" aria-label="Card Navigation">
-      <button data-study-step="-1" ${study.index === 0 ? 'disabled' : ''}>Previous Card</button>
-      ${verb ? '<button data-study-step="1" class="primary">' + (study.index === cards.length - 1 ? 'Finish Study Round' : 'Next Card') + '</button>' : ''}
+      <button class="study-action" data-study-step="-1" ${study.index === 0 ? 'disabled' : ''}>Previous Card</button>
+      ${verb ? '<button data-study-step="1" class="primary study-action">' + (study.index === cards.length - 1 ? 'Finish Study Round' : 'Next Card') + '</button>' : ''}
     </nav>` : ''}`;
   if (verb) enableCardSwipe($('flashcard'));
   if (moveFocus) {
@@ -1870,7 +1886,7 @@ function reviewCard(answer, index) {
   return `<article class="review-card" data-status="${answer.status}" aria-labelledby="review-prompt-${index}">
     <div class="review-heading">
       <${heading} id="review-prompt-${index}">${esc(prompt)}</${heading}>
-      <span class="review-status"><span aria-hidden="true">${answer.status === 'correct' ? '✓ ' : answer.status === 'incorrect' ? '× ' : ''}</span>${status}</span>
+      <span class="review-status">${status}<span class="study-evaluation-mark" aria-hidden="true">${answer.status === 'correct' ? ' ✓' : answer.status === 'incorrect' ? ' ×' : ''}</span></span>
     </div>
     ${answer.status === 'correct' && !answer.note
     ? `<p class="correct-form ${typography}" lang="${language}">${esc(answer.value)}</p>`
@@ -1881,7 +1897,7 @@ function reviewCard(answer, index) {
     ${answer.kind === 'identification' && answer.status === 'correct' && answer.answer.length > 1
       ? `<p>Accepted positions: ${esc(answer.answer.join(' · '))}</p>` : ''}
     ${answer.note ? `<p class="review-note">${esc(answer.note)}</p>` : ''}
-    ${definition ? `<label class="definition-toggle"><input type="checkbox" data-answer="${index}" ${answer.missed ? 'checked' : ''}>Definition Missed</label>` : ''}
+    ${definition ? `<label class="definition-toggle study-choice"><input class="study-choice-input" type="checkbox" data-answer="${index}" ${answer.missed ? 'checked' : ''}>Definition Missed</label>` : ''}
   </article>`;
 }
 
@@ -1931,7 +1947,7 @@ function renderWrittenResults(answers, counts, total) {
   });
   $('retry-options').open = false;
   $('retry-verbs').innerHTML = pool.map(i =>
-    `<label><input type="checkbox" value="${i}"><span lang="grc">${data[i][0]}</span></label>`).join('');
+    `<label class="study-choice"><input class="study-choice-input" type="checkbox" value="${i}"><span lang="grc">${data[i][0]}</span></label>`).join('');
   const retryInputs = [...$('retry-verbs').querySelectorAll('input')];
 
   function updateReview(changedVerb) {

@@ -2,6 +2,14 @@
 
 Application versions are module-specific and separate from product standards and handbook versions.
 
+## Principal Parts Lab v0.19
+
+- Adopt shared selection and action treatments, and joined Shuffle and Identify Principal Parts settings.
+
+## Quick Greek v0.9
+
+- Adopt shared selection markers and trailing evaluation indicators. Provide separate Select All and Clear All actions in each configuration group.
+
 ## Principal Parts Lab v0.18
 
 - Restore the approved Light and Dark functional colors, neutral ordinary selection, shared type roles and control geometry.

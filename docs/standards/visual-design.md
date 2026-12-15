@@ -49,7 +49,7 @@ Success and error colors communicate actual states; expected answers neutral; br
 
 ## Shared Study Components
 
-Use a clear hierarchy of ordinary, secondary and contextual utility controls. Place the primary action at the trailing edge when paired with a secondary action where space permits. Give selected responses a non-color cue and keep evaluation cues distinct from selection. Keep disclosure summaries visible when collapsed. Use readable Greek prompts, persistent field labels and neutral dashed boundaries for expected and reference forms. Keep focus visible, including within written fields. Apply the same relationships in Light and Dark. Narrow and enlarged layouts may reflow to preserve readable controls and existing behavior.
+Use a clear hierarchy of ordinary, secondary and contextual utility controls. Place the primary action at the trailing edge when paired with a secondary action where space permits. Give selected responses a leading circular or square indicator according to choice type. Correct and Incorrect use a trailing check or cross and semantic evaluation colors. Use whitespace and text weight to distinguish contextual utility and secondary actions from the filled primary treatment. Keep per-action icon meanings consistent and preserve the left-facing outlined Backspace key or its Unicode equivalent. Keep disclosure summaries visible when collapsed. Use readable Greek prompts, persistent field labels and neutral dashed boundaries for expected and reference forms. Keep focus visible, including within written fields. Apply the same relationships in Light and Dark. Narrow and enlarged layouts may reflow to preserve readable controls and existing behavior.
 
 ## Approved Future Appearance
 
@@ -85,3 +85,7 @@ Brand colors identify the product. Functional colors communicate state. Ordinary
 - Ordinary action minimum height 50px, general target reference 44px and Greek answer field minimum height 54px.
 
 Type and spacing references scale with enlarged text. Compact utilities and 6px keyboard key radii remain contextual. In Light appearance the dark branded masthead uses a higher-contrast outline. Platform research on deferred component interactions remains separate from these accepted visual assignments.
+
+### Control icon meanings
+
+Back denotes return, and a destination chevron identifies navigation where needed. Disclosure chevrons show expansion and collapse. Settings opens configuration, Help opens assistance, More reveals additional operations, and Undo reverses the applicable action. Eye and crossed-eye treatments denote Reveal and Hide. Save records work, Search finds matching content, Filter narrows a view, and Pin keeps a chosen item accessible. Use those icons where their operations exist and use a text label or accessible name when needed. Academic check and cross indicators represent evaluated outcomes. The temporary Clear/Undo exception and keyboard treatments carry forward to their later review stages.

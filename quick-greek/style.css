@@ -34,7 +34,7 @@ fieldset { border: 0; padding: 0; margin: 0 0 16px; min-inline-size: 0; }
 legend { font-weight: 700; margin-bottom: 5px; padding: 0; }
 .checks { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 175px), 1fr)); gap: 5px; }
 .checks label { display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 4px 8px; background: var(--paper); border-radius: 6px; cursor: pointer; }
-input[type=checkbox] { accent-color: var(--focus); width: 18px; height: 18px; flex: none; }
+input[type=checkbox]:not(.study-choice-input) { accent-color: var(--focus); width: 18px; height: 18px; flex: none; }
 .question-heading { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 12px; }
 form > p { margin-bottom: 12px; }
 .counter, .hint { color: var(--muted); font-size: .9rem; }

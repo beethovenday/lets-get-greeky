@@ -67,7 +67,7 @@ function landing() {
 
 function checkboxes(name, items, selected) {
   return Object.entries(items).map(([id, label]) => `<label class="study-choice">
-    <input type="checkbox" name="${name}" value="${id}" ${selected.includes(id) ? 'checked' : ''}> ${label}
+    <input class="study-choice-input" type="checkbox" name="${name}" value="${id}" ${selected.includes(id) ? 'checked' : ''}> ${label}
   </label>`).join('');
 }
 
@@ -79,8 +79,8 @@ function customize() {
     <h2 tabindex="-1">Customize Practice</h2>
     <p>Choose at least one compatible topic and question type.</p>
     <form id="practice-settings">
-      <fieldset><legend>Grammatical Topics</legend><button type="button" class="study-utility" data-bulk="topic" aria-label="Clear All Grammatical Topics">Clear All</button><div class="checks">${checkboxes('topic', topics, settings.topics)}</div></fieldset>
-      <fieldset><legend>Question Types</legend><button type="button" class="study-utility" data-bulk="kind" aria-label="Clear All Question Types">Clear All</button><div class="checks">${checkboxes('kind', mechanics, settings.kinds)}</div></fieldset>
+      <fieldset><legend>Grammatical Topics</legend><button type="button" class="study-utility" data-bulk="topic" data-select="true" aria-label="Select All Grammatical Topics">Select All</button><button type="button" class="study-utility" data-bulk="topic" data-select="false" aria-label="Clear All Grammatical Topics">Clear All</button><div class="checks">${checkboxes('topic', topics, settings.topics)}</div></fieldset>
+      <fieldset><legend>Question Types</legend><button type="button" class="study-utility" data-bulk="kind" data-select="true" aria-label="Select All Question Types">Select All</button><button type="button" class="study-utility" data-bulk="kind" data-select="false" aria-label="Clear All Question Types">Clear All</button><div class="checks">${checkboxes('kind', mechanics, settings.kinds)}</div></fieldset>
       <fieldset><legend><label for="length">Session Length</label></legend>
         <select name="length" id="length">
           <option value="">Continuous</option>
@@ -112,10 +112,8 @@ function updateConfiguration() {
     ? '' : 'Choose compatible topics and question types.';
   app.querySelector('[type="submit"]').disabled = !available.length;
   for (const button of app.querySelectorAll('[data-bulk]')) {
-    const checked = configurationOptions(button.dataset.bulk).every(option => option.checked);
-    const label = checked ? 'Clear All' : 'Select All';
-    button.textContent = label;
-    button.setAttribute('aria-label', `${label} ${button.closest('fieldset').querySelector('legend').textContent}`);
+    const target = button.dataset.select === 'true';
+    button.disabled = configurationOptions(button.dataset.bulk).every(option => option.checked === target);
   }
 }
 
@@ -134,7 +132,7 @@ function feedback(result) {
   return `<p tabindex="-1" class="feedback ${result ? result.correct ? 'correct' : 'incorrect' : ''}">${escape(result?.message ?? '')}</p>`;
 }
 
-function answers(key, options, selected, result, perOption, property) {
+function answers(key, options, selected, result, perOption, property, multiple = false) {
   return `<div class="choices${(property ?? key) === 'case' ? ' case-choices' : ''}">${options.map(option => {
     const value = typeof option === 'string' ? option : option.value;
     const label = value === 'Finite verb' ? 'Finite Verb' : value;
@@ -148,7 +146,7 @@ function answers(key, options, selected, result, perOption, property) {
       ${instance === undefined ? '' : `data-instance="${instance}"`}
       aria-pressed="${pressed}" ${unavailable ? 'aria-disabled="true"' : ''}
       ${status ? `data-feedback="${status}"` : ''}>
-      <span class="choice-indicator" aria-hidden="true">${pressed ? '●' : '○'}</span><span class="choice-label">${greek(label)}</span><span class="answer-icon" aria-hidden="true">${status === 'correct' ? '✓' : status === 'incorrect' ? '×' : ''}</span>
+      <span class="study-selection-mark${multiple ? ' multiple' : ''}" aria-hidden="true"></span><span class="choice-label">${greek(label)}</span><span class="answer-icon study-evaluation-mark" aria-hidden="true">${status === 'correct' ? '✓' : status === 'incorrect' ? '×' : ''}</span>
       ${status ? `<span class="visually-hidden">, ${status}</span>` : ''}
     </button>`;
   }).join('')}</div>`;
@@ -241,7 +239,7 @@ function exercise({ question, response, options }) {
     }
     default: {
       const multi = question.answers.length > 1;
-      return `${answers('choice', options, response.selected, response.feedback.choice, multi ? response.optionFeedback : undefined, question.property)}
+      return `${answers('choice', options, response.selected, response.feedback.choice, multi ? response.optionFeedback : undefined, question.property, multi)}
         ${feedback(multi && response.feedback.choice?.correct ? undefined : response.feedback.choice)}`;
     }
   }
@@ -330,7 +328,7 @@ app.addEventListener('click', event => {
   announcement.textContent = '';
   if (bulk) {
     const options = configurationOptions(bulk);
-    const select = options.some(option => !option.checked);
+    const select = button.dataset.select === 'true';
     for (const option of options) option.checked = select;
     updateConfiguration();
     return;

@@ -8,7 +8,7 @@ async function verify(browser, width) {
   const errors = [];
   page.on('pageerror', error => errors.push(error.message));
   await page.goto(new URL("principal-parts.html", base).href);
-  assert.equal(await page.locator('[data-app-version]').innerText(), 'v0.18');
+  assert.equal(await page.locator('[data-app-version]').innerText(), 'v0.19');
   const id = name => page.locator('#' + name);
   const button = (name, context = page) => context.getByRole('button', {name, exact:true});
   const click = name => button(name).click();
@@ -60,8 +60,8 @@ async function verify(browser, width) {
   await config();
   assert(await id('presentation-option').isHidden());
   assert.equal(await id('identify-parts').isChecked(),false);
-  await id('identify-parts').check();
-  await id('shuffle').uncheck();
+  await page.locator('[data-binary="identify-parts"] label:has([value="on"])').click();
+  await page.locator('[data-binary="shuffle"] label:has([value="off"])').click();
   assert.match(await id('mode-summary').innerText(),/Identify principal parts/);
   await mode('target');
   await config();
@@ -92,7 +92,7 @@ async function verify(browser, width) {
   assert(await id('resume-bar').isHidden());
   await mode('reverse');
   await config();
-  await id('identify-parts').uncheck();
+  await page.locator('[data-binary="identify-parts"] label:has([value="off"])').click();
   assert(await id('resume-bar').isHidden());
   await click('Start Practice');
   await click('Cancel');
@@ -103,7 +103,7 @@ async function verify(browser, width) {
   assert.match(await id('session-title').innerText(), /Targeted Recall/);
   await click('Configure Mode');
   assert(await id('resume-bar').isHidden());
-  await id('identify-parts').check();
+  await page.locator('[data-binary="identify-parts"] label:has([value="on"])').click();
   await click('Start Practice');
   await click('Start New Session');
   assert.equal(await current().count(),1);
@@ -147,7 +147,7 @@ async function verify(browser, width) {
   assert.equal(await id('completion-status').innerText(),'6 of 8 answered');
   await click('Configure Mode');
   assert(await id('resume-bar').isVisible());
-  await id('identify-parts').uncheck();
+  await page.locator('[data-binary="identify-parts"] label:has([value="off"])').click();
   await click('Resume Practice');
   assert.equal(await button('3rd',id('identify-response')).getAttribute('aria-pressed'),'true');
   await click('Check Answers');
@@ -194,7 +194,7 @@ async function verify(browser, width) {
   assert.equal((await roundQuestions()).length,4);
   assert.equal(await id('completion-status').innerText(),'0 of 8 answered');
   await click('Configure Mode');
-  await id('identify-parts').check();
+  await page.locator('[data-binary="identify-parts"] label:has([value="on"])').click();
   await page.reload();
   await config();
   assert(await id('identify-parts').isChecked());
@@ -207,7 +207,7 @@ async function verify(browser, width) {
   await id('verbs').locator('input').nth(9).check();
   await mode('reverse');
   await config();
-  await id('identify-parts').uncheck();
+  await page.locator('[data-binary="identify-parts"] label:has([value="off"])').click();
   await click('Start Practice');
   assert.deepEqual(await roundQuestions(),[[9,1,'ἔσομαι']]);
   assert(await id('identify-response').isHidden());
@@ -220,7 +220,7 @@ async function verify(browser, width) {
   for (const i of [0,1]) await id('verbs').locator('input').nth(i).check();
   await mode('target');
   await config();
-  await id('shuffle').check();
+  await page.locator('[data-binary="shuffle"] label:has([value="on"])').click();
   await page.evaluate(() => { Math.random = () => .5; });
   await click('Start Practice');
   const mixed = [[0,1,'λύω'],[1,2,'παιδεύω'],[0,2,'λύω'],[1,1,'παιδεύω']];

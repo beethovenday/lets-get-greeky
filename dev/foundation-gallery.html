@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Visual Foundation Reference</title>
-<link rel="stylesheet" href="../foundation.css?v=3">
+<link rel="stylesheet" href="../foundation.css?v=4">
 <script src="../appearance.js?v=1" defer></script>
 <style>
 body { margin: 0; background: var(--paper); color: var(--ink); }
@@ -15,6 +15,20 @@ label { display: grid; gap: var(--label-gap); max-width: 26rem; }
 input { width: 100%; }
 .palette { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: var(--option-gap); }
 .swatch { display: inline-block; width: 1em; height: 1em; border: var(--functional-border) solid var(--control-line); vertical-align: middle; }
+.samples > label { display: inline-flex; align-items: center; gap: var(--option-gap); padding-inline: var(--option-gap); }
+fieldset {
+  border: 0;
+  margin: 0 0 var(--group-gap);
+  min-inline-size: 0;
+  padding: 0;
+}
+legend { padding: 0; margin-block-end: var(--label-gap); font-weight: 600; }
+/* The gallery pairs equal-width specimens and lets both fill a stacked row. */
+.gallery-action-pair > .study-action {
+  flex: 1 1 10rem;
+  min-inline-size: 0;
+  margin-inline-start: 0;
+}
 .samples > [data-feedback] {
   display: inline-flex; align-items: center; justify-content: space-between;
   gap: var(--group-gap); padding-inline: var(--option-gap);
@@ -45,18 +59,39 @@ input { width: 100%; }
   <hr class="study-divider">
   <section>
     <h2 class="study-section-title">Actions and choices</h2>
-    <p class="samples">
+    <p class="study-pair gallery-action-pair">
       <button type="button" class="study-action">Previous Question</button>
       <button type="button" class="study-action primary">Check Answer</button>
+    </p>
+    <p class="samples">
       <a class="study-utility" href="../principal-parts.html">Principal Parts Lab</a>
       <a class="study-utility" href="../quick-greek/">Quick Greek</a>
     </p>
+    <fieldset>
+      <legend>Single Selection</legend>
+      <div class="samples">
+        <label class="study-choice"><input class="study-choice-input" type="radio" name="specimen" checked> Worksheet</label>
+        <label class="study-choice"><input class="study-choice-input" type="radio" name="specimen"> Reverse Recall</label>
+        <label class="study-choice"><input class="study-choice-input" type="radio" name="specimen" disabled> Unavailable</label>
+      </div>
+    </fieldset>
+    <fieldset id="gallery-multiple">
+      <legend>Multiple Selection</legend>
+      <button type="button" class="study-utility" data-select="true">Select All</button>
+      <button type="button" class="study-utility" data-select="false">Clear All</button>
+      <div class="samples">
+        <label class="study-choice"><input class="study-choice-input" type="checkbox" checked> 2nd Principal Part</label>
+        <label class="study-choice"><input class="study-choice-input" type="checkbox"> Definition</label>
+      </div>
+    </fieldset>
+    <p id="gallery-shuffle">Shuffle Questions</p>
+    <div class="study-binary" role="group" aria-labelledby="gallery-shuffle">
+      <label><input type="radio" name="gallery-shuffle" checked>On</label>
+      <label><input type="radio" name="gallery-shuffle">Off</label>
+    </div>
     <p class="samples">
-      <button type="button" class="study-choice" aria-pressed="false"><span class="choice-indicator" aria-hidden="true">○</span> Available</button>
-      <button type="button" class="study-choice" aria-pressed="true"><span class="choice-indicator" aria-hidden="true">●</span> Selected</button>
-      <button type="button" class="study-choice" disabled>Unavailable</button>
-      <span class="study-choice" data-feedback="correct"><span>Correct</span><span aria-hidden="true">✓</span></span>
-      <span class="study-choice" data-feedback="incorrect"><span>Incorrect</span><span aria-hidden="true">×</span></span>
+      <span class="study-choice" data-feedback="correct"><span>Correct</span><span class="study-evaluation-mark" aria-hidden="true">✓</span></span>
+      <span class="study-choice" data-feedback="incorrect"><span>Incorrect</span><span class="study-evaluation-mark" aria-hidden="true">×</span></span>
     </p>
     <p class="study-reference"><strong>Expected Answer</strong> <span lang="grc">ἔρχομαι</span></p>
     <p class="study-support">The actions and states illustrate production visual treatments. Practice interactions and evaluation run in the modules.</p>
@@ -67,6 +102,12 @@ input { width: 100%; }
   </section>
 </main>
 <script>
+  const multiple = document.getElementById('gallery-multiple');
+  multiple.addEventListener('click', event => {
+    const action = event.target.closest('[data-select]');
+    if (!action) return;
+    for (const option of multiple.querySelectorAll('input')) option.checked = action.dataset.select === 'true';
+  });
   const roles = {
     'Page': 'paper', 'Control surface': 'surface', 'Ordinary text': 'ink',
     'Primary action': 'primary', 'Primary action text': 'on-primary', 'Selection and focus': 'focus',
