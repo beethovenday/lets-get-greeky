@@ -36,3 +36,7 @@ Archive locations below refer to the owner-held Stage 02R audit source bundle. C
 - `16179d0e2271bd31124be8e431f6e870c7815fcb4ba890ed5f232c9c0f51706c` · Design handoffs.md
 
 The audit bundle includes the complete source checksum list, including historical device photos. The original runnable studio/component prototypes, composed 08A–08E exports, cited IMG_0901–0905 captures and `ScreenRecording_12-14-2026 14-05-11_1.mp4` were unavailable in the recovered files. The checkpoint preserves approval scope and the owner-reported scroll issue. The cause needs separate verification. Standalone brand recovery and full Headquarters Vocab Vortex evaluation records are historical gaps outside this correction.
+
+## Stage 02R-B recovered static captures
+
+The [08A reconciliation](08a-reconciliation.md#evidence-inventory) records each distinguishable inline screenshot from the owner's original design conversation. The six foundation views and four distinguishable configuration views are visible in the handoff. Start Practice appears in two configuration views. A separate fifth configuration image and the original image bytes were unavailable in the workspace. Original filenames and SHA-256 are pending recovery from the owner-held archive. Keep original image files outside public Git until cleared for distribution. These views are historical static evidence. The original prototype source and 08D recording remain missing.

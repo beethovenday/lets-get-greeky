@@ -88,3 +88,7 @@ Vocab Vortex remains a future consumer. Review its collection bulk actions, topi
 The development-only design reference library indexes the recovered foundations, component decisions and PP Lab compositions, with checksums and approval scope. PP Lab grading now uses the existing option spacing reference and adds internal label padding. A divider groups Grading within Configure Mode while preserving the disclosure and Start Practice behavior. This is a standards-based implementation treatment; original prototype assets remain missing.
 
 The 08D review composition and viewport investigation remain separate follow-ups. The provisional 08B keyboard behavior, temporary Clear/Undo exception, deferred Card Sorting and outstanding physical-device and VoiceOver checks carry forward.
+
+## Stage 02R-B configuration reconciliation
+
+The owner accepted the deployed Stage 02R spacing correction following physical-device review. Overall 08A composition fidelity remains open. Recovered static screenshots support standalone disclosure headers and a common content alignment in PP Lab. These are potential reusable patterns after PP Lab verification and separate adoption review. Joined binary controls already apply under SEL-04. Quick Greek and Vocab Vortex receive no configuration adoption authorization from this record. Stage 03 remains paused.
