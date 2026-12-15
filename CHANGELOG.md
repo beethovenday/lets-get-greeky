@@ -2,6 +2,15 @@
 
 Application versions are module-specific and separate from product standards and handbook versions.
 
+## Principal Parts Lab v0.18
+
+- Restore the approved Light and Dark functional colors, neutral ordinary selection, shared type roles and control geometry.
+- Add a local-only reference gallery that uses the production foundation and appearance preference.
+
+## Quick Greek v0.8
+
+- Restore shared visual reference roles in setup, practice choices and feedback across Light and Dark.
+
 ## Principal Parts Lab v0.17
 
 - Align setup, practice controls, fields and review presentation with the shared practice foundations.

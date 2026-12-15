@@ -15,7 +15,7 @@
       <p class="brand">Let’s Get Greeky</p>
       <h1>Product Handbook</h1>
       <p>Design Principles &amp; Product Standards</p>
-      <p class="version">Standards v1.7 · Approved December 14, 2026</p>
+      <p class="version">Standards v1.8 · Approved December 14, 2026</p>
     </div>
   </header>
   <nav aria-label="Handbook" class="tabs">
@@ -228,12 +228,18 @@
 <article class="entry" id="vis-12" data-standard="VIS-12"><h3><a href="#vis-12"><span class="standard-id">VIS-12</span> <span class="standard-title">Evaluation Emphasis</span></a></h3><p class="requirement">Proportionate evaluation emphasis.</p></article>
 <article class="entry" id="vis-13" data-standard="VIS-13"><h3><a href="#vis-13"><span class="standard-id">VIS-13</span> <span class="standard-title">Non-Color Communication</span></a></h3><p class="requirement">No essential color-only communication.</p></article>
 <article class="entry" id="vis-14" data-standard="VIS-14"><h3><a href="#vis-14"><span class="standard-id">VIS-14</span> <span class="standard-title">Responsive Layout</span></a></h3><p class="requirement">Responsive layout for space, content length, scaling and orientation.</p></article>
-<p>Success and error colors communicate actual states; expected answers neutral; brand colors contextual. No exact tokens approved.</p>
+<p>Success and error colors communicate actual states; expected answers neutral; brand colors contextual.</p>
 <h3>Shared Study Components</h3>
 <p>Use a clear hierarchy of ordinary, secondary and contextual utility controls. Place the primary action at the trailing edge when paired with a secondary action where space permits. Give selected responses a non-color cue and keep evaluation cues distinct from selection. Keep disclosure summaries visible when collapsed. Use readable Greek prompts, persistent field labels and neutral dashed boundaries for expected and reference forms. Keep focus visible, including within written fields. Apply the same relationships in Light and Dark. Narrow and enlarged layouts may reflow to preserve readable controls and existing behavior.</p>
 <h3>Approved Future Appearance</h3>
-<p>The initial branded release uses shared, explicit Light and Dark choices independent of device appearance. Changing the choice preserves active practice. Preserve the choice across included modules when browser storage is available. Exact visual tokens remain implementation references subject to contrast and usability verification.</p>
-<p>See <a href="#future-exploration">Future Exploration</a> for deferred visual specifications.</p></section>
+<p>The initial branded release uses shared, explicit Light and Dark choices independent of device appearance. Changing the choice preserves active practice. Preserve the choice across included modules when browser storage is available. The Stage 01 reference assignments below apply to the included modules. Contrast and usability verification remain required.</p>
+<p>See <a href="#future-exploration">Future Exploration</a> for deferred visual specifications.</p>
+<h3>Stage 01 Foundation References</h3>
+<p>The owner-accepted Design System Consolidation Foundational Reference and Component Checkpoint, as confirmed in the Stage 01 authorization, establish the following functional assignments. Each pair gives Light first and Dark second.</p>
+<ul><li>Page: #EFEAE1 / #14283F</li><li>Control surface: #F8F5EF / #23394E</li><li>Ordinary text: #192F44 / #F8F5EF</li><li>Primary action: #192F44 / #D39568</li><li>Primary action text: #FFFFFF / #14283F</li><li>Selection and focus: #96572F / #D39568</li><li>Functional border: #7B7C76 / #798A9B</li><li>Decorative divider: #C6C3BB / #4B5E71</li><li>Correct text and border: #106427 / #8AF3A7</li><li>Correct fill: #CCEECF / #1F5A4C</li><li>Incorrect text and border: #A10E0E / #FABBBA</li><li>Incorrect fill: #F5C5C1 / #582D3A</li><li>Expected or reference border: #686661 / #B6B3AC</li></ul>
+<p>Brand colors identify the product. Functional colors communicate state. Ordinary selected controls retain the neutral surface and use a copper boundary and a visible non-color indicator. Draw a 2px selected boundary within the existing footprint. Filled primary actions, binary segments, keyboard letters and passage selections may use their existing contextual treatments.</p>
+<ul><li>System UI for English and Georgia for Greek, with a default line height of 1.3.</li><li>Greek prompt 36px, Greek answer 26px and Greek passage 27px at regular weight.</li><li>English body 16px regular, option 16px medium, supporting text 14px regular, field label 18px semibold, section title 20px bold and ordinary action 19px semibold.</li><li>Outer spacing 14px, section spacing 10px, group spacing 12px, option spacing 6px and label spacing 4px.</li><li>Ordinary radius 8px, functional border 1px and decorative divider 1.5px.</li><li>Ordinary action minimum height 50px, general target reference 44px and Greek answer field minimum height 54px.</li></ul>
+<p>Type and spacing references scale with enlarged text. Compact utilities and 6px keyboard key radii remain contextual. In Light appearance the dark branded masthead uses a higher-contrast outline. Platform research on deferred component interactions remains separate from these accepted visual assignments.</p></section>
 <section id="ux-writing"><a class="return" href="#browse">← Return to Browse</a><h2 tabindex="-1">UX Writing &amp; Terminology</h2><p><a href="#browse">Product Standards Index</a></p>
 <article class="entry" id="uxw-01" data-standard="UXW-01"><h3><a href="#uxw-01"><span class="standard-id">UXW-01</span> <span class="standard-title">Title Case</span></a></h3><p class="requirement">Title Case buttons, navigation, headings and field labels.</p></article>
 <article class="entry" id="uxw-02" data-standard="UXW-02"><h3><a href="#uxw-02"><span class="standard-id">UXW-02</span> <span class="standard-title">Sentence Case</span></a></h3><p class="requirement">Sentence case instructions, descriptions, status and feedback.</p></article>
@@ -364,6 +370,7 @@
     <section id="changelog">
       <h2 tabindex="-1">Standards Changelog</h2>
       <p><a href="#browse">Product Standards Index</a></p>
+<ul><li>1.8 (2026-12-14): Record the accepted Stage 01 functional color, type and geometry references under VIS-01–14. Brand assignments remain distinct from functional states. The release preserves the existing interaction deferrals.</li></ul>
 <ul><li>1.0 (2026-12-08): Product owner approved consolidation of original principles and subsequent design explorations. Supersessions: persistent module help replaces standalone Keyboard Help; explicit Expected Answer label; Clear with Undo; neutral specific confirmations; distinct progress/correctness metrics; noninterruptive motivation; WCAG 2.2 AA target. No application redesign authorized.</li></ul>
 <ul><li>2026-12-08 v1.0 clarification. The product owner confirmed that the <a href="#visual-design">approved future Light and Dark requirement</a> carries forward. Detailed theme specifications, visual tokens, and implementation remain deferred.</li></ul>
 <ul><li>1.1 (2026-12-09): Approved terminology and refinements from PP Lab usability review. Added NAV-11–12, INT-36–38, CTL-01–02 and UXW-19–20. PP Lab replaces separate Study Set and Practice Settings destinations with Target Verbs and Configure Mode disclosures on Practice Modes. Focused review and mode-preserving retry replace the stacked review. Definition grading remains deferred. The compact review actions and adjacent Greek labels await physical-device validation.</li></ul>
@@ -380,7 +387,7 @@
       <a class="return" id="return-detail" href="#browse">← Return to Browse</a>
       <p class="eyebrow" id="detail-category"></p>
       <h2 tabindex="-1"></h2>
-      <p class="version">Standards v1.7 · Approved December 14, 2026</p>
+      <p class="version">Standards v1.8 · Approved December 14, 2026</p>
       <div id="detail-requirement"></div>
       <div class="actions"><button id="copy-standard" type="button">Copy Standard</button><button id="copy-link" type="button">Copy Link</button></div>
       <p id="copy-status" role="status"></p>

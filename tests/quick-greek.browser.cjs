@@ -67,7 +67,7 @@ async function quickGreek(browser) {
     await page.addInitScript(() => { Math.random = () => .999; });
     await page.goto(new URL('quick-greek/', base).href);
     assert.equal(await heading(page, 'Quick Greek').count(), 1);
-    assert.equal(await page.locator('[data-app-version]').textContent(), 'v0.7');
+    assert.equal(await page.locator('[data-app-version]').textContent(), 'v0.8');
     await layout(page);
     assert.deepEqual(await page.locator('#app h2').allTextContents(), ['Quick Start', 'Customize Practice', 'Focused Practice']);
     await button(page, 'Start Mixed Practice').click();
@@ -407,8 +407,8 @@ async function principalParts(browser) {
   await page.selectOption('#presentation', 'full');
   await button(page, 'Start Practice').click();
   const answer = page.locator('#session input[type=text]').first();
-  await answer.click();
-  assert.equal(await page.locator('#keyboard').isVisible(), true);
+  await answer.tap();
+  await page.locator('#keyboard').waitFor({state: 'visible', timeout: 8000});
   await page.locator('#keyboard .keyrow button').first().click();
   assert.ok(await answer.inputValue());
   await page.locator('#keyboard [aria-label=Backspace]').click();

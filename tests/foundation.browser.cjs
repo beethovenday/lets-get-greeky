@@ -7,6 +7,7 @@ const button = (page, name) => page.getByRole('button', {name, exact:true});
 const toggle = page => button(page, 'Dark Appearance');
 
 async function checkAppearance(page, theme) {
+  await page.waitForLoadState('domcontentloaded');
   assert.equal(await page.locator('html').getAttribute('data-appearance'), theme);
   assert.equal(await toggle(page).getAttribute('aria-pressed'), String(theme === 'dark'));
   assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));

@@ -70,3 +70,9 @@ Option B includes Principal Parts Lab and Quick Greek. Vocab Vortex remains outs
 ## Option B corrective component adoption
 
 The branded release applies the existing approved shared treatments within practice modules. Principal Parts Lab exposes its existing tutorial in the header. Quick Greek opens that tutorial in a separate tab, keeping active practice available in its original tab. Review feedback retains existing scoring, accepted answers and definition self-assessment. The revised visual fields and actions do not change parsing rules, Reveal sorting, results behavior, keyboard editing or the initial-release Clear/Undo exception. Device and student-sharing acceptance remain separate.
+
+## Stage 01 visual foundations
+
+The owner authorized restoring the accepted Foundation Reference and Component Checkpoint assignments in Principal Parts Lab and Quick Greek. [Visual Design System](visual-design.md#stage-01-foundation-references) records the applicable VIS-01–14 references. Ordinary selection uses a neutral surface and preserves its non-color cues. Semantic evaluation, reference and brand treatments retain their distinct roles.
+
+The local reference gallery uses the production foundation stylesheet and appearance controller. It remains outside the release allowlist. Stage 02 adoption requires owner acceptance. The temporary KB-17 and REC-02 Clear/Undo exception and existing behavior deferrals carry forward. Physical-device acceptance remains outstanding for the candidate.

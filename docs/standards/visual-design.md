@@ -45,7 +45,7 @@ No essential color-only communication.
 
 Responsive layout for space, content length, scaling and orientation.
 
-Success and error colors communicate actual states; expected answers neutral; brand colors contextual. No exact tokens approved.
+Success and error colors communicate actual states; expected answers neutral; brand colors contextual.
 
 ## Shared Study Components
 
@@ -53,6 +53,35 @@ Use a clear hierarchy of ordinary, secondary and contextual utility controls. Pl
 
 ## Approved Future Appearance
 
-The initial branded release uses shared, explicit Light and Dark choices independent of device appearance. Changing the choice preserves active practice. Preserve the choice across included modules when browser storage is available. Exact visual tokens remain implementation references subject to contrast and usability verification.
+The initial branded release uses shared, explicit Light and Dark choices independent of device appearance. Changing the choice preserves active practice. Preserve the choice across included modules when browser storage is available. The Stage 01 reference assignments below apply to the included modules. Contrast and usability verification remain required.
 
 See [Future Exploration](future-exploration.md) for deferred visual specifications.
+
+## Stage 01 Foundation References
+
+The owner-accepted Design System Consolidation Foundational Reference and Component Checkpoint, as confirmed in the Stage 01 authorization, establish the following functional assignments. Each pair gives Light first and Dark second.
+
+- Page: #EFEAE1 / #14283F
+- Control surface: #F8F5EF / #23394E
+- Ordinary text: #192F44 / #F8F5EF
+- Primary action: #192F44 / #D39568
+- Primary action text: #FFFFFF / #14283F
+- Selection and focus: #96572F / #D39568
+- Functional border: #7B7C76 / #798A9B
+- Decorative divider: #C6C3BB / #4B5E71
+- Correct text and border: #106427 / #8AF3A7
+- Correct fill: #CCEECF / #1F5A4C
+- Incorrect text and border: #A10E0E / #FABBBA
+- Incorrect fill: #F5C5C1 / #582D3A
+- Expected or reference border: #686661 / #B6B3AC
+
+Brand colors identify the product. Functional colors communicate state. Ordinary selected controls retain the neutral surface and use a copper boundary and a visible non-color indicator. Draw a 2px selected boundary within the existing footprint. Filled primary actions, binary segments, keyboard letters and passage selections may use their existing contextual treatments.
+
+- System UI for English and Georgia for Greek, with a default line height of 1.3.
+- Greek prompt 36px, Greek answer 26px and Greek passage 27px at regular weight.
+- English body 16px regular, option 16px medium, supporting text 14px regular, field label 18px semibold, section title 20px bold and ordinary action 19px semibold.
+- Outer spacing 14px, section spacing 10px, group spacing 12px, option spacing 6px and label spacing 4px.
+- Ordinary radius 8px, functional border 1px and decorative divider 1.5px.
+- Ordinary action minimum height 50px, general target reference 44px and Greek answer field minimum height 54px.
+
+Type and spacing references scale with enlarged text. Compact utilities and 6px keyboard key radii remain contextual. In Light appearance the dark branded masthead uses a higher-contrast outline. Platform research on deferred component interactions remains separate from these accepted visual assignments.

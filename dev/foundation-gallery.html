@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Visual Foundation Reference</title>
+<link rel="stylesheet" href="../foundation.css?v=3">
+<script src="../appearance.js?v=1" defer></script>
+<style>
+body { margin: 0; background: var(--paper); color: var(--ink); }
+main { max-width: 56rem; margin: auto; padding: var(--outer-gap); }
+section { margin-block: var(--section-gap); padding-block: var(--group-gap); }
+.samples { display: flex; flex-wrap: wrap; align-items: center; gap: var(--option-gap); }
+label { display: grid; gap: var(--label-gap); max-width: 26rem; }
+input { width: 100%; }
+.palette { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: var(--option-gap); }
+.swatch { display: inline-block; width: 1em; height: 1em; border: var(--functional-border) solid var(--control-line); vertical-align: middle; }
+.samples > span { display: inline-flex; align-items: center; }
+.study-reference { padding: var(--group-gap); }
+</style>
+</head>
+<body class="study-module">
+<main>
+  <h1>Visual Foundation Reference</h1>
+  <button type="button" data-appearance-toggle aria-pressed="false">Dark Appearance</button>
+  <section>
+    <h2 class="study-section-title">Functional colors</h2>
+    <ul class="palette"></ul>
+  </section>
+  <hr class="study-divider">
+  <section>
+    <h2 class="study-section-title">Answer typography</h2>
+    <p>Recall the first principal part.</p>
+    <p class="study-prompt" lang="grc">ἐλθών</p>
+    <label><span class="study-field-label">First Principal Part</span>
+      <input class="study-field greek" lang="grc" value="ἔρχομαι">
+    </label>
+    <p class="study-support">Press Tab to see the production focus treatments.</p>
+    <p class="study-passage" lang="grc">χαῖρε, ὦ φίλε.</p>
+    <p class="study-support">Greek passage typography specimen. Passage interaction is outside this stage.</p>
+  </section>
+  <hr class="study-divider">
+  <section>
+    <h2 class="study-section-title">Actions and choices</h2>
+    <p class="samples">
+      <button type="button" class="study-action">Previous Question</button>
+      <button type="button" class="study-action primary">Check Answer</button>
+      <a class="study-utility" href="../principal-parts.html">Principal Parts Lab</a>
+      <a class="study-utility" href="../quick-greek/">Quick Greek</a>
+    </p>
+    <p class="samples">
+      <button type="button" class="study-choice" aria-pressed="false">○ Available</button>
+      <button type="button" class="study-choice" aria-pressed="true">✓ Selected</button>
+      <button type="button" class="study-choice" disabled>Unavailable</button>
+      <span class="study-choice" data-feedback="correct">✓ Correct</span>
+      <span class="study-choice" data-feedback="incorrect">× Incorrect</span>
+    </p>
+    <p class="study-reference"><strong>Expected Answer</strong> <span lang="grc">ἔρχομαι</span></p>
+    <p class="study-support">The actions and states illustrate production visual treatments. Practice interactions and evaluation run in the modules.</p>
+  </section>
+  <section>
+    <h2 class="study-section-title">Geometry</h2>
+    <ul class="geometry"></ul>
+  </section>
+</main>
+<script>
+  const roles = {
+    'Page': 'paper', 'Control surface': 'surface', 'Ordinary text': 'ink',
+    'Primary action': 'primary', 'Primary action text': 'on-primary', 'Selection and focus': 'focus',
+    'Functional border': 'control-line', 'Decorative divider': 'line', 'Correct text and border': 'correct',
+    'Correct fill': 'correct-fill', 'Incorrect text and border': 'incorrect',
+    'Incorrect fill': 'incorrect-fill', 'Expected or reference border': 'reference-line'
+  };
+  const geometry = {
+    'Outer spacing': 'outer-gap', 'Section spacing': 'section-gap', 'Group spacing': 'group-gap',
+    'Option spacing': 'option-gap', 'Label spacing': 'label-gap', 'Control radius': 'control-radius',
+    'Functional border': 'functional-border', 'Decorative divider': 'divider',
+    'Action minimum': 'action-min', 'General control target': 'target-min', 'Greek answer minimum': 'field-min'
+  };
+  function renderReferences() {
+    const style = getComputedStyle(document.documentElement);
+    for (const [selector, references] of [['.palette', roles], ['.geometry', geometry]]) {
+      const items = Object.entries(references).map(([label, token]) => {
+        const item = document.createElement('li');
+        const value = style.getPropertyValue('--' + token).trim();
+        if (selector === '.palette') {
+          const swatch = document.createElement('span');
+          swatch.className = 'swatch';
+          swatch.style.background = value;
+          swatch.setAttribute('aria-hidden', 'true');
+          item.append(swatch, ' ');
+        }
+        item.append(label + ' ' + value);
+        return item;
+      });
+      document.querySelector(selector).replaceChildren(...items);
+    }
+  }
+  new MutationObserver(renderReferences).observe(document.documentElement, {
+    attributes: true, attributeFilter: ['data-appearance']
+  });
+  renderReferences();
+</script>
+</body>
+</html>
