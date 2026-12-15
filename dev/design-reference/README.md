@@ -1,0 +1,11 @@
+# LGG design reference library
+
+Development-only. The library distinguishes decisions from deployment and verification. Start with the current [canonical standards](../../docs/standards/README.md), then follow the decision lineage for the context under review. Check an actual module even if the [component gallery](../foundation-gallery.html) passes. Its layout is local to the gallery.
+
+| Reference | Use |
+| --- | --- |
+| [Foundations and components](foundations-and-components.md) | Functional tokens, contextual states, implementation references and superseded treatments |
+| [Composed experiences](compositions.md) | PP Lab 08A–08E, status, approved behaviors and verification |
+| [Provenance manifest](provenance.md) | Source types, archived evidence names and hashes, pinned commits and missing originals |
+
+Review new evidence using its source ID, revision or checksum, approval scope, applicable standards, fixture and viewport, Light/Dark state, and outstanding verification. Label any future reconstruction explicitly. Place permissions-uncertain evidence in the owner-held archive. Use unrestricted illustrative data and exclude the development tree from the public package.

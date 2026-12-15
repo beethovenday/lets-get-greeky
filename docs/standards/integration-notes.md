@@ -82,3 +82,9 @@ The local reference gallery uses the production foundation stylesheet and appear
 Principal Parts Lab and Quick Greek adopt shared choice marks, action treatments and evaluation cues through the production foundation stylesheet. The gallery exercises the same styles with native selections, bulk operations and joined binary segments. Principal Parts Lab uses joined settings for Shuffle and Identify Principal Parts. Reveal Cards retains its existing classification actions and swipe behavior. A separate Card Sorting preference is deferred in Future Exploration. Classification remains neutral self-assessment.
 
 Vocab Vortex remains a future consumer. Review its collection bulk actions, topic modes, session launch and answer evaluation against these families when its integration is authorized. The existing production appearance button remains in place pending Stage 03. The current keyboard, Clear/Undo exception and PP Lab viewport and intermittent scroll-bounce observations carry forward. Physical-device and VoiceOver verification remain open.
+
+## Stage 02R reference preservation
+
+The development-only design reference library indexes the recovered foundations, component decisions and PP Lab compositions, with checksums and approval scope. PP Lab grading now uses the existing option spacing reference and adds internal label padding. A divider groups Grading within Configure Mode while preserving the disclosure and Start Practice behavior. This is a standards-based implementation treatment; original prototype assets remain missing.
+
+The 08D review composition and viewport investigation remain separate follow-ups. The provisional 08B keyboard behavior, temporary Clear/Undo exception, deferred Card Sorting and outstanding physical-device and VoiceOver checks carry forward.

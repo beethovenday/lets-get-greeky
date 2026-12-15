@@ -2,6 +2,10 @@
 
 Application versions are module-specific and separate from product standards and handbook versions.
 
+## Principal Parts Lab v0.19.1
+
+- Restore grading option spacing and internal padding, and simplify the nested Grading disclosure boundary while preserving setup behavior.
+
 ## Principal Parts Lab v0.19
 
 - Adopt shared selection and action treatments, and joined Shuffle and Identify Principal Parts settings.

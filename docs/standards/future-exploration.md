@@ -16,6 +16,10 @@ The [accepted Stage 01 foundation references](visual-design.md) specify function
 
 Context-specific layout, breakpoints, elevation, icon library and motion specifications remain deferred. The accepted Stage 02 control specification is recorded under SEL-04 and CTL-01. Vocab Vortex adoption and physical verification remain open. Final production appearance-control presentation is deferred to Stage 03 Header Composition. A System appearance option and broader theme architecture remain proposals. [Explicit Light and Dark choices](visual-design.md#approved-future-appearance) are an approved platform requirement.
 
+### PP Lab Results and Review Follow-up
+
+Stage 02R preserves the recovered 08A–08E decisions in the development reference library. The 08D corrective task remains separate. Compare optional review expansion, flanking navigation and the transition from compact to full actions with the approved composition. Preserve existing review and retry behavior until that work is authorized. Original prototypes and the cited recording remain missing. Physical-device and VoiceOver checks, viewport behavior and the intermittent scroll-bounce investigation remain open. Stage 03 awaits explicit Stage 02R acceptance.
+
 ### Reveal Cards Sorting Preference
 
 A separate Card Sorting preference is deferred. Before considering it, determine how turning sorting off would affect Still Learning and Got It, swipe classification, previously classified cards, and the results, review and repetition flows. Current classification remains available.
