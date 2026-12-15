@@ -1,0 +1,11 @@
+version: 1
+frontend:
+  phases:
+    build:
+      commands:
+        - test "${AWS_BRANCH:-}" = main
+        - python3 scripts/package-public-site.py --output .amplify-public
+  artifacts:
+    baseDirectory: .amplify-public
+    files:
+      - '**/*'

@@ -49,6 +49,6 @@ Success and error colors communicate actual states; expected answers neutral; br
 
 ## Approved Future Appearance
 
-Site-wide support for both Light and Dark appearance remains a previously approved future product requirement and carries forward in v1.0. Detailed theme specifications, visual tokens, and implementation remain deferred.
+The initial branded release uses shared, explicit Light and Dark choices independent of device appearance. Changing the choice preserves active practice. Preserve the choice across included modules when browser storage is available. Exact visual tokens remain implementation references subject to contrast and usability verification.
 
 See [Future Exploration](future-exploration.md) for deferred visual specifications.

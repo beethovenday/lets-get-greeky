@@ -67,7 +67,7 @@ async function quickGreek(browser) {
     await page.addInitScript(() => { Math.random = () => .999; });
     await page.goto(new URL('quick-greek/', base).href);
     assert.equal(await heading(page, 'Quick Greek').count(), 1);
-    assert.equal(await page.locator('[data-app-version]').textContent(), 'v0.5.2');
+    assert.equal(await page.locator('[data-app-version]').textContent(), 'v0.6');
     await layout(page);
     assert.deepEqual(await page.locator('#app h2').allTextContents(), ['Quick Start', 'Customize Practice', 'Focused Practice']);
     await button(page, 'Start Mixed Practice').click();
@@ -398,7 +398,7 @@ async function principalParts(browser) {
   const page = await browser.newPage({ viewport: { width: 390, height: 740 }, isMobile: true, hasTouch: true });
   const errors = [];
   page.on('pageerror', error => errors.push(error));
-  await page.goto(base);
+  await page.goto(new URL("principal-parts.html", base).href);
   assert.match(await page.title(), /Principal Parts Lab/);
   await page.locator('#target-verbs > summary').click();
   await page.locator('#verb-selection').getByRole('button', { name: 'Clear', exact: true }).click();

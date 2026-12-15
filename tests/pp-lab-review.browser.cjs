@@ -14,7 +14,7 @@ async function verify(browser, width) {
     Object.defineProperty(viewport, 'height', {get: () => viewport.testHeight ?? innerHeight});
     Object.defineProperty(window, 'visualViewport', {value: viewport});
   });
-  await page.goto(base);
+  await page.goto(new URL("principal-parts.html", base).href);
   const id = value => page.locator('#' + value);
   const button = (name, scope = page) => scope.getByRole('button', {name, exact: true});
   const selectMode = mode => id('mode-choices').locator(`[data-mode=${mode}]`).click();
@@ -201,7 +201,7 @@ async function verify(browser, width) {
 async function recallRetries(browser) {
   for (const mode of ['target', 'reverse']) {
     const page = await browser.newPage({viewport: {width: 390, height: 720}});
-    await page.goto(base);
+    await page.goto(new URL("principal-parts.html", base).href);
     const click = name => page.getByRole('button', {name, exact: true}).click();
     await page.locator('#target-verbs > summary').click();
     await page.locator('#verb-selection').getByRole('button', {name:'Clear', exact:true}).click();
