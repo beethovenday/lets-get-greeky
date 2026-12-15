@@ -81,6 +81,11 @@ const type = {
         await multiple.getByRole('button', {name: 'Clear All'}).click();
         assert.equal(await multiple.locator('input:checked').count(), 0);
         assert(await first.isChecked());
+        await multiple.getByRole('checkbox', {name: '2nd Principal Part'}).check();
+        assert.equal(await multiple.locator('input:checked').count(), 1);
+        assert.equal(await multiple.locator('input:not(:checked)').count(), 1);
+        assert.equal(await style(single, 'borderTopWidth'), '0px');
+        assert.equal(await style(multiple, 'borderTopWidth'), '0px');
 
         const binary = page.getByRole('group', {name: 'Shuffle Questions'});
         const on = binary.getByRole('radio', {name: 'On'});
@@ -114,17 +119,40 @@ const type = {
         for (const [selector, min] of [['.study-action', 50], ['.study-choice', 44], ['.study-field', 54]]) {
           assert((await page.locator(selector).first().boundingBox()).height >= min);
         }
-        await page.setViewportSize({width: 568, height: 844});
-        const previous = await page.getByRole('button', {name: 'Previous Question'}).boundingBox();
-        const primary = await page.getByRole('button', {name: 'Check Answer'}).boundingBox();
-        assert.equal(previous.y, primary.y);
-        assert(primary.x >= previous.x + previous.width);
-        await page.setViewportSize({width: 320, height: 680});
+        for (const [width, scale, stacked] of [[375, '100%', false], [390, '100%', false],
+          [320, '100%', true], [390, '150%', true]]) {
+          await page.setViewportSize({width, height: 844});
+          await page.locator('html').evaluate((el, size) => { el.style.fontSize = size; }, scale);
+          const previous = await page.getByRole('button', {name: 'Previous Question'}).boundingBox();
+          const primary = await page.getByRole('button', {name: 'Check Answer'}).boundingBox();
+          if (stacked) {
+            assert.equal(previous.x, primary.x);
+            assert.equal(previous.width, primary.width);
+            assert(primary.y >= previous.y + previous.height);
+          } else {
+            assert.equal(previous.y, primary.y);
+            assert(primary.x >= previous.x + previous.width);
+          }
+          assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+          if (process.env.LGG_EVIDENCE_DIR && colorScheme === 'light' && scale === '150%') {
+            await page.locator('.gallery-action-pair').screenshot({
+              path: `${process.env.LGG_EVIDENCE_DIR}/gallery-actions-stacked-${appearance}.png`
+            });
+          }
+        }
+        await page.locator('html').evaluate(el => { el.style.fontSize = ''; });
+        await page.setViewportSize({width: 390, height: 844});
         await page.keyboard.press('Tab');
         await page.locator('.study-field').focus();
         assert.equal(await style(page.locator('.study-field'), 'outlineWidth'), '2px');
         if (process.env.LGG_EVIDENCE_DIR && colorScheme === 'light') {
-          await page.screenshot({path: `${process.env.LGG_EVIDENCE_DIR}/gallery-${appearance}.png`, fullPage: true});
+          await page.screenshot({path: `${process.env.LGG_EVIDENCE_DIR}/gallery-on-${appearance}.png`, fullPage: true});
+          await off.focus();
+          await page.keyboard.press('Space');
+          assert(await off.isChecked());
+          await page.screenshot({path: `${process.env.LGG_EVIDENCE_DIR}/gallery-off-${appearance}.png`, fullPage: true});
+          await on.focus();
+          await page.keyboard.press('Space');
         }
         for (const [width, height] of [[320, 680], [568, 320]]) {
           await page.setViewportSize({width, height});

@@ -87,4 +87,4 @@ After deployment, verify both exits with long marked answers in Chrome for iOS. 
 
 ## Stage 02 controls
 
-Mode, target, ordinal and review choices use the shared selection treatments. Shuffle and Identify Principal Parts use the joined On/Off control and retain their existing preferences. Still Learning and Got It remain neutral classifications. The current module has no separate Card Sorting preference. Its introduction needs confirmation of how it would affect study and review.
+Mode, target, ordinal and review choices use the shared selection treatments. Shuffle and Identify Principal Parts use the joined On/Off control and retain their existing preferences. Still Learning and Got It remain neutral classifications. A separate Card Sorting preference is deferred. Still Learning, Got It and swipe classification remain available.

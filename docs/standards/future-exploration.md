@@ -16,6 +16,10 @@ The [accepted Stage 01 foundation references](visual-design.md) specify function
 
 Context-specific layout, breakpoints, elevation, icon library and motion specifications remain deferred. The accepted Stage 02 control specification is recorded under SEL-04 and CTL-01. Vocab Vortex adoption and physical verification remain open. Final production appearance-control presentation is deferred to Stage 03 Header Composition. A System appearance option and broader theme architecture remain proposals. [Explicit Light and Dark choices](visual-design.md#approved-future-appearance) are an approved platform requirement.
 
+### Reveal Cards Sorting Preference
+
+A separate Card Sorting preference is deferred. Before considering it, determine how turning sorting off would affect Still Learning and Got It, swipe classification, previously classified cards, and the results, review and repetition flows. Current classification remains available.
+
 ### Proposed Educational Feedback Clarification
 
 Proposal for INT-23, INT-24, INT-25 and UXW-17, pending product-owner approval as platform wording. Confirm success and explain a specific evaluated answer when the explanation adds value. Put feedback with the evaluated response. Preserve remaining-answer information without revealing outstanding answers. Explain evidence from the form or relationship and avoid general analytical procedures or diagnoses of student reasoning. Quick Greek applies this direction to its existing mechanics. A wider module audit remains open.

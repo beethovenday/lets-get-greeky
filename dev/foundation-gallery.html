@@ -16,7 +16,19 @@ input { width: 100%; }
 .palette { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: var(--option-gap); }
 .swatch { display: inline-block; width: 1em; height: 1em; border: var(--functional-border) solid var(--control-line); vertical-align: middle; }
 .samples > label { display: inline-flex; align-items: center; gap: var(--option-gap); padding-inline: var(--option-gap); }
-fieldset { min-inline-size: 0; }
+fieldset {
+  border: 0;
+  margin: 0 0 var(--group-gap);
+  min-inline-size: 0;
+  padding: 0;
+}
+legend { padding: 0; margin-block-end: var(--label-gap); font-weight: 600; }
+/* The gallery pairs equal-width specimens and lets both fill a stacked row. */
+.gallery-action-pair > .study-action {
+  flex: 1 1 10rem;
+  min-inline-size: 0;
+  margin-inline-start: 0;
+}
 .samples > [data-feedback] {
   display: inline-flex; align-items: center; justify-content: space-between;
   gap: var(--group-gap); padding-inline: var(--option-gap);
@@ -47,7 +59,7 @@ fieldset { min-inline-size: 0; }
   <hr class="study-divider">
   <section>
     <h2 class="study-section-title">Actions and choices</h2>
-    <p class="study-pair">
+    <p class="study-pair gallery-action-pair">
       <button type="button" class="study-action">Previous Question</button>
       <button type="button" class="study-action primary">Check Answer</button>
     </p>
