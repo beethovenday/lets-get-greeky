@@ -15,7 +15,7 @@
       <p class="brand">Let’s Get Greeky</p>
       <h1>Product Handbook</h1>
       <p>Design Principles &amp; Product Standards</p>
-      <p class="version">Standards v1.9 · Approved December 15, 2026</p>
+      <p class="version">Standards v1.10 · Approved December 15, 2026</p>
     </div>
   </header>
   <nav aria-label="Handbook" class="tabs">
@@ -300,9 +300,9 @@
 <article class="entry" id="gov-10" data-standard="GOV-10"><h3><a href="#gov-10"><span class="standard-id">GOV-10</span> <span class="standard-title">Shared Components</span></a></h3><p class="requirement">Reuse genuinely shared components.</p></article>
 <article class="entry" id="gov-11" data-standard="GOV-11"><h3><a href="#gov-11"><span class="standard-id">GOV-11</span> <span class="standard-title">Iterative Development</span></a></h3><p class="requirement">Favor iterative development over premature complexity. Keep each release focused on its authorized objective. Before new exploration, check outstanding issues and record which need attention, which can wait and which require a separate decision.</p></article>
 <article class="entry" id="gov-12" data-standard="GOV-12"><h3><a href="#gov-12"><span class="standard-id">GOV-12</span> <span class="standard-title">Preserve Functionality</span></a></h3><p class="requirement">Preserve approved functionality; prevent regressions.</p></article>
-<article class="entry" id="gov-13" data-standard="GOV-13"><h3><a href="#gov-13"><span class="standard-id">GOV-13</span> <span class="standard-title">Conflicts and Dependencies</span></a></h3><p class="requirement">Identify dependencies, conflicts and unresolved requirements. Record potential cross-module applicability without treating it as authorization to deploy a change elsewhere.</p></article>
+<article class="entry" id="gov-13" data-standard="GOV-13"><h3><a href="#gov-13"><span class="standard-id">GOV-13</span> <span class="standard-title">Conflicts and Dependencies</span></a></h3><p class="requirement">Identify dependencies, conflicts and unresolved requirements. Before substantive design or implementation, consult current standards, module requirements, applicable design-reference records, approval provenance and superseding decisions. Apply later approved component decisions to conflicting component treatments in earlier compositions and retain the rest of the applicable composition. Disclose missing evidence before review and keep unverified details open. Record potential cross-module applicability without treating it as authorization to deploy a change elsewhere.</p></article>
 <article class="entry" id="gov-14" data-standard="GOV-14"><h3><a href="#gov-14"><span class="standard-id">GOV-14</span> <span class="standard-title">Maintain Documentation</span></a></h3><p class="requirement">Maintain technical and product documentation. Every application-changing release increments the applicable application version, displays it from one authoritative source, and records the included changes under that version in the application changelog. Standards have separate versioning. Documentation-only changes need no application bump.</p></article>
-<article class="entry" id="gov-15" data-standard="GOV-15"><h3><a href="#gov-15"><span class="standard-id">GOV-15</span> <span class="standard-title">Acceptance and Regression Tests</span></a></h3><p class="requirement">Acceptance criteria and regression tests. Verify the application version and changelog before merging an application release. After deployment, verify the displayed build version before physical-device testing. Automate release consistency checks where practical.</p></article>
+<article class="entry" id="gov-15" data-standard="GOV-15"><h3><a href="#gov-15"><span class="standard-id">GOV-15</span> <span class="standard-title">Acceptance and Regression Tests</span></a></h3><p class="requirement">Acceptance criteria and regression tests. Before owner review, verify the production implementation against applicable component and composed-experience references. An isolated component gallery verifies its specimens only. Verify the application version and changelog before merging an application release. After deployment, verify the displayed build version before physical-device testing. Automate release consistency checks where practical.</p></article>
 <article class="entry" id="gov-16" data-standard="GOV-16"><h3><a href="#gov-16"><span class="standard-id">GOV-16</span> <span class="standard-title">Observed Behavior</span></a></h3><p class="requirement">Observed behavior as well as reported preferences.</p></article>
 <article class="entry" id="gov-17" data-standard="GOV-17"><h3><a href="#gov-17"><span class="standard-id">GOV-17</span> <span class="standard-title">Interface and Knowledge Gaps</span></a></h3><p class="requirement">Distinguish interface confusion from knowledge gaps.</p></article>
 <article class="entry" id="gov-18" data-standard="GOV-18"><h3><a href="#gov-18"><span class="standard-id">GOV-18</span> <span class="standard-title">Device Testing</span></a></h3><p class="requirement">Distinguish approval, implementation, testing, deployment, verification and owner acceptance. Record simulation and physical-device evidence separately.</p></article>
@@ -377,6 +377,7 @@
     <section id="changelog">
       <h2 tabindex="-1">Standards Changelog</h2>
       <p><a href="#browse">Product Standards Index</a></p>
+<ul><li>1.10 (2026-12-15): Extend GOV-13 and GOV-15 to require design reference and approval review before substantive work and corresponding production composition verification before owner review.</li></ul>
 <ul><li>1.9 (2026-12-15): Reconcile SEL-04, CTL-01 and VIS-01–14 with the approved Stage 02 control families, joined binary settings, and distinct selection and evaluation indicators. Appearance-control presentation remains deferred to Stage 03.</li></ul>
 <ul><li>1.8 (2026-12-14): Record the accepted Stage 01 functional color, type and geometry references under VIS-01–14. Brand assignments remain distinct from functional states. The release preserves the existing interaction deferrals.</li></ul>
 <ul><li>1.0 (2026-12-08): Product owner approved consolidation of original principles and subsequent design explorations. Supersessions: persistent module help replaces standalone Keyboard Help; explicit Expected Answer label; Clear with Undo; neutral specific confirmations; distinct progress/correctness metrics; noninterruptive motivation; WCAG 2.2 AA target. No application redesign authorized.</li></ul>
@@ -395,7 +396,7 @@
       <a class="return" id="return-detail" href="#browse">← Return to Browse</a>
       <p class="eyebrow" id="detail-category"></p>
       <h2 tabindex="-1"></h2>
-      <p class="version">Standards v1.9 · Approved December 15, 2026</p>
+      <p class="version">Standards v1.10 · Approved December 15, 2026</p>
       <div id="detail-requirement"></div>
       <div class="actions"><button id="copy-standard" type="button">Copy Standard</button><button id="copy-link" type="button">Copy Link</button></div>
       <p id="copy-status" role="status"></p>

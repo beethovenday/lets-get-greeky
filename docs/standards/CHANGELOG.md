@@ -2,6 +2,8 @@
 
 [Product Standards Index](README.md)
 
+- 1.10 (2026-12-15): Extend GOV-13 and GOV-15 to require design reference and approval review before substantive work and corresponding production composition verification before owner review.
+
 - 1.9 (2026-12-15): Reconcile SEL-04, CTL-01 and VIS-01–14 with the approved Stage 02 control families, joined binary settings, and distinct selection and evaluation indicators. Appearance-control presentation remains deferred to Stage 03.
 
 - 1.8 (2026-12-14): Record the accepted Stage 01 functional color, type and geometry references under VIS-01–14. Brand assignments remain distinct from functional states. The release preserves the existing interaction deferrals.

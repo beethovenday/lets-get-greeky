@@ -7,5 +7,6 @@ Development-only. The library distinguishes decisions from deployment and verifi
 | [Foundations and components](foundations-and-components.md) | Functional tokens, contextual states, implementation references and superseded treatments |
 | [Composed experiences](compositions.md) | PP Lab 08A–08E, status, approved behaviors and verification |
 | [Provenance manifest](provenance.md) | Source types, archived evidence names and hashes, pinned commits and missing originals |
+| [08A configuration reconciliation](08a-reconciliation.md) | Newly recovered screenshot inventory, production differences and proposed corrective verification |
 
 Review new evidence using its source ID, revision or checksum, approval scope, applicable standards, fixture and viewport, Light/Dark state, and outstanding verification. Label any future reconstruction explicitly. Place permissions-uncertain evidence in the owner-held archive. Use unrestricted illustrative data and exclude the development tree from the public package.

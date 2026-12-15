@@ -2,6 +2,8 @@
 
 The [Product Standards Index](docs/standards/README.md) is authoritative for platform-wide design and interaction. Before changing functionality, review the applicable platform standards and [module requirements](docs/modules/README.md), inspect the implementation, and identify conflicts, dependencies, and regressions. Preserve approved functionality. Surface conflicts and unresolved product decisions before proceeding.
 
+Before substantive design or implementation, consult the [design reference library](dev/design-reference/README.md), including applicable composed experiences, approval provenance and superseding decisions. Apply later approved component decisions within their scope and retain applicable composition decisions. Disclose missing evidence and leave unsupported decisions open. Verify the real module against both component and composition references before owner review. Gallery verification covers individual specimens.
+
 Prioritize educational value, mobile usability, and accessibility. Follow shared component requirements. Keep approved requirements and proposals distinct. Obtain authorization before implementing deferred work. Include applicable acceptance criteria and regression tests, and update technical and product documentation.
 
 Implementation decisions do not establish product standards. Obtain explicit product owner approval for changes to approved standards and record revisions in the canonical category and [standards changelog](docs/standards/CHANGELOG.md).
