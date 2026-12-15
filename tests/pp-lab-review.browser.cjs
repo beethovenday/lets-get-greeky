@@ -12,11 +12,9 @@ async function verifyGradingLayout(browser, {width, height, scale, appearance}) 
     await page.locator('#target-verbs > summary').click();
     await page.locator('#mode-configuration > summary').click();
     const grading = page.locator('#grading-settings');
-    await grading.locator('summary').click();
-    assert(await page.locator('#grading-summary').isHidden());
     assert.equal(await page.locator('#target-verbs').getAttribute('open'), '');
     assert(await grading.getByRole('group', {name: 'Accents'}).isVisible());
-    assert(await grading.getByRole('group', {name: 'Breathing Marks'}).isVisible());
+    assert(await grading.getByRole('group', {name: 'Require Correct Breathing'}).isVisible());
 
     const measure = () => grading.evaluate(disclosure => {
       const rect = node => {
@@ -54,17 +52,44 @@ async function verifyGradingLayout(browser, {width, height, scale, appearance}) 
         }
       }
     }
+    const alignment = await page.evaluate(() => {
+      const selectors = ['#target-verbs > summary', '#verb-selection > summary',
+        '#saved-study-sets > summary', '#mode-configuration > summary',
+        '#presentation-option label', '#grading-settings fieldset label',
+        '.mode-actions .primary'];
+      return selectors.map(selector => {
+        const {left, right} = document.querySelector(selector).getBoundingClientRect();
+        return [left, right];
+      });
+    });
+    for (const bounds of alignment) assert.deepEqual(bounds, alignment[0]);
+    const breathing = grading.getByRole('group', {name: 'Require Correct Breathing'});
+    const on = breathing.getByRole('radio', {name: 'On'});
+    const off = breathing.getByRole('radio', {name: 'Off'});
+    const segments = () => breathing.locator('label').evaluateAll(labels => labels.map(label => {
+      const {x, width, height} = label.getBoundingClientRect();
+      return [x, width, height];
+    }));
+    const originalSegments = await segments();
+    assert(await on.isChecked());
+    await on.focus();
+    await page.keyboard.press('ArrowRight');
+    assert(await off.isChecked());
+    assert.deepEqual(await segments(), originalSegments);
+    assert.equal(await breathing.locator('label').last().evaluate(el => getComputedStyle(el).fontWeight), '700');
+
     const defaultAccent = grading.getByRole('radio', {name: /Require an Attempt/});
     const exactAccent = grading.getByRole('radio', {name: /Require Exact Accents/});
     await defaultAccent.focus();
     await page.keyboard.press('ArrowDown');
     assert(await exactAccent.isChecked());
     assert(await exactAccent.evaluate(input => document.activeElement === input));
+    await page.keyboard.press('ArrowDown');
+    assert(await grading.getByRole('radio', {name: /Ignore Accents/}).isChecked());
     assert.deepEqual(await measure(), before);
     await grading.getByRole('button', {name: 'Restore Default Grading Settings'}).click();
     assert(await defaultAccent.isChecked());
-    await grading.locator('summary').click();
-    assert(await page.locator('#grading-summary').isVisible());
+    assert(await on.isChecked());
     assert(await page.locator('#target-verbs').evaluate(details => details.open));
     assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
     assert(await page.locator('#session').isHidden());
@@ -109,15 +134,15 @@ async function verify(browser, width) {
   assert.match(await id('study-set-summary').innerText(), /5 verbs.*Definition/);
   await targets.locator(':scope > summary').click();
   await button('Clear', id('verb-selection')).click();
-  await id('setname').fill('Review Set');
   for (const index of [0, 1, 9]) await id('verbs').locator('input').nth(index).check();
   await targets.locator('summary').filter({hasText:'Principal Parts'}).click();
   for (const part of [3, 4, 5]) await id('parts').locator(`[data-part="${part}"]`).click();
+  await id('saved-study-sets').locator('summary').click();
+  await id('setname').fill('Review Set');
   await button('Save Set').click();
   await openConfig();
-  await id('presentation').selectOption('full');
+  await page.locator('[name=presentation][value=full]').check();
   await page.locator('[data-binary="shuffle"] label:has([value="off"])').click();
-  await id('grading-settings').locator('summary').click();
   await enable('accent', 'strict');
   await selectMode('worksheet');
   assert.notEqual(await config.getAttribute('open'), null);
@@ -140,7 +165,7 @@ async function verify(browser, width) {
   await page.locator('[data-binary="shuffle"] label:has([value="off"])').click();
   await selectMode('worksheet');
   await openConfig();
-  assert.equal(await id('presentation').inputValue(), 'full');
+  assert.equal(await page.locator('[name=presentation]:checked').inputValue(), 'full');
   assert.equal(await id('shuffle').isChecked(), false);
   assert(await page.locator('[name=accent][value=strict]').isChecked());
   assert.match(await id('study-set-summary').innerText(), /3 verbs · PP2, PP3, Definition/);
@@ -148,6 +173,10 @@ async function verify(browser, width) {
   await start();
   assert(await id('session').isHidden());
   assert.match(await id('mode-notice').innerText(), /Select verbs/);
+  const validation = await id('mode-notice').boundingBox();
+  const action = await button('Start Practice').boundingBox();
+  assert(validation.y >= 0 && validation.y + validation.height <= action.y);
+  assert(action.y + action.height <= page.viewportSize().height);
   await id('saved').selectOption('Review Set');
   await page.evaluate(() => {window.print = () => {window.printed = true;};});
   await button('Print Worksheet + Key').click();
@@ -264,7 +293,7 @@ async function verify(browser, width) {
   await page.reload();
   assert.match(await id('study-set-summary').innerText(),/3 verbs.*Definition/);
   await openConfig();
-  assert.equal(await id('presentation').inputValue(),'full');
+  assert.equal(await page.locator('[name=presentation]:checked').inputValue(),'full');
   assert.deepEqual(errors, []);
   await page.close();
 }
@@ -309,7 +338,7 @@ async function recallRetries(browser) {
     for (const width of [320, 390]) await verify(browser, width);
     await recallRetries(browser);
     for (const appearance of ['light', 'dark']) {
-      for (const [width, height, scale] of [[320, 720, '100%'], [390, 844, '100%'],
+      for (const [width, height, scale] of [[320, 720, '100%'], [375, 720, '100%'], [390, 844, '100%'], [430, 844, '100%'],
         [390, 844, '150%'], [568, 320, '150%'], [1024, 768, '100%']]) {
         await verifyGradingLayout(browser, {width, height, scale, appearance});
       }

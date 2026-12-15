@@ -48,3 +48,9 @@ Cross-check the December 12 Foundational Reference §§3–4, December 14 Checkp
 5. Verify on a physical device in both appearances with portrait, landscape, enlarged text, native keyboard navigation and VoiceOver. Check disclosure state, visual viewport and scroll stability. Existing intermittent bounce investigation remains distinct from this proposal.
 
 08D review corrections, provisional 08B behavior, temporary Clear/Undo exception, Card Sorting, missing originals and 08D recording, VoiceOver, viewport and scroll-bounce investigation remain open. Standalone headers and common alignment may transfer after production verification and separate scope approval. Joined binary controls are already shared. No Quick Greek or Vocab Vortex adoption is proposed here.
+
+## Corrective implementation traceability
+
+The owner authorized the PP Lab correction after the PR #18 merge `1d00ecc`. PP Lab v0.19.2 uses standalone summary borders, aligned content, a sibling Saved Study Sets disclosure and a named Worksheet Presentation radio group. Joined Shuffle and Identify controls remain and Require Correct Breathing now uses that same shared treatment. Its underlying correct/ignore policy and the three exclusive accent policies retain defaults, labels or explanations, and reset. Start Practice spans the existing sticky group, with validation in that group and scroll clearance measured from its height. The combined printing workflow is explicitly retained pending a separate interaction decision.
+
+The owner review bundle contains newly captured production comparisons from the PR #18 merge and the candidate at 390 × 844 CSS pixels in Light and Dark. The screenshots are implementation evidence. The historical IDs and missing original-file checksums above retain their original status. Physical-device, VoiceOver, viewport and intermittent bounce evaluation remain outstanding. Stage 03 remains paused.

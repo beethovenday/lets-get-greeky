@@ -92,3 +92,9 @@ Mode, target, ordinal and review choices use the shared selection treatments. Sh
 ### Stage 02R setup verification
 
 Grading retains its own disclosure within Configure Mode. Its radio choices use the shared option spacing reference, padded labels and stable selected boundaries. Verify this in the actual module with narrow and enlarged layouts. Start Practice retains its existing placement, validation and session-replacement behavior.
+
+### Stage 02R-B configuration composition
+
+Bordered disclosure headers and their expanded content share a common column. Target Verbs owns independent Verb Selection, Principal Parts and Saved Study Sets disclosures. The existing combined worksheet and answer-key print action remains available. Worksheet Presentation shows both named choices directly while retaining existing stored values and defaults. Shuffle, Identify Principal Parts and Require Correct Breathing use joined On/Off controls where applicable. Mode configuration exposes the existing three accent policies, descriptions and grading reset. Reveal Cards hides objective grading.
+
+Start Practice spans the configuration column and retains sticky placement, explicit launch and recovery behavior. Verify focus and validation visibility on physical devices before acceptance. Separate print destinations, viewport behavior and Stage 03 remain under separate review.

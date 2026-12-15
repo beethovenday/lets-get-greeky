@@ -8,7 +8,7 @@ async function verify(browser, width) {
   const errors = [];
   page.on('pageerror', error => errors.push(error.message));
   await page.goto(new URL("principal-parts.html", base).href);
-  assert.equal(await page.locator('[data-app-version]').innerText(), 'v0.19.1');
+  assert.equal(await page.locator('[data-app-version]').innerText(), 'v0.19.2');
   const id = name => page.locator('#' + name);
   const button = (name, context = page) => context.getByRole('button', {name, exact:true});
   const click = name => button(name).click();
@@ -55,7 +55,7 @@ async function verify(browser, width) {
   await id('target-verbs').locator('summary').filter({hasText:'Principal Parts'}).click();
   for (const p of [3,4,5,6]) await id('parts').locator(`[data-part="${p}"]`).click();
   await config();
-  await id('presentation').selectOption('full');
+  await page.locator('[name=presentation][value=full]').check();
   await mode('reverse');
   await config();
   assert(await id('presentation-option').isHidden());
@@ -200,7 +200,7 @@ async function verify(browser, width) {
   assert(await id('identify-parts').isChecked());
   await mode('worksheet');
   await config();
-  assert.equal(await id('presentation').inputValue(),'full');
+  assert.equal(await page.locator('[name=presentation]:checked').inputValue(),'full');
 
   await targets();
   await button('Clear', id('verb-selection')).click();
@@ -233,14 +233,14 @@ async function verify(browser, width) {
   await click('Configure Mode');
   await mode('worksheet');
   await config();
-  await id('presentation').selectOption('focused');
+  await page.locator('[name=presentation][value=focused]').check();
   await click('Start Practice');
   await click('Start New Session');
   assert.equal(await page.locator('#practice input[type=text]').count(),2);
   await click('Next Verb');
   assert.equal(await page.locator('#practice input[type=text]').count(),2);
   await click('Configure Mode');
-  await id('presentation').selectOption('full');
+  await page.locator('[name=presentation][value=full]').check();
   await click('Resume Practice');
   assert.equal(await page.locator('#practice input[type=text]').count(),2);
   assert.match(await page.locator('#progress-review summary').innerText(),/Verb 2 of 2/);
