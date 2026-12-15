@@ -98,3 +98,9 @@ Grading retains its own disclosure within Configure Mode. Its radio choices use 
 Bordered disclosure headers and their expanded content share a common column. Target Verbs owns independent Verb Selection, Principal Parts and Saved Study Sets disclosures. The existing combined worksheet and answer-key print action remains available. Worksheet Presentation shows both named choices directly while retaining existing stored values and defaults. Shuffle, Identify Principal Parts and Require Correct Breathing use joined On/Off controls where applicable. Mode configuration exposes the existing three accent policies, descriptions and grading reset. Reveal Cards hides objective grading.
 
 Start Practice spans the configuration column and retains sticky placement, explicit launch and recovery behavior. Verify focus and validation visibility on physical devices before acceptance. Separate print destinations, viewport behavior and Stage 03 remain under separate review.
+
+### 08D results composition
+
+Practice Results opens with the round summary, applicable objective counts or neutral card classifications, and full next-round actions. Review Answers or Review Cards starts collapsed. An expanded review offers filters, a direct selector between uncontained previous and next controls, and the current item. Collapse and reopen preserve review position and filter. Scoring and retry eligibility remain independent of the selected filter.
+
+The compact action group provides directly available actions while reviewing when viewport space permits. Full actions take over at the end. Preserve focus across the transition and leave the full group in natural flow when the visible viewport is too short. Reveal practice can target Still Learning or Unsorted cards when available, and Restart Full Set still uses the original snapshot. Expected Answer stays above its neutral form under FLD-07. Physical viewport and VoiceOver verification remain open.

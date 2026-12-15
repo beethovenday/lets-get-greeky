@@ -2,6 +2,10 @@
 
 Application versions are module-specific and separate from product standards and handbook versions.
 
+## Principal Parts Lab v0.19.3
+
+- Restore summary-first results with optional focused review, flanking navigation and context-sensitive next-round actions.
+
 ## Principal Parts Lab v0.19.2
 
 - Restore aligned configuration disclosures, an independent Saved Study Sets section, visible Worksheet presentation choices and a full-width Start Practice action.

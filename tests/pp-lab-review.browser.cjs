@@ -126,7 +126,7 @@ async function verify(browser, width) {
     await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
   };
   const enable = async (name, value) => page.locator(`[name=${name}][value=${value}]`).check();
-  const review = value => page.getByRole('radio', {name: value, exact: true}).check();
+  const review = value => page.getByRole('radio', {name: new RegExp('^' + value)}).check();
   const options = () => id('review-position').locator('option').allTextContents();
   const result = () => id('result-actions').innerText();
 
@@ -203,19 +203,22 @@ async function verify(browser, width) {
   assert.match(await result(), /Incorrect 1/);
   assert.match(await result(), /Unanswered 0/);
   assert.match(await result(), /2 verbs to review/);
+  assert(await id('review-item').isHidden());
+  assert(await id('results-compact').evaluate(el => el.inert));
+  await id('review-summary').click();
   assert.equal(await id('review-item').locator('article').count(),3);
   assert.match(await id('review-item').innerText(),/ΛΎΣΩ/);
   assert.match(await id('review-item').innerText(),/Expected Answer/);
   assert(await button('Previous Verb').isDisabled());
   assert.deepEqual(await options(), ['1/3 · λύω','2/3 · παιδεύω','3/3 · εἰμί']);
   await button('Next Verb').click();
-  await review('Review Missed');
+  await review('Missed Verbs');
   assert.deepEqual(await options(), ['1/2 · λύω','2/2 · εἰμί']);
   assert.equal(await id('review-title').innerText(), 'λύω');
   await id('review-position').selectOption('1');
   assert(await button('Next Verb').isDisabled());
   assert.match(await id('review-item').innerText(), /Left blank/);
-  await review('Review All');
+  await review('All Verbs');
   assert.equal(await id('review-title').innerText(), 'εἰμί');
   await id('review-position').selectOption('1');
   await page.getByRole('checkbox', {name:'Definition Missed'}).check();
@@ -225,6 +228,7 @@ async function verify(browser, width) {
   const magnify = size => page.evaluate(n => document.body.style.fontSize = n, size);
   await magnify('150%');
   await assertNoOverflow();
+  await magnify('');
   await page.evaluate(() => window.scrollTo(0, 0));
   await page.waitForFunction(() => !document.querySelector('#results-compact').inert);
   assert(await id('results-nav').evaluate(el => el.inert));
@@ -259,16 +263,20 @@ async function verify(browser, width) {
   await id('results-compact').evaluate(el => {el.style.transform = '';});
   await page.evaluate(() => visualViewport.dispatchEvent(new Event('scroll')));
   await assertFooterBoundary();
-  const more = id('results-compact').locator('summary');
-  await more.click();
-  assert(await footerButton('Return to Practice Modes').isVisible());
-  await footerButton('Return to Practice Modes').focus();
-  await page.keyboard.press('Escape');
-  assert(await more.evaluate(el => el === document.activeElement && !el.parentElement.open));
+  assert(await footerButton('Practice Modes').isVisible());
+  await footerButton('Practice Modes').focus();
   await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
   await page.waitForFunction(() => !document.querySelector('#results-nav').inert);
   assert(await id('results-compact').evaluate(el => el.inert));
-  await magnify('');
+  assert(await footerButton('Back to Practice Modes').evaluate(el => el === document.activeElement));
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await assertFooterBoundary();
+  await id('review-summary').click();
+  assert(await id('review-item').isHidden());
+  await id('review-summary').click();
+  assert.equal(await id('review-position').inputValue(), '1');
+  await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+  await page.waitForFunction(() => !document.querySelector('#results-nav').inert);
   await footerButton('Practice Missed (2 Verbs)').click();
   assert.equal(await id('practice').locator('input').count(),6);
   assert.match(await id('session-title').innerText(), /Worksheet/);
@@ -280,9 +288,9 @@ async function verify(browser, width) {
   assert.equal(await id('practice').locator('input').count(),3);
   for (const [index, value] of [[0,'ἔσομαι'],[1,'—'],[2,'be']]) await field(index).fill(value);
   await button('Check Answers').click();
-  await review('Review Missed');
-  assert(await id('review-empty').isVisible());
   assert(await id('review-position').isHidden());
+  await id('review-summary').click();
+  assert(await page.getByRole('radio', {name:/Missed Verbs/}).isDisabled());
   assert.equal(await footerButton('Practice Missed (1 Verb)').count(),0);
   await settledFooter();
   const restart = await footerButton('Restart Full Set').all();
@@ -319,7 +327,8 @@ async function recallRetries(browser) {
     }
     await click('Check Answers');
     assert.match(await page.locator('#result-actions').innerText(), /2 of 4 forms correct/);
-    await page.getByRole('radio', {name:'Review Missed'}).check();
+    await page.locator('#review-summary').click();
+    await page.getByRole('radio', {name:/Missed Verbs/}).check();
     assert.equal(await page.locator('#review-position option').count(), 1);
     assert(await page.getByRole('button', {name:'Next Verb', exact:true}).isDisabled());
     assert.equal(await page.locator('#review-item article').count(), 2);
@@ -332,11 +341,58 @@ async function recallRetries(browser) {
   }
 }
 
+async function verifyResultComposition(browser, {width, height, appearance, scale, correct}) {
+  const page = await browser.newPage({viewport: {width, height}, isMobile: width < 800});
+  try {
+    await page.addInitScript(theme => localStorage.setItem('greeky.appearance.v1', theme), appearance);
+    await page.goto(new URL('principal-parts.html', base).href);
+    await page.locator('html').evaluate((el, size) => { el.style.fontSize = size; }, scale);
+    await page.locator('#target-verbs > summary').click();
+    await page.locator('#verb-selection').getByRole('button', {name:'Clear', exact:true}).click();
+    await page.locator('#verbs input').first().check();
+    await page.locator('#mode-configuration > summary').click();
+    await page.locator('[name=presentation][value=full]').check();
+    await page.getByRole('button', {name:'Start Practice', exact:true}).click();
+    const answers = await page.evaluate(() => questions.map(question => question.answer));
+    for (let index = 0; index < answers.length; index++) {
+      await page.locator('#a' + index).fill(correct ? answers[index] : 'wrong');
+    }
+    await page.getByRole('button', {name:'Check Answers', exact:true}).click();
+    const status = await page.locator('#result-actions').innerText();
+    assert.match(status, correct ? /100% correct/ : /0% correct/);
+    assert(await page.locator('#review-item').isHidden());
+    assert(await page.locator('#results-compact').evaluate(footer => footer.inert));
+    assert.equal(await page.getByRole('button', {name:'Restart Full Set', exact:true}).count(), 1);
+    await page.locator('#review-summary').focus();
+    await page.keyboard.press('Enter');
+    assert(await page.locator('#review-item').isVisible());
+    assert(await page.getByRole('button', {name:'Previous Verb', exact:true}).isDisabled());
+    assert(await page.getByRole('button', {name:'Next Verb', exact:true}).isDisabled());
+    assert.equal(await page.locator('#review-position option').count(), 1);
+    assert.equal(await page.getByRole('radio', {name:/Missed Verbs/}).isDisabled(), correct);
+    assert(await page.evaluate(() => document.documentElement.scrollWidth === innerWidth));
+    const reviewTop = await page.locator('.review-navigation').evaluate(el => el.offsetTop);
+    await page.evaluate(top => scrollTo(0, top), reviewTop);
+    await page.evaluate(() => scrollTo(0, document.body.scrollHeight));
+    await page.waitForFunction(() => !document.getElementById('results-nav').inert);
+    assert(await page.locator('#results-compact').evaluate(footer => footer.inert));
+    assert.equal(await page.getByRole('button', {name:'Restart Full Set', exact:true}).count(), 1);
+  } finally {
+    await page.close();
+  }
+}
+
 (async () => {
   const browser = await chromium.launch({executablePath: process.env.CHROMIUM_PATH});
   try {
     for (const width of [320, 390]) await verify(browser, width);
     await recallRetries(browser);
+    for (const appearance of ['light', 'dark']) {
+      for (const [width, height, scale] of [[320, 720, '100%'], [375, 720, '100%'], [390, 844, '100%'],
+        [430, 844, '100%'], [568, 320, '150%'], [1024, 768, '100%']]) {
+        await verifyResultComposition(browser, {width, height, scale, appearance, correct: width !== 375});
+      }
+    }
     for (const appearance of ['light', 'dark']) {
       for (const [width, height, scale] of [[320, 720, '100%'], [375, 720, '100%'], [390, 844, '100%'], [430, 844, '100%'],
         [390, 844, '150%'], [568, 320, '150%'], [1024, 768, '100%']]) {

@@ -437,7 +437,8 @@ async function modes(browser) {
   assert.equal(await page.locator('#session-results').isVisible(), false);
   await named(page, 'Check Answers').click();
   assert.ok(await page.locator('#session-results').isVisible());
-  await page.getByRole('radio', {name:'Review Missed'}).check();
+  await page.locator('#review-summary').click();
+  await page.getByRole('radio', {name:/Missed Verbs/}).check();
   assert.match(await page.locator('#session-results').textContent(), /Missing .*accent/);
   assert.match(await page.locator('#session-results').textContent(), /50% correct/);
   await named(page.locator('#lab-header'), 'Practice Modes').tap();
@@ -492,15 +493,16 @@ async function modes(browser) {
   const round = page.getByRole('heading', {name: 'Study Round Complete'});
   assert.ok(await round.isVisible());
   assert.match(await page.locator('#result-actions').innerText(), /Still Learning: 1\s+Got It: 1/);
-  assert.ok(await named(page, 'Review Still Learning').evaluate(button => button.classList.contains('primary')));
   assert.ok(await page.locator('#session-results').isVisible());
-  assert.equal(await named(page, 'Practice Missed (1 Verb)').count(), 1);
-  await page.getByRole('radio', {name:'Review Still Learning'}).check();
+  assert.equal(await named(page, 'Practice Still Learning').count(), 1);
+  await page.locator('#review-summary').click();
+  await page.getByRole('radio', {name:/^Still Learning/}).check();
   assert.equal(await page.locator('#review-position option').count(), 1);
   await named(page, 'Review Still Learning').tap();
   assert.match(await page.locator('.card-progress').textContent(), /Card 1 of 1/);
   await named(classification, 'Got It').tap();
   assert.ok(await round.isVisible());
+  await page.locator('#review-summary').click();
   assert.ok(await named(page, 'Review All Cards').evaluate(button => button.classList.contains('primary')));
   await named(page, 'Reset Study Groups').tap();
   assert.match(await page.locator('.card-progress').textContent(), /Card 1 of 2.*Unsorted: 2/s);
@@ -523,7 +525,7 @@ async function stabilization(browser) {
   page.on('pageerror', error => errors.push(error));
   // The old URL must never be requested by a new application document.
   await page.route('**/greek-keyboard.js', route => route.abort());
-  const keyboardURL = page.waitForRequest(request => request.url() === new URL('greek-keyboard.js?v=0.19.2', base).href);
+  const keyboardURL = page.waitForRequest(request => request.url() === new URL('greek-keyboard.js?v=0.19.3', base).href);
   await page.addInitScript(() => {
     const viewport = new EventTarget();
     Object.assign(viewport, {scale: 1, offsetTop: 0, height: 640});
@@ -531,7 +533,7 @@ async function stabilization(browser) {
   });
   await setup(page, 'target');
   await keyboardURL;
-  assert.equal(await page.locator('[data-app-version]').innerText(), 'v0.19.2');
+  assert.equal(await page.locator('[data-app-version]').innerText(), 'v0.19.3');
   const dock = page.locator('#keyboard');
   const field = page.locator('#practice input[data-answer-index]');
   await field.tap();

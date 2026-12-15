@@ -18,7 +18,7 @@ Context-specific layout, breakpoints, elevation, icon library and motion specifi
 
 ### PP Lab Results and Review Follow-up
 
-Stage 02R preserves the recovered 08A–08E decisions in the development reference library. The 08D corrective task remains separate. Compare optional review expansion, flanking navigation and the transition from compact to full actions with the approved composition. Preserve existing review and retry behavior until that work is authorized. A historical review prototype recording was recovered. The identity of the separately cited scroll-issue recording and original interactive source remain unresolved. Physical-device and VoiceOver checks, viewport behavior and the intermittent scroll-bounce investigation remain open. Stage 03 awaits explicit Stage 02R acceptance.
+Stage 02R preserves the recovered 08A–08E decisions in the development reference library. The PP Lab 08D correction uses optional review expansion, flanking navigation and compact-to-full actions. Physical-device and owner acceptance remain outstanding. Wider adoption and the inline Expected treatment remain separate decisions. A historical review prototype recording was recovered. The identity of the separately cited scroll-issue recording and original interactive source remain unresolved. Physical-device and VoiceOver checks, viewport behavior and the intermittent scroll-bounce investigation remain open. Stage 03 awaits explicit Stage 02R acceptance.
 
 ### Reveal Cards Sorting Preference
 

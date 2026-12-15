@@ -8,7 +8,7 @@ async function verify(browser, width) {
   const errors = [];
   page.on('pageerror', error => errors.push(error.message));
   await page.goto(new URL("principal-parts.html", base).href);
-  assert.equal(await page.locator('[data-app-version]').innerText(), 'v0.19.2');
+  assert.equal(await page.locator('[data-app-version]').innerText(), 'v0.19.3');
   const id = name => page.locator('#' + name);
   const button = (name, context = page) => context.getByRole('button', {name, exact:true});
   const click = name => button(name).click();
@@ -18,7 +18,7 @@ async function verify(browser, width) {
   const choose = part => button(part, id('identify-response')).click();
   const current = () => page.locator('#practice input[type=text]');
   const next = () => id('next-card').click();
-  const review = name => page.getByRole('radio', {name, exact:true}).check();
+  const review = name => page.getByRole('radio', {name: new RegExp('^' + name)}).check();
   const roundQuestions = () => page.evaluate(() => questions.map(({i,p,given}) => [i,p,given]));
   const focus = () => page.evaluate(() => document.activeElement?.dataset.identify);
   const footer = async name => {
@@ -165,13 +165,15 @@ async function verify(browser, width) {
   assert.match(await id('result-actions').innerText(),/4 of 8 correct/);
   assert.match(await id('result-actions').innerText(),/Incorrect 2/);
   assert.match(await id('result-actions').innerText(),/Unanswered 2/);
+  await page.getByText('Principal Parts Breakdown', {exact:true}).click();
   assert.match(await id('result-actions').innerText(),/1st PP Recall\s+2\/4/);
   assert.match(await id('result-actions').innerText(),/Principal Part Identification\s+2\/4/);
   assert.match(await id('result-actions').innerText(),/2 verbs to review/);
+  await id('review-summary').click();
   assert.equal(await id('review-title').innerText(),'λύω');
   assert.deepEqual(await id('review-item').locator('article').evaluateAll(items => items.map(x=>x.dataset.status)),['correct','incorrect','incorrect','correct']);
   assert.match(await id('review-item').innerText(),/ΛΎΩ/);
-  await review('Review Missed');
+  await review('Missed Verbs');
   await click('Next Verb');
   assert.deepEqual(await id('review-item').locator('article').evaluateAll(items => items.map(x=>x.dataset.status)),['correct','unanswered','unanswered','correct']);
   await page.evaluate(() => document.body.style.fontSize = '200%');
@@ -215,7 +217,7 @@ async function verify(browser, width) {
   await click('Check Answers');
   assert.match(await id('result-actions').innerText(),/1 of 1 form correct/);
   assert.equal(await page.locator('.recall-breakdown').count(),0);
-  await footer('Return to Practice Modes');
+  await footer('Back to Practice Modes');
   await button('Clear',id('verb-selection')).click();
   for (const i of [0,1]) await id('verbs').locator('input').nth(i).check();
   await mode('target');

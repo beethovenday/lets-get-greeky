@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="application-version" content="0.19.2"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Let's Get Greeky | Principal Parts Lab</title><link rel="stylesheet" href="foundation.css?v=4"><script src="appearance.js?v=1"></script><style>
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="application-version" content="0.19.3"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Let's Get Greeky | Principal Parts Lab</title><link rel="stylesheet" href="foundation.css?v=4"><script src="appearance.js?v=1"></script><style>
 *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:400 var(--type-body)/var(--study-leading) var(--english-family)}header{background:var(--brand);color:#fff;padding:24px max(20px,calc((100% - 1100px)/2))}h1{margin:0;color:var(--brand-accent)}h2{margin-top:0}main{max-width:1140px;margin:auto;padding:var(--outer-gap)}section{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:16px}button,input,select{font:inherit}button{cursor:pointer;border:1px solid var(--control-line);background:var(--surface);color:var(--ink);border-radius:7px;padding:9px 12px}button.primary{background:var(--primary);color:var(--on-primary)}button:disabled{opacity:.45;cursor:default}input[type=text]{width:100%;padding:9px;border:1px solid var(--control-line);border-radius:6px}label{display:inline-flex;align-items:center;gap:6px;margin:5px 12px 5px 0}small,.muted{color:var(--muted)} .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px}.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0}.verb{border:1px solid var(--line);padding:12px;border-radius:8px;margin:10px 0}.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:8px}.good{color:var(--correct)}.bad{color:var(--incorrect)}.greek{font-family:Georgia,serif;font-size:22px}#printarea{display:none}@media print{header,main>section{display:none!important}#printarea{display:block!important}body{background:white;color:black}main{max-width:none;padding:0}table{width:100%;border-collapse:collapse}td,th{border:1px solid #aaa;padding:12px 5px}td{height:55px}.pagebreak{break-before:page}}@media(max-width:600px){main{padding:var(--outer-gap)}section{padding:13px}.fields{grid-template-columns:repeat(2,minmax(0,1fr))}}
 body { padding-bottom: var(--keyboard-height, 0px); }
 input[type=text] { color: var(--ink); background: var(--surface); }
@@ -371,19 +371,30 @@ html:has(#practice-modes-view:not([hidden])) { scroll-padding-bottom: var(--laun
 #practice-modes-view .setup-disclosure strong { font-size: 1.05rem; }
 #target-compatibility { margin: 0 0 12px; }
 .review-filters { display: flex; flex-wrap: wrap; gap: 4px 12px; }
-.review-title { font: 700 1.65rem/1.3 Georgia, serif; overflow-wrap: anywhere; margin: 8px 0; }
 .review-navigation {
-  display: grid; grid-template-columns: minmax(44px, 1fr) minmax(0, 3fr) minmax(44px, 1fr);
-  gap: 6px; align-items: start; text-align: center; margin-bottom: 12px;
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) 44px;
+  gap: var(--option-gap);
+  align-items: center;
 }
-.review-navigation > div { min-width: 0; }
-.review-navigation button { width: 44px; padding: 4px; }
-.review-navigation small {
-  display: block; font: 1rem/1.2 Georgia, serif; white-space: nowrap;
-  overflow: hidden; text-overflow: ellipsis;
+.review-navigation button {
+  width: 44px;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font-size: 1.75rem;
+}
+#review-disclosure { border-block-start: var(--divider) solid var(--line); }
+#review-disclosure > summary {
+  min-height: 44px;
+  padding-block: var(--group-gap);
+  cursor: pointer;
+  font-weight: 700;
 }
 #review-position {
-  width: 100%; min-height: 44px; min-width: 0; padding: 6px;
+  width: 100%; min-height: var(--action-min); min-width: 0; padding: 6px;
+  font-family: Georgia, serif;
   border: 1px solid var(--control-line); border-radius: 7px; color: var(--ink); background: var(--surface);
 }
 .review-values div { background: var(--paper); }
@@ -400,21 +411,31 @@ html:has(#session-results:not([hidden]) #results-compact:not([inert])) {
   border-top: 1px solid var(--line);
   padding: 6px max(12px, env(safe-area-inset-right)) calc(6px + env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
 }
-.compact-actions-inner { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; max-width: 900px; margin: auto; }
-.compact-actions-inner > button { flex: 1 1 10rem; }
-.compact-actions-inner details { position: relative; }
-.compact-actions-inner summary {
-  cursor: pointer; min-height: 44px; padding: 10px; border: 1px solid var(--control-line); border-radius: 7px;
+.result-action-row {
+  display: grid;
+  grid-auto-columns: minmax(0, auto);
+  grid-auto-flow: column;
+  gap: var(--option-gap);
 }
-.compact-actions-inner details > div {
-  position: absolute; inset: auto 0 calc(100% + 5px) auto;
-  display: grid; gap: 6px; width: min(13rem, 70vw); padding: 8px;
-  max-height: min(14rem, 50dvh); overflow: auto;
-  border: 1px solid var(--control-line); border-radius: 7px; background: var(--surface);
+.result-action-row > button { min-width: 0; overflow-wrap: anywhere; }
+#results-compact .result-action-row:has(> :nth-child(4)) {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-flow: row;
 }
-@media (max-width: 360px) {
-  .compact-actions-inner { gap: 5px; }
-  .compact-actions-inner > button { flex-basis: 0; min-width: 0; }
+#session-results .review-filters {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+#results-nav, #results-compact { gap: var(--option-gap); }
+#results-nav { display: grid; }
+#results-nav > [data-result=setup] { justify-self: center; }
+#results-compact .result-action-row { max-width: 900px; margin: auto; }
+#results-compact button {
+  min-height: 44px;
+  font-size: var(--type-support);
+  padding: .25rem .5rem;
+  justify-content: center;
+  text-align: center;
 }
 @media print { #results-compact { display: none; } }
 .recall-card .written-card-title { font-size: var(--type-prompt); line-height: var(--study-leading); overflow-wrap: anywhere; }
@@ -462,18 +483,6 @@ html:has(#session-results:not([hidden]) #results-compact:not([inert])) {
   #practice .fields .written-field { grid-template-columns: max-content minmax(0, 1fr); align-items: center; gap: .625rem; }
 }
 #session-results .review-values { grid-template-columns: minmax(0, 1fr); }
-#session-results .review-values .study-reference {
-  border: 2px dashed var(--reference-line);
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: baseline;
-  gap: .5rem;
-}
-#session-results .study-reference dt { grid-column: 2; grid-row: 1; }
-#session-results .study-reference dd { grid-column: 1; grid-row: 1; }
-@media (max-width: 23rem) {
-  #session-results .review-values .study-reference { display: block; }
-}
 #session-results .review-values dd { overflow-wrap: anywhere; }
 [data-status=incorrect] .submitted-answer { background: var(--incorrect-fill); color: var(--incorrect); border: 1px solid var(--incorrect); }
 [data-status=correct] .correct-form { background: var(--correct-fill); color: var(--correct); border: 1px solid var(--correct); border-radius: 8px; padding: .5rem; }
@@ -490,8 +499,7 @@ html:has(#session-results:not([hidden]) #results-compact:not([inert])) {
 #keyboard .keyrow [data-action=shift][aria-pressed=true] { border-color: var(--focus); box-shadow: inset 0 0 0 1px var(--focus); }
 #session-results .review-filters .study-choice { padding: .25rem .65rem; }
 #session-results .review-navigation { margin-block: var(--group-gap); }
-#results-nav { justify-content: flex-end; }
-#results-nav button { min-height: 50px; font-size: var(--type-body); }
+#results-nav .study-action { min-height: var(--action-min); font-size: var(--type-body); }
 .flashcard .reveal-row { background: var(--surface); }
 .flashcard .reveal-row[aria-expanded=true] { background: var(--surface); border-color: var(--control-line); }
 
@@ -649,13 +657,16 @@ html:has(#session-results:not([hidden]) #results-compact:not([inert])) {
   <div id="practice"></div>
 </section>
 <section id="session-results" aria-labelledby="results-title" hidden>
-  <h2 id="results-title" tabindex="-1">Session Results</h2>
+  <h2 id="results-title" tabindex="-1">Practice Results</h2>
   <div id="result-actions"></div>
-  <div id="review-controls"></div>
-  <div id="answer-review"></div>
-  <div id="study-result-options" hidden></div>
+  <details id="review-disclosure">
+    <summary id="review-summary">Review Answers</summary>
+    <div id="review-controls"></div>
+    <div id="answer-review"></div>
+    <div id="study-result-options" hidden></div>
+  </details>
   <details id="retry-options" hidden>
-    <summary>More Practice Options</summary>
+    <summary>Practice Options</summary>
     <div class="bar" id="repeat-round" hidden><button onclick="run(pool)">Repeat This Round’s Verbs</button></div>
     <fieldset><legend>Select Verbs to Repeat</legend><div id="retry-verbs"></div></fieldset>
     <button id="retry-selected">Repeat Selected Verbs</button>
@@ -675,7 +686,7 @@ html:has(#session-results:not([hidden]) #results-compact:not([inert])) {
 </dialog>
 <div id="printarea"></div></main>
 <script src="guidance.js"></script>
-<script src="greek-keyboard.js?v=0.19.2"></script>
+<script src="greek-keyboard.js?v=0.19.3"></script>
 <script>
 const data=[['λύω','λύσω','ἔλυσα','λέλυκα','λέλυμαι','ἐλύθην','loosen, release'],['παιδεύω','παιδεύσω','ἐπαίδευσα','πεπαίδευκα','πεπαίδευμαι','ἐπαιδεύθην','educate, train'],['λαμβάνω','λήψομαι','ἔλαβον','εἴληφα','εἴλημμαι','ἐλήφθην','take, receive'],['γράφω','γράψω','ἔγραψα','γέγραφα','γέγραμμαι','ἐγράφην','write'],['πέμπω','πέμψω','ἔπεμψα','πέπομφα','πέπεμμαι','ἐπέμφθην','send'],['ἄγω','ἄξω','ἤγαγον','ἦχα','ἦγμαι','ἤχθην','lead, bring'],['φέρω','οἴσω','ἤνεγκον','ἐνήνοχα','ἐνήνεγμαι','ἠνέχθην','carry, bear'],['ὁράω','ὄψομαι','εἶδον','ἑώρακα','ἑώραμαι','ὤφθην','see'],['ἀκούω','ἀκούσομαι','ἤκουσα','ἀκήκοα','—','ἠκούσθην','hear'],['εἰμί','ἔσομαι','—','—','—','—','be']];
 const $ = id => document.getElementById(id);
@@ -1009,6 +1020,8 @@ function resumePractice() {
 function showResults(summary, written = false) {
   unfinished = false;
   window.removeEventListener('beforeunload', warnBeforeExit);
+  reviewDisclosure.open = false;
+  $('review-summary').textContent = written ? 'Review Answers' : 'Review Cards';
   $('result-actions').innerHTML = summary;
   $('retry-options').hidden = !written;
   $('study-result-options').hidden = true;
@@ -1017,59 +1030,49 @@ function showResults(summary, written = false) {
 }
 
 const reviewControls = $('review-controls');
+const reviewDisclosure = $('review-disclosure');
 const resultsFooter = $('results-nav');
 const compactFooter = $('results-compact');
 const footerActions = {
-  missed: {label: '', run: null},
   restart: {label: 'Restart Full Set', run: () => run(original)},
-  setup: {label: 'Return to Practice Modes', run: () => openSetup('modes')}
+  setup: {label: 'Back to Practice Modes', run: () => openSetup('modes')}
 };
 
-function resultButton(action) {
-  return `<button type="button" data-result="${action}">${esc(footerActions[action].label)}</button>`;
+function renderResultActions(retries = []) {
+  for (const [key, action] of retries) footerActions[key] = action;
+  const primary = retries.at(-1)?.[0] ?? 'restart';
+  const pair = retries.length === 2 ? retries.map(([key]) => key)
+    : retries.length === 1 ? ['restart', primary] : ['setup', 'restart'];
+  for (const [footer, compact] of [[resultsFooter, false], [compactFooter, true]]) {
+    const active = footer.contains(document.activeElement) ? document.activeElement.dataset.result : null;
+    const button = key => {
+      const label = compact && key === 'setup' ? 'Practice Modes' : footerActions[key].label;
+      const treatment = key === primary ? 'study-action primary'
+        : compact || (key === 'setup' && retries.length) ? 'study-utility' : 'study-action';
+      return `<button type="button" class="${treatment}" data-result="${key}">${esc(label)}</button>`;
+    };
+    const row = keys => `<div class="result-action-row">${keys.map(button).join('')}</div>`;
+    footer.innerHTML = compact
+      ? row(retries.length === 2 ? [...pair, 'setup', 'restart'] : retries.length ? ['setup', ...pair] : pair)
+      : row(pair) + (retries.length === 2 ? row(['restart']) : '') + (retries.length ? button('setup') : '');
+    if (active) (footer.querySelector(`[data-result="${active}"]`) ??
+      footer.querySelector(`[data-result="${primary}"]`)).focus({preventScroll: true});
+  }
+  updateResultsFooter();
 }
 
-resultsFooter.innerHTML = ['setup', 'restart', 'missed'].map(resultButton).join('');
-compactFooter.innerHTML = `<div class="compact-actions-inner">
-  ${resultButton('missed')}${resultButton('restart')}
-  <details><summary>More</summary><div>${resultButton('restart')}${resultButton('setup')}</div></details>
-</div>`;
 for (const footer of [resultsFooter, compactFooter]) {
   footer.addEventListener('click', event => {
     const action = event.target.closest('[data-result]')?.dataset.result;
-    if (action) footerActions[action].run?.();
+    if (action) footerActions[action].run();
   });
 }
 
-const resultsMore = compactFooter.querySelector('details');
-document.addEventListener('click', event => {
-  if (resultsMore.open && !compactFooter.contains(event.target)) resultsMore.open = false;
-});
-compactFooter.addEventListener('keydown', event => {
-  if (event.key === 'Escape' && resultsMore.open) {
-    resultsMore.open = false;
-    resultsMore.querySelector('summary').focus();
-  }
-});
-
-function missedAction(ids, retry = () => run(ids)) {
-  const hasMissed = ids.length > 0;
-  footerActions.missed.label = `Practice Missed (${ids.length} ${ids.length === 1 ? 'Verb' : 'Verbs'})`;
-  footerActions.missed.run = hasMissed ? retry : null;
-  for (const footer of [resultsFooter, compactFooter]) {
-    const button = footer.querySelector('[data-result=missed]');
-    const restart = footer.querySelector('[data-result=restart]');
-    const focusMissed = button === document.activeElement && !hasMissed;
-    button.textContent = footerActions.missed.label;
-    button.hidden = !hasMissed;
-    button.classList.toggle('primary', hasMissed);
-    restart.classList.toggle('primary', !hasMissed);
-    if (footer === compactFooter) {
-      restart.hidden = hasMissed;
-      footer.querySelector('details [data-result=restart]').hidden = !hasMissed;
-    }
-    if (focusMissed) restart.focus({preventScroll: true});
-  }
+function missedAction(ids) {
+  renderResultActions(ids.length ? [['missed', {
+    label: `Practice Missed (${ids.length} ${ids.length === 1 ? 'Verb' : 'Verbs'})`,
+    run: () => run(ids)
+  }]] : []);
 }
 
 let footerFrame;
@@ -1078,59 +1081,61 @@ function updateResultsFooter() {
   footerFrame = requestAnimationFrame(() => {
     footerFrame = undefined;
     if ($('session-results').hidden) return;
+    const viewport = window.visualViewport;
+    const visibleTop = viewport?.offsetTop ?? 0;
+    const visibleHeight = viewport?.height ?? window.innerHeight;
+    const visibleBottom = visibleTop + visibleHeight;
     const dockHeight = compactFooter.offsetHeight;
-    const visibleBottom = window.visualViewport
-      ? window.visualViewport.offsetTop + window.visualViewport.height : window.innerHeight;
-    if (practiceMode === 'worksheet' && window.visualViewport?.scale === 1) {
-      // Use the rendered edge so browsers that already follow the visual viewport
-      // do not receive a second offset. Safe-area padding stays inside the dock.
+    // Keep enough viewport for the review itself. Use the natural-flow
+    // actions when the dock would consume more than one third of the view.
+    const showCompact = reviewDisclosure.open && (viewport?.scale ?? 1) === 1 &&
+      dockHeight <= visibleHeight / 3 && resultsFooter.getBoundingClientRect().bottom > visibleBottom &&
+      reviewDisclosure.getBoundingClientRect().top < visibleBottom - dockHeight;
+    if (showCompact) {
       const previous = parseFloat(compactFooter.style.getPropertyValue('--review-bottom')) || 0;
       const next = previous + compactFooter.getBoundingClientRect().bottom - visibleBottom;
       setViewportLength(compactFooter.style, '--review-bottom', next);
-    } else {
-      compactFooter.style.removeProperty('--review-bottom');
     }
-    const fullVisible = resultsFooter.getBoundingClientRect().top <= visibleBottom - dockHeight;
-    document.documentElement.style.setProperty('--review-dock-height', `${fullVisible ? 0 : dockHeight}px`);
-    if (compactFooter.inert === fullVisible && resultsFooter.inert !== fullVisible) return;
+    document.documentElement.style.setProperty('--review-dock-height', `${showCompact ? dockHeight : 0}px`);
+    const incoming = showCompact ? compactFooter : resultsFooter;
+    const outgoing = showCompact ? resultsFooter : compactFooter;
+    if (!incoming.inert && outgoing.inert) return;
     const active = document.activeElement;
-    const outgoing = fullVisible ? compactFooter : resultsFooter;
-    const incoming = fullVisible ? resultsFooter : compactFooter;
-    const transfer = outgoing.contains(active);
     incoming.inert = false;
-    if (transfer) {
-      const action = active.dataset.result;
-      const more = compactFooter.querySelector('details');
-      if (!fullVisible && (action === 'setup' || action === 'restart')) more.open = true;
-      const equivalent = [...incoming.querySelectorAll('[data-result]')].find(button =>
-        button.dataset.result === action && !button.hidden);
-      (equivalent ?? incoming.querySelector('button:not([hidden])')).focus({preventScroll: true});
+    if (outgoing.contains(active)) {
+      const match = [...incoming.querySelectorAll('[data-result]')].find(button => button.dataset.result === active.dataset.result);
+      (match ?? $('review-summary')).focus({preventScroll: true});
     }
     outgoing.inert = true;
-    if (fullVisible) compactFooter.querySelector('details').open = false;
   });
 }
+reviewDisclosure.addEventListener('toggle', updateResultsFooter);
+$('session-results').addEventListener('focusin', event => {
+  if (compactFooter.inert || !reviewDisclosure.contains(event.target)) return;
+  if (event.target.getBoundingClientRect().bottom > compactFooter.getBoundingClientRect().top) {
+    event.target.scrollIntoView({block: 'end'});
+  }
+});
 window.addEventListener('scroll', updateResultsFooter, {passive: true});
 window.addEventListener('resize', updateResultsFooter);
 window.visualViewport?.addEventListener('resize', updateResultsFooter);
-window.visualViewport?.addEventListener('scroll', () => {
-  if (practiceMode === 'worksheet') updateResultsFooter();
-});
+window.visualViewport?.addEventListener('scroll', updateResultsFooter);
 new ResizeObserver(updateResultsFooter).observe(compactFooter);
+new ResizeObserver(updateResultsFooter).observe(resultsFooter);
 
-function mountReview(units, {unitLabel, missedLabel = 'Review Missed', render}) {
-  let missedOnly = false;
+function mountReview(units, {unitLabel, filters = [['missed', 'Missed Verbs', unit => unit.missed()]], render}) {
+  let filter = 'all';
+  const groups = [['all', `All ${unitLabel}s`, () => true], ...filters];
   let current = units[0];
   reviewControls.innerHTML = `<fieldset class="review-filters">
     <legend class="visually-hidden">Review Filter</legend>
-    <label class="study-choice"><input class="study-choice-input" type="radio" name="review" value="all" checked>Review All</label>
-    <label class="study-choice"><input class="study-choice-input" type="radio" name="review" value="missed">${missedLabel}</label>
+    ${groups.map(([key, label]) => `<label class="study-choice"><input class="study-choice-input" type="radio" name="review" value="${key}" ${key === 'all' ? 'checked' : ''}><span>${label}<span data-review-count="${key}"></span></span></label>`).join('')}
   </fieldset>`;
-  answerReview.innerHTML = `<h3 id="review-title" class="review-title" tabindex="-1"></h3>
+  answerReview.innerHTML = `<h3 id="review-title" class="visually-hidden"></h3>
     <nav class="review-navigation" aria-label="${unitLabel} Review">
-      <div><button type="button" id="review-previous" aria-label="Previous ${unitLabel}">←</button><small id="previous-review-label" aria-hidden="true"></small></div>
+      <button type="button" id="review-previous" aria-label="Previous ${unitLabel}">‹</button>
       <select id="review-position" aria-label="Review ${unitLabel}"></select>
-      <div><button type="button" id="review-next" aria-label="Next ${unitLabel}">→</button><small id="next-review-label" aria-hidden="true"></small></div>
+      <button type="button" id="review-next" aria-label="Next ${unitLabel}">›</button>
     </nav>
     <div id="review-item"></div>
     <p id="review-empty" role="status" hidden></p>
@@ -1143,13 +1148,20 @@ function mountReview(units, {unitLabel, missedLabel = 'Review Missed', render}) 
   let collection = [];
   let rendered;
   function refresh(focusOnMove = false) {
-    collection = missedOnly ? units.filter(unit => unit.missed()) : units;
+    for (const [key, , predicate] of groups) {
+      const count = units.filter(predicate).length;
+      const badge = reviewControls.querySelector(`[data-review-count="${key}"]`);
+      badge.textContent = ` · ${count}`;
+      badge.closest('label').querySelector('input').disabled = !count && filter !== key;
+    }
+    const predicate = filters.find(([key]) => key === filter)?.[2];
+    collection = predicate ? units.filter(predicate) : units;
     if (!collection.includes(current)) current = collection[0];
     const index = collection.indexOf(current);
     const empty = !current;
     for (const component of [title, nav, $('review-item')]) component.hidden = empty;
     $('review-empty').hidden = !empty;
-    $('review-empty').textContent = missedOnly ? 'Nothing to review in this group.' : 'No items in this round.';
+    $('review-empty').textContent = predicate ? 'Nothing to review in this group.' : 'No items in this round.';
     $('review-position-status').textContent = empty ? '' : `${unitLabel} ${index + 1} of ${collection.length}: ${current.title}`;
     if (!empty) {
       const [form, prompt] = current.title.split(' · ');
@@ -1162,12 +1174,10 @@ function mountReview(units, {unitLabel, missedLabel = 'Review Missed', render}) 
       position.value = index;
       previous.disabled = index === 0;
       next.disabled = index === collection.length - 1;
-      $('previous-review-label').textContent = collection[index - 1]?.short ?? '';
-      $('next-review-label').textContent = collection[index + 1]?.short ?? '';
       if (current !== rendered) $('review-item').innerHTML = render(current);
     }
     if (focusOnMove && (empty || current !== rendered)) {
-      const target = empty ? reviewControls.querySelector('input:checked') : title;
+      const target = empty ? reviewControls.querySelector('input:checked') : position;
       target.focus({preventScroll: true});
     }
     rendered = current;
@@ -1185,7 +1195,7 @@ function mountReview(units, {unitLabel, missedLabel = 'Review Missed', render}) 
   next.onclick = () => go(collection.indexOf(current) + 1);
   position.onchange = () => go(+position.value);
   reviewControls.onchange = event => {
-    missedOnly = event.target.value === 'missed';
+    filter = event.target.value;
     refresh();
   };
   refresh();
@@ -1485,23 +1495,28 @@ function renderRevealResults() {
   const learning = studyCards('learning');
   const known = studyCards('known');
   const unclassified = pool.length - study.classifications.size;
-  missedAction(learning);
+  const unsorted = pool.filter(id => !study.classifications.has(id));
+  const retries = [];
+  if (unsorted.length) retries.push(['unsorted', {label: 'Practice Unsorted', run: () => run(unsorted)}]);
+  if (learning.length) retries.push(['learning', {label: 'Practice Still Learning', run: () => run(learning)}]);
+  renderResultActions(retries);
   showResults(`<h3>Study Round Complete</h3>
     <ul class="score-counts" aria-label="Card Classifications">
       <li>Still Learning: ${learning.length}</li><li>Got It: ${known.length}</li><li>Unsorted: ${unclassified}</li>
     </ul>`);
-  const units = pool.map(id => ({
-    id, title: data[id][0], short: data[id][0],
-    missed: () => study.classifications.get(id) === 'learning'
-  }));
+  const units = pool.map(id => ({id, title: data[id][0]}));
   mountReview(units, {
     unitLabel: 'Card',
-    missedLabel: 'Review Still Learning',
+    filters: [
+      ['learning', 'Still Learning', unit => study.classifications.get(unit.id) === 'learning'],
+      ['known', 'Got It', unit => study.classifications.get(unit.id) === 'known'],
+      ...(unclassified ? [['unsorted', 'Unsorted', unit => !study.classifications.has(unit.id)]] : [])
+    ],
     render: unit => `<p>${studyGroups[study.classifications.get(unit.id)] ?? 'Unsorted'}</p>
-      <details class="review-card"><summary>Show Forms</summary><dl class="reveal-reference">
+      <div class="review-card"><dl class="reveal-reference">
         ${practiceParts.map(part => `<div><dt>${partLabel(part)}</dt>
           <dd class="${part === 6 ? '' : 'greek'}" lang="${part === 6 ? 'en' : 'grc'}">${esc(data[unit.id][part])}</dd></div>`).join('')}
-      </dl></details>`
+      </dl></div>`
   });
   $('study-result-options').hidden = false;
   $('study-result-options').innerHTML = studyGroupActions();
@@ -1923,14 +1938,14 @@ function renderWrittenResults(answers, counts, total) {
     </dl>` : '';
   showResults(`<div class="score-heading">
     <p class="muted">Round ${round}</p>
-    <h3>${counts.correct} of ${practiceIdentify ? total : quantity(total, 'form')} correct</h3>
-    <p>${score}</p>
-    ${breakdown}
+    <h3>${score}</h3>
+    <p>${counts.correct} of ${practiceIdentify ? total : quantity(total, 'form')} correct</p>
   </div>
   <div class="score-bar" aria-hidden="true">${outcomes.map(([key]) =>
     counts[key] ? `<span class="${key}" style="flex-grow:${counts[key]}"></span>` : '').join('')}</div>
   <ul class="score-counts" aria-label="Assessed Answer Counts">${outcomes.map(([key, label]) =>
     `<li class="${key}">${label} ${counts[key]}</li>`).join('')}</ul>
+  ${breakdown ? `<details><summary>Principal Parts Breakdown</summary>${breakdown}</details>` : ''}
   <p id="verbs-needing-review"></p>
   ${hasDefinitions ? '<p><small>Definitions are self-assessed and excluded from the score.</small></p>' : ''}
   <p class="completion-message" id="perfect-round" hidden>Perfect round! May the optative be with you.</p>`, true);
@@ -1940,11 +1955,10 @@ function renderWrittenResults(answers, counts, total) {
     groups.get(answer.i).push({answer, index});
   });
   const verbIds = [...groups.keys()];
-  if (practiceMode !== 'worksheet') verbIds.sort((a, b) => a - b);
   const units = verbIds.map(id => {
     const entries = groups.get(id).sort((a, b) => a.answer.p - b.answer.p || a.index - b.index);
     const verb = data[id][0];
-    return {title: verb, short: verb, entries, missed: () => entries.some(entry => entry.answer.missed)};
+    return {title: verb, entries, missed: () => entries.some(entry => entry.answer.missed)};
   });
   const refreshReview = mountReview(units, {
     unitLabel: 'Verb',
