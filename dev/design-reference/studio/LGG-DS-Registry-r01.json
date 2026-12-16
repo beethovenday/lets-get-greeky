@@ -5,7 +5,7 @@
       "id": "LGG-CMP-PREFERENCES",
       "kind": "component",
       "candidate": "r02",
-      "approved": null,
+      "approved": "r02",
       "record": "revisions/LGG-CMP-PREFERENCES/r02/LGG-CMP-PREFERENCES-r02.json",
       "title": "Configuration Preferences",
       "keywords": [
@@ -21,13 +21,13 @@
         "target selection",
         "component"
       ],
-      "review_status": "Reviewable candidate"
+      "approval_source": "https://github.com/beethovenday/lets-get-greeky/issues/28"
     },
     {
       "id": "LGG-COMP-KEYBOARD-PREFERENCES",
       "kind": "composition",
       "candidate": "r02",
-      "approved": null,
+      "approved": "r02",
       "record": "revisions/LGG-CMP-PREFERENCES/r02/LGG-CMP-PREFERENCES-r02.json",
       "view": "keyboard",
       "title": "Keyboard Preferences",
@@ -42,13 +42,13 @@
         "breve",
         "PP Lab"
       ],
-      "review_status": "Reviewable candidate"
+      "approval_source": "https://github.com/beethovenday/lets-get-greeky/issues/28"
     },
     {
       "id": "LGG-COMP-GRADING-PREFERENCES",
       "kind": "composition",
       "candidate": "r02",
-      "approved": null,
+      "approved": "r02",
       "record": "revisions/LGG-CMP-PREFERENCES/r02/LGG-CMP-PREFERENCES-r02.json",
       "view": "grading",
       "title": "Grading Settings",
@@ -63,7 +63,7 @@
         "reset",
         "Reveal Cards"
       ],
-      "review_status": "Reviewable candidate"
+      "approval_source": "https://github.com/beethovenday/lets-get-greeky/issues/28"
     },
     {
       "id": "LGG-CMP-BRAND-FAVICON",

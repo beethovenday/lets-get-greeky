@@ -24,7 +24,7 @@ with TemporaryDirectory() as tmp:
     assert not (test/'clean'/brand).exists()
     assert 'LGG-CMP-BRAND-FAVICON' not in (test/'clean'/'index.html').read_text()
     published=json.loads((test/'clean'/'LGG-DS-Registry-r01.json').read_text())
-    assert all(entry['candidate']=='r02' and entry['approved'] is None for entry in published['entries'])
+    assert all(entry['candidate']=='r02' and entry['approved']=='r02' for entry in published['entries'])
     assert len(published['entries'])==3
     assert 'LGG-CMP-BRAND-FAVICON' in (studio/'LGG-DS-Registry-r01.json').read_text()
     assert (test/'clean'/'revisions/LGG-CMP-PREFERENCES/r01/LGG-CMP-PREFERENCES-r01.html').is_file()
