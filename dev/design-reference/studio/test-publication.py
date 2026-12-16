@@ -20,12 +20,23 @@ with TemporaryDirectory() as tmp:
     assert build('clean').returncode==0
     assert not (test/'clean'/'private-record.txt').exists()
     assert not (test/'clean'/'syntax-lab').exists()
+    brand='revisions/LGG-CMP-BRAND-FAVICON/r01'
+    assert (test/'clean'/brand/'assets/favicon.svg').is_file()
+    assert not (test/'clean'/brand/'source').exists()
+    assert not (test/'clean'/'favicon.svg').exists()
     p=studio/'LGG-DS-Publication-Allowlist.json'
     d=json.loads(p.read_text())
     d['files'].append('private-record.txt')
     p.write_text(json.dumps(d))
     assert build('bad-list').returncode!=0
     d['files'].pop()
+    p.write_text(json.dumps(d))
+    for path in ['favicon.svg', brand+'/assets/unreviewed.svg', brand+'/source/gamma logo.svg']:
+        if not (studio/path).exists(): (studio/path).write_text('sentinel')
+        d['files'].append(path)
+        p.write_text(json.dumps(d))
+        assert build('bad-icon').returncode!=0
+        d['files'].pop()
     p.write_text(json.dumps(d))
     file=studio/'revisions/LGG-CMP-PREFERENCES/r01/LGG-CMP-PREFERENCES-r01.html'
     file.write_text(file.read_text()+'tamper')

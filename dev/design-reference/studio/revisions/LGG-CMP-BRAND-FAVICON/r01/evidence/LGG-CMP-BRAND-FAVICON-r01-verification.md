@@ -1,0 +1,7 @@
+# Gamma favicon r01 verification
+
+The owner-supplied SVG is preserved byte for byte with its original filename and checksum. Chromium rendered it using isolated fontconfig and Georgia Regular from Microsoft's Core Fonts redistributable `georgi32.exe`. The archive SHA-256 `2c2c7dcda6606ea5cf08918fb7cd3f3359e9e84338dc690013f20cd42e930301` matches Debian's msttcorefonts installer manifest. Chromium DevTools reported family and PostScript name Georgia, one glyph, system font. The font and archive are outside the repository and both artifacts.
+
+The [source comparison](LGG-CMP-BRAND-FAVICON-r01-georgia-comparison.png) uses the original live SVG against the portable geometry at 16, 32, 74 and 148 CSS pixels. The comparison gives the original the same navy backdrop. The candidate preserves the glyph outline, size, advance centering, baseline, and stroke endpoints, weight and caps. It adds the rounded navy tile and makes the intrinsic viewport square. No glyph or stroke optical offsets were applied. The copper-to-navy contrast is about 5.9 to 1. The stroke remains visible at 16 and 32 CSS pixels in the [theme comparison](LGG-CMP-BRAND-FAVICON-r01-actual-size.png), with lower detail at 16.
+
+PNG and ICO contain the preferred mark. The plain gamma SVG omits the decorative stroke and remains a visual fallback. Headless Chromium verifies the specimens, favicon requests, MIME types and a changed versioned request. Native tab-strip appearance, live hosting cache headers and Apple home-screen behavior remain unverified.

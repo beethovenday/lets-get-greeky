@@ -11,6 +11,13 @@ from tempfile import TemporaryDirectory
 STUDIO = Path('dev/design-reference/studio')
 ALLOWED_ROOT = {'index.html','studio-search.mjs','LGG-DS-Registry-r01.json','LGG-DS-Workflow-2026-12-15-r01.md','LGG-DS-Publishing-2026-12-15-r01.md'}
 REVISION_PATH = re.compile(r'revisions/LGG-CMP-[A-Z0-9-]+/r\d{2,}/(?:LGG-CMP-[A-Z0-9-]+-r\d{2,}\.(?:html|json)|SHA256SUMS\.json|evidence/LGG-CMP-[A-Z0-9-]+-r\d{2,}-[a-z0-9-]+\.(?:jpg|png|md))\Z')
+# The only publishable binary assets belong to the reviewed brand candidate.
+BRAND_ASSETS = {
+    'revisions/LGG-CMP-BRAND-FAVICON/r01/assets/' + name
+    for name in ('favicon.svg', 'favicon-simplified.svg', 'favicon.ico',
+                 'favicon-32.png', 'apple-touch-icon.png')
+}
+
 def digest(path): return hashlib.sha256(path.read_bytes()).hexdigest()
 def package(source, destination, commit):
     if destination.exists() or destination.is_symlink(): raise ValueError('Output must be a new directory')
@@ -20,7 +27,7 @@ def package(source, destination, commit):
     files=paths['files']
     if paths['visibility']!='public' or len(files)!=len(set(files)) or not ALLOWED_ROOT.issubset(files): raise ValueError('Invalid publication list')
     for relative in files:
-        if relative not in ALLOWED_ROOT and not REVISION_PATH.fullmatch(relative): raise ValueError(f'Non-allowlisted file type or path: {relative}')
+        if relative not in ALLOWED_ROOT and relative not in BRAND_ASSETS and not REVISION_PATH.fullmatch(relative): raise ValueError(f'Non-allowlisted file type or path: {relative}')
         path=studio/relative
         if not path.is_file() or path.resolve()!=path: raise ValueError(f'Missing, non-regular or symlinked file: {relative}')
     registry=json.loads((studio/'LGG-DS-Registry-r01.json').read_text(encoding='utf-8'))

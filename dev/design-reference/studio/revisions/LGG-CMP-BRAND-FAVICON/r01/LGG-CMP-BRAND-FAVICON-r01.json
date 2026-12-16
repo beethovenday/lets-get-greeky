@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "id": "LGG-CMP-BRAND-FAVICON",
+  "revision": "r01",
+  "created": "2026-12-15",
+  "status": "proposed",
+  "approval": null,
+  "title": "Gamma favicon and portable format fallbacks",
+  "source": "LGG-CMP-BRAND-FAVICON-r01.html",
+  "rationale": "The separate copper stroke reflects the Greek branding and diacritics. It is a decorative mark; the underlying glyph is the ordinary lowercase gamma U+03B3.",
+  "usage_contracts": [
+    {
+      "variant": "preferred",
+      "use": "Student pages, handbook and Studio browser favicon. SVG first, PNG and ICO format fallbacks. The matching Apple Touch Icon is a related platform asset."
+    },
+    {
+      "variant": "simplified",
+      "use": "Visual fallback only where the decorative stroke fails legibility. This variant is not linked as a runtime format fallback."
+    }
+  ],
+  "visual_spec": {
+    "navy": "#14283F",
+    "copper": "#D39568",
+    "tile": "100 by 100 viewBox; 16-unit corner radius",
+    "glyph": "Georgia Regular U+03B3, original 65-unit size, centered advance and y=69 baseline",
+    "stroke": "M64 21 L75 10; 4-unit round-capped stroke",
+    "raster": "32 px PNG, 16 and 32 px ICO, 180 px Apple Touch Icon"
+  },
+  "exceptions_and_open": [
+    "Native browser chrome and physical iOS testing remain outstanding. Studio publication and exact revision approval are separately authorized."
+  ],
+  "acceptance": [
+    {
+      "id": "BRAND-01",
+      "assertion": "Verify the recovered source resolves to Georgia and compare the outline and separate stroke at actual sizes."
+    },
+    {
+      "id": "BRAND-02",
+      "assertion": "Verify preferred asset loading, fallbacks, versioned refresh and exact publication boundaries."
+    }
+  ],
+  "provenance": [
+    {
+      "source": "https://github.com/beethovenday/lets-get-greeky/pull/22#issuecomment-7758314948",
+      "scope": "Owner approval of preferred and simplified treatments; exact candidate pending."
+    },
+    {
+      "source": "source/gamma logo.svg",
+      "sha256": "c3c482d150951fb51ca83251b03f1be9440c225c3ec6937ddc66139723bf1063",
+      "scope": "Exact recovered source SVG; original font-dependent evidence."
+    }
+  ],
+  "superseded": [
+    "The historical charcoal palette does not supersede the approved navy and copper."
+  ],
+  "implementation": [
+    {
+      "scope": "Both artifact allowlists, student pages, canonical handbook and independent Design Studio",
+      "evidence": "evidence/LGG-CMP-BRAND-FAVICON-r01-verification.md"
+    }
+  ],
+  "composition_records": []
+}

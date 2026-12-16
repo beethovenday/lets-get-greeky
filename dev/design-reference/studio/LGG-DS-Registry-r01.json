@@ -61,6 +61,26 @@
         "reset",
         "Reveal Cards"
       ]
+    },
+    {
+      "id": "LGG-CMP-BRAND-FAVICON",
+      "kind": "component",
+      "candidate": "r01",
+      "approved": null,
+      "record": "revisions/LGG-CMP-BRAND-FAVICON/r01/LGG-CMP-BRAND-FAVICON-r01.json",
+      "title": "Gamma favicon",
+      "keywords": [
+        "brand",
+        "gamma",
+        "γ",
+        "favicon",
+        "copper",
+        "decorative stroke",
+        "Apple Touch Icon",
+        "GOV-13",
+        "GOV-15",
+        "GOV-18"
+      ]
     }
   ]
 }
