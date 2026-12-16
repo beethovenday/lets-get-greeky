@@ -1,0 +1,17 @@
+{
+  "id": "LGG-COMP-08D-SUMMARY",
+  "scope": "Exact r02 view within the approved family. Show objective response accuracy separately from lexical verb metrics. Start with review closed. Exclude definitions from objective accuracy.",
+  "revision": "r02",
+  "owner": "beethovenday",
+  "date": "2026-12-16",
+  "decision": "approved",
+  "source_permalink": "https://github.com/beethovenday/lets-get-greeky/issues/34",
+  "reviewed_commit": "e8c345587b6f1d6992dfb111a7ac155fae269a58",
+  "reviewed_publication_commit": "e70b075c73362b6137711457b79f8a6e15c616bf",
+  "manifest_blob": "d2ca2e31c55ada964b8c1392b4d4211b25ce7795",
+  "manifest_sha256": "fce79cf5fbe429acb2147d6449c21f79354a0b235e2b4d785d6954862af90bcb",
+  "specimen_sha256": "6ca5271d9041ab4a6f49a561ae204951d022f22ecee4aafe7ebce77d5c1a65cf",
+  "record_sha256": "f6d8f4b201d085a9a8827c5ae4f000d764db980ec55bc96a85fcdf714ba351da",
+  "verification_limits": "The owner confirmed the live correction and accepted the exact reference. Production adoption, broader physical-device and VoiceOver verification, viewport and intermittent scroll-bounce investigation, and empty-state design remain open.",
+  "family_approval": "LGG-CMP-RESULTS-REVIEW-r02.json"
+}

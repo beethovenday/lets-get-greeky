@@ -28,5 +28,15 @@ console.log('PASS: exact favicon, preference family and composition approvals ar
 const results=records.filter(entry=>entry.id.startsWith('LGG-COMP-08D-'));
 assert.equal(results.length,8);
 assert.equal(new Set(results.map(entry=>entry.view)).size,8);
-assert(results.every(entry=>entry.revision==='r02' && entry.status==='Reviewable candidate' && !entry.approvalSource));
-console.log('PASS: all eight 08D catalog routes are discoverable as candidates.');
+const familyApproval=JSON.parse(fs.readFileSync(new URL('./approvals/LGG-CMP-RESULTS-REVIEW-r02.json',import.meta.url),'utf8'));
+assert.equal(familyApproval.composition_ids.length,8);
+for(const entry of results){
+  const approval=JSON.parse(fs.readFileSync(new URL(`./approvals/${entry.id}-r02.json`,import.meta.url),'utf8'));
+  assert(familyApproval.composition_ids.includes(entry.id));
+  assert.equal(entry.revision,'r02');
+  assert.equal(entry.status,'Approved reference');
+  assert.equal(entry.approvalSource,familyApproval.source_permalink);
+  assert.equal(entry.approvalSource,approval.source_permalink);
+  assert.equal(approval.manifest_sha256,familyApproval.manifest_sha256);
+}
+console.log('PASS: all eight 08D catalog routes display exact revision approval.');

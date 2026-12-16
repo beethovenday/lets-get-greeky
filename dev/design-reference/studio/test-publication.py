@@ -29,7 +29,7 @@ with TemporaryDirectory() as tmp:
     assert all(entry['candidate']=='r02' and entry['approved']=='r02' for entry in preferences)
     results=[entry for entry in published['entries'] if entry['id'].startswith('LGG-COMP-08D-')]
     assert len(results)==8
-    assert all(entry['candidate']=='r02' and entry['approved'] is None for entry in results)
+    assert all(entry['candidate']=='r02' and entry['approved']=='r02' for entry in results)
     assert len(published['entries'])==11
     for rev in ('r01','r02'):
         assert (test/'clean'/f'revisions/LGG-CMP-RESULTS-REVIEW/{rev}/LGG-CMP-RESULTS-REVIEW-{rev}.html').is_file()
