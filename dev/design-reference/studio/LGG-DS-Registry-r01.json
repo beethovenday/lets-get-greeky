@@ -90,7 +90,7 @@
       "id": "LGG-COMP-08D-SUMMARY",
       "kind": "composition",
       "candidate": "r02",
-      "approved": null,
+      "approved": "r02",
       "record": "revisions/LGG-CMP-RESULTS-REVIEW/r02/LGG-CMP-RESULTS-REVIEW-r02.json",
       "view": "summary",
       "title": "Results Summary",
@@ -100,13 +100,13 @@
         "PP Lab",
         "Results and Review"
       ],
-      "review_status": "Reviewable candidate"
+      "approval_source": "https://github.com/beethovenday/lets-get-greeky/issues/34"
     },
     {
       "id": "LGG-COMP-08D-BREAKDOWN",
       "kind": "composition",
       "candidate": "r02",
-      "approved": null,
+      "approved": "r02",
       "record": "revisions/LGG-CMP-RESULTS-REVIEW/r02/LGG-CMP-RESULTS-REVIEW-r02.json",
       "view": "breakdown",
       "title": "Principal Parts Breakdown",
@@ -116,13 +116,13 @@
         "PP Lab",
         "Results and Review"
       ],
-      "review_status": "Reviewable candidate"
+      "approval_source": "https://github.com/beethovenday/lets-get-greeky/issues/34"
     },
     {
       "id": "LGG-COMP-08D-NAVIGATION",
       "kind": "composition",
       "candidate": "r02",
-      "approved": null,
+      "approved": "r02",
       "record": "revisions/LGG-CMP-RESULTS-REVIEW/r02/LGG-CMP-RESULTS-REVIEW-r02.json",
       "view": "navigation",
       "title": "Review Navigation",
@@ -132,13 +132,13 @@
         "PP Lab",
         "Results and Review"
       ],
-      "review_status": "Reviewable candidate"
+      "approval_source": "https://github.com/beethovenday/lets-get-greeky/issues/34"
     },
     {
       "id": "LGG-COMP-08D-RESPONSE",
       "kind": "composition",
       "candidate": "r02",
-      "approved": null,
+      "approved": "r02",
       "record": "revisions/LGG-CMP-RESULTS-REVIEW/r02/LGG-CMP-RESULTS-REVIEW-r02.json",
       "view": "response",
       "title": "Review Response",
@@ -148,13 +148,13 @@
         "PP Lab",
         "Results and Review"
       ],
-      "review_status": "Reviewable candidate"
+      "approval_source": "https://github.com/beethovenday/lets-get-greeky/issues/34"
     },
     {
       "id": "LGG-COMP-08D-DEFINITION",
       "kind": "composition",
       "candidate": "r02",
-      "approved": null,
+      "approved": "r02",
       "record": "revisions/LGG-CMP-RESULTS-REVIEW/r02/LGG-CMP-RESULTS-REVIEW-r02.json",
       "view": "definition",
       "title": "Definition Self-Assessment",
@@ -164,13 +164,13 @@
         "PP Lab",
         "Results and Review"
       ],
-      "review_status": "Reviewable candidate"
+      "approval_source": "https://github.com/beethovenday/lets-get-greeky/issues/34"
     },
     {
       "id": "LGG-COMP-08D-REVEAL",
       "kind": "composition",
       "candidate": "r02",
-      "approved": null,
+      "approved": "r02",
       "record": "revisions/LGG-CMP-RESULTS-REVIEW/r02/LGG-CMP-RESULTS-REVIEW-r02.json",
       "view": "reveal",
       "title": "Reveal Cards Results and Review",
@@ -180,13 +180,13 @@
         "PP Lab",
         "Results and Review"
       ],
-      "review_status": "Reviewable candidate"
+      "approval_source": "https://github.com/beethovenday/lets-get-greeky/issues/34"
     },
     {
       "id": "LGG-COMP-08D-ACTIONS",
       "kind": "composition",
       "candidate": "r02",
-      "approved": null,
+      "approved": "r02",
       "record": "revisions/LGG-CMP-RESULTS-REVIEW/r02/LGG-CMP-RESULTS-REVIEW-r02.json",
       "view": "actions",
       "title": "Repetition Actions",
@@ -196,13 +196,13 @@
         "PP Lab",
         "Results and Review"
       ],
-      "review_status": "Reviewable candidate"
+      "approval_source": "https://github.com/beethovenday/lets-get-greeky/issues/34"
     },
     {
       "id": "LGG-COMP-08D-COMPOSITION",
       "kind": "composition",
       "candidate": "r02",
-      "approved": null,
+      "approved": "r02",
       "record": "revisions/LGG-CMP-RESULTS-REVIEW/r02/LGG-CMP-RESULTS-REVIEW-r02.json",
       "view": "all",
       "title": "Results and Review Composition",
@@ -212,7 +212,7 @@
         "PP Lab",
         "Results and Review"
       ],
-      "review_status": "Reviewable candidate"
+      "approval_source": "https://github.com/beethovenday/lets-get-greeky/issues/34"
     }
   ]
 }
