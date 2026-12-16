@@ -5,7 +5,7 @@
       "id": "LGG-CMP-PREFERENCES",
       "kind": "component",
       "candidate": "r02",
-      "approved": null,
+      "approved": "r02",
       "record": "revisions/LGG-CMP-PREFERENCES/r02/LGG-CMP-PREFERENCES-r02.json",
       "title": "Configuration Preferences",
       "keywords": [
@@ -21,13 +21,13 @@
         "target selection",
         "component"
       ],
-      "review_status": "Reviewable candidate"
+      "approval_source": "https://github.com/beethovenday/lets-get-greeky/issues/28"
     },
     {
       "id": "LGG-COMP-KEYBOARD-PREFERENCES",
       "kind": "composition",
       "candidate": "r02",
-      "approved": null,
+      "approved": "r02",
       "record": "revisions/LGG-CMP-PREFERENCES/r02/LGG-CMP-PREFERENCES-r02.json",
       "view": "keyboard",
       "title": "Keyboard Preferences",
@@ -42,13 +42,13 @@
         "breve",
         "PP Lab"
       ],
-      "review_status": "Reviewable candidate"
+      "approval_source": "https://github.com/beethovenday/lets-get-greeky/issues/28"
     },
     {
       "id": "LGG-COMP-GRADING-PREFERENCES",
       "kind": "composition",
       "candidate": "r02",
-      "approved": null,
+      "approved": "r02",
       "record": "revisions/LGG-CMP-PREFERENCES/r02/LGG-CMP-PREFERENCES-r02.json",
       "view": "grading",
       "title": "Grading Settings",
@@ -63,7 +63,7 @@
         "reset",
         "Reveal Cards"
       ],
-      "review_status": "Reviewable candidate"
+      "approval_source": "https://github.com/beethovenday/lets-get-greeky/issues/28"
     },
     {
       "id": "LGG-CMP-BRAND-FAVICON",
@@ -85,6 +85,134 @@
         "GOV-18"
       ],
       "approval_source": "https://github.com/beethovenday/lets-get-greeky/pull/24#issuecomment-7758713823"
+    },
+    {
+      "id": "LGG-COMP-08D-SUMMARY",
+      "kind": "composition",
+      "candidate": "r01",
+      "approved": null,
+      "record": "revisions/LGG-CMP-RESULTS-REVIEW/r01/LGG-CMP-RESULTS-REVIEW-r01.json",
+      "view": "summary",
+      "title": "Results Summary",
+      "keywords": [
+        "08D",
+        "07C",
+        "PP Lab",
+        "Results and Review"
+      ],
+      "review_status": "Reviewable candidate"
+    },
+    {
+      "id": "LGG-COMP-08D-BREAKDOWN",
+      "kind": "composition",
+      "candidate": "r01",
+      "approved": null,
+      "record": "revisions/LGG-CMP-RESULTS-REVIEW/r01/LGG-CMP-RESULTS-REVIEW-r01.json",
+      "view": "breakdown",
+      "title": "Principal Parts Breakdown",
+      "keywords": [
+        "08D",
+        "07C",
+        "PP Lab",
+        "Results and Review"
+      ],
+      "review_status": "Reviewable candidate"
+    },
+    {
+      "id": "LGG-COMP-08D-NAVIGATION",
+      "kind": "composition",
+      "candidate": "r01",
+      "approved": null,
+      "record": "revisions/LGG-CMP-RESULTS-REVIEW/r01/LGG-CMP-RESULTS-REVIEW-r01.json",
+      "view": "navigation",
+      "title": "Review Navigation",
+      "keywords": [
+        "08D",
+        "07C",
+        "PP Lab",
+        "Results and Review"
+      ],
+      "review_status": "Reviewable candidate"
+    },
+    {
+      "id": "LGG-COMP-08D-RESPONSE",
+      "kind": "composition",
+      "candidate": "r01",
+      "approved": null,
+      "record": "revisions/LGG-CMP-RESULTS-REVIEW/r01/LGG-CMP-RESULTS-REVIEW-r01.json",
+      "view": "response",
+      "title": "Review Response",
+      "keywords": [
+        "08D",
+        "07C",
+        "PP Lab",
+        "Results and Review"
+      ],
+      "review_status": "Reviewable candidate"
+    },
+    {
+      "id": "LGG-COMP-08D-DEFINITION",
+      "kind": "composition",
+      "candidate": "r01",
+      "approved": null,
+      "record": "revisions/LGG-CMP-RESULTS-REVIEW/r01/LGG-CMP-RESULTS-REVIEW-r01.json",
+      "view": "definition",
+      "title": "Definition Self-Assessment",
+      "keywords": [
+        "08D",
+        "07C",
+        "PP Lab",
+        "Results and Review"
+      ],
+      "review_status": "Reviewable candidate"
+    },
+    {
+      "id": "LGG-COMP-08D-REVEAL",
+      "kind": "composition",
+      "candidate": "r01",
+      "approved": null,
+      "record": "revisions/LGG-CMP-RESULTS-REVIEW/r01/LGG-CMP-RESULTS-REVIEW-r01.json",
+      "view": "reveal",
+      "title": "Reveal Cards Results and Review",
+      "keywords": [
+        "08D",
+        "07C",
+        "PP Lab",
+        "Results and Review"
+      ],
+      "review_status": "Reviewable candidate"
+    },
+    {
+      "id": "LGG-COMP-08D-ACTIONS",
+      "kind": "composition",
+      "candidate": "r01",
+      "approved": null,
+      "record": "revisions/LGG-CMP-RESULTS-REVIEW/r01/LGG-CMP-RESULTS-REVIEW-r01.json",
+      "view": "actions",
+      "title": "Repetition Actions",
+      "keywords": [
+        "08D",
+        "07C",
+        "PP Lab",
+        "Results and Review"
+      ],
+      "review_status": "Reviewable candidate"
+    },
+    {
+      "id": "LGG-COMP-08D-COMPOSITION",
+      "kind": "composition",
+      "candidate": "r01",
+      "approved": null,
+      "record": "revisions/LGG-CMP-RESULTS-REVIEW/r01/LGG-CMP-RESULTS-REVIEW-r01.json",
+      "view": "all",
+      "title": "Results and Review Composition",
+      "keywords": [
+        "08D",
+        "07C",
+        "PP Lab",
+        "Results and Review"
+      ],
+      "review_status": "Reviewable candidate"
     }
   ]
 }

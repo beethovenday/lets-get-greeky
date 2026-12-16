@@ -2,6 +2,8 @@
 
 [Product Standards Index](README.md)
 
+- 1.12 (2026-12-16): Scope trailing Expected and Reference labels and overflow fallback to compact Results and Review fields under FLD-07. Record the approved PP Lab 08D compositions and contextual repetition actions without production adoption.
+
 - 1.11 (2026-12-15): Record approved preference treatment and compact geometry under SEL-04, CTL-01, VIS-05/06/14 and A11Y-05. Formalize the owner-approved Design Studio workflow under GOV-13, GOV-15 and GOV-18. Exact Studio r02 acceptance and production adoption remain separate.
 
 - 1.10 (2026-12-15): Extend GOV-13 and GOV-15 to require design reference and approval review before substantive work and corresponding production composition verification before owner review.

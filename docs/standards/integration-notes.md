@@ -104,3 +104,7 @@ The student artifact, handbook and independent Studio use the preferred SVG with
 ### Configuration preference reference r02
 
 Use the four SEL-04 treatments according to the control’s purpose. The Studio r02 reference demonstrates compact joined binary settings, separate named and independent preference options, and unchanged ordinary selection markers. PP Lab, Quick Greek and Vocab Vortex adoption requires its applicable implementation authorization. [Treatment approval](https://github.com/beethovenday/lets-get-greeky/pull/22#issuecomment-7759071847) · [Geometry approval](https://github.com/beethovenday/lets-get-greeky/pull/22#issuecomment-7759336908)
+
+### Results and Review reference
+
+The compact FLD-07 trailing label and below-field fallback apply to reviewed values only. The anchored picker, neutral review filters and viewport-dependent repetition actions may transfer to other modules after contextual verification and separate authorization. [Approved 08D scope](https://github.com/beethovenday/lets-get-greeky/issues/30)

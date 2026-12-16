@@ -62,3 +62,7 @@ Retain the combined worksheet and answer-key print workflow pending a decision a
 ### Configuration preference follow-up
 
 The four preference and ordinary selection treatments and their geometry distinctions are approved under SEL-04. Accent grading terminology, keyboard placement and More, keyboard defaults, and Worksheet Presentation composition remain separate. Exact Studio r02 approval, production adoption and physical-device and assistive-technology verification remain open.
+
+### Results and Review follow-up
+
+Investigate whether a skipped response needs presentation distinct from unanswered. Reveal Cards Unsorted remains a separate classification state. The exploratory expandable full definition gloss remains deferred. Future objective definition grading requires instructor methodology, permission and provenance, and a shared vocabulary contract for variants, synonyms, spelling and additional meanings. 08D Studio verification leaves actual viewport transitions, assistive technology and intermittent scroll bounce open.

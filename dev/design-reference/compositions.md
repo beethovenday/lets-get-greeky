@@ -11,3 +11,7 @@ The December 14 checkpoint records these decisions. The original runnable protot
 | 08E · Repeat practice | Approved. Practice Missed narrows once per eligible verb, Restart Full Set restores the original snapshot, and review filters do not change retry targets. Resume keeps work and position. | INT-36–38, NAV-04, REC-05–10. Keep real shuffle and grading. Stage 02 deferral governs the historical 06D Card Sorting preference and staged-resume rule. |
 
 For later review, compare actual module captures with matching fixture, viewport, text scale and appearance. Check keyboard and focus transitions, work preservation, and current module requirements. Stage 03 remains paused pending explicit owner acceptance of Stage 02R.
+
+### 08D runnable candidate
+
+[Results and Review r01](studio/revisions/LGG-CMP-RESULTS-REVIEW/r01/LGG-CMP-RESULTS-REVIEW-r01.html) is the reviewable recovery of approved Issue #30 decisions. Consult its sealed record for visual authority, provenance, exceptions and linked views. Production acceptance and PR #21 reconciliation remain separate.

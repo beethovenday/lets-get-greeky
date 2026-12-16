@@ -101,7 +101,7 @@ Preserve original submitted answer.
 Visually associate feedback with answer.
 #### FLD-07
 
-Expected Answer label above neutral expected form beneath incorrect entry.
+Use an Expected Answer label above the neutral expected form beneath an incorrect entry. In compact Results and Review rows only, place Expected or Reference at the trailing edge inside the aligned neutral dashed field. When the value and label cannot fit together, place the label entirely below and align it with the trailing field edge. Preserve accessible association and readable text.
 #### FLD-08
 
 Neutral expected/reference answers, no correctness coloring or icons implying student submission.
