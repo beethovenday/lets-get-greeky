@@ -1,8 +1,66 @@
 {
   "schema_version": 1,
   "entries": [
-    {"id":"LGG-CMP-PREFERENCES","kind":"component","candidate":"r01","approved":null,"record":"revisions/LGG-CMP-PREFERENCES/r01/LGG-CMP-PREFERENCES-r01.json"},
-    {"id":"LGG-COMP-KEYBOARD-PREFERENCES","kind":"composition","candidate":"r01","approved":null,"record":"revisions/LGG-CMP-PREFERENCES/r01/LGG-CMP-PREFERENCES-r01.json","view":"keyboard"},
-    {"id":"LGG-COMP-GRADING-PREFERENCES","kind":"composition","candidate":"r01","approved":null,"record":"revisions/LGG-CMP-PREFERENCES/r01/LGG-CMP-PREFERENCES-r01.json","view":"grading"}
+    {
+      "id": "LGG-CMP-PREFERENCES",
+      "kind": "component",
+      "candidate": "r01",
+      "approved": null,
+      "record": "revisions/LGG-CMP-PREFERENCES/r01/LGG-CMP-PREFERENCES-r01.json",
+      "title": "Configuration Preferences",
+      "keywords": [
+        "shared",
+        "platform",
+        "PP Lab",
+        "Principal Parts Lab",
+        "keyboard",
+        "settings",
+        "switch",
+        "On/Off",
+        "binary",
+        "target selection",
+        "component"
+      ]
+    },
+    {
+      "id": "LGG-COMP-KEYBOARD-PREFERENCES",
+      "kind": "composition",
+      "candidate": "r01",
+      "approved": null,
+      "record": "revisions/LGG-CMP-PREFERENCES/r01/LGG-CMP-PREFERENCES-r01.json",
+      "view": "keyboard",
+      "title": "Keyboard Preferences",
+      "keywords": [
+        "shared",
+        "Greek keyboard",
+        "layout",
+        "Greek QWERTY",
+        "Alphabetical",
+        "additional diacritics",
+        "diaeresis",
+        "breve",
+        "PP Lab"
+      ]
+    },
+    {
+      "id": "LGG-COMP-GRADING-PREFERENCES",
+      "kind": "composition",
+      "candidate": "r01",
+      "approved": null,
+      "record": "revisions/LGG-CMP-PREFERENCES/r01/LGG-CMP-PREFERENCES-r01.json",
+      "view": "grading",
+      "title": "Grading Settings",
+      "keywords": [
+        "PP Lab",
+        "Principal Parts Lab",
+        "breathing",
+        "accent policy",
+        "Require an Attempt",
+        "Require Exact Accents",
+        "Ignore Accents",
+        "reset",
+        "Reveal Cards"
+      ]
+    }
   ]
 }

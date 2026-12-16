@@ -13,9 +13,9 @@ No owner file download, rename, upload or manual transcription is part of this n
 
 ## Repository organization
 
-- `index.html`: studio entry point, a selectable viewport/appearance/text-size preview with explanatory record links. Start an HTTP server locally with `python3 -m http.server 3000` from repository root, then open `http://localhost:3000/dev/design-reference/studio/`. GitHub renders Markdown/images but does not execute arbitrary HTML. No live public preview is authorized.
+- `index.html`: studio entry point, a selectable viewport/appearance/text-size preview with explanatory record links. Start an HTTP server locally with `python3 -m http.server 3000` from repository root, then open `http://localhost:3000/dev/design-reference/studio/`. GitHub renders Markdown/images but does not execute arbitrary HTML. The owner subsequently authorized a separate publicly browsable Studio (no password initially), subject to the [isolated public hosting workflow](LGG-DS-Publishing-2026-12-15-r01.md). The studio must not include permission-uncertain originals. This does not authorize student deployment.
 - `revisions/LGG-CMP-*/rNN/`: immutable reference packages. Use stable IDs, unique names including ID and revision, a standalone HTML/CSS/JS reference, machine-readable JSON (with linked composition records), and a hash manifest. Capture filenames include ID, revision, state, appearance and viewport.
-- `LGG-DS-Registry-r01.json`: index separating candidate revisions from approved pointers. Component and composition IDs are distinct; cross-link them. The canonical documentation remains authoritative before explicit reconciliation.
+- `LGG-DS-Registry-r01.json`: index separating candidate revisions from approved pointers. Component and composition IDs are distinct; cross-link them. The canonical documentation remains authoritative before explicit reconciliation. The searchable catalog derives from registry metadata and associated revision records.
 - `validate-studio.py`: verify records, manifests, approval state and (with `--base`) detect changed or deleted frozen revision files from a Git baseline. `capture-studio.py`: use Playwright with Chromium to exercise native controls, bounds, contrast and layout, generate a new evidence directory plus metrics. Review captures visually; tests are not an approval.
 
 ## Locking a revision
