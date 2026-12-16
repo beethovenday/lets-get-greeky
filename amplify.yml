@@ -3,9 +3,12 @@ frontend:
   phases:
     build:
       commands:
-        - test "${AWS_BRANCH:-}" = main
-        - python3 scripts/package-public-site.py --output .amplify-public
+        - test "${AWS_BRANCH:-}" = design-studio-publish
+        - python3 dev/design-reference/studio/validate-studio.py
+        - node dev/design-reference/studio/test-search.mjs
+        - python3 dev/design-reference/studio/test-publication.py
+        - python3 scripts/package-design-studio.py --output .amplify-design
   artifacts:
-    baseDirectory: .amplify-public
+    baseDirectory: .amplify-design
     files:
       - '**/*'
