@@ -1,0 +1,18 @@
+{
+  "visibility": "public",
+  "files": [
+    "index.html",
+    "studio-search.mjs",
+    "LGG-DS-Registry-r01.json",
+    "LGG-DS-Workflow-2026-12-15-r01.md",
+    "LGG-DS-Publishing-2026-12-15-r01.md",
+    "revisions/LGG-CMP-PREFERENCES/r01/LGG-CMP-PREFERENCES-r01.html",
+    "revisions/LGG-CMP-PREFERENCES/r01/LGG-CMP-PREFERENCES-r01.json",
+    "revisions/LGG-CMP-PREFERENCES/r01/SHA256SUMS.json",
+    "revisions/LGG-CMP-PREFERENCES/r01/evidence/LGG-CMP-PREFERENCES-r01-browser-verification.md",
+    "revisions/LGG-CMP-PREFERENCES/r01/evidence/LGG-CMP-PREFERENCES-r01-dark-390-proposed-alternate.jpg",
+    "revisions/LGG-CMP-PREFERENCES/r01/evidence/LGG-CMP-PREFERENCES-r01-dark-390-proposed-studio.jpg",
+    "revisions/LGG-CMP-PREFERENCES/r01/evidence/LGG-CMP-PREFERENCES-r01-light-390-canonical-studio.jpg",
+    "revisions/LGG-CMP-PREFERENCES/r01/evidence/LGG-CMP-PREFERENCES-r01-light-390-proposed-studio.jpg"
+  ]
+}
