@@ -1,0 +1,17 @@
+{
+  "id": "LGG-CMP-PREFERENCES",
+  "revision": "r02",
+  "owner": "beethovenday",
+  "date": "2026-12-15",
+  "decision": "approved",
+  "scope": "Exact r02 preference family, including compact joined binary, separated named exclusive and independent display preference treatments, compact accent group, and ordinary target-selection distinctions.",
+  "source_permalink": "https://github.com/beethovenday/lets-get-greeky/issues/28",
+  "reviewed_commit": "0d7a13c10dd48727042b39ec92a2d62640dacd04",
+  "reviewed_publication_commit": "2540acb5c9b7fbacdc88bcb3f3c8a9f32a99c2ef",
+  "manifest_sha256": "e0664dff0a80c9a0be5c088d8f949d68e59300ba89bf1aa3285056c93fac39e0",
+  "evidence_sha256": {
+    "evidence/LGG-CMP-PREFERENCES-r02-light-390-composition.png": "50cce1b539258c2e5e1c7324182a09e81ed814c4e7c24b45b73ae6eb2e629d6c",
+    "evidence/LGG-CMP-PREFERENCES-r02-dark-390-composition.png": "bce4530f8be723114c30ddb858086f5cdfb98602f00a0759ddabc153170d9dfd"
+  },
+  "verification_limits": "Owner confirmed the live reference and accepted its exact revision. Broader physical-device and VoiceOver testing, production adoption, and accent terminology review remain open."
+}
