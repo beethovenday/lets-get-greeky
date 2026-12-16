@@ -1,13 +1,17 @@
-# LGG Design Studio · preservation workflow (proposed)
+# LGG Design Studio · preservation workflow
+
+The product owner formally approved this workflow on December 15, 2026. Approval applies to the process. Exact candidate acceptance is recorded separately. [Owner approval](https://github.com/beethovenday/lets-get-greeky/issues/26#issuecomment-7759420925)
 
 The development-only studio extends the existing design reference library under GOV-13, GOV-15 and GOV-18. It is not a replacement for canonical standards or module requirements. Existing gallery specimens use live production CSS; studio revisions are independently runnable snapshots. A production change must never silently change a reference.
 
 ## The owner's workflow
 
 1. Discuss an idea naturally in ChatGPT; the assistant drafts the visual reference, records the reason and use/avoid rules, then flags only genuine conflicts or unknowns.
-2. Review the actual interactive reference (both appearances, useful states and layouts), not an exhaustive restatement of prior decisions. The assistant supplies a revision-specific GitHub link and a short exception list.
-3. Approve a specific revision and its scope, or request a revision. Approval of the workflow itself is not approval of every specimen. The assistant/Codex records the owner's actual approval with date, source permalink or PR review, exact revision and SHA-256 manifest; no implicit approval.
+2. Record intent, use and avoid cases, rationale and exceptions. Build a runnable interactive specimen with exact visual, behavioral, semantic and responsive specifications. Independently verify tokens, computed styles, rendered evidence and accessibility in both appearances. Supply the revision-specific GitHub link and a short list of material exceptions.
+3. Seal every changed reference as a new numbered revision. The owner approves a specific revision and its scope or requests a revision. Approval of the workflow itself is not approval of every specimen. The assistant/Codex records the owner's actual approval with date, source permalink or PR review, exact revision and SHA-256 manifest; no implicit approval.
 4. Codex implements only after separate implementation authorization, consulting the approved reference, canonical standards and module contracts. Capture matching real-module states and compare them to the reference. Report differences, existing functionality/regressions and device/assistive-technology exclusions. The owner reviews exceptions, not every historic decision.
+
+5. The owner controls PR merges. Publish or deploy only within the authorized scope, then verify the live build, and record physical-device checks separately. Publishing a candidate for review leaves its exact-revision approval pending. Seek explicit clarification for contradictions, materially uncertain evidence or changes to approved decisions.
 
 No owner file download, rename, upload or manual transcription is part of this normal workflow. GitHub carries source, requirements, visual evidence and review history. Keep permission-uncertain originals in the owner-held archive and reference hashes and scope only; development-only is **not private Git**.
 
@@ -28,4 +32,4 @@ Use `python3 dev/design-reference/studio/validate-studio.py --base origin/main` 
 
 Every record should answer: what is the component/composition, when and why should it be used, when should it not be used, how does it behave, what exactly does it look like, what states must be verified, what are contextual exceptions, who approved which revision, what did it supersede, and what remains unknown? Include accessibility, state/academic contracts, fixtures, token values, responsive layouts, and testable acceptance criteria. Save historical owner quotes only as needed and authorized; summarize rationale without losing constraints. Mark reconstructed evidence, provisional detail, rejected cases and absent originals accurately. The initial preference-family r01 is an illustrative reconstruction with an explicit pending standards conflict, not an accepted new component specification.
 
-For future components, use the same workflow without re-adjudicating accepted requirements. Existing approved standards, recovered 08A–08E and outstanding issue records remain authoritative. Stage 03 remains paused; PR #21 unchanged; separate 08D fidelity/scroll, 08B provisional behavior, device/VoiceOver, Clear/Undo, Card Sorting and missing original evidence remain open. No app code, academic data, deployment, or production adoption changes are part of this workspace proposal.
+For future components, use the same workflow without re-adjudicating accepted requirements. Existing approved standards, recovered 08A–08E and outstanding issue records remain authoritative. Stage 03 remains paused; PR #21 unchanged; separate 08D fidelity/scroll, 08B provisional behavior, device/VoiceOver, Clear/Undo, Card Sorting and missing original evidence remain open. Studio reference work leaves app code, academic data and production adoption outside its scope unless separately authorized.

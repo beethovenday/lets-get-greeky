@@ -1,0 +1,17 @@
+{
+  "id": "LGG-CMP-BRAND-FAVICON",
+  "revision": "r01",
+  "owner": "beethovenday",
+  "date": "2026-12-15",
+  "decision": "approved",
+  "scope": "Exact r01 gamma favicon revision, including the preferred decorative-stroke treatment, simplified visual fallback, PNG and ICO format fallbacks and related Apple Touch Icon. The owner observed the preferred mark in the deployed student site’s native browser tab.",
+  "source_permalink": "https://github.com/beethovenday/lets-get-greeky/pull/24#issuecomment-7758713823",
+  "reviewed_commit": "0d3139b4d9d7ed836bad556041350de6bf55fa8b",
+  "implementation_merge_commit": "53cf79ef1dd9ad3c4f59333da402f5be13893759",
+  "manifest_sha256": "b46509f8cb1006090b683f7d82eee6c185a42c7c92fa767e832e7c45d7b842a2",
+  "evidence_sha256": {
+    "LGG-CMP-BRAND-FAVICON-r01-actual-size.png": "e7e2474a6b8aa85fdd9c97b6a1346433afd6cd4fcf7a2ac6b2d47a184d6256e3",
+    "LGG-CMP-BRAND-FAVICON-r01-georgia-comparison.png": "dbf6ac53483e82ec5613dcfa493b5aac2e25038a372b0d52b246e506b5e04974"
+  },
+  "verification_limits": "Physical iOS home-screen behavior, broader native browser coverage and live cache behavior remain unverified."
+}

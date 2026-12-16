@@ -1,0 +1,229 @@
+{
+  "schema_version": 1,
+  "id": "LGG-CMP-PREFERENCES",
+  "revision": "r02",
+  "created": "2026-12-15",
+  "status": "proposed",
+  "title": "Configuration preference family",
+  "baseline": {
+    "commit": "37ffd1f5c9067544efb1c6766768b06685fc4001",
+    "standards_version": "1.11",
+    "standards": [
+      "SEL-01",
+      "SEL-04",
+      "SEL-06",
+      "SEL-07",
+      "SEL-09",
+      "CTL-01",
+      "KB-02",
+      "KB-12",
+      "VIS-03",
+      "VIS-10",
+      "VIS-13",
+      "VIS-14",
+      "A11Y-01",
+      "A11Y-05",
+      "A11Y-06",
+      "A11Y-07",
+      "A11Y-08",
+      "A11Y-09",
+      "A11Y-10",
+      "GOV-13",
+      "GOV-15",
+      "GOV-18",
+      "VIS-05",
+      "VIS-06"
+    ]
+  },
+  "source": "LGG-CMP-PREFERENCES-r02.html",
+  "rationale": "A preference chooses how the study system operates or what it displays. A practice-content choice selects what the student will study. Keeping these different prevents a preference from looking like a study target or an evaluated response. A joined binary control expresses a single setting, and two named exclusive settings differ from two independent flags. The selected fill must not mean correct or incorrect.",
+  "usage_contracts": [
+    {
+      "variant": "joined-binary",
+      "authority": "approved SEL-04",
+      "use": "One genuine On/Off system preference; Shuffle, Identify Principal Parts, Require Correct Breathing.",
+      "do_not_use": "Actions, academic answers, Reveal Cards classification, or choosing content merely because only two options exist.",
+      "semantics": "Native exclusive radio group with a persistent legend; exactly one checked value; no launch or confirmation.",
+      "visual": "One continuous border, no gap, equal compact segments (48 × 44 CSS px at default text in this specimen), bold contrasting copper-selected text, neutral unselected control. Persistent label alongside where space permits."
+    },
+    {
+      "variant": "named-exclusive",
+      "authority": "approved treatment and geometry; exact r02 pending",
+      "use": "Two named alternatives to the same system preference, e.g. Greek QWERTY or Alphabetical.",
+      "do_not_use": "Independent switches; do not relabel named alternatives as On/Off.",
+      "semantics": "Native exclusive radios, exactly one selected; maintain the existing persistence contract in production.",
+      "visual": "Separated rectangular options with 6px reference spacing, equal widths in paired groups, and bold contrasting text on copper-selected fill. Compact equal-width vertical group for three existing accent policies."
+    },
+    {
+      "variant": "independent-display-flags",
+      "authority": "approved treatment and geometry; exact r02 pending",
+      "use": "Separate visibility flags for Diaeresis and Breve.",
+      "do_not_use": "Forcing exclusive selection or conflating visibility with validity of Greek text.",
+      "semantics": "Native checkboxes with persistent labels; all four combinations valid; no change to other flag.",
+      "visual": "Separated equal-width neutral bordered choices with 6px reference spacing and contrasting bold text on copper-selected fill. Native checkbox state; no circular marker."
+    },
+    {
+      "variant": "ordinary-target",
+      "authority": "approved SEL-04",
+      "use": "Select study content or ordinary options.",
+      "do_not_use": "Genuine On/Off preferences; semantic correctness markers for unevaluated selection.",
+      "semantics": "Native radios for exclusive options, checkboxes for multiple options.",
+      "visual": "Neutral surface, 2px inset copper selected boundary, leading hollow/filled circle or square as appropriate."
+    }
+  ],
+  "visual_spec": {
+    "tokens": {
+      "light": {
+        "page": "#EFEAE1",
+        "surface": "#F8F5EF",
+        "text": "#192F44",
+        "selected": "#96572F",
+        "on_selected": "#FFFFFF",
+        "border": "#7B7C76",
+        "divider": "#C6C3BB"
+      },
+      "dark": {
+        "page": "#14283F",
+        "surface": "#23394E",
+        "text": "#F8F5EF",
+        "selected": "#D39568",
+        "on_selected": "#14283F",
+        "border": "#798A9B",
+        "divider": "#4B5E71"
+      }
+    },
+    "default_px": {
+      "radius": 8,
+      "outer": 14,
+      "option_gap": 6,
+      "group_gap": 12,
+      "label_gap": 4,
+      "target_min": 44,
+      "functional_border": 1,
+      "ordinary_selected_border": 2,
+      "option_text": 16,
+      "inner_horizontal_padding": 10,
+      "focus_outline": 3
+    },
+    "type": "System UI, 1.3 line height; default option 500, filled preference selected 700. Weight is also a non-color cue; physical and low-vision evaluation remains open.",
+    "geometry": "Native controls have clickable full label surfaces. Selection does not change borders or layout; text may wrap at narrow sizes. Joined segments stay connected; separate options may stack as needed. No forced fixed height.",
+    "evidence_scope": "Tokens and joined styling are canonical. Named preference spacing, weight, grouping and layout are reconstructed candidate details, not measurements of the historical screenshot.",
+    "specimen_geometry": {
+      "binary_segment_width": 48,
+      "minimum_control_height": 44,
+      "default_option_gap": 6,
+      "accent_group_width_at_default_text": 210,
+      "dimension_status": "Measured specimen examples, not universal production fixed dimensions"
+    }
+  },
+  "composition_records": [
+    {
+      "id": "LGG-COMP-KEYBOARD-PREFERENCES",
+      "revision": "r02",
+      "view": "keyboard",
+      "status": "proposed",
+      "contract": "Keyboard Layout above Additional Diacritics; independent flags; screenshot close X explicitly excluded. Initial Alphabetical + Diaeresis are illustrative fixture states, not modified defaults. Not a keyboard mock or keyboard placement authorization.",
+      "authority": "approved separated rectangular treatment, exact r02 pending"
+    },
+    {
+      "id": "LGG-COMP-GRADING-PREFERENCES",
+      "revision": "r02",
+      "view": "grading",
+      "status": "proposed",
+      "contract": "Joined breathing default On; three mutually exclusive accents, default Require an Attempt; reset restores defaults. Compact filled named preference controls show all three current labels and explanations. Preserve production explanations, mode visibility, grading and sessions. Reveal Cards hides grading. No contradictory switches or removal of accent policies. Worksheet Presentation remains unchanged until separately reconciled.",
+      "authority": "approved compact treatment, exact r02 pending",
+      "controls": [
+        "Compact joined Require Correct Breathing",
+        "Three exclusive accent policies in a compact vertical group",
+        "Restore Default Grading Settings"
+      ]
+    }
+  ],
+  "exceptions_and_open": [
+    "Exact r02 acceptance and physical-device, low-vision and VoiceOver verification remain open.",
+    "Accent grading terminology, keyboard placement and More, keyboard defaults and Worksheet Presentation composition remain separate.",
+    "Production integration, persistence, academic behavior and mode behavior are outside this specimen. Reveal Cards hides objective settings in the fixture.",
+    "Stage 03, PR #21, 08B/08D, Card Sorting, separate printing, Clear/Undo, viewport and intermittent scroll investigation remain outside this work."
+  ],
+  "acceptance": [
+    {
+      "id": "PREF-01",
+      "assertion": "Joined binary exactly one checked, equal widths, joined single boundary, no gap and no bound change in both states."
+    },
+    {
+      "id": "PREF-02",
+      "assertion": "Named layout uses exactly one value; selecting the other deselects the first; arrow keys work."
+    },
+    {
+      "id": "PREF-03",
+      "assertion": "Diaeresis and Breve allow all four combinations and toggling either preserves the other."
+    },
+    {
+      "id": "PREF-04",
+      "assertion": "All three native accent policies remain exclusive. Reset restores breathing On and Require an Attempt; Reveal Cards hides objectives without erasing choices."
+    },
+    {
+      "id": "PREF-05",
+      "assertion": "Ordinary selection remains neutral with 2px inset copper boundary and leading square or circle indicators."
+    },
+    {
+      "id": "PREF-06",
+      "assertion": "Light and Dark selected text contrast >=4.5:1, functional border contrast >=3:1 against adjacent surface where applicable; visible focus, meaningful names, native state."
+    },
+    {
+      "id": "PREF-07",
+      "assertion": "At 320, 375, 390, 430, landscape and desktop widths and enlarged text, no horizontal document overflow or clipped controls; minimum target sizes retained."
+    },
+    {
+      "id": "PREF-08",
+      "assertion": "Actual application compatibility, persistence, grading, session state and device behavior are tested in a later explicitly authorized implementation PR, not inferred from a specimen."
+    }
+  ],
+  "provenance": [
+    {
+      "kind": "accepted-standard",
+      "path": "docs/standards/components.md#sel-04",
+      "commit": "7d84ea42235e826627cc44f06f3c5db6c087b60f",
+      "scope": "Joined binary and ordinary target treatment"
+    },
+    {
+      "kind": "historical-image",
+      "name": "IMG_0909(2).webp",
+      "sha256": "da81582059de7fce81ee4ca0ed8cc3740c426678358b7120af631dfe2984cae0",
+      "location": "Owner-held Library archive; not committed",
+      "scope": "Keyboard layout and additional diacritic treatment; ignore closing X. Original prototype source unavailable."
+    },
+    {
+      "kind": "owner-clarification",
+      "date": "2026-12-15",
+      "scope": "System behavior/display preferences distinct from practice content; keyboard layout exclusive, diacritics independent; grading preferences similar. Not a production authorization or approval of this reconstructed revision."
+    },
+    {
+      "kind": "historical-reconciliation",
+      "path": "dev/design-reference/LGG-DRL-03-Decision-Reconciliation-2026-12-15-r01.md",
+      "scope": "Current precedence and unresolved evidence"
+    },
+    {
+      "kind": "owner-treatment-approval",
+      "source": "https://github.com/beethovenday/lets-get-greeky/pull/22#issuecomment-7759071847",
+      "scope": "Four treatments and functional color verification"
+    },
+    {
+      "kind": "owner-geometry-approval",
+      "source": "https://github.com/beethovenday/lets-get-greeky/pull/22#issuecomment-7759336908",
+      "scope": "Compact geometry and accent terminology deferral"
+    }
+  ],
+  "superseded": [
+    "Separate radio-card On/Off treatments in historical PP Lab configuration prototypes are rejected for genuine binary settings.",
+    "The closing X in the historical keyboard reference is excluded.",
+    "r01 illustrative full-width binary geometry, proposed named preference terminology and neutral accent treatment are superseded by the approved scoped design decisions. Historical files and open composition decisions are preserved."
+  ],
+  "approval": null,
+  "implementation": {
+    "status": "not-authorized",
+    "production_verification": "not-performed"
+  },
+  "supersedes_revision": "r01",
+  "review_evidence": "evidence/LGG-CMP-PREFERENCES-r02-browser-verification.md"
+}

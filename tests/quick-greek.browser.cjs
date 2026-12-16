@@ -67,7 +67,7 @@ async function quickGreek(browser) {
     await page.addInitScript(() => { Math.random = () => .999; });
     await page.goto(new URL('quick-greek/', base).href);
     assert.equal(await heading(page, 'Quick Greek').count(), 1);
-    assert.equal(await page.locator('[data-app-version]').textContent(), 'v0.9');
+    assert.equal(await page.locator('[data-app-version]').textContent(), 'v0.9.1');
     await layout(page);
     assert.deepEqual(await page.locator('#app h2').allTextContents(), ['Quick Start', 'Customize Practice', 'Focused Practice']);
     await button(page, 'Start Mixed Practice').click();

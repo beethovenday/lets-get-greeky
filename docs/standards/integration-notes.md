@@ -94,3 +94,13 @@ The 08D review composition and viewport investigation remain separate follow-ups
 The owner accepted the deployed Stage 02R spacing correction following physical-device review. Overall 08A composition fidelity remains open. Recovered static screenshots support standalone disclosure headers and a common content alignment in PP Lab. These are potential reusable patterns after PP Lab verification and separate adoption review. Joined binary controls already apply under SEL-04. Quick Greek and Vocab Vortex receive no configuration adoption authorization from this record. Stage 03 remains paused.
 
 The Stage 02R-B candidate adopts standalone disclosure headers and common alignment in PP Lab, with independent saved-set controls and shared joined binary treatment. Worksheet and answer key still print together pending separate interaction decisions. Shared disclosure adoption in other modules requires separate scope review. Consult the development evidence inventory for matching production captures and current exceptions.
+
+### Gamma favicon delivery
+
+The owner approved the Georgia lowercase gamma with a separate copper stroke as the preferred favicon, subject to legibility. The stroke is a brand element. The plain gamma is the visual fallback. The portable preferred design uses navy `#14283F` and copper `#D39568`. These brand colors serve a different role from functional state colors in the visual standards.
+
+The student artifact, handbook and independent Studio use the preferred SVG with PNG and ICO format fallbacks. The Apple Touch Icon repeats the preferred mark. Exact source, asset checksums, the comparison to Georgia and the pending approval of the generated revision are recorded in the development reference library under `LGG-CMP-BRAND-FAVICON/r01`. [Owner decision](https://github.com/beethovenday/lets-get-greeky/pull/22#issuecomment-7758314948)
+
+### Configuration preference reference r02
+
+Use the four SEL-04 treatments according to the control’s purpose. The Studio r02 reference demonstrates compact joined binary settings, separate named and independent preference options, and unchanged ordinary selection markers. PP Lab, Quick Greek and Vocab Vortex adoption requires its applicable implementation authorization. [Treatment approval](https://github.com/beethovenday/lets-get-greeky/pull/22#issuecomment-7759071847) · [Geometry approval](https://github.com/beethovenday/lets-get-greeky/pull/22#issuecomment-7759336908)

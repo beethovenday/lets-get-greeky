@@ -15,33 +15,33 @@ input[type=search]{font:inherit;min-width:0;width:100%;min-height:44px;color:#19
 #studio-build{overflow-wrap:anywhere}
 </style></head><body><header><p>Let's Get Greeky</p><h1>Design Studio</h1></header><main>
 <p class="meta" id="studio-build">Design reference library · not the student app</p>
+<p><a href="LGG-DS-Workflow-2026-12-15-r01.md">Approved Design Studio workflow</a></p>
 <section class="search-panel" aria-labelledby="search-title">
   <h2 id="search-title">Find a design reference</h2>
   <div class="search-row"><label class="search-input">Search components and compositions<input id="studio-search" type="search" placeholder="e.g. switch, grading, SEL-04" autocomplete="off"></label><button id="studio-clear" type="button">Clear Search</button></div>
   <p class="meta" id="search-status" role="status">Loading the reference index…</p>
   <ul id="search-results" class="search-results"></ul>
 </section>
-<div class="work"><section aria-labelledby="title"><h2 id="title" tabindex="-1">Configuration Preferences</h2><p class="status">LGG-CMP-PREFERENCES · r01 · Draft for review</p>
+<div class="work"><section aria-labelledby="title"><h2 id="title" tabindex="-1">Configuration Preferences</h2><p class="status">LGG-CMP-PREFERENCES · r02 · Reviewable reference</p>
 <div class="controls">
 <label>Reference<select id="view"><option value="all">All specimens</option><option value="keyboard">Keyboard preferences</option><option value="binary">Joined On/Off</option><option value="grading">Grading composition</option><option value="targets">Content selection</option></select></label>
 <label>Appearance<select id="appearance"><option value="light">Light</option><option value="dark">Dark</option></select></label>
 <label>Viewport<select id="width"><option value="auto" selected>Available width</option><option>320</option><option>375</option><option>390</option><option>430</option><option>768</option><option>1024</option></select></label>
 <label>Text size<select id="scale"><option>100</option><option>150</option><option>200</option></select></label>
-<label>Grading appearance<select id="grading"><option value="canonical">Current SEL-04</option><option value="proposed">Proposed filled preferences</option></select></label>
 </div>
 <div class="preview"><iframe id="reference" title="Interactive configuration preference reference"></iframe></div>
-<p><a id="open" href="revisions/LGG-CMP-PREFERENCES/r01/LGG-CMP-PREFERENCES-r01.html">Open reference on its own</a></p></section>
+<p><a id="open" href="revisions/LGG-CMP-PREFERENCES/r02/LGG-CMP-PREFERENCES-r02.html">Open reference on its own</a></p></section>
 <aside aria-labelledby="spec"><h2 id="spec">Decision record</h2><p>Configure how the system works, rather than which learning content is included.</p>
-<p class="meta">Canonical basis: standards v1.10, SEL-04, SEL-09, CTL-01, KB-02, KB-12, GOV-13/15.</p>
-<details open><summary>When to use</summary><ul><li>Joined On/Off: one genuine boolean preference.</li><li>Separate filled buttons: proposed named exclusive preferences or independent display flags.</li><li>Content selections: neutral cards with leading circles or squares.</li></ul></details>
+<p class="meta">Canonical basis: standards v1.11, SEL-04, SEL-09, CTL-01, KB-02, KB-12, GOV-13/15.</p>
+<details open><summary>When to use</summary><ul><li>Joined On/Off: one genuine boolean preference.</li><li>Separate filled buttons: named exclusive preferences or independent display flags.</li><li>Content selections: neutral cards with leading circles or squares.</li></ul></details>
 <details><summary>Why</summary><p>Preference controls communicate a persistent system setting, not an answer or inclusion in the practice pool. Independent flags allow both, either or neither. Joined boolean segments make the two states visibly part of one value.</p></details>
 <details><summary>Behavior and exclusions</summary><p>Native exclusive radio groups and independent checkboxes, selectable by keyboard or pointer. No live persistence, grading, session launch or keyboard relocation in this demonstration. Two actions, Reveal classification, and academic answers are not binary preferences.</p></details>
-<details><summary>What remains open</summary><p>The filled named preference rule and accent-policy visual treatment require explicit SEL-04 reconciliation. Worksheet Presentation remains a named single choice until separately reconciled. No keyboard settings placement change or Card Sorting preference.</p></details>
-<details open><summary>Exact specification and evidence</summary><p><a href="revisions/LGG-CMP-PREFERENCES/r01/LGG-CMP-PREFERENCES-r01.json">Machine-readable component and composition record</a></p><p><a href="LGG-DS-Workflow-2026-12-15-r01.md">Preservation workflow and approval protocol</a></p><p><a href="revisions/LGG-CMP-PREFERENCES/r01/LGG-CMP-PREFERENCES-r01.html">Frozen runnable reference source</a></p><p>Historical screenshot is owner-held; its hash and approved/superseded details are recorded.</p></details>
+<details><summary>What remains open</summary><p>Exact r02 approval and production adoption are pending. Accent terminology remains deferred. Worksheet Presentation remains a named single choice until separately reconciled. No keyboard settings placement change or Card Sorting preference.</p></details>
+<details open><summary>Exact specification and evidence</summary><p><a href="revisions/LGG-CMP-PREFERENCES/r02/LGG-CMP-PREFERENCES-r02.json">Machine-readable component and composition record</a></p><p><a href="LGG-DS-Workflow-2026-12-15-r01.md">Preservation workflow and approval protocol</a></p><p><a href="revisions/LGG-CMP-PREFERENCES/r02/LGG-CMP-PREFERENCES-r02.html">Frozen runnable reference source</a></p><p>Historical screenshot is owner-held. <a href="revisions/LGG-CMP-PREFERENCES/r01/LGG-CMP-PREFERENCES-r01.html">Open historical r01 specimen</a>.</p></details>
 </aside></div></main>
 <script>
-const source="revisions/LGG-CMP-PREFERENCES/r01/LGG-CMP-PREFERENCES-r01.html",frame=document.querySelector("#reference"),open=document.querySelector("#open");
-function render(){const v=id=>document.getElementById(id).value;const p=new URLSearchParams({view:v("view"),appearance:v("appearance"),scale:v("scale"),grading:v("grading")});const url=source+"?"+p;frame.style.width=v("width")==="auto"?"100%":v("width")+"px";frame.style.height="1px";frame.src=url;open.href=url}
+const source="revisions/LGG-CMP-PREFERENCES/r02/LGG-CMP-PREFERENCES-r02.html",frame=document.querySelector("#reference"),open=document.querySelector("#open");
+function render(){const v=id=>document.getElementById(id).value;const p=new URLSearchParams({view:v("view"),appearance:v("appearance"),scale:v("scale")});const url=source+"?"+p;frame.style.width=v("width")==="auto"?"100%":v("width")+"px";frame.style.height="1px";frame.src=url;open.href=url}
 frame.addEventListener("load",()=>{const doc=frame.contentDocument;if(!doc?.querySelector("main"))return;const size=()=>{frame.style.height=Math.ceil(doc.querySelector("main").getBoundingClientRect().height+2)+"px"};size();new ResizeObserver(size).observe(doc.querySelector("main"))});
 document.querySelectorAll("select").forEach(s=>s.addEventListener("change",render));render();
 </script><script type="module" src="studio-search.mjs"></script></body></html>

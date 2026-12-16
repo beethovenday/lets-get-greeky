@@ -13,6 +13,13 @@
     "revisions/LGG-CMP-PREFERENCES/r01/evidence/LGG-CMP-PREFERENCES-r01-dark-390-proposed-alternate.jpg",
     "revisions/LGG-CMP-PREFERENCES/r01/evidence/LGG-CMP-PREFERENCES-r01-dark-390-proposed-studio.jpg",
     "revisions/LGG-CMP-PREFERENCES/r01/evidence/LGG-CMP-PREFERENCES-r01-light-390-canonical-studio.jpg",
-    "revisions/LGG-CMP-PREFERENCES/r01/evidence/LGG-CMP-PREFERENCES-r01-light-390-proposed-studio.jpg"
+    "revisions/LGG-CMP-PREFERENCES/r01/evidence/LGG-CMP-PREFERENCES-r01-light-390-proposed-studio.jpg",
+    "revisions/LGG-CMP-PREFERENCES/r02/LGG-CMP-PREFERENCES-r02.html",
+    "revisions/LGG-CMP-PREFERENCES/r02/LGG-CMP-PREFERENCES-r02.json",
+    "revisions/LGG-CMP-PREFERENCES/r02/evidence/LGG-CMP-PREFERENCES-r02-browser-verification.md",
+    "revisions/LGG-CMP-PREFERENCES/r02/evidence/LGG-CMP-PREFERENCES-r02-dark-390-composition.png",
+    "revisions/LGG-CMP-PREFERENCES/r02/evidence/LGG-CMP-PREFERENCES-r02-light-390-composition.png",
+    "revisions/LGG-CMP-PREFERENCES/r02/evidence/LGG-CMP-PREFERENCES-r02-solid-pixels.md",
+    "revisions/LGG-CMP-PREFERENCES/r02/SHA256SUMS.json"
   ]
 }

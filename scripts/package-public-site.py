@@ -8,6 +8,10 @@ from tempfile import TemporaryDirectory
 
 CORE = (
     'index.html',
+    'favicon.ico',
+    'favicon-32.png',
+    'favicon.svg',
+    'apple-touch-icon.png',
     'principal-parts.html',
     'foundation.css',
     'appearance.js',
