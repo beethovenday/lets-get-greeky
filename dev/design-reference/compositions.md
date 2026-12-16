@@ -12,6 +12,8 @@ The December 14 checkpoint records these decisions. The original runnable protot
 
 For later review, compare actual module captures with matching fixture, viewport, text scale and appearance. Check keyboard and focus transitions, work preservation, and current module requirements. Stage 03 remains paused pending explicit owner acceptance of Stage 02R.
 
-### 08D runnable candidate
+### 08D runnable candidates
 
 [Results and Review r01](studio/revisions/LGG-CMP-RESULTS-REVIEW/r01/LGG-CMP-RESULTS-REVIEW-r01.html) is the reviewable recovery of approved Issue #30 decisions. Consult its sealed record for visual authority, provenance, exceptions and linked views. Production acceptance and PR #21 reconciliation remain separate.
+
+[Results and Review r02](studio/revisions/LGG-CMP-RESULTS-REVIEW/r02/LGG-CMP-RESULTS-REVIEW-r02.html) addresses the owner’s picker, filter-label and Practice Options corrections from Issue #32. The sealed r01 remains historical evidence.

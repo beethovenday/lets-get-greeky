@@ -89,9 +89,9 @@
     {
       "id": "LGG-COMP-08D-SUMMARY",
       "kind": "composition",
-      "candidate": "r01",
+      "candidate": "r02",
       "approved": null,
-      "record": "revisions/LGG-CMP-RESULTS-REVIEW/r01/LGG-CMP-RESULTS-REVIEW-r01.json",
+      "record": "revisions/LGG-CMP-RESULTS-REVIEW/r02/LGG-CMP-RESULTS-REVIEW-r02.json",
       "view": "summary",
       "title": "Results Summary",
       "keywords": [
@@ -105,9 +105,9 @@
     {
       "id": "LGG-COMP-08D-BREAKDOWN",
       "kind": "composition",
-      "candidate": "r01",
+      "candidate": "r02",
       "approved": null,
-      "record": "revisions/LGG-CMP-RESULTS-REVIEW/r01/LGG-CMP-RESULTS-REVIEW-r01.json",
+      "record": "revisions/LGG-CMP-RESULTS-REVIEW/r02/LGG-CMP-RESULTS-REVIEW-r02.json",
       "view": "breakdown",
       "title": "Principal Parts Breakdown",
       "keywords": [
@@ -121,9 +121,9 @@
     {
       "id": "LGG-COMP-08D-NAVIGATION",
       "kind": "composition",
-      "candidate": "r01",
+      "candidate": "r02",
       "approved": null,
-      "record": "revisions/LGG-CMP-RESULTS-REVIEW/r01/LGG-CMP-RESULTS-REVIEW-r01.json",
+      "record": "revisions/LGG-CMP-RESULTS-REVIEW/r02/LGG-CMP-RESULTS-REVIEW-r02.json",
       "view": "navigation",
       "title": "Review Navigation",
       "keywords": [
@@ -137,9 +137,9 @@
     {
       "id": "LGG-COMP-08D-RESPONSE",
       "kind": "composition",
-      "candidate": "r01",
+      "candidate": "r02",
       "approved": null,
-      "record": "revisions/LGG-CMP-RESULTS-REVIEW/r01/LGG-CMP-RESULTS-REVIEW-r01.json",
+      "record": "revisions/LGG-CMP-RESULTS-REVIEW/r02/LGG-CMP-RESULTS-REVIEW-r02.json",
       "view": "response",
       "title": "Review Response",
       "keywords": [
@@ -153,9 +153,9 @@
     {
       "id": "LGG-COMP-08D-DEFINITION",
       "kind": "composition",
-      "candidate": "r01",
+      "candidate": "r02",
       "approved": null,
-      "record": "revisions/LGG-CMP-RESULTS-REVIEW/r01/LGG-CMP-RESULTS-REVIEW-r01.json",
+      "record": "revisions/LGG-CMP-RESULTS-REVIEW/r02/LGG-CMP-RESULTS-REVIEW-r02.json",
       "view": "definition",
       "title": "Definition Self-Assessment",
       "keywords": [
@@ -169,9 +169,9 @@
     {
       "id": "LGG-COMP-08D-REVEAL",
       "kind": "composition",
-      "candidate": "r01",
+      "candidate": "r02",
       "approved": null,
-      "record": "revisions/LGG-CMP-RESULTS-REVIEW/r01/LGG-CMP-RESULTS-REVIEW-r01.json",
+      "record": "revisions/LGG-CMP-RESULTS-REVIEW/r02/LGG-CMP-RESULTS-REVIEW-r02.json",
       "view": "reveal",
       "title": "Reveal Cards Results and Review",
       "keywords": [
@@ -185,9 +185,9 @@
     {
       "id": "LGG-COMP-08D-ACTIONS",
       "kind": "composition",
-      "candidate": "r01",
+      "candidate": "r02",
       "approved": null,
-      "record": "revisions/LGG-CMP-RESULTS-REVIEW/r01/LGG-CMP-RESULTS-REVIEW-r01.json",
+      "record": "revisions/LGG-CMP-RESULTS-REVIEW/r02/LGG-CMP-RESULTS-REVIEW-r02.json",
       "view": "actions",
       "title": "Repetition Actions",
       "keywords": [
@@ -201,9 +201,9 @@
     {
       "id": "LGG-COMP-08D-COMPOSITION",
       "kind": "composition",
-      "candidate": "r01",
+      "candidate": "r02",
       "approved": null,
-      "record": "revisions/LGG-CMP-RESULTS-REVIEW/r01/LGG-CMP-RESULTS-REVIEW-r01.json",
+      "record": "revisions/LGG-CMP-RESULTS-REVIEW/r02/LGG-CMP-RESULTS-REVIEW-r02.json",
       "view": "all",
       "title": "Results and Review Composition",
       "keywords": [

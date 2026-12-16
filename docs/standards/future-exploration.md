@@ -66,3 +66,7 @@ The four preference and ordinary selection treatments and their geometry distinc
 ### Results and Review follow-up
 
 Investigate whether a skipped response needs presentation distinct from unanswered. Reveal Cards Unsorted remains a separate classification state. The exploratory expandable full definition gloss remains deferred. Future objective definition grading requires instructor methodology, permission and provenance, and a shared vocabulary contract for variants, synonyms, spelling and additional meanings. 08D Studio verification leaves actual viewport transitions, assistive technology and intermittent scroll bounce open.
+
+### Empty-state design
+
+Investigate actual entry paths and shared treatments for no cards, no filtered results, no eligible repetition targets and session recovery. The 08D No Cards fixture remains a defensive illustration with repetition unavailable. Its presence supplies no production entry contract.

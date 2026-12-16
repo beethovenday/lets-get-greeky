@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="en" data-appearance="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PP Lab Results and Review · Studio r02</title>
+<style>
+:root{color-scheme:light;--page:#EFEAE1;--surface:#F8F5EF;--ink:#192F44;--primary:#192F44;--on-primary:#FFFFFF;--focus:#96572F;--border:#7B7C76;--divider:#C6C3BB;--correct:#106427;--correct-fill:#CCEECF;--incorrect:#A10E0E;--incorrect-fill:#F5C5C1;--reference:#686661;--option:.375rem;--group:.75rem;--section:.625rem;--edge:.875rem;--radius:8px}
+:root[data-appearance=dark]{color-scheme:dark;--page:#14283F;--surface:#23394E;--ink:#F8F5EF;--primary:#D39568;--on-primary:#14283F;--focus:#D39568;--border:#798A9B;--divider:#4B5E71;--correct:#8AF3A7;--correct-fill:#1F5A4C;--incorrect:#FABBBA;--incorrect-fill:#582D3A;--reference:#B6B3AC}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--ink);font:1rem/1.3 system-ui,sans-serif}
+main{max-width:40rem;margin:auto;padding:var(--edge);overflow-wrap:anywhere;container-type:inline-size}
+h1,h2,p{margin:0 0 var(--section)}
+h1,h2{font-size:1.25rem}
+small,.support{font-size:.875rem}
+button,select,summary{font:600 1rem/1.3 system-ui,sans-serif;min-height:44px;color:inherit}
+button,select{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:.4rem .65rem;cursor:pointer}
+.fixture-control{display:flex;align-items:center;flex-wrap:wrap;gap:var(--option)}
+.fixture-control select{max-width:100%;min-width:0}
+button:focus-visible,select:focus-visible,summary:focus-visible,label:has(input:focus-visible){outline:3px solid var(--focus);outline-offset:2px}
+button:disabled{cursor:default;opacity:.55}
+a{color:inherit}
+[hidden]{display:none!important}
+summary{cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:var(--option);padding:.55rem .65rem;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after,.trigger::after{content:'';width:.48rem;height:.48rem;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);flex:none;margin:.3rem}
+details[open]>summary::after,.trigger[aria-expanded=true]::after{transform:rotate(225deg)}
+details{margin-block:var(--group)}
+.disclosure{border:1px solid var(--border);border-radius:var(--radius);background:var(--surface)}
+.disclosure[open]>summary{border-bottom:1.5px solid var(--divider)}
+.disclosure>div{padding:.55rem .65rem}
+.review{border-top:1.5px solid var(--divider)}
+.score{font-size:2.75rem;font-weight:700;font-variant-numeric:tabular-nums;line-height:1;margin-bottom:var(--section)}
+.distribution{display:flex;min-height:.65rem;overflow:hidden;border-radius:var(--radius);margin-bottom:var(--option);background:var(--reference)}
+.distribution span:nth-child(1){background:var(--correct)}.distribution span:nth-child(2){background:var(--incorrect)}
+.metrics{display:flex;gap:var(--group);margin-block:var(--group)}
+.metrics p{flex:1;margin:0}.metrics strong{display:block;font-size:1.75rem;font-variant-numeric:tabular-nums}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{text-align:start;padding:.2rem 0}th:last-child,td:last-child{text-align:end}
+.filters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--option);border:0;padding:0;margin:0 0 var(--group);min-width:0}
+legend{padding:0;margin-bottom:.25rem;font-weight:600}
+.choice{position:relative;min-height:44px;display:flex;align-items:center;gap:var(--option);padding:.35rem .5rem;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius)}
+.choice input{position:absolute;width:1px;height:1px;opacity:0}
+.marker{width:.9rem;height:.9rem;border:1px solid var(--border);flex:none}
+.choice:has(:checked){border-color:var(--focus);box-shadow:inset 0 0 0 1px var(--focus)}
+.choice input[type=radio]+.marker{border-radius:50%}
+.choice:has(:checked) .marker{border-color:var(--focus);background:var(--focus);box-shadow:inset 0 0 0 2px var(--surface)}
+.count{margin-inline-start:auto;font-variant-numeric:tabular-nums}
+.navigation{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;gap:var(--option);align-items:start;margin-block:var(--group)}
+.arrow{background:transparent;border-color:transparent;padding:0;font-size:1.45rem}
+.anchor{position:relative;min-width:0}
+.trigger{width:100%;display:flex;align-items:center;gap:var(--option);text-align:start}
+.greek{font:400 1.625rem/1.3 Georgia,serif}.headword{font-size:1.7rem;min-width:0;overflow-wrap:anywhere}
+.position{font-size:.875rem;margin-inline-start:auto}
+.picker{position:fixed;inset:auto;margin:0;top:calc(100% + .2rem);inset-inline:0;width:100%;max-height:min(50vh,20rem);overflow:auto;background:var(--surface);color:var(--ink);border:1px solid var(--border);border-radius:var(--radius);padding:var(--option);z-index:3}
+.picker button{display:flex;width:100%;align-items:center;justify-content:space-between;gap:var(--option);text-align:start}
+.picker>strong{display:block;margin-bottom:var(--option)}
+.picker [aria-pressed=true]{border-color:var(--focus);box-shadow:inset 0 0 0 1px var(--focus)}
+.picker button+button{margin-top:var(--option)}
+.good{color:var(--correct)}.bad{color:var(--incorrect)}
+.response{display:grid;grid-template-columns:minmax(4.5rem,23%) minmax(0,1fr);gap:var(--option) var(--group);margin-bottom:var(--group)}
+.part{font-weight:600;padding-block:.55rem}
+.fields{min-width:0;display:grid;grid-template-columns:minmax(0,1fr);gap:var(--option)}
+.field{min-height:54px;display:flex;align-items:center;justify-content:space-between;gap:var(--option);padding:.45rem .6rem;border:1px solid var(--border);border-radius:var(--radius);background:var(--surface);min-width:0}
+.field>:first-child{min-width:0;overflow-wrap:anywhere}
+.field.good{background:var(--correct-fill);border-color:var(--correct)}.field.bad{background:var(--incorrect-fill);border-color:var(--incorrect)}
+.reference .field{border:1px dashed var(--reference)}
+.reference.is-below .field{display:block}
+.context-label{white-space:nowrap;font-size:.875rem}
+.reference.is-below .context-label{display:block;text-align:end;padding-top:.15rem;white-space:normal;overflow-wrap:anywhere}
+.reference:not(.is-below) .outside,.reference.is-below .inside{display:none}
+.definition .choice{width:fit-content;max-width:100%}
+.references{display:grid;gap:var(--option)}
+.practice-options{border-top:1.5px solid var(--divider)}
+.practice-options .choice{margin-bottom:var(--option)}
+.practice-options fieldset{min-inline-size:0;border:0;padding:0;margin:0}
+.practice-options [data-repeat]{margin-bottom:var(--group)}
+.actions{display:flex;flex-wrap:wrap;gap:var(--option);justify-content:flex-end;align-items:stretch}
+.actions button{min-height:50px;flex:1 1 auto;max-width:100%;font-size:1.1875rem;overflow-wrap:anywhere}
+.actions .primary{background:var(--primary);color:var(--on-primary);border-color:var(--primary)}
+.compact{position:fixed;bottom:0;left:0;right:0;z-index:2;padding:var(--option) var(--edge) max(var(--option),env(safe-area-inset-bottom));background:var(--page);border-top:1.5px solid var(--divider)}
+.compact .actions{max-width:40rem;margin:auto}.compact button{font-size:1rem;min-height:44px}
+.compact button:not(.primary){border-color:transparent;background:transparent;text-decoration:underline}
+body.has-compact main{padding-bottom:calc(var(--dock, 0px) + var(--edge))}
+html{scroll-padding-bottom:calc(var(--dock, 0px) + var(--edge))}
+html:has(#options:focus-within){overflow-anchor:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@container (max-width:10rem){.response{grid-template-columns:1fr}.response .part{padding-block:0}}
+@container (max-width:12rem){.definition{grid-template-columns:1fr}.definition .part{padding-block:0}.definition .choice{width:100%}}
+@media(max-width:24rem){.filters{grid-template-columns:repeat(auto-fit,minmax(min(100%,9rem),1fr))}}
+@media(max-width:22rem){.navigation{gap:.2rem}.response{column-gap:var(--option)}}
+@media(max-width:36rem){.navigation .trigger{flex-wrap:wrap}}
+</style>
+</head>
+<body>
+<main>
+<p class="support">Studio specimen. Actions report fixture targets without launching practice.</p>
+<nav aria-label="Practice navigation"><button type="button" id="return">Practice Modes</button></nav>
+<p class="fixture-control"><label for="fixture">Specimen state</label>
+<select id="fixture">
+<option value="assessed">Assessed · mixed</option><option value="pattern">Recurring misses</option><option value="reverse">Reverse Recall</option><option value="narrowed">Assessed · narrowed round</option><option value="correct">All Correct</option>
+<option value="reveal">Reveal Cards · mixed</option><option value="learning">Still Learning</option><option value="unsorted">Unsorted</option><option value="got">All Got It</option><option value="empty">No Cards</option>
+</select></p>
+<section aria-labelledby="results-title">
+<h1 id="results-title">Practice Results</h1>
+<div id="summary"></div>
+<details class="disclosure" id="breakdown"><summary>Principal Parts Breakdown</summary><div id="breakdown-body"></div></details>
+</section>
+<details class="review" id="review"><summary id="review-label">Review Answers</summary>
+<div id="filters"></div>
+<div class="navigation" id="navigation">
+<button class="arrow" id="previous" type="button" aria-label="Previous review item">‹</button>
+<div class="anchor">
+<button class="trigger" id="trigger" type="button" popovertarget="picker" aria-expanded="false" aria-controls="picker"></button>
+<div class="picker" id="picker" popover="auto" aria-labelledby="picker-title"></div>
+</div>
+<button class="arrow" id="next" type="button" aria-label="Next review item">›</button>
+</div>
+<p id="empty" hidden>No items in this filter.</p>
+<section id="responses" aria-label="Reviewed responses"></section>
+</details>
+<details class="practice-options" id="options"><summary>Practice Options</summary><div id="options-body"></div></details>
+<div id="full" class="actions" aria-label="Repetition actions"></div>
+<p id="operation" role="status"></p>
+</main>
+<div class="compact" id="compact" aria-label="Compact repetition actions" hidden><div class="actions" id="compact-actions"></div></div>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const params=new URLSearchParams(location.search);
+document.documentElement.dataset.appearance=params.get('appearance')==='dark'?'dark':'light';
+if(['150','200'].includes(params.get('scale')))document.documentElement.style.fontSize=params.get('scale')+'%';
+const parts=['1st PP','2nd PP','3rd PP','4th PP','5th PP'];
+const verbs=[
+ {word:'λαμβάνω',forms:['λαμβάνω','λήψομαι','ἔλαβον','εἴληφα','εἴλημμαι'],gloss:'take, receive'},
+ {word:'παιδεύω',forms:['παιδεύω','παιδεύσω','ἐπαίδευσα','πεπαίδευκα','πεπαίδευμαι'],gloss:'educate, train'},
+ {word:'παρασκευάζω',forms:['παρασκευάζω','παρασκευάσω','παρεσκεύασα','παρεσκεύακα','παρεσκεύασμαι'],gloss:'prepare, make ready, provide what is needed'},
+ {word:'γράφω',forms:['γράφω','γράψω','ἔγραψα','γέγραφα','γέγραμμαι'],gloss:'write'},
+ {word:'πέμπω',forms:['πέμπω','πέμψω','ἔπεμψα','πέπομφα','πέπεμμαι'],gloss:'send'}
+];
+const filters={all:'All Verbs',missed:'Missed Verbs'};
+const cardFilters={all:'All Cards',learning:'Still Learning',got:'Got It',unsorted:'Unsorted'};
+let variant='assessed',filter='all',current=0,cards=[],picked=new Set(),definitions=new Set();
+const isReveal=()=>['reveal','learning','unsorted','got','empty'].includes(variant);
+const isMissed=card=>definitions.has(card.id)||card.rows.some(row=>row.status!=='correct');
+const eligible=(card,key)=>key==='all'||(isReveal()?card.classification===key:isMissed(card));
+const visible=()=>cards.filter(card=>eligible(card,filter));
+const active=()=>visible().find(card=>card.id===current);
+const classification=card=>cardFilters[card.classification];
+function load(key){
+ if($('picker').matches(':popover-open'))$('picker').hidePopover();
+ variant=key; filter='all'; current=0; picked.clear(); definitions.clear();
+ $('review').open=false; $('breakdown').open=false; $('options').open=false; $('operation').textContent='';
+ const classificationSets={reveal:['learning','got','unsorted','learning','got'],learning:['learning','got','learning','got','got'],unsorted:['unsorted','got','got','got','got'],got:['got','got','got','got','got']};
+ const set=variant==='empty'?[]:(isReveal()||variant==='pattern')?verbs:verbs.slice(0,variant==='narrowed'?2:3);
+ cards=set.map((verb,id)=>({
+   ...verb,id,classification:classificationSets[variant]?.[id],
+   rows:variant==='reverse'?[{part:'Recall',expected:verb.forms[0],answer:verb.forms[0],status:'correct',greek:true},
+    {part:'Identify',expected:'3rd PP',answer:id===0?'2nd PP':'3rd PP',status:id===0?'incorrect':'correct',greek:false}]:
+    verb.forms.map((form,i)=>{
+      let status='correct';
+      if(['assessed','narrowed'].includes(variant) && id===0)status=['correct','incorrect','unanswered','correct','correct'][i];
+      if(variant==='assessed' && id===2 && i===4)status='unanswered';
+      if(variant==='pattern' && ((i===2 && id<3)||(i===3 && id<4)||(i===4 && id<2)))status=id%2?'incorrect':'unanswered';
+      return {part:parts[i],expected:form,answer:status==='correct'?form:status==='incorrect'?'λαμβάνω':'',status,greek:true};
+    })}));
+ render();
+}
+function tally(rows){return ['correct','incorrect','unanswered'].map(status=>rows.filter(row=>row.status===status).length);}
+function metric(value,label,context){return `<p role="group" aria-label="${value} ${context}"><strong aria-hidden="true">${value}</strong><span aria-hidden="true">${label}</span></p>`;}
+function summary(){
+ $('breakdown').hidden=isReveal();
+ if(isReveal()){
+   const counts=key=>cards.filter(card=>card.classification===key).length;
+   $('summary').innerHTML=`<div class="metrics">${metric(counts('learning'),'Still Learning','cards still learning')}${metric(counts('got'),'Got It','cards marked got it')}</div><p class="support">${counts('unsorted')} Unsorted</p>`;
+   return;
+ }
+ const rows=cards.flatMap(card=>card.rows);
+ const [correct,incorrect,unanswered]=tally(rows);
+ const missed=cards.filter(isMissed).length;
+ $('summary').innerHTML=`<p class="score" aria-label="${Math.round(100*correct/rows.length)} percent objective accuracy">${Math.round(100*correct/rows.length)}%</p>
+ <div class="distribution" aria-hidden="true">${[correct,incorrect,unanswered].map(n=>`<span style="flex:${n}"></span>`).join('')}</div>
+ <p>${correct} Correct · ${incorrect} Incorrect · ${unanswered} Unanswered</p>
+ <div class="metrics">${metric(cards.length-missed,'Correct','verbs correct')}${metric(missed,'Missed','verbs missed')}</div>
+ <p class="support">Definitions are excluded from the percentage.</p>`;
+ const groups=[...new Set(rows.map(row=>row.part))];
+ $('breakdown-body').innerHTML=`<table aria-label="Principal parts breakdown"><thead><tr><th scope="col">${variant==='reverse'?'Response':'Principal Part'}</th><th scope="col">Correct / Total</th></tr></thead>
+ <tbody>${groups.map(part=>{const group=rows.filter(row=>row.part===part);return `<tr><th scope="row">${part}</th><td>${tally(group)[0]} / ${group.length}</td></tr>`;}).join('')}</tbody></table>`;
+}
+function choice(name,value,text,checked,type='radio',count=''){
+ return `<label class="choice"><input name="${name}" type="${type}" value="${value}" ${checked?'checked':''}><span class="marker" aria-hidden="true"></span><span>${text}</span>${count===''?'':`<span class="count">${count}</span>`}</label>`;
+}
+function reviewFilters(){
+ const items=isReveal()?cardFilters:filters;
+ $('review-label').textContent=isReveal()?'Review Cards':'Review Answers';
+ $('filters').innerHTML=`<fieldset class="filters"><legend class="sr">Review Filter</legend>${Object.entries(items).map(([key,label])=>choice('filter',key,label,filter===key,'radio',cards.filter(card=>eligible(card,key)).length)).join('')}</fieldset>`;
+}
+function outcome(card){
+ const [correct,incorrect,unanswered]=tally(card.rows);
+ return incorrect?`<span class="bad"><span aria-hidden="true">×</span><span class="sr">Incorrect responses</span></span>`:
+ unanswered?`<span aria-hidden="true">—</span><span class="sr">Unanswered responses</span>`:
+ `<span class="good"><span aria-hidden="true">✓</span><span class="sr">${correct} correct responses</span></span>`;
+}
+function reference(form,label,greek=true){
+ return `<div class="reference" role="group" aria-label="${label==='Expected'?'Expected Answer':label}"><div class="field"><span class="${greek?'greek':''}" ${greek?'lang="grc"':''}>${form}</span><span class="context-label inside" aria-hidden="true">${label}</span></div><span class="context-label outside" aria-hidden="true">${label}</span></div>`;
+}
+function responseRows(card){
+ if(isReveal())return `<p><strong>${classification(card)}</strong></p><div class="references">${card.forms.map((form,i)=>`<div class="response"><span class="part">${parts[i]}</span><div class="field greek" lang="grc">${form}</div></div>`).join('')}</div>`;
+ return card.rows.map(row=>{
+   const status=row.status[0].toUpperCase()+row.status.slice(1);
+   const mark={correct:'✓',incorrect:'×',unanswered:'—'}[row.status];
+   return `<div class="response" role="group" aria-label="${row.part}"><span class="part" aria-hidden="true">${row.part}</span>
+   <div class="fields"><div class="field ${row.status==='correct'?'good':row.status==='incorrect'?'bad':''}">
+   <span class="${row.greek&&row.answer?'greek':''}" ${row.greek&&row.answer?'lang="grc"':''}>${row.answer||'Unanswered'}</span>
+   <span aria-hidden="true">${mark}</span>${row.answer?`<span class="sr">${status}</span>`:''}</div>
+   ${row.status!=='correct'?reference(row.expected,'Expected',row.greek):''}</div></div>`;
+ }).join('')+`<div class="response definition" role="group" aria-label="Definition"><span class="part" aria-hidden="true">Definition</span><div class="fields">
+ <div class="field"><span>${card.id===0?'take':card.gloss}</span></div>${reference(card.gloss,'Reference',false)}
+ ${choice('definition',card.id,'Definition Missed',definitions.has(card.id),'checkbox')}</div></div>`;
+}
+const sizeObserver=new ResizeObserver(layoutReferences);
+function layoutReferences(){
+ document.querySelectorAll('.reference').forEach(group=>{
+   const field=group.querySelector('.field'), form=field.firstElementChild;
+   const ruler=document.createElement('span');
+   ruler.className=form.className; ruler.style.cssText='position:absolute;white-space:nowrap;visibility:hidden';
+   ruler.textContent=form.textContent; field.append(ruler);
+   const formWidth=ruler.getBoundingClientRect().width;
+   ruler.className='context-label';ruler.textContent=group.querySelector('.outside').textContent;
+   const labelWidth=ruler.getBoundingClientRect().width;
+   ruler.remove();
+   const style=getComputedStyle(field);
+   const available=field.clientWidth-parseFloat(style.paddingLeft)-parseFloat(style.paddingRight);
+   group.classList.toggle('is-below',formWidth+labelWidth+parseFloat(style.columnGap)>available);
+ });
+}
+function renderReview(){
+ const list=visible(), card=active(), index=list.indexOf(card);
+ $('navigation').hidden=!card;$('empty').hidden=!!card;
+ $('previous').disabled=index<=0;$('next').disabled=index<0||index>=list.length-1;
+ $('responses').innerHTML=card?responseRows(card):'';
+ sizeObserver.disconnect();
+ document.querySelectorAll('.reference').forEach(group=>sizeObserver.observe(group.parentElement));
+ layoutReferences();
+ if(!card)return;
+ $('trigger').innerHTML=`<span class="greek headword" lang="grc">${card.word}</span><span class="position">${index+1} of ${list.length}</span>`;
+ $('trigger').setAttribute('aria-label',`${isReveal()?'Go to Card':'Go to Verb'}: ${card.word}, ${index+1} of ${list.length}`);
+ $('picker').innerHTML=`<strong id="picker-title">${isReveal()?'Go to Card':'Go to Verb'}</strong>`
+ +list.map(item=>`<button type="button" data-verb="${item.id}" aria-pressed="${item.id===current}"><span class="greek headword" lang="grc">${item.word}</span>
+ ${isReveal()?`<span>${classification(item)}</span>`:outcome(item)}</button>`).join('');
+}
+function actionModel(){
+ const restart={key:'restart',label:'Restart Full Set',ids:variant==='narrowed'?[0,1,2]:cards.map(card=>card.id)};
+ if(!cards.length)return [];
+ const keys=isReveal()?['unsorted','learning']:['missed'];
+ const labels={unsorted:'Practice Unsorted',learning:'Practice Still Learning',missed:'Practice Missed'};
+ return [restart,...keys.map(key=>({key,label:labels[key],ids:cards.filter(card=>eligible(card,key)).map(card=>card.id)})).filter(action=>action.ids.length)];
+}
+function launch(label,ids){
+ $('operation').textContent=`${label}: ${ids.map(id=>verbs[id].word).join(', ')}.`;
+}
+function actions(){
+ const model=actionModel();
+ const markup=model.map((action,i)=>`<button type="button" data-action="${action.key}" class="${i===model.length-1?'primary':''}"
+ ${action.key==='missed'?`aria-label="Practice Missed (${action.ids.length} ${action.ids.length===1?'verb':'verbs'})"`:''}>${action.label}</button>`).join('');
+ $('full').innerHTML=markup;$('compact-actions').innerHTML=markup;
+ $('options').hidden=!cards.length;
+ const canRepeatRound=variant==='narrowed' && cards.some(card=>!isMissed(card));
+ $('options-body').innerHTML=`${canRepeatRound?'<button type="button" data-repeat>Repeat This Round’s Verbs</button>':''}
+ <fieldset><legend>Select Verbs to Repeat</legend>${cards.map(card=>choice('repeat',card.id,card.word,picked.has(card.id),'checkbox')).join('')}
+ </fieldset><button type="button" data-selected ${picked.size?'':'disabled'}>Repeat Selected Verbs</button>`;
+ updateDock();
+}
+function updateDock(){
+ const compact=$('compact'), full=$('full'), viewport=window.visualViewport;
+ const available=viewport?.height??innerHeight, top=viewport?.offsetTop??0;
+ compact.style.bottom=Math.max(0,innerHeight-top-available)+'px';
+ compact.style.left=(viewport?.offsetLeft??0)+'px';
+ compact.style.right=Math.max(0,innerWidth-(viewport?.offsetLeft??0)-(viewport?.width??innerWidth))+'px';
+ const rect=full.getBoundingClientRect();
+ const fullInView=rect.bottom>top && rect.top<top+available;
+ const show=$('review').open && !fullInView && !!full.children.length;
+ const previousHidden=compact.hidden;
+ const focused=document.activeElement?.dataset.action;
+ compact.hidden=!show;
+ let height=show?compact.getBoundingClientRect().height:0;
+ if(height>available*.32){compact.hidden=true;height=0;}
+ document.body.classList.toggle('has-compact',!compact.hidden);
+ document.documentElement.style.setProperty('--dock',height+'px');
+ full.inert=!compact.hidden;
+ if(focused&&previousHidden!==compact.hidden){
+   const target=(compact.hidden?full:compact).querySelector(`[data-action="${focused}"]`);
+   target?.focus({preventScroll:true});
+ }
+}
+function render(){summary();reviewFilters();renderReview();actions();}
+$('fixture').addEventListener('change',event=>load(event.target.value));
+$('filters').addEventListener('change',event=>{
+ filter=event.target.value;if(!active())current=visible()[0]?.id;
+ renderReview();
+});
+$('responses').addEventListener('change',event=>{
+ if(event.target.name!=='definition')return;
+ const key=Number(event.target.value);
+ if(event.target.checked)definitions.add(key);else definitions.delete(key);
+ summary();reviewFilters();
+ if(!active()){current=visible()[0]?.id;renderReview();$('filters').querySelector(':checked')?.focus({preventScroll:true});}
+ actions();
+});
+$('options-body').addEventListener('change',event=>{
+ const id=Number(event.target.value);
+ if(event.target.checked)picked.add(id);else picked.delete(id);
+ $('options-body').querySelector('[data-selected]').disabled=!picked.size;
+});
+$('options-body').addEventListener('click',event=>{
+ if(event.target.matches('[data-repeat]'))launch('Repeat This Round’s Verbs',cards.map(card=>card.id));
+ if(event.target.matches('[data-selected]'))launch('Repeat Selected Verbs',[...picked]);
+});
+function step(direction){
+ const hadFocus=document.activeElement=== $('previous') || document.activeElement===$('next');
+ const list=visible(), next=list[list.indexOf(active())+direction];
+ if(!next)return;
+ current=next.id;renderReview();
+ if(hadFocus && (document.activeElement.disabled || document.activeElement===document.body))$('trigger').focus({preventScroll:true});
+}
+$('previous').addEventListener('click',()=>step(-1));$('next').addEventListener('click',()=>step(1));
+function positionPicker(){
+ const rect=$('trigger').getBoundingClientRect();
+ const picker=$('picker'), viewport=window.visualViewport;
+ const visibleTop=viewport?.offsetTop??0;
+ const visibleBottom=visibleTop+(viewport?.height??innerHeight);
+ const below=visibleBottom-rect.bottom-8, above=rect.top-visibleTop-8;
+ const preferredHeight=Math.min(320,picker.scrollHeight||220);
+ const openAbove=below<preferredHeight && above>below;
+ picker.style.left=rect.left+'px';picker.style.width=rect.width+'px';
+ picker.style.maxHeight=Math.max(44,Math.min(openAbove?above:below,320))+'px';
+ picker.style.top=openAbove?'auto':rect.bottom+4+'px';
+ picker.style.bottom=openAbove?innerHeight-rect.top+4+'px':'auto';
+}
+$('picker').addEventListener('beforetoggle',event=>{
+ const open=event.newState==='open';
+ $('trigger').setAttribute('aria-expanded',String(open));
+ if(open)positionPicker();
+});
+$('picker').addEventListener('toggle',event=>{
+ if(event.newState==='open'){
+   positionPicker();
+   $('picker').querySelector('[aria-pressed=true]')?.focus({preventScroll:true});
+ }else if(document.activeElement===document.body && !$('navigation').hidden && $('review').open){
+   $('trigger').focus({preventScroll:true});
+ }
+});
+$('picker').addEventListener('click',event=>{
+ const item=event.target.closest('[data-verb]');if(!item)return;
+ $('picker').hidePopover();current=Number(item.dataset.verb);renderReview();
+ $('trigger').focus({preventScroll:true});
+});
+$('picker').addEventListener('keydown',event=>{
+ if(event.key==='Escape'){
+   event.preventDefault();$('picker').hidePopover();$('trigger').focus({preventScroll:true});
+ }
+});
+document.addEventListener('click',event=>{
+ const key=event.target.closest('[data-action]')?.dataset.action;
+ const action=actionModel().find(item=>item.key===key);
+ if(action)launch(action.label,action.ids);
+});
+$('return').addEventListener('click',()=>{$('operation').textContent='Return to Practice Modes would use main navigation.';});
+$('review').addEventListener('toggle',updateDock);
+$('options').querySelector('summary').addEventListener('click',event=>{
+ // Keep this trigger in place when the disclosure grows near the end of the page.
+ event.preventDefault();
+ const offset=window.scrollY;
+ $('options').open=!$('options').open;
+ updateDock();
+ window.scrollTo({top:offset,behavior:'instant'});
+});
+function updateViewport(){
+ if($('picker').matches(':popover-open'))positionPicker();
+ updateDock();
+}
+window.addEventListener('scroll',updateViewport,{passive:true});window.addEventListener('resize',updateViewport);
+window.visualViewport?.addEventListener('resize',updateViewport);window.visualViewport?.addEventListener('scroll',updateViewport);
+if([...$('fixture').options].some(option=>option.value===params.get('fixture')))$('fixture').value=params.get('fixture');
+load($('fixture').value);
+const view=params.get('view');
+if(['navigation','response','definition','reveal','actions'].includes(view))$('review').open=true;
+if(view==='breakdown'){$('fixture').value='pattern';load('pattern');$('breakdown').open=true;}
+if(view==='reveal'&&!isReveal()){$('fixture').value='reveal';load('reveal');$('review').open=true;}
+if(view==='definition')$('responses').querySelector('.definition')?.scrollIntoView();
+</script>
+</body>
+</html>
