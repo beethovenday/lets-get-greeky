@@ -22,6 +22,12 @@ No owner file download, rename, upload or manual transcription is part of this n
 - `LGG-DS-Registry-r01.json`: index separating candidate revisions from approved pointers. Component and composition IDs are distinct; cross-link them. The canonical documentation remains authoritative before explicit reconciliation. The searchable catalog derives from registry metadata and associated revision records.
 - `validate-studio.py`: verify records, manifests, approval state and (with `--base`) detect changed or deleted frozen revision files from a Git baseline. `capture-studio.py`: use Playwright with Chromium to exercise native controls, bounds, contrast and layout, generate a new evidence directory plus metrics. Review captures visually; tests are not an approval.
 
+## Navigation for review links
+
+Link each pending or approved review through the shared Studio review shell, including contextual views. Use the catalog ID, exact revision and view as the link parameters. The shell provides a visible, keyboard-accessible **Back to Design Studio** link that works after direct entry or reload, plus the revision and approval status. Keep review navigation outside sealed specimen files.
+
+Provide a clearly labeled standalone specimen link for exact viewport and device testing. Verify the catalog route and return path at mobile and desktop sizes and enlarged text. Confirm the framed specimen scrolls, receives focus and preserves interactions such as anchored pickers and compact actions. Use standalone mode whenever browser chrome, exact viewport height or device behavior is under review. Keep historical sealed artifacts accessible as explicitly labeled standalone evidence. [Owner decision](https://github.com/beethovenday/lets-get-greeky/issues/36)
+
 ## Locking a revision
 
 Every reviewable revision is sealed at a Git commit. Changes to any reference source/specification require a new rNN directory, even if the change is minor. Record supersession; never overwrite the prior bytes. In an approval-only commit, add a separate `approvals/<ID>-rNN.json` containing owner, date, explicit decision, owner-approved scope, source permalink, reviewed Git commit, reviewed manifest digest, and (if present) capture-evidence digest. Update only the index pointer; do not edit the revision record. Rejected or superseded candidates remain available with an explicit disposition. A canonical conflict requires a separately approved standards change, changelog and generated handbook update. Canonical standards take precedence meanwhile.

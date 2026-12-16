@@ -2,6 +2,8 @@
   "visibility": "public",
   "files": [
     "index.html",
+    "review.html",
+    "studio-review.mjs",
     "studio-search.mjs",
     "LGG-DS-Registry-r01.json",
     "LGG-DS-Workflow-2026-12-15-r01.md",

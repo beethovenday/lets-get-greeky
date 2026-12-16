@@ -35,7 +35,19 @@ async function loadJSON(path) {
   return response.json();
 }
 
-if (typeof document!=='undefined') {
+export async function loadCatalog() {
+  const registry=await loadJSON('LGG-DS-Registry-r01.json');
+  const paths=[...new Set(registry.entries.map(entry=>entry.record))];
+  const records=new Map(await Promise.all(paths.map(async path=>[path,await loadJSON(path)])));
+  return createSearchEntries(registry,records);
+}
+
+export function reviewHref(entry, preview={}) {
+  const query=new URLSearchParams({id:entry.id,rev:entry.revision,view:entry.view,...preview});
+  return 'review.html?'+query;
+}
+
+if (typeof document!=='undefined' && document.querySelector('#studio-search')) {
   const input=document.querySelector('#studio-search'),clear=document.querySelector('#studio-clear'),status=document.querySelector('#search-status'),results=document.querySelector('#search-results');
   const render=(entries)=>{
     const matches=matchEntries(entries,input.value);
@@ -43,17 +55,8 @@ if (typeof document!=='undefined') {
     status.textContent=matches.length?matches.length+' matching '+(matches.length===1?'reference':'references'):'No matching references. Try a component, module or standard ID.';
     for(const entry of matches){
       const li=document.createElement('li'),link=document.createElement('a'),meta=document.createElement('p');
-      const current=entry.sourcePath==='revisions/LGG-CMP-PREFERENCES/r02/LGG-CMP-PREFERENCES-r02.html';
       link.textContent=entry.title;
-      link.href=current?'#title':entry.sourcePath+'?view='+encodeURIComponent(entry.view);
-      if(current)link.addEventListener('click',event=>{
-        event.preventDefault();
-        const view=document.querySelector('#view');
-        view.value=entry.view;
-        view.dispatchEvent(new Event('change'));
-        document.querySelector('#title').focus();
-        document.querySelector('#title').scrollIntoView({block:'start'});
-      });
+      link.href=reviewHref(entry);
       meta.className='meta';
       meta.textContent=entry.id+' · '+entry.revision+' · '+entry.status;
       if(entry.approvalSource) {
@@ -66,10 +69,14 @@ if (typeof document!=='undefined') {
       results.append(li);
     }
   };
-  loadJSON('LGG-DS-Registry-r01.json').then(async registry=>{
-    const paths=[...new Set(registry.entries.map(e=>e.record))];
-    const records=new Map(await Promise.all(paths.map(async p=>[p,await loadJSON(p)])));
-    const entries=createSearchEntries(registry,records);
+  loadCatalog().then(entries=>{
+    for(const link of document.querySelectorAll('[data-review-id]')){
+      const entry=entries.find(item=>item.id===link.dataset.reviewId);
+      if(!entry)continue;
+      link.href=reviewHref(entry);
+      link.textContent=entry.title+' · '+entry.revision+' · '+entry.status;
+      link.parentElement.hidden=false;
+    }
     input.addEventListener('input',()=>render(entries));
     clear.addEventListener('click',()=>{input.value='';render(entries);input.focus()});
     render(entries);
