@@ -16,7 +16,8 @@ export function createSearchEntries(registry, records) {
     const sourcePath=recordPath.slice(0,recordPath.lastIndexOf('/')+1)+record.source;
     const approved=entry.approved ?? null;
     const status=approved===entry.candidate?'Approved reference':approved?'Candidate revision · approved revision '+approved:'Draft reference';
-    const base={id:entry.id,title:entry.title??entry.id,recordPath,sourcePath,revision:entry.candidate,status,view:entry.view??'all'};
+    const approvalSource=approved===entry.candidate?entry.approval_source:null;
+    const base={id:entry.id,title:entry.title??entry.id,recordPath,sourcePath,revision:entry.candidate,status,approvalSource,view:entry.view??'all'};
     const text=[entry.id,entry.title,entry.kind,entry.keywords,entry.candidate,record.baseline?.standards,composition??record.rationale,composition?[]:record.usage_contracts,composition?[]:record.superseded].map(x=>typeof x==='string'?x:JSON.stringify(x)).join(' ');
     const result=[{...base,search:text}];
     // Individual preference variants are convenient search destinations within the sealed family.
@@ -55,6 +56,12 @@ if (typeof document!=='undefined') {
       });
       meta.className='meta';
       meta.textContent=entry.id+' · '+entry.revision+' · '+entry.status;
+      if(entry.approvalSource) {
+        const approval=document.createElement('a');
+        approval.href=entry.approvalSource;
+        approval.textContent='Owner approval';
+        meta.append(' · ',approval);
+      }
       li.append(link,meta);
       results.append(li);
     }
