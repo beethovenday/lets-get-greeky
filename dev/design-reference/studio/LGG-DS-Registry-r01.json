@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "entries": [
+    {"id":"LGG-CMP-PREFERENCES","kind":"component","candidate":"r01","approved":null,"record":"revisions/LGG-CMP-PREFERENCES/r01/LGG-CMP-PREFERENCES-r01.json"},
+    {"id":"LGG-COMP-KEYBOARD-PREFERENCES","kind":"composition","candidate":"r01","approved":null,"record":"revisions/LGG-CMP-PREFERENCES/r01/LGG-CMP-PREFERENCES-r01.json","view":"keyboard"},
+    {"id":"LGG-COMP-GRADING-PREFERENCES","kind":"composition","candidate":"r01","approved":null,"record":"revisions/LGG-CMP-PREFERENCES/r01/LGG-CMP-PREFERENCES-r01.json","view":"grading"}
+  ]
+}
