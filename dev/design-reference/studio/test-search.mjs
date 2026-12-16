@@ -28,5 +28,5 @@ console.log('PASS: exact favicon, preference family and composition approvals ar
 const results=records.filter(entry=>entry.id.startsWith('LGG-COMP-08D-'));
 assert.equal(results.length,8);
 assert.equal(new Set(results.map(entry=>entry.view)).size,8);
-assert(results.every(entry=>entry.revision==='r01' && entry.status==='Reviewable candidate' && !entry.approvalSource));
+assert(results.every(entry=>entry.revision==='r02' && entry.status==='Reviewable candidate' && !entry.approvalSource));
 console.log('PASS: all eight 08D catalog routes are discoverable as candidates.');

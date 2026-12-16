@@ -1,0 +1,275 @@
+{
+  "id": "LGG-CMP-RESULTS-REVIEW",
+  "revision": "r02",
+  "created": "2026-12-16",
+  "status": "proposed",
+  "approval": null,
+  "title": "08D Results and Review Family",
+  "source": "LGG-CMP-RESULTS-REVIEW-r02.html",
+  "rationale": "Summary-first results preserve immediate repetition and make detailed review optional. Group objective outcomes, lexical eligibility and self-assessment separately. Reuse one composition across assessed and classification modes.",
+  "usage_contracts": [
+    {
+      "variant": "summary",
+      "use": "Show objective response accuracy separately from lexical verb metrics. Start with review closed. Exclude definitions from objective accuracy.",
+      "avoid": "No visible round counter, duplicate accuracy fraction, or definition scoring."
+    },
+    {
+      "variant": "breakdown",
+      "use": "One disclosure groups assessed ordinal rows with correct / total counts, including unanswered in the denominator. Preserve separate Reverse Recall recall and identification rows.",
+      "avoid": "No unassessed rows, automatic targeting, diagnosis or score changes."
+    },
+    {
+      "variant": "navigation",
+      "use": "Ordinary neutral exclusive filters with trailing counts, flanking controls and anchored direct picker. Keep position contextual and retry eligibility independent of filters. The same nonmodal trigger opens and closes the picker; the review filter group name is visually hidden.",
+      "avoid": "No numbered options, preference fill, bordered arrow buttons, or filter-defined retry targets."
+    },
+    {
+      "variant": "response",
+      "use": "Use aligned ordinal and answer rows; semantic evaluated answers, neutral unanswered and separate dashed Expected fields. Move Expected below when text needs the full width.",
+      "avoid": "No outer card per response, semantic treatment for reference answers, or mandatory generic error prose."
+    },
+    {
+      "variant": "definition",
+      "use": "Neutral submitted and Reference fields. Definition Missed uses native checkbox state, changes missed verbs, and leaves objective accuracy unchanged.",
+      "avoid": "No string-match grading, objective correctness markers, or adopted expandable gloss."
+    },
+    {
+      "variant": "reveal",
+      "use": "Contextual unscored variant uses card classifications, neutral forms and four filters. Reuse navigation and action hierarchy.",
+      "avoid": "No percentage, semantic grading colors, mastery claims, or principal parts performance breakdown."
+    },
+    {
+      "variant": "actions",
+      "use": "Contextual retry choices and original full-set restart. Compact actions during review when full actions are out of view and sufficient height remains. Preserve direct actions and subordinate Practice Options. One Practice Options disclosure contains the directly visible selection group and applicable operations; selections survive closing and reopening.",
+      "avoid": "No duplicate visible docks, new More menu, or compact controls on a collapsed summary."
+    }
+  ],
+  "visual_spec": {
+    "standards": [
+      "CTL-01",
+      "CTL-02",
+      "INT-37",
+      "INT-38",
+      "FLD-07",
+      "FLD-08",
+      "FLD-09",
+      "FLD-10",
+      "SEL-04"
+    ],
+    "geometry": "44px minimum navigation and compact action targets; 54px minimum reviewed answer fields, 26px Georgia forms, 6px option gap, 14px outer inset, 8px radius; content-driven wrapping. Functional Light/Dark tokens are sealed in the runnable specimen."
+  },
+  "exceptions_and_open": [
+    "Exact revision acceptance, application integration, real-device and VoiceOver verification remain open.",
+    "Return through main navigation depends on reliable discoverable navigation in real production.",
+    "Practice actions report fixture target IDs visually by word; they never create a student session or exercise production snapshot persistence.",
+    "Skipped versus unanswered, objective definition grading, expandable full gloss, scroll bounce, original interactive source, and exact original expanded breakdown evidence remain open.",
+    "Existing 08B, Clear/Undo, Card Sorting, print, accent wording, PR #21 and Stage 03 dispositions remain in place.",
+    "No Cards remains a temporary defensive specimen. Real entry paths and shared empty-state design remain open."
+  ],
+  "acceptance": [
+    {
+      "id": "08D-A",
+      "assertion": "Show objective response accuracy separately from lexical verb metrics. Start with review closed. Exclude definitions from objective accuracy."
+    },
+    {
+      "id": "08D-B",
+      "assertion": "One disclosure groups assessed ordinal rows with correct / total counts, including unanswered in the denominator. Preserve separate Reverse Recall recall and identification rows."
+    },
+    {
+      "id": "08D-C",
+      "assertion": "Ordinary neutral exclusive filters with trailing counts, flanking controls and anchored direct picker. Keep position contextual and retry eligibility independent of filters."
+    },
+    {
+      "id": "08D-D",
+      "assertion": "Use aligned ordinal and answer rows; semantic evaluated answers, neutral unanswered and separate dashed Expected fields. Move Expected below when text needs the full width."
+    },
+    {
+      "id": "08D-E",
+      "assertion": "Neutral submitted and Reference fields. Definition Missed uses native checkbox state, changes missed verbs, and leaves objective accuracy unchanged."
+    },
+    {
+      "id": "08D-F",
+      "assertion": "Contextual unscored variant uses card classifications, neutral forms and four filters. Reuse navigation and action hierarchy."
+    },
+    {
+      "id": "08D-G",
+      "assertion": "Contextual retry choices and original full-set restart. Compact actions during review when full actions are out of view and sufficient height remains. Preserve direct actions and subordinate Practice Options."
+    },
+    {
+      "id": "08D-R02",
+      "assertion": "One trigger opens and closes; item, Escape and outside dismissal work; filters retain their semantic label without a visible legend; one Practice Options disclosure preserves selections and scroll/focus across toggles."
+    }
+  ],
+  "provenance": [
+    {
+      "source": "https://github.com/beethovenday/lets-get-greeky/pull/21#issuecomment-7760344754",
+      "scope": "Results Summary"
+    },
+    {
+      "source": "https://github.com/beethovenday/lets-get-greeky/pull/21#issuecomment-7760436918",
+      "scope": "Results Summary"
+    },
+    {
+      "source": "https://github.com/beethovenday/lets-get-greeky/pull/21#issuecomment-7760539176",
+      "scope": "Principal Parts Breakdown"
+    },
+    {
+      "source": "https://github.com/beethovenday/lets-get-greeky/pull/21#issuecomment-7760628799",
+      "scope": "Review Navigation"
+    },
+    {
+      "source": "https://github.com/beethovenday/lets-get-greeky/pull/21#issuecomment-7760657711",
+      "scope": "Review Navigation"
+    },
+    {
+      "source": "https://github.com/beethovenday/lets-get-greeky/pull/21#issuecomment-7760813664",
+      "scope": "Review Response"
+    },
+    {
+      "source": "https://github.com/beethovenday/lets-get-greeky/pull/21#issuecomment-7760974755",
+      "scope": "Definition Self-Assessment"
+    },
+    {
+      "source": "https://github.com/beethovenday/lets-get-greeky/pull/21#issuecomment-7761172440",
+      "scope": "Reveal Cards Results and Review"
+    },
+    {
+      "source": "https://github.com/beethovenday/lets-get-greeky/pull/21#issuecomment-7761198419",
+      "scope": "Reveal Cards Results and Review"
+    },
+    {
+      "source": "https://github.com/beethovenday/lets-get-greeky/issues/30",
+      "scope": "Owner-authorized composition recovery and repetition action treatment. Exact sealed revision acceptance pending."
+    },
+    {
+      "source": "results and review prototype.mp4",
+      "sha256": "b26a66ae7040dba6b54c8c8e3e2569281edbe36d765183ab1cc9db01e093a82c",
+      "scope": "Original recording compared at 0.5, 2.2, 4.2 and 6.2 seconds; raw media excluded from public Git. Later owner decisions control conflicting labels and contextual actions."
+    },
+    {
+      "source": "IMG_0973(1).webp and IMG_0904(1).webp",
+      "scope": "Owner-held screenshot provenance from approved issue comments. Raw images and checksums unavailable to this build; no reconstruction presented as original."
+    },
+    {
+      "source": "https://github.com/beethovenday/lets-get-greeky/blob/811d359db07d5ae5f070138b55a4f6f4945be68a/dev/design-reference/LGG-08D-Production-Fidelity-2026-12-15-r02.md",
+      "scope": "PR #21 comparison candidate; no implementation approval."
+    },
+    {
+      "source": "https://github.com/beethovenday/lets-get-greeky/issues/32",
+      "scope": "Owner feedback following physical review of live r01 at 88ffbb4; scoped correction only. Exact r02 acceptance pending.",
+      "owner_held_files_sha256": {
+        "IMG_1004.png": "d857cef1b47b72dbdd7e0ece22491adae5256108fc036f24f12fb4fe11e6282a",
+        "IMG_1006.png": "4ea7969097d64be3ed67c35ad0e94f22887b8369723902707bea7184bcfc5d01",
+        "IMG_1007.png": "2792a39f971431d08e0544da7f6bd9873667c74bb6ee6da800630a704533ffae",
+        "ScreenRecording_12-16-2026 15-13-54_1.mp4": "6dba4e4a3872112c335a4c7053829036e6a27708a4f7d04f4be97fbe2cc1724c"
+      },
+      "limitations": "Original files were not available in this workspace. Hashes are transcribed from the owner record. Recording summary covers outer opening at 0–2s, nested opening at 3–5s and toggle reflow at 6–10s."
+    }
+  ],
+  "superseded": [
+    "Visible round counter, Verbs suffix on visible metrics, numbered picker options, bordered arrow buttons, stacked navigation and redundant tertiary repetition navigation when accessible main navigation is reliable.",
+    "Trailing Expected and Reference in compact review supersede the above-label convention only in this approved context.",
+    "r01 separate picker close button, visible Review Filter legend and nested Select Verbs to Repeat disclosure are superseded. Historical seals remain unchanged."
+  ],
+  "implementation": {
+    "status": "reference-only",
+    "production": "Requires separate authorization and actual-module comparison."
+  },
+  "composition_records": [
+    {
+      "id": "LGG-COMP-08D-SUMMARY",
+      "revision": "r02",
+      "view": "summary",
+      "status": "proposed",
+      "title": "Results Summary",
+      "contract": "Show objective response accuracy separately from lexical verb metrics. Start with review closed. Exclude definitions from objective accuracy."
+    },
+    {
+      "id": "LGG-COMP-08D-BREAKDOWN",
+      "revision": "r02",
+      "view": "breakdown",
+      "status": "proposed",
+      "title": "Principal Parts Breakdown",
+      "contract": "One disclosure groups assessed ordinal rows with correct / total counts, including unanswered in the denominator. Preserve separate Reverse Recall recall and identification rows."
+    },
+    {
+      "id": "LGG-COMP-08D-NAVIGATION",
+      "revision": "r02",
+      "view": "navigation",
+      "status": "proposed",
+      "title": "Review Navigation",
+      "contract": "Ordinary neutral exclusive filters with trailing counts, flanking controls and anchored direct picker. Keep position contextual and retry eligibility independent of filters. The same nonmodal trigger opens and closes the picker; the review filter group name is visually hidden."
+    },
+    {
+      "id": "LGG-COMP-08D-RESPONSE",
+      "revision": "r02",
+      "view": "response",
+      "status": "proposed",
+      "title": "Review Response",
+      "contract": "Use aligned ordinal and answer rows; semantic evaluated answers, neutral unanswered and separate dashed Expected fields. Move Expected below when text needs the full width."
+    },
+    {
+      "id": "LGG-COMP-08D-DEFINITION",
+      "revision": "r02",
+      "view": "definition",
+      "status": "proposed",
+      "title": "Definition Self-Assessment",
+      "contract": "Neutral submitted and Reference fields. Definition Missed uses native checkbox state, changes missed verbs, and leaves objective accuracy unchanged."
+    },
+    {
+      "id": "LGG-COMP-08D-REVEAL",
+      "revision": "r02",
+      "view": "reveal",
+      "status": "proposed",
+      "title": "Reveal Cards Results and Review",
+      "contract": "Contextual unscored variant uses card classifications, neutral forms and four filters. Reuse navigation and action hierarchy."
+    },
+    {
+      "id": "LGG-COMP-08D-ACTIONS",
+      "revision": "r02",
+      "view": "actions",
+      "status": "proposed",
+      "title": "Repetition Actions",
+      "contract": "Contextual retry choices and original full-set restart. Compact actions during review when full actions are out of view and sufficient height remains. Preserve direct actions and subordinate Practice Options. One Practice Options disclosure contains the directly visible selection group and applicable operations; selections survive closing and reopening."
+    },
+    {
+      "id": "LGG-COMP-08D-COMPOSITION",
+      "revision": "r02",
+      "view": "all",
+      "status": "proposed",
+      "title": "Results and Review Composition",
+      "contract": "Shared summary-first composition across assessed review and Reveal Cards, with contextual repetition actions."
+    }
+  ],
+  "review_evidence": "evidence/LGG-CMP-RESULTS-REVIEW-r02-verification.md",
+  "schema_version": 1,
+  "baseline": {
+    "commit": "694305545bd2b786412de72594798dcc4041e3f5",
+    "standards_version": "1.13",
+    "standards": [
+      "GOV-13",
+      "GOV-15",
+      "GOV-18",
+      "CTL-01",
+      "CTL-02",
+      "INT-37",
+      "INT-38",
+      "FLD-07",
+      "FLD-08",
+      "FLD-09",
+      "FLD-10",
+      "SEL-04",
+      "VIS-02",
+      "VIS-03",
+      "VIS-10",
+      "VIS-14",
+      "A11Y-01",
+      "A11Y-05",
+      "A11Y-06",
+      "A11Y-07",
+      "A11Y-08",
+      "A11Y-10"
+    ]
+  },
+  "supersedes_revision": "r01"
+}

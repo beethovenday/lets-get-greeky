@@ -29,9 +29,10 @@ with TemporaryDirectory() as tmp:
     assert all(entry['candidate']=='r02' and entry['approved']=='r02' for entry in preferences)
     results=[entry for entry in published['entries'] if entry['id'].startswith('LGG-COMP-08D-')]
     assert len(results)==8
-    assert all(entry['candidate']=='r01' and entry['approved'] is None for entry in results)
+    assert all(entry['candidate']=='r02' and entry['approved'] is None for entry in results)
     assert len(published['entries'])==11
-    assert (test/'clean'/'revisions/LGG-CMP-RESULTS-REVIEW/r01/LGG-CMP-RESULTS-REVIEW-r01.html').is_file()
+    for rev in ('r01','r02'):
+        assert (test/'clean'/f'revisions/LGG-CMP-RESULTS-REVIEW/{rev}/LGG-CMP-RESULTS-REVIEW-{rev}.html').is_file()
     assert 'LGG-CMP-BRAND-FAVICON' in (studio/'LGG-DS-Registry-r01.json').read_text()
     assert (test/'clean'/'revisions/LGG-CMP-PREFERENCES/r01/LGG-CMP-PREFERENCES-r01.html').is_file()
     assert (test/'clean'/'revisions/LGG-CMP-PREFERENCES/r02/LGG-CMP-PREFERENCES-r02.html').is_file()
