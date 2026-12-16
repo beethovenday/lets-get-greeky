@@ -40,13 +40,13 @@ Favor iterative development over premature complexity. Keep each release focused
 Preserve approved functionality; prevent regressions.
 #### GOV-13
 
-Identify dependencies, conflicts and unresolved requirements. Before substantive design or implementation, consult current standards, module requirements, applicable design-reference records, approval provenance and superseding decisions. Apply later approved component decisions to conflicting component treatments in earlier compositions and retain the rest of the applicable composition. Disclose missing evidence before review and keep unverified details open. Record potential cross-module applicability without treating it as authorization to deploy a change elsewhere.
+Identify dependencies, conflicts and unresolved requirements. Before substantive design or implementation, consult current standards, module requirements, applicable design-reference records, approval provenance and superseding decisions. Apply later approved component decisions to conflicting component treatments in earlier compositions and retain the rest of the applicable composition. Disclose missing evidence before review and keep unverified details open. Record potential cross-module applicability without treating it as authorization to deploy a change elsewhere. [Approved Design Studio workflow](https://github.com/beethovenday/lets-get-greeky/blob/main/dev/design-reference/studio/LGG-DS-Workflow-2026-12-15-r01.md).
 #### GOV-14
 
 Maintain technical and product documentation. Every application-changing release increments the applicable application version, displays it from one authoritative source, and records the included changes under that version in the application changelog. Standards have separate versioning. Documentation-only changes need no application bump.
 #### GOV-15
 
-Acceptance criteria and regression tests. Before owner review, verify the production implementation against applicable component and composed-experience references. An isolated component gallery verifies its specimens only. Verify the application version and changelog before merging an application release. After deployment, verify the displayed build version before physical-device testing. Automate release consistency checks where practical.
+Acceptance criteria and regression tests. Before owner review, verify the production implementation against applicable component and composed-experience references. An isolated component gallery verifies its specimens only. Verify the application version and changelog before merging an application release. After deployment, verify the displayed build version before physical-device testing. Automate release consistency checks where practical. [Approved Design Studio workflow](https://github.com/beethovenday/lets-get-greeky/blob/main/dev/design-reference/studio/LGG-DS-Workflow-2026-12-15-r01.md).
 #### GOV-16
 
 Observed behavior as well as reported preferences.
@@ -55,7 +55,7 @@ Observed behavior as well as reported preferences.
 Distinguish interface confusion from knowledge gaps.
 #### GOV-18
 
-Distinguish approval, implementation, testing, deployment, verification and owner acceptance. Record simulation and physical-device evidence separately.
+Track visual-treatment approval, exact sealed revision acceptance, implementation, publication, verification and owner acceptance separately. Record simulation and physical-device evidence separately. [Approved Design Studio workflow](https://github.com/beethovenday/lets-get-greeky/blob/main/dev/design-reference/studio/LGG-DS-Workflow-2026-12-15-r01.md).
 #### GOV-19
 
 Verify shared changes across affected modules.

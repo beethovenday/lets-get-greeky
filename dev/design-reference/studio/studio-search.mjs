@@ -15,7 +15,7 @@ export function createSearchEntries(registry, records) {
     const recordPath=entry.record;
     const sourcePath=recordPath.slice(0,recordPath.lastIndexOf('/')+1)+record.source;
     const approved=entry.approved ?? null;
-    const status=approved===entry.candidate?'Approved reference':approved?'Candidate revision · approved revision '+approved:'Draft reference';
+    const status=approved===entry.candidate?'Approved reference':approved?'Candidate revision · approved revision '+approved:(entry.review_status??'Draft reference');
     const approvalSource=approved===entry.candidate?entry.approval_source:null;
     const base={id:entry.id,title:entry.title??entry.id,recordPath,sourcePath,revision:entry.candidate,status,approvalSource,view:entry.view??'all'};
     const text=[entry.id,entry.title,entry.kind,entry.keywords,entry.candidate,record.baseline?.standards,composition??record.rationale,composition?[]:record.usage_contracts,composition?[]:record.superseded].map(x=>typeof x==='string'?x:JSON.stringify(x)).join(' ');
@@ -43,7 +43,7 @@ if (typeof document!=='undefined') {
     status.textContent=matches.length?matches.length+' matching '+(matches.length===1?'reference':'references'):'No matching references. Try a component, module or standard ID.';
     for(const entry of matches){
       const li=document.createElement('li'),link=document.createElement('a'),meta=document.createElement('p');
-      const current=entry.sourcePath==='revisions/LGG-CMP-PREFERENCES/r01/LGG-CMP-PREFERENCES-r01.html';
+      const current=entry.sourcePath==='revisions/LGG-CMP-PREFERENCES/r02/LGG-CMP-PREFERENCES-r02.html';
       link.textContent=entry.title;
       link.href=current?'#title':entry.sourcePath+'?view='+encodeURIComponent(entry.view);
       if(current)link.addEventListener('click',event=>{

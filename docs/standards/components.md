@@ -127,7 +127,9 @@ Select All/Clear All where appropriate, reflecting selection state.
 Available options visible and interactive.
 #### SEL-04
 
-Selected options retain position and indicate selection. Ordinary single choices use leading hollow or filled circles. Multiple choices use leading hollow or filled squares. Both retain a neutral surface with a 2px copper boundary drawn within the selected footprint. Genuine binary settings use a joined On/Off group with one outer boundary and no gap, a copper-filled selected segment with bold text, and a neutral unselected segment. The underlying selection state remains available to assistive technology.
+Selected options retain position and indicate selection. Ordinary single choices use leading hollow or filled circles. Multiple choices use leading hollow or filled squares. Both retain a neutral surface with a 2px copper boundary drawn within the selected footprint. Genuine binary settings use a joined On/Off group with one outer boundary and no gap, a copper-filled selected segment with bold text, and a neutral unselected segment. Use equal, compact, near-square segments and place the persistent group label alongside where space permits. Reflow the label and control when space or text size requires it.
+
+Named exclusive system preferences use separate rectangular options with native radios. Independent display preferences use the same styling with native checkboxes. Both use a neutral unselected surface and the functional copper fill with contrasting bold selected text. Pair equal widths where suitable, with the 6px option gap. Use a compact equal-width vertical group for the three existing accent policies. Preserve the choice labels, explanatory text and reset access. Keep accessible names, native selected states, visible keyboard focus, readable state differentiation beyond color and stable geometry across state changes.
 #### SEL-05
 
 Transferred/consumed content disappears from source slot while preserving footprint where relevant; content remains in destination.
@@ -183,7 +185,7 @@ Neutral action styling, not red destructive styling by default.
 
 #### CTL-01
 
-Selection cards change a choice without launching an activity and provide a descriptive, persistent non-color state. Disclosure rows expand content and expose their expanded state with an indicator. Navigation rows name a destination and use a right chevron where appropriate. Explicit action buttons perform an operation, including direct launch where approved. Primary actions are filled and appear on the right when horizontally paired with a neutral secondary action. Utility actions remain subordinate and have accessible names and usable targets. Set priority by context.
+Selection controls change a choice without launching an activity and provide a descriptive, persistent non-color state. Use SEL-04 to distinguish ordinary choices, exclusive or independent system preferences, and genuine binary settings. Disclosure rows expand content and expose their expanded state with an indicator. Navigation rows name a destination and use a right chevron where appropriate. Explicit action buttons perform an operation, including direct launch where approved. Primary actions are filled and appear on the right when horizontally paired with a neutral secondary action. Utility actions remain subordinate and have accessible names and usable targets. Set priority by context.
 
 #### CTL-02
 

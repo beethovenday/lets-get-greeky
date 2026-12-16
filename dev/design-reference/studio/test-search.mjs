@@ -16,5 +16,5 @@ const favicon=matchEntries(records,'gamma favicon').find(entry=>entry.id==='LGG-
 const approval=JSON.parse(fs.readFileSync(new URL('./approvals/LGG-CMP-BRAND-FAVICON-r01.json',import.meta.url),'utf8'));
 assert.equal(favicon.status,'Approved reference');
 assert.equal(favicon.approvalSource,approval.source_permalink);
-assert(records.filter(entry=>entry!==favicon).every(entry=>entry.status==='Draft reference' && !entry.approvalSource));
-console.log('PASS: exact favicon approval is discoverable and preference specimens remain draft.');
+assert(records.filter(entry=>entry!==favicon).every(entry=>entry.revision==='r02' && entry.status==='Reviewable candidate' && !entry.approvalSource));
+console.log('PASS: exact favicon approval is discoverable and preference r02 remains a reviewable candidate.');

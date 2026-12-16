@@ -58,3 +58,7 @@ Explore consistent contextual dismissal for keyboards, menus and popovers. Track
 ### PP Lab configuration follow-up
 
 Retain the combined worksheet and answer-key print workflow pending a decision about separate action destinations. Verify full-width sticky launch, validation and focus on physical devices. Consider wider adoption of aligned disclosure composition only after PP Lab verification and separate authorization.
+
+### Configuration preference follow-up
+
+The four preference and ordinary selection treatments and their geometry distinctions are approved under SEL-04. Accent grading terminology, keyboard placement and More, keyboard defaults, and Worksheet Presentation composition remain separate. Exact Studio r02 approval, production adoption and physical-device and assistive-technology verification remain open.

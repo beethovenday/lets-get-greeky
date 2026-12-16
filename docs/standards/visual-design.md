@@ -16,10 +16,10 @@ Functional grouping via alignment, proximity, headings, spacing and boundaries.
 Meaningful containers, not a card around everything.
 #### VIS-05
 
-Horizontal labels for simple one-to-one relationships where appropriate.
+Put a persistent label alongside a compact simple control where space permits. Allow the label and control to reflow without losing their association.
 #### VIS-06
 
-Headings above one-to-many control groups.
+Use headings or legends above one-to-many control groups. Size preference controls to content and purpose while preserving accessible targets.
 #### VIS-07
 
 Purposeful recognizable icons.
@@ -43,7 +43,7 @@ Proportionate evaluation emphasis.
 No essential color-only communication.
 #### VIS-14
 
-Responsive layout for space, content length, scaling and orientation.
+Reflow for space, content length, scaling and orientation. Preserve the footprint across preference state changes and let controls grow when content or text size requires it.
 
 Success and error colors communicate actual states; expected answers neutral; brand colors contextual.
 
@@ -67,6 +67,7 @@ The owner-accepted Design System Consolidation Foundational Reference and Compon
 - Primary action: #192F44 / #D39568
 - Primary action text: #FFFFFF / #14283F
 - Selection and focus: #96572F / #D39568
+- Filled preference selection text: #FFFFFF / #14283F
 - Functional border: #7B7C76 / #798A9B
 - Decorative divider: #C6C3BB / #4B5E71
 - Correct text and border: #106427 / #8AF3A7
@@ -75,7 +76,7 @@ The owner-accepted Design System Consolidation Foundational Reference and Compon
 - Incorrect fill: #F5C5C1 / #582D3A
 - Expected or reference border: #686661 / #B6B3AC
 
-Brand colors identify the product. Functional colors communicate state. Ordinary selected controls retain the neutral surface and use a copper boundary and a visible non-color indicator. Draw a 2px selected boundary within the existing footprint. Filled primary actions, binary segments, keyboard letters and passage selections may use their existing contextual treatments.
+Brand colors identify the product. Functional colors communicate state. Ordinary selected controls retain the neutral surface and use a copper boundary and a visible non-color indicator. Draw a 2px selected boundary within the existing footprint. System preferences use the functional selection fill and its contrasting text under SEL-04. Selected preference text is bold. Filled primary actions, keyboard letters and passage selections retain their contextual treatments.
 
 - System UI for English and Georgia for Greek, with a default line height of 1.3.
 - Greek prompt 36px, Greek answer 26px and Greek passage 27px at regular weight.

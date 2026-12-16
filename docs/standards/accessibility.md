@@ -18,7 +18,7 @@ Informative image alt text; decorative images appropriately excluded.
 ARIA where native semantics insufficient.
 #### A11Y-05
 
-Non-color communication of essential states.
+Communicate essential states beyond color. For filled system preferences, use contrasting bold selected text and expose native checked states. Verify that the weight difference remains perceptible in context.
 #### A11Y-06
 
 Applicable text and non-text contrast.
