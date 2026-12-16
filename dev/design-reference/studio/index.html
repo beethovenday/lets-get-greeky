@@ -15,7 +15,7 @@ input[type=search]{font:inherit;min-width:0;width:100%;min-height:44px;color:#19
 #studio-build{overflow-wrap:anywhere}
 </style></head><body><header><p>Let's Get Greeky</p><h1>Design Studio</h1></header><main>
 <p class="meta" id="studio-build">Design reference library · not the student app</p>
-<p><a href="revisions/LGG-CMP-RESULTS-REVIEW/r02/LGG-CMP-RESULTS-REVIEW-r02.html">08D Results and Review · r02 Approved reference</a> · <a href="https://github.com/beethovenday/lets-get-greeky/issues/34">Owner approval</a> · <a href="revisions/LGG-CMP-RESULTS-REVIEW/r01/LGG-CMP-RESULTS-REVIEW-r01.html">Superseded r01 candidate</a></p>
+<p id="featured-review" hidden><a data-review-id="LGG-COMP-08D-COMPOSITION"></a> · <a href="https://github.com/beethovenday/lets-get-greeky/issues/34">Owner approval</a> · <a href="revisions/LGG-CMP-RESULTS-REVIEW/r01/LGG-CMP-RESULTS-REVIEW-r01.html">Superseded r01 candidate</a></p>
 <p><a href="LGG-DS-Workflow-2026-12-15-r01.md">Approved Design Studio workflow</a></p>
 <section class="search-panel" aria-labelledby="search-title">
   <h2 id="search-title">Find a design reference</h2>
@@ -31,18 +31,20 @@ input[type=search]{font:inherit;min-width:0;width:100%;min-height:44px;color:#19
 <label>Text size<select id="scale"><option>100</option><option>150</option><option>200</option></select></label>
 </div>
 <div class="preview"><iframe id="reference" title="Interactive configuration preference reference"></iframe></div>
-<p><a id="open" href="revisions/LGG-CMP-PREFERENCES/r02/LGG-CMP-PREFERENCES-r02.html">Open reference on its own</a></p></section>
+<p><a id="open" href="review.html?id=LGG-CMP-PREFERENCES&amp;rev=r02&amp;view=all">Review this preview</a></p></section>
 <aside aria-labelledby="spec"><h2 id="spec">Decision record</h2><p>Configure how the system works, rather than which learning content is included.</p>
 <p class="meta">Canonical basis: standards v1.11, SEL-04, SEL-09, CTL-01, KB-02, KB-12, GOV-13/15.</p>
 <details open><summary>When to use</summary><ul><li>Joined On/Off: one genuine boolean preference.</li><li>Separate filled buttons: named exclusive preferences or independent display flags.</li><li>Content selections: neutral cards with leading circles or squares.</li></ul></details>
 <details><summary>Why</summary><p>Preference controls communicate a persistent system setting, not an answer or inclusion in the practice pool. Independent flags allow both, either or neither. Joined boolean segments make the two states visibly part of one value.</p></details>
 <details><summary>Behavior and exclusions</summary><p>Native exclusive radio groups and independent checkboxes, selectable by keyboard or pointer. No live persistence, grading, session launch or keyboard relocation in this demonstration. Two actions, Reveal classification, and academic answers are not binary preferences.</p></details>
 <details><summary>What remains open</summary><p>Production adoption, broader physical-device testing and VoiceOver verification remain open. Accent terminology remains deferred. Worksheet Presentation remains a named single choice until separately reconciled. No keyboard settings placement change or Card Sorting preference.</p></details>
-<details open><summary>Exact specification and evidence</summary><p><a href="revisions/LGG-CMP-PREFERENCES/r02/LGG-CMP-PREFERENCES-r02.json">Machine-readable component and composition record</a></p><p><a href="LGG-DS-Workflow-2026-12-15-r01.md">Preservation workflow and approval protocol</a></p><p><a href="revisions/LGG-CMP-PREFERENCES/r02/LGG-CMP-PREFERENCES-r02.html">Frozen runnable reference source</a></p><p>Historical screenshot is owner-held. <a href="revisions/LGG-CMP-PREFERENCES/r01/LGG-CMP-PREFERENCES-r01.html">Open historical r01 specimen</a>.</p></details>
+<details open><summary>Exact specification and evidence</summary><p><a href="revisions/LGG-CMP-PREFERENCES/r02/LGG-CMP-PREFERENCES-r02.json">Machine-readable component and composition record</a></p><p><a href="LGG-DS-Workflow-2026-12-15-r01.md">Preservation workflow and approval protocol</a></p><p><a href="revisions/LGG-CMP-PREFERENCES/r02/LGG-CMP-PREFERENCES-r02.html">Standalone sealed specimen</a></p><p>Historical screenshot is owner-held. <a href="revisions/LGG-CMP-PREFERENCES/r01/LGG-CMP-PREFERENCES-r01.html">Open historical r01 specimen</a>.</p></details>
 </aside></div></main>
-<script>
+<script type="module">
+import {reviewHref} from "./studio-search.mjs";
 const source="revisions/LGG-CMP-PREFERENCES/r02/LGG-CMP-PREFERENCES-r02.html",frame=document.querySelector("#reference"),open=document.querySelector("#open");
-function render(){const v=id=>document.getElementById(id).value;const p=new URLSearchParams({view:v("view"),appearance:v("appearance"),scale:v("scale")});const url=source+"?"+p;frame.style.width=v("width")==="auto"?"100%":v("width")+"px";frame.style.height="1px";frame.src=url;open.href=url}
+const reviewIds={all:"LGG-CMP-PREFERENCES",keyboard:"LGG-COMP-KEYBOARD-PREFERENCES",grading:"LGG-COMP-GRADING-PREFERENCES",binary:"LGG-CMP-PREFERENCES/joined-binary",targets:"LGG-CMP-PREFERENCES/ordinary-target"};
+function render(){const v=id=>document.getElementById(id).value;const p=new URLSearchParams({view:v("view"),appearance:v("appearance"),scale:v("scale")});const url=source+"?"+p;frame.style.width=v("width")==="auto"?"100%":v("width")+"px";frame.style.height="1px";frame.src=url;open.href=reviewHref({id:reviewIds[v("view")],revision:"r02",view:v("view")},{appearance:v("appearance"),scale:v("scale"),width:v("width")})}
 frame.addEventListener("load",()=>{const doc=frame.contentDocument;if(!doc?.querySelector("main"))return;const size=()=>{frame.style.height=Math.ceil(doc.querySelector("main").getBoundingClientRect().height+2)+"px"};size();new ResizeObserver(size).observe(doc.querySelector("main"))});
 document.querySelectorAll("select").forEach(s=>s.addEventListener("change",render));render();
-</script><script type="module" src="studio-search.mjs"></script></body></html>
+</script></body></html>
