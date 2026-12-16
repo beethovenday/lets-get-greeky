@@ -11,3 +11,10 @@ for(const [query,title] of [['joined on off','Joined On/Off'],['diaeresis','Keyb
 assert.equal(matchEntries(records,'zz-no-such-design-reference').length,0);
 assert.equal(matchEntries(records,'').length,records.length);
 console.log('PASS: variant, terminology, standard and module search; empty and no-result query.');
+
+const favicon=matchEntries(records,'gamma favicon').find(entry=>entry.id==='LGG-CMP-BRAND-FAVICON');
+const approval=JSON.parse(fs.readFileSync(new URL('./approvals/LGG-CMP-BRAND-FAVICON-r01.json',import.meta.url),'utf8'));
+assert.equal(favicon.status,'Approved reference');
+assert.equal(favicon.approvalSource,approval.source_permalink);
+assert(records.filter(entry=>entry!==favicon).every(entry=>entry.status==='Draft reference' && !entry.approvalSource));
+console.log('PASS: exact favicon approval is discoverable and preference specimens remain draft.');
