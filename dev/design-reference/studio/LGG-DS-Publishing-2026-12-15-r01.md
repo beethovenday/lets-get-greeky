@@ -19,3 +19,9 @@ Test the generated Amplify URL first: loads the Studio, search and interactive r
 The owner confirmed production at `https://design.letsgetgreeky.com/`, tracking only `design-studio-publish`. The recorded production commit is `f50ab3d159e39dc8aab7f02a8dd737924331dae7` and deployment is `gvxebcag3r`.
 
 The owner disabled pull request previews and automatic promotion. The preview environment now has exactly the branch rule **Branch is: preview-disabled**. Keep that branch uncreated. Earlier wildcard preview deployment `xmx2u7s58h` may still have an accessible URL. Its exposure remains unverified and retirement requires separate authorization. [Owner checkpoint](https://github.com/beethovenday/lets-get-greeky/pull/22#issuecomment-7758143931)
+
+## Preference r02 publication boundary
+
+Issue #26 authorizes publishing preference r02 for review after the owner merges the source PR. Preserve publishing branch history and its branch-only Amplify build script. Use the merged source commit and record it in the publishing commit message. Preference r01 remains linked as historical evidence.
+
+The public Studio packager omits the independently approved favicon record and its revision directory from the published registry and asset list pending clearance of the Georgia outline rights. The canonical Git registry and approval record remain intact. The Studio index uses the previous published favicon exposure. Keep the exact exclusion until separately cleared. [Issue #26](https://github.com/beethovenday/lets-get-greeky/issues/26)

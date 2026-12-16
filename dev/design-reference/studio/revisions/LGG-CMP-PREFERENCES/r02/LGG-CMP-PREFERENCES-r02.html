@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en" data-appearance="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LGG preference family · LGG-CMP-PREFERENCES r02</title>
+<style>
+/* Approved functional tokens, sealed independently of production styles. */
+:root{color-scheme:light;--page:#EFEAE1;--surface:#F8F5EF;--ink:#192F44;--selection:#96572F;--on-selection:#FFFFFF;--border:#7B7C76;--divider:#C6C3BB;--muted:#52606A;--radius:8px;--target:44px;--outer:.875rem;--group:.75rem;--option:.375rem;--label:.25rem;--inset:.625rem}
+:root[data-appearance="dark"]{color-scheme:dark;--page:#14283F;--surface:#23394E;--ink:#F8F5EF;--selection:#D39568;--on-selection:#14283F;--border:#798A9B;--divider:#4B5E71;--muted:#C0CDD9}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--page);font:400 1rem/1.3 system-ui,sans-serif}
+main{max-width:38rem;margin:auto;padding:var(--outer)}
+h1{font-size:1.25rem;margin:0 0 var(--group)}h2{font-size:1.125rem;margin:0 0 var(--group)}
+p{margin:0 0 var(--label)}.support{font-size:.875rem;color:var(--muted)}
+section+section{border-top:1.5px solid var(--divider);padding-top:var(--group);margin-top:var(--group)}
+fieldset{border:0;min-inline-size:0;margin:0 0 var(--group);padding:0}
+legend{font-weight:600;padding:0;margin-bottom:var(--label);font-size:1rem}
+.choice-group{display:grid;gap:var(--option);grid-template-columns:repeat(auto-fit,minmax(min(100%,8rem),1fr))}
+.compact-pair{inline-size:fit-content;max-inline-size:100%;grid-template-columns:repeat(2,minmax(0,1fr))}
+.accent-options{display:grid;gap:var(--option);inline-size:min(100%, 13.125rem);max-inline-size:100%}
+.accent-options .choice{justify-content:flex-start;text-align:start}
+.binary-setting{display:flex;align-items:center;gap:var(--group);flex-wrap:wrap;margin-block-end:var(--group)}
+.binary-setting .setting-label{font-weight:600;overflow-wrap:anywhere}
+.grading .support{margin-block-end:var(--group)}
+/* Reserve bold text width and line count even while the option is unselected. */
+.preference-copy{display:grid}
+.preference-copy::before{content:attr(data-label);font-weight:700;visibility:hidden;grid-area:1/1}
+.preference-copy>span{grid-area:1/1}
+.accent-options small{display:block;font-size:.875rem;font-weight:400;margin-block-start:var(--label)}
+.choice{position:relative;display:flex;align-items:center;justify-content:center;gap:var(--option);text-align:center;min-inline-size:0;min-height:max(var(--target),2.75rem);padding:.55rem .625rem;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);font:500 1rem/1.3 system-ui,sans-serif;cursor:pointer;overflow-wrap:anywhere}
+.choice input{position:absolute;inline-size:1px;block-size:1px;opacity:0;inset:50% auto auto 50%;margin:0}
+.choice:has(input:focus-visible),button:focus-visible{outline:3px solid var(--selection);outline-offset:2px;z-index:1}
+.choice.preference{font-weight:500}
+.choice.preference:has(input:checked){background:var(--selection);border-color:var(--selection);color:var(--on-selection);font-weight:700}
+/* Exactly one shared border, no gap, no circular indicators. */
+.joined{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));inline-size:calc(6rem + 2px);max-inline-size:100%;border:1px solid var(--border);border-radius:var(--radius);background:var(--surface)}
+.joined .choice{border:0;border-radius:0;min-height:max(44px,2.75rem);padding:.25rem}
+.joined .choice+ .choice{border-inline-start:1px solid var(--border)}
+.joined .choice:first-child{border-start-start-radius:7px;border-end-start-radius:7px}
+.joined .choice:last-child{border-start-end-radius:7px;border-end-end-radius:7px}
+.choice.target{justify-content:flex-start;text-align:start}
+.choice.target:has(input:checked){border-color:var(--selection);box-shadow:inset 0 0 0 1px var(--selection)}
+.choice.target .mark{width:1.125rem;height:1.125rem;border:1.5px solid var(--border);flex:none;display:grid;place-items:center}
+.choice.target.radio .mark{border-radius:50%}
+.choice.target:has(input:checked) .mark{border-color:var(--selection)}
+.choice.target:has(input:checked) .mark::after{content:"";width:.625rem;height:.625rem;background:var(--selection)}
+.choice.target.radio:has(input:checked) .mark::after{border-radius:50%}
+button{font:600 1rem/1.3 system-ui,sans-serif;color:var(--ink);background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);min-height:var(--target);padding:.55rem .75rem;cursor:pointer}
+select{font:inherit;color:var(--ink);background:var(--surface);min-height:var(--target);max-inline-size:100%;border:1px solid var(--border);border-radius:var(--radius);padding:.25rem .5rem;margin-block-end:var(--group)}
+select:focus-visible{outline:3px solid var(--selection);outline-offset:2px}
+button.utility{font-size:.875rem;border-color:transparent;background:transparent;text-decoration:underline;text-underline-offset:3px}
+.readout{padding:.5rem 0;font-size:.875rem;color:var(--muted);overflow-wrap:anywhere}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+  <p class="support" id="specimen-note">Studio specimen. Settings change only this preview.</p>
+  <section id="keyboard">
+    <h1>Keyboard Preferences</h1>
+    <form id="keyboard-form">
+      <fieldset><legend>Keyboard Layout</legend>
+        <div class="choice-group compact-pair">
+          <label class="choice preference"><input type="radio" name="layout" value="qwerty"><span><span class="preference-copy" data-label="Greek QWERTY"><span>Greek QWERTY</span></span></span></label>
+          <label class="choice preference"><input type="radio" name="layout" value="alphabetical" checked><span><span class="preference-copy" data-label="Alphabetical"><span>Alphabetical</span></span></span></label>
+        </div>
+      </fieldset>
+      <fieldset><legend>Additional Diacritics</legend>
+        <div class="choice-group compact-pair">
+          <label class="choice preference"><input type="checkbox" name="diaeresis" checked><span><span class="preference-copy" data-label="Diaeresis"><span>Diaeresis</span></span></span></label>
+          <label class="choice preference"><input type="checkbox" name="breve"><span><span class="preference-copy" data-label="Breve"><span>Breve</span></span></span></label>
+        </div>
+      </fieldset>
+    </form>
+  </section>
+  <section id="binary">
+    <h2>Practice Preferences</h2>
+    <form>
+      <div class="binary-setting">
+        <span class="setting-label" id="shuffle-label">Shuffle</span>
+        <div class="joined" role="radiogroup" aria-labelledby="shuffle-label">
+          <label class="choice preference"><input type="radio" name="shuffle" value="on" checked><span><span class="preference-copy" data-label="On"><span>On</span></span></span></label>
+          <label class="choice preference"><input type="radio" name="shuffle" value="off"><span><span class="preference-copy" data-label="Off"><span>Off</span></span></span></label>
+        </div>
+      </div>
+      <div class="binary-setting">
+        <span class="setting-label" id="identify-label">Identify Principal Parts</span>
+        <div class="joined" role="radiogroup" aria-labelledby="identify-label">
+          <label class="choice preference"><input type="radio" name="identify" value="on"><span><span class="preference-copy" data-label="On"><span>On</span></span></span></label>
+          <label class="choice preference"><input type="radio" name="identify" value="off" checked><span><span class="preference-copy" data-label="Off"><span>Off</span></span></span></label>
+        </div>
+      </div>
+    </form>
+  </section>
+  <section id="grading" class="grading">
+    <h2>Grading Settings</h2>
+    <label for="practice-mode">Practice Mode</label>
+    <select id="practice-mode">
+      <option>Worksheet</option><option>Targeted Recall</option><option>Reverse Recall</option><option>Reveal Cards</option>
+    </select>
+    <form id="grading-form">
+      <div class="binary-setting">
+        <span class="setting-label" id="breath-label">Require Correct Breathing</span>
+        <div class="joined" role="radiogroup" aria-labelledby="breath-label" aria-describedby="breath-description">
+          <label class="choice preference"><input type="radio" name="breath" value="correct" checked><span><span class="preference-copy" data-label="On"><span>On</span></span></span></label>
+          <label class="choice preference"><input type="radio" name="breath" value="ignore"><span><span class="preference-copy" data-label="Off"><span>Off</span></span></span></label>
+        </div>
+      </div>
+      <p class="support" id="breath-description">On requires the correct breathing mark where applicable. Off ignores breathing marks when grading.</p>
+      <fieldset><legend>Accents</legend>
+        <div class="accent-options" id="accents">
+          <label class="choice preference"><input type="radio" name="accent" value="presence" checked aria-labelledby="presence-label" aria-describedby="presence-description"><span><span id="presence-label" class="preference-copy" data-label="Require an Attempt (Default)"><span>Require an Attempt (Default)</span></span><small id="presence-description">An accent must be present, but its type and placement are not graded.</small></span></label>
+          <label class="choice preference"><input type="radio" name="accent" value="strict" aria-labelledby="strict-label" aria-describedby="strict-description"><span><span id="strict-label" class="preference-copy" data-label="Require Exact Accents"><span>Require Exact Accents</span></span><small id="strict-description">Accent type and placement must match an accepted answer.</small></span></label>
+          <label class="choice preference"><input type="radio" name="accent" value="ignore" aria-labelledby="ignore-label" aria-describedby="ignore-description"><span><span id="ignore-label" class="preference-copy" data-label="Ignore Accents"><span>Ignore Accents</span></span><small id="ignore-description">Accents are not considered when grading.</small></span></label>
+        </div>
+      </fieldset>
+      <button type="reset" class="utility">Restore Default Grading Settings</button>
+    </form>
+    <p class="support" id="reveal-note" hidden>Reveal Cards does not use objective grading settings.</p>
+  </section>
+  <section id="targets">
+    <h2>Practice Content</h2>
+    <fieldset><legend>Principal Parts</legend>
+      <div class="choice-group">
+        <label class="choice target"><input type="checkbox" name="part2" checked><span class="mark" aria-hidden="true"></span>2nd PP</label>
+        <label class="choice target"><input type="checkbox" name="part3"><span class="mark" aria-hidden="true"></span>3rd PP</label>
+        <label class="choice target"><input type="checkbox" name="part4" checked><span class="mark" aria-hidden="true"></span>4th PP</label>
+        <label class="choice target"><input type="checkbox" name="part5"><span class="mark" aria-hidden="true"></span>5th PP</label>
+      </div>
+    </fieldset>
+    <fieldset><legend>Review Filter</legend>
+      <div class="choice-group">
+        <label class="choice target radio"><input type="radio" name="review-filter" checked><span class="mark" aria-hidden="true"></span>All Verbs</label>
+        <label class="choice target radio"><input type="radio" name="review-filter"><span class="mark" aria-hidden="true"></span>Missed Verbs</label>
+      </div>
+    </fieldset>
+  </section>
+</main>
+<script>
+"use strict";
+const params=new URLSearchParams(location.search);
+document.documentElement.dataset.appearance=params.get("appearance")==="dark"?"dark":"light";
+const scale=Number(params.get("scale")||100);if([100,150,200].includes(scale))document.documentElement.style.fontSize=scale+"%";
+const view=params.get("view");if(["keyboard","binary","grading","targets"].includes(view))for(const s of document.querySelectorAll("main>section"))s.hidden=s.id!==view;
+if(["binary","grading","targets"].includes(view)){const title=document.querySelector("#"+view+" h2");const h=document.createElement("h1");h.textContent=title.textContent;title.replaceWith(h)}
+const practiceMode = document.querySelector("#practice-mode");
+practiceMode.addEventListener("change", () => {
+  const reveal = practiceMode.value === "Reveal Cards";
+  document.querySelector("#grading-form").hidden = reveal;
+  document.querySelector("#reveal-note").hidden = !reveal;
+});
+</script>
+</body>
+</html>

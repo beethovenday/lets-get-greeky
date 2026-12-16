@@ -29,6 +29,7 @@ TITLES = {
 LINKS = {f"{slug}.md": f"#{slug}" for slug in CATEGORIES}
 LINKS.update({
     "README.md": "#browse",
+    "https://github.com/beethovenday/lets-get-greeky/blob/main/dev/design-reference/studio/LGG-DS-Workflow-2026-12-15-r01.md": "https://github.com/beethovenday/lets-get-greeky/blob/main/dev/design-reference/studio/LGG-DS-Workflow-2026-12-15-r01.md",
     "future-exploration.md": "#future-exploration",
     "../docs/standards/README.md": "#browse",
     "visual-design.md#approved-future-appearance": "#visual-design",

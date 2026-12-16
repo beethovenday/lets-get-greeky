@@ -4,9 +4,9 @@
     {
       "id": "LGG-CMP-PREFERENCES",
       "kind": "component",
-      "candidate": "r01",
+      "candidate": "r02",
       "approved": null,
-      "record": "revisions/LGG-CMP-PREFERENCES/r01/LGG-CMP-PREFERENCES-r01.json",
+      "record": "revisions/LGG-CMP-PREFERENCES/r02/LGG-CMP-PREFERENCES-r02.json",
       "title": "Configuration Preferences",
       "keywords": [
         "shared",
@@ -20,14 +20,15 @@
         "binary",
         "target selection",
         "component"
-      ]
+      ],
+      "review_status": "Reviewable candidate"
     },
     {
       "id": "LGG-COMP-KEYBOARD-PREFERENCES",
       "kind": "composition",
-      "candidate": "r01",
+      "candidate": "r02",
       "approved": null,
-      "record": "revisions/LGG-CMP-PREFERENCES/r01/LGG-CMP-PREFERENCES-r01.json",
+      "record": "revisions/LGG-CMP-PREFERENCES/r02/LGG-CMP-PREFERENCES-r02.json",
       "view": "keyboard",
       "title": "Keyboard Preferences",
       "keywords": [
@@ -40,14 +41,15 @@
         "diaeresis",
         "breve",
         "PP Lab"
-      ]
+      ],
+      "review_status": "Reviewable candidate"
     },
     {
       "id": "LGG-COMP-GRADING-PREFERENCES",
       "kind": "composition",
-      "candidate": "r01",
+      "candidate": "r02",
       "approved": null,
-      "record": "revisions/LGG-CMP-PREFERENCES/r01/LGG-CMP-PREFERENCES-r01.json",
+      "record": "revisions/LGG-CMP-PREFERENCES/r02/LGG-CMP-PREFERENCES-r02.json",
       "view": "grading",
       "title": "Grading Settings",
       "keywords": [
@@ -60,7 +62,8 @@
         "Ignore Accents",
         "reset",
         "Reveal Cards"
-      ]
+      ],
+      "review_status": "Reviewable candidate"
     },
     {
       "id": "LGG-CMP-BRAND-FAVICON",

@@ -4,7 +4,7 @@ Development-only. The library distinguishes decisions from deployment and verifi
 
 | Reference | Use |
 | --- | --- |
-| [Design Studio](studio/LGG-DS-Workflow-2026-12-15-r01.md) | Proposed revisioned, runnable references, rationale, acceptance contracts and matched browser evidence; [review index](studio/LGG-DS-Registry-r01.json) |
+| [Design Studio](studio/LGG-DS-Workflow-2026-12-15-r01.md) | Owner-approved workflow for revisioned, runnable references, rationale, acceptance contracts and matched browser evidence; [review index](studio/LGG-DS-Registry-r01.json) |
 | [Foundations and components](foundations-and-components.md) | Functional tokens, contextual states, implementation references and superseded treatments |
 | [Composed experiences](compositions.md) | PP Lab 08A–08E, status, approved behaviors and verification |
 | [Provenance manifest](provenance.md) | Source types, archived evidence names and hashes, pinned commits and missing originals |

@@ -1,0 +1,11 @@
+# Configuration preference r02 browser verification
+
+[Light at 390 CSS px](LGG-CMP-PREFERENCES-r02-light-390-composition.png) · [Dark at 390 CSS px](LGG-CMP-PREFERENCES-r02-dark-390-composition.png) · [Solid interior pixels](LGG-CMP-PREFERENCES-r02-solid-pixels.md)
+
+Chromium passed 18 appearance, viewport and text-size profiles covering 320, 375, 390, 430, landscape and desktop, with 150% and 200% text cases. Test coverage includes native radio/checkbox names and state, keyboard selection and focus, every boolean state, both layouts, all four diacritic combinations, all three grading policies, Restore Default Grading Settings, Reveal Cards hiding objective settings, ordinary selection and stable bounds. The checked style uses weight 700 and the unchecked style 500. Current checked state is exposed by native controls. Browser verification confirms the visible cues; physical-device, low-vision and VoiceOver verification remain open.
+
+At 390px and default text, the joined controls have a single 98px outer width, with two 48 × 44px segments and zero gap. The keyboard layout and diacritic group widths are 286.69px and 196.06px respectively, with 6px gaps. The three accent options share a 210px width and 6px gaps. Options grow vertically for explanatory text and reflow with enlarged text. The default accent label wraps inside the compact specimen. These are observed specimen dimensions.
+
+Text contrast against the neutral surface measures 12.60:1 in Light and 10.92:1 in Dark. Selected text against copper measures 5.67:1 and 5.89:1. Neutral functional border against surface measures 3.87:1 and 3.35:1. Focus against the page measures 4.74:1 and 5.89:1. Focus against the control surface measures 5.21:1 and 4.68:1. Computed styles match the approved tokens; sampled solid interior pixels match the page, neutral surface and selected fill. Text and antialiased edges were evaluated through computed styles and screenshots, not solid pixel picks.
+
+This revision implements the approved visual treatments in a local specimen. The keyboard states are fixtures. Grading choices reset within the specimen and never score answers or modify application settings. Exact revision approval, production adoption and physical verification remain separate.
