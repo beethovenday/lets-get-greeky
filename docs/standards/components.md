@@ -185,7 +185,7 @@ Neutral action styling, not red destructive styling by default.
 
 #### CTL-01
 
-Selection controls change a choice without launching an activity and provide a descriptive, persistent non-color state. Use SEL-04 to distinguish ordinary choices, exclusive or independent system preferences, and genuine binary settings. Disclosure rows expand content and expose their expanded state with an indicator. Navigation rows name a destination and use a right chevron where appropriate. Explicit action buttons perform an operation, including direct launch where approved. Primary actions are filled and appear on the right when horizontally paired with a neutral secondary action. Utility actions remain subordinate and have accessible names and usable targets. Set priority by context.
+Selection controls change a choice without launching an activity and provide a descriptive, persistent non-color state. Use SEL-04 to distinguish ordinary choices, exclusive or independent system preferences, and genuine binary settings. Disclosure rows expand and collapse content using the same trigger and expose their expanded state with an indicator. Nonmodal disclosures have no separate visible dismissal button. Preserve applicable keyboard and assistive-technology dismissal. Dialog close controls remain appropriate where needed. Navigation rows name a destination and use a right chevron where appropriate. Explicit action buttons perform an operation, including direct launch where approved. Primary actions are filled and appear on the right when horizontally paired with a neutral secondary action. Utility actions remain subordinate and have accessible names and usable targets. Set priority by context.
 
 #### CTL-02
 

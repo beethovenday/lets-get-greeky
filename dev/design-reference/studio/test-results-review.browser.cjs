@@ -1,11 +1,16 @@
 const { chromium } = require('playwright');
 const assert = require('node:assert/strict');
 const path = require('node:path');
+const fs = require('node:fs');
 
 const root = process.env.LGG_STUDIO_TEST_URL ?? 'http://localhost:3300/dev/design-reference/studio/';
 const evidence = process.env.LGG_STUDIO_EVIDENCE;
-const revision = 'LGG-CMP-RESULTS-REVIEW-r01';
-const spec = new URL('revisions/LGG-CMP-RESULTS-REVIEW/r01/'+revision+'.html', root);
+const version = process.env.LGG_STUDIO_REVISION ?? 'r02';
+assert(['r01','r02'].includes(version));
+const revised = version === 'r02';
+const family = 'LGG-CMP-RESULTS-REVIEW';
+const spec = new URL(`revisions/${family}/${version}/${family}-${version}.html`, root);
+const matched = new Set(['picker','reveal-picker','options-open','options-closed','compact','full']);
 const palettes = {
   light: ['#EFEAE1','#F8F5EF','#192F44','#192F44','#FFFFFF','#96572F','#7B7C76','#C6C3BB','#106427','#CCEECF','#A10E0E','#F5C5C1','#686661'],
   dark: ['#14283F','#23394E','#F8F5EF','#D39568','#14283F','#D39568','#798A9B','#4B5E71','#8AF3A7','#1F5A4C','#FABBBA','#582D3A','#B6B3AC'],
@@ -29,6 +34,7 @@ const actionCases = {
   empty:[],
 };
 const labels = locator => locator.locator('button').allTextContents();
+const transitions = [];
 
 (async()=>{
  const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH});
@@ -38,8 +44,8 @@ const labels = locator => locator.locator('button').allTextContents();
     const page=await browser.newPage({viewport:{width,height},deviceScaleFactor:1});
     page.setDefaultTimeout(6500);
     const capture=async(name,locator)=>{
-      if(evidence&&width===390&&scale===100){
-        const file=path.join(evidence,`${revision}-${appearance}-390-${name}.png`);
+      if(evidence&&width===390&&scale===100&&matched.has(name)){
+        const file=path.join(evidence,`${family}-r02-${appearance}-390-${version}-${name}.png`);
         if(locator)await locator.screenshot({path:file});else await page.screenshot({path:file,fullPage:!/(compact|picker|full)/.test(name)});
       }
     };
@@ -70,6 +76,29 @@ const labels = locator => locator.locator('button').allTextContents();
     await openReview();
     assert(await page.getByRole('button',{name:'Previous review item'}).isDisabled());
     const trigger=page.locator('#trigger');
+    const picker=page.locator('#picker');
+    const group=page.getByRole('group',{name:'Review Filter'});
+    assert.equal(await group.count(),1);
+    assert.equal(await group.locator('legend').evaluate(el=>el.classList.contains('sr')),revised);
+    async function checkTrigger(){
+      await picker.evaluate(el=>{
+        el.transitionStates=[];
+        el.onbeforetoggle=event=>el.transitionStates.push(event.newState);
+      });
+      await trigger.click();
+      await page.locator('#picker:popover-open').waitFor();
+      assert.equal(await trigger.getAttribute('aria-expanded'),'true');
+      assert.equal(await picker.getByRole('button',{name:'Close picker'}).count(),revised?0:1);
+      await trigger.click();
+      assert.deepEqual(await picker.evaluate(el=>{
+        el.onbeforetoggle=null;
+        return el.transitionStates;
+      }),['open','closed']);
+      assert.equal(await trigger.getAttribute('aria-expanded'),'false');
+      assert.equal(await picker.evaluate(el=>el.matches(':popover-open')),false);
+      assert.equal(await trigger.evaluate(el=>el===document.activeElement),true);
+    }
+    if(revised)await checkTrigger();
     await trigger.focus();
     await page.keyboard.press('Enter');
     await page.locator('#picker:popover-open').waitFor();
@@ -108,11 +137,44 @@ const labels = locator => locator.locator('button').allTextContents();
     assert.equal(await page.locator('.score').innerText(),objective);
     assert.match(await page.getByRole('radio',{name:/Missed Verbs/}).locator('..').innerText(),/3/);
     await capture('definition',page.locator('.definition'));
-    await page.locator('#options > summary').click();
-    await page.getByText('Select Verbs to Repeat',{exact:true}).click();
+    const optionsToggle=page.locator('#options > summary');
+    await optionsToggle.click();
+    assert.equal(await page.locator('#options details').count(),revised?0:1);
+    if(revised){
+      assert(await page.getByRole('group',{name:'Select Verbs to Repeat'}).isVisible());
+      assert(await page.getByRole('button',{name:'Repeat Selected Verbs',exact:true}).isDisabled());
+      assert.equal(await page.locator('[data-repeat]').count(),0);
+    }else await page.getByText('Select Verbs to Repeat',{exact:true}).click();
     const selected=page.getByRole('checkbox',{name:'παιδεύω',exact:true});
     await selected.focus();
     await page.keyboard.press('Space');
+    await capture('options-open',page.locator('#options'));
+    if(revised){
+      const checkedFilter=await page.locator('input[name=filter]:checked').inputValue();
+      await optionsToggle.scrollIntoViewIfNeeded();
+      const scrollState=()=>page.evaluate(()=>({y:scrollY,max:document.scrollingElement.scrollHeight-innerHeight}));
+      const before=await scrollState();
+      await optionsToggle.click();
+      const closed=await scrollState();
+      assert(Math.abs(closed.y-Math.min(before.y,closed.max))<=1,JSON.stringify({before,closed}));
+      assert.equal(await optionsToggle.evaluate(el=>el===document.activeElement),true);
+      assert(!(await selected.isVisible()));
+      await capture('options-closed',page.locator('#options'));
+      const beforeReopening=await scrollState();
+      await optionsToggle.click();
+      const reopened=await scrollState();
+      assert(Math.abs(reopened.y-Math.min(beforeReopening.y,reopened.max))<=1,JSON.stringify({beforeReopening,reopened}));
+      transitions.push({appearance,width,height,scale,before,closed,beforeReopening,reopened});
+      assert.equal(await optionsToggle.evaluate(el=>el===document.activeElement),true);
+      assert(await selected.isChecked());
+      assert.equal(await page.locator('input[name=filter]:checked').inputValue(),checkedFilter);
+      assert.equal(await page.getByRole('status').innerText(),'');
+      assert(!(await page.locator('#compact').isVisible()) || await page.locator('#full').evaluate(el=>el.inert));
+    }else{
+      await optionsToggle.click();
+      await capture('options-closed',page.locator('#options'));
+      await optionsToggle.click();
+    }
     await page.getByRole('button',{name:'Repeat Selected Verbs',exact:true}).click();
     assert.match(await page.getByRole('status').innerText(),/Repeat Selected Verbs: παιδεύω/);
     await fixture('narrowed');
@@ -132,6 +194,9 @@ const labels = locator => locator.locator('button').allTextContents();
     await fixture('reveal');
     assert.equal(await page.locator('.score').count(),0);
     await openReview();
+    assert.equal(await group.count(),1);
+    assert.equal(await group.locator('legend').evaluate(el=>el.classList.contains('sr')),revised);
+    if(revised)await checkTrigger();
     for(const [label,count] of [['All Cards',5],['Still Learning',2],['Got It',2],['Unsorted',1]]){
       const radio=page.getByRole('radio',{name:new RegExp(label)});
       await radio.focus();await page.keyboard.press('Space');
@@ -144,6 +209,8 @@ const labels = locator => locator.locator('button').allTextContents();
     await capture('reveal-picker');
     await page.keyboard.press('Escape');
     await fixture('empty');await openReview();
+    assert.equal(await page.locator('#full button,#compact button').count(),0);
+    assert(!(await page.locator('#options').isVisible()));
     assert(await page.getByText('No items in this filter.').isVisible());
     await fixture('assessed');await openReview();
     await page.evaluate(()=>window.scrollTo(0,document.querySelector('#review').offsetTop-220));
@@ -198,5 +265,7 @@ const labels = locator => locator.locator('button').allTextContents();
     console.log(`PASS ${appearance} ${width}×${height} ${scale}%`);
    }
   }
+ if(evidence&&revised)fs.writeFileSync(path.join(evidence,`${family}-r02-transitions.md`),
+  '# Practice Options browser transitions\n\nThe scroll offset stays stable unless collapsing reduces the document’s maximum offset. All numbers are CSS pixels.\n\n| Appearance | Viewport | Text | Offset before | Closed offset / maximum | Reopened offset |\n|---|---|---|---:|---:|---:|\n'+transitions.map(row=>`| ${row.appearance} | ${row.width} × ${row.height} | ${row.scale}% | ${row.before.y} | ${row.closed.y} / ${row.closed.max} | ${row.reopened.y} |`).join('\n')+'\n');
  }finally{await browser.close();}
 })().catch(error=>{console.error(error);process.exitCode=1;});
