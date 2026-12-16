@@ -16,7 +16,7 @@ const favicon=matchEntries(records,'gamma favicon').find(entry=>entry.id==='LGG-
 const approval=JSON.parse(fs.readFileSync(new URL('./approvals/LGG-CMP-BRAND-FAVICON-r01.json',import.meta.url),'utf8'));
 assert.equal(favicon.status,'Approved reference');
 assert.equal(favicon.approvalSource,approval.source_permalink);
-const approvedPreferences=records.filter(entry=>entry!==favicon);
+const approvedPreferences=records.filter(entry=>entry.id.includes('PREFERENCES'));
 assert(approvedPreferences.every(entry=>entry.revision==='r02' && entry.status==='Approved reference'));
 for (const id of ['LGG-CMP-PREFERENCES','LGG-COMP-KEYBOARD-PREFERENCES','LGG-COMP-GRADING-PREFERENCES']) {
   const entry=approvedPreferences.find(record=>record.id===id);
@@ -24,3 +24,9 @@ for (const id of ['LGG-CMP-PREFERENCES','LGG-COMP-KEYBOARD-PREFERENCES','LGG-COM
   assert.equal(entry.approvalSource,approval.source_permalink);
 }
 console.log('PASS: exact favicon, preference family and composition approvals are discoverable.');
+
+const results=records.filter(entry=>entry.id.startsWith('LGG-COMP-08D-'));
+assert.equal(results.length,8);
+assert.equal(new Set(results.map(entry=>entry.view)).size,8);
+assert(results.every(entry=>entry.revision==='r01' && entry.status==='Reviewable candidate' && !entry.approvalSource));
+console.log('PASS: all eight 08D catalog routes are discoverable as candidates.');

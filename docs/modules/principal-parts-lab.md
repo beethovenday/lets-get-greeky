@@ -34,6 +34,14 @@ Reveal Cards, Worksheet, Targeted Recall and Reverse Recall retain their study m
 
 See the [platform standards](../standards/README.md) and [integration findings](../standards/integration-notes.md).
 
+## Approved 08D results and review reference
+
+The summary keeps Review Answers or Review Cards collapsed initially. Show objective response accuracy separately from lexical correct and missed counts. Definitions remain excluded from objective accuracy. Group assessed principal parts by ordinal and include unanswered responses in denominators. Maintain separate Reverse Recall recall and identification breakdowns. Reveal Cards uses neutral classifications and an Unsorted count, with no objective score.
+
+Use one anchored direct picker with flanking previous and next controls. Filters indicate visible counts. Picker options have no individual position counters. Filters retain the current eligible item and preserve unrelated surrounding responses and retry eligibility. Compact review rows follow FLD-07 for Expected and Reference labels. Definition Missed stays a student-controlled checkbox.
+
+Keep Practice Options in natural flow, with full repetition controls initially and at the end. Compact actions appear during review when the full actions are outside the visible viewport and space permits. Preserve each existing action, original full-set snapshot and eligible targets. Omit tertiary return actions only where the main return destination is reliably discoverable and accessible. Exact Studio revision acceptance and application adoption are separate. [Approval and scope](https://github.com/beethovenday/lets-get-greeky/issues/30)
+
 ## Post-Deployment Verification
 
 1. In Chrome for iOS, open the [deployed PP Lab](https://beethovenday.github.io/lets-get-greeky/). Find Target Verbs before selecting a mode. Change modes with both disclosures open and confirm that only Configure Mode collapses. Check that switching back restores configuration and applicable targets.
