@@ -9,7 +9,7 @@ import subprocess
 from tempfile import TemporaryDirectory
 
 STUDIO = Path('dev/design-reference/studio')
-ALLOWED_ROOT = {'index.html','studio-search.mjs','LGG-DS-Registry-r01.json','LGG-DS-Workflow-2026-12-15-r01.md','LGG-DS-Publishing-2026-12-15-r01.md'}
+ALLOWED_ROOT = {'index.html','review.html','studio-review.mjs','studio-search.mjs','LGG-DS-Registry-r01.json','LGG-DS-Workflow-2026-12-15-r01.md','LGG-DS-Publishing-2026-12-15-r01.md'}
 REVISION_PATH = re.compile(r'revisions/LGG-CMP-[A-Z0-9-]+/r\d{2,}/(?:LGG-CMP-[A-Z0-9-]+-r\d{2,}\.(?:html|json)|SHA256SUMS\.json|evidence/LGG-CMP-[A-Z0-9-]+-r\d{2,}-[a-z0-9-]+\.(?:jpg|png|md))\Z')
 # Approval and distribution clearance are independent.
 WITHHELD_REFERENCES = {'LGG-CMP-BRAND-FAVICON'}
