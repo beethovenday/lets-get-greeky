@@ -10,6 +10,8 @@ const variantTitles = {'joined-binary':'Joined On/Off','named-exclusive':'Named 
 
 const components='Shared Components';
 const compositions='Shared Compositions';
+const keyboardGroup='Shared Greek Keyboard';
+const keyboardExperience='LGG-COMP-KB-COMPLETE';
 const resultsGroup='Principal Parts Lab · Results and Review';
 const family='LGG-CMP-PREFERENCES';
 const keyboard='LGG-COMP-KEYBOARD-PREFERENCES';
@@ -34,8 +36,10 @@ const catalog={
 };
 
 function describe(entry) {
-  const presentation=catalog[entry.id]??{group:'Other References',kind:'Reference'};
-  const related=presentation.related??(presentation.group===resultsGroup && entry.id!==complete?[complete]:[]);
+  const presentation=catalog[entry.id]??(entry.id.startsWith('LGG-COMP-KB-')
+    ? {group:keyboardGroup,kind:entry.referenceKind}
+    : {group:'Other References',kind:'Reference'});
+  const related=presentation.related??(presentation.group===resultsGroup && entry.id!==complete?[complete]:presentation.group===keyboardGroup && entry.id!==keyboardExperience?[keyboardExperience]:[]);
   return {...entry,...presentation,related,
     search:[entry.search,entry.id,entry.title,presentation.title,presentation.aliases,presentation.group,presentation.kind,entry.approvalSource].join(' ')};
 }
@@ -49,7 +53,7 @@ export function createSearchEntries(registry, records) {
     const approved=entry.approved ?? null;
     const status=approved===entry.candidate?'Approved reference':approved?'Candidate revision · approved revision '+approved:(entry.review_status??'Draft reference');
     const approvalSource=approved===entry.candidate?entry.approval_source:null;
-    const base={id:entry.id,title:entry.title??entry.id,recordPath,sourcePath,revision:entry.candidate,status,approvalSource,view:entry.view??'all',rationale:record.rationale,contract:composition?.contract,component:record.usage_contracts?.find(item=>item.variant===entry.view),standards:record.baseline?.standards};
+    const base={id:entry.id,referenceKind:composition?.kind,title:entry.title??entry.id,recordPath,sourcePath,revision:entry.candidate,status,approvalSource,view:entry.view??'all',rationale:record.rationale,contract:composition?.contract,component:record.usage_contracts?.find(item=>item.variant===entry.view),standards:record.baseline?.standards};
     const text=[entry.id,entry.title,entry.kind,entry.keywords,entry.candidate,record.baseline?.standards,composition??record.rationale,composition?[]:record.usage_contracts,composition?[]:record.superseded].map(x=>typeof x==='string'?x:JSON.stringify(x)).join(' ');
     const result=[{...base,search:text}];
     // Individual preference variants are convenient search destinations within the sealed family.
@@ -91,7 +95,7 @@ export async function startCatalog() {
     const matches=matchEntries(entries.filter(entry=>entry.browse!==false),input.value);
     results.replaceChildren();
     status.textContent=matches.length?matches.length+' matching '+(matches.length===1?'reference':'references'):'No matching references. Try a component, module or standard ID.';
-    for(const group of [components,compositions,resultsGroup,'Other References']){
+    for(const group of [components,compositions,resultsGroup,keyboardGroup,'Other References']){
       const grouped=matches.filter(entry=>entry.group===group);
       if(!grouped.length)continue;
       const section=document.createElement('section'), heading=document.createElement('h3'), list=document.createElement('ul');

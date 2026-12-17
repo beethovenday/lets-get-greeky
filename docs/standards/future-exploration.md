@@ -70,3 +70,9 @@ Investigate whether a skipped response needs presentation distinct from unanswer
 ### Empty-state design
 
 Investigate actual entry paths and shared treatments for no cards, no filtered results, no eligible repetition targets and session recovery. The 08D No Cards fixture remains a defensive illustration with repetition unavailable. Its presence supplies no production entry contract.
+
+### Shared Greek keyboard Studio candidate
+
+The Issue #47 design decisions are recorded in the sealed r01 reference. Section 09 takes precedence for the Studio candidate. In that reference, No PP inserts an em dash and only advances to another field in the same item. Next handles internal progression and Submit deliberately starts assessed submission. Keyboard Help is directly available and the additional-diacritic flags start off for unset preferences. Exact-revision acceptance and production adoption are tracked independently. Existing production keyboard requirements continue to govern student delivery.
+
+Carry forward No PP terminology and same-item automatic advancement user testing, Reverse Recall identification-section composition, physical-device and VoiceOver testing, provisional 08B viewport behavior, intermittent scroll bounce and the temporary production Clear/Undo exception.
