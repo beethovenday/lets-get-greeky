@@ -513,6 +513,22 @@
         "master"
       ],
       "review_status": "Reviewable candidate"
+    },
+    {
+      "id": "LGG-COMP-KB-MULTIPLE-ACCENTS",
+      "kind": "composition",
+      "candidate": "r03",
+      "approved": null,
+      "record": "revisions/LGG-CMP-GREEK-KEYBOARD/r03/LGG-CMP-GREEK-KEYBOARD-r03.json",
+      "view": "multiple-accents",
+      "title": "Multiple Accents",
+      "keywords": [
+        "Greek keyboard",
+        "preferences",
+        "Require Exact Accents",
+        "joined On/Off"
+      ],
+      "review_status": "Reviewable candidate"
     }
   ]
 }
