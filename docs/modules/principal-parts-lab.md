@@ -28,7 +28,7 @@ Reveal Cards, Worksheet, Targeted Recall and Reverse Recall retain their study m
 
 - Default Multiple Accents to Off for Greek answer fields. Honor the stored setting under Require an Attempt and Ignore Accents; Require Exact Accents for the active session forces effective On while preserving the stored setting. Keep single-accent editing in the isolated-word keyboard tutorial. Moving an accent affects only the current word during a deliberate edit. Preserve unrelated marks and allow learning errors under KB-07 and KB-09.
 
-- Keep keyboard ownership during transitions to another Greek answer. Recheck active-field visibility when the Greek dock moves with the visual viewport. Apply input-method changes only when the next interaction requires them. Verify the displayed build and its versioned keyboard request before using it for shared-component acceptance.
+- Keep a single solid copper active-answer boundary regardless of dock visibility and retain the label focus cue. Tutorial preview stays neutral and Expected/Reference alone use dashed borders. Keep keyboard ownership during transitions to another Greek answer. Recheck active-field visibility when the Greek dock moves with the visual viewport. Apply input-method changes only when the next interaction requires them. Verify the displayed build and its versioned keyboard request before using it for shared-component acceptance.
 
 - A Greek letter key replaces an explicitly selected retrospective letter, retaining its marks and selection. The four-step tutorial uses responsive spacing and preserves the underlying practice session. Worksheet review keeps compact actions aligned with the visible viewport until full actions take over.
 

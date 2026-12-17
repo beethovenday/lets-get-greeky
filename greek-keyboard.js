@@ -544,7 +544,12 @@ class IntegratedGreekKeyboard extends GreekKeyboard {
     root.querySelector('.letter-keys').before(marks);
     const frame = document.createElement('div');
     frame.className = 'field-window';
-    this.tutorialInput.before(frame);
+    this.tutorialInput.id = 'keyboard-tutorial-word';
+    const tutorialLabel = document.createElement('label');
+    tutorialLabel.className = 'tutorial-field-label';
+    tutorialLabel.htmlFor = this.tutorialInput.id;
+    tutorialLabel.textContent = 'Tutorial Word';
+    this.tutorialInput.before(tutorialLabel, frame);
     frame.append(this.tutorialInput);
     this.renderMarks();
     const outside = event => !this.more.hidden && !this.more.contains(event.target) && !gear.contains(event.target);

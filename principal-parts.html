@@ -545,9 +545,15 @@ html:has(#session-results:not([hidden]) #results-compact:not([inert])) {
 .setting-options label:has(:checked) { background: var(--focus); color: var(--on-selection); font-weight: 700; }
 .setting-options label:has(:focus-visible) { outline: 3px solid var(--focus); outline-offset: 2px; }
 .field-window { min-width: 0; overflow-x: auto; scrollbar-width: none; border: 1px solid var(--control-line); border-radius: 8px; background: var(--surface); }
-.field-window.active { border-color: var(--focus); }
+.field-window.active, #practice .field-window:focus-within { border-color: var(--focus); }
+/* The label carries focus independently of the answer boundary. */
+.written-field:has(input:focus-visible) > .study-field-label,
+.keyboard-tutorial:has(input:focus-visible) > .tutorial-field-label {
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
 #practice .field-window input.study-field, #keyboard .field-window input.tutorial-word { display: block; max-width: none; min-width: 100%; border: 0; border-radius: 0; background: transparent; outline: none; box-shadow: none; }
-.field-window:has(input:focus-visible) { border-style: dashed; }
+
 #keyboard[data-tutorial-step] .letter-editor { border-color: var(--focus); outline: none; }
 #keyboard[data-tutorial-step] .mark-keys { outline: none; }
 .written-field { min-width: 0; }
@@ -1481,10 +1487,9 @@ function field(index) {
     ? `class="study-field" lang="en" inputmode="text" ${index < questions.length - 1 ? 'enterkeyhint="next" ' : ''}autocorrect="off"`
     : 'class="greek study-field" lang="grc" inputmode="none"';
   const label = practiceMode === 'worksheet' ? question.prompt : question.prompt.replace(/ PP$/, ' Principal Part');
-  const greek = question.p !== 6;
   return `<div class="written-field"><label class="field-label study-field-label" for="a${index}">${esc(label)}</label>
-    ${greek ? '<div class="field-window">' : ''}<input type="text" ${attributes} id="a${index}" data-answer-index="${index}" value="${esc(writtenAnswers[index])}"
-      autocomplete="off" autocapitalize="off" spellcheck="false">${greek ? '</div>' : ''}</div>`;
+    <div class="field-window"><input type="text" ${attributes} id="a${index}" data-answer-index="${index}" value="${esc(writtenAnswers[index])}"
+      autocomplete="off" autocapitalize="off" spellcheck="false"></div></div>`;
 }
 
 function cardState(card) {
@@ -2370,16 +2375,17 @@ practice.addEventListener('keydown', event => {
 // A touch can land on an already-focused field without a focus event. Handle a
 // completed tap directly, with click as the fallback for mouse and assistive input.
 let pendingGreekTap;
-let keyboardOpenedByTap = false;
-// Opening the dock on pointerup can put a key under the compatibility click.
+let keyboardOpenedByTap;
+// Opening the dock on pointerup can move a different control under the compatibility click.
 // A new pointerdown always starts a distinct, intentional interaction.
-document.addEventListener('pointerdown', () => { keyboardOpenedByTap = false; }, true);
+document.addEventListener('pointerdown', () => { keyboardOpenedByTap = undefined; }, true);
 document.addEventListener('click', event => {
-  if (keyboardOpenedByTap && event.detail && keyboard.contains(event.target)) {
+  const openedField = keyboardOpenedByTap;
+  keyboardOpenedByTap = undefined;
+  if (openedField && event.detail && event.target !== openedField) {
     event.preventDefault();
     event.stopImmediatePropagation();
   }
-  keyboardOpenedByTap = false;
 }, true);
 practice.addEventListener('pointerdown', event => {
   if (event.pointerType === 'touch' && event.target.matches('input.greek')) {
@@ -2392,7 +2398,7 @@ practice.addEventListener('pointerup', event => {
   pendingGreekTap = null;
   if (tap?.id !== event.pointerId || tap.field !== event.target ||
       Math.hypot(event.clientX - tap.x, event.clientY - tap.y) > 10) return;
-  keyboardOpenedByTap = keyboard.hidden;
+  keyboardOpenedByTap = keyboard.hidden ? tap.field : undefined;
   if (document.activeElement !== tap.field) tap.field.focus({preventScroll: true});
   activateAnswerField(tap.field);
 });

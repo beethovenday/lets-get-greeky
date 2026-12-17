@@ -1,0 +1,82 @@
+[
+  {
+    "theme": "light",
+    "state": "empty active",
+    "width": 161,
+    "height": 56,
+    "border": "solid",
+    "stroke": "1px",
+    "color": "rgb(150, 87, 47)",
+    "surface": "rgb(248, 245, 239)"
+  },
+  {
+    "theme": "light",
+    "state": "filled, dock hidden",
+    "width": 161,
+    "height": 56,
+    "border": "solid",
+    "stroke": "1px",
+    "color": "rgb(150, 87, 47)",
+    "surface": "rgb(248, 245, 239)"
+  },
+  {
+    "theme": "light",
+    "state": "tutorial neutral",
+    "width": 338,
+    "height": 46,
+    "border": "solid",
+    "stroke": "1px",
+    "color": "rgb(123, 124, 118)",
+    "surface": "rgb(248, 245, 239)"
+  },
+  {
+    "theme": "light",
+    "state": "tutorial strip",
+    "width": 372,
+    "height": 46,
+    "border": "solid",
+    "stroke": "1px",
+    "color": "rgb(150, 87, 47)",
+    "surface": "rgb(239, 234, 225)"
+  },
+  {
+    "theme": "dark",
+    "state": "empty active",
+    "width": 161,
+    "height": 56,
+    "border": "solid",
+    "stroke": "1px",
+    "color": "rgb(211, 149, 104)",
+    "surface": "rgb(35, 57, 78)"
+  },
+  {
+    "theme": "dark",
+    "state": "filled, dock hidden",
+    "width": 161,
+    "height": 56,
+    "border": "solid",
+    "stroke": "1px",
+    "color": "rgb(211, 149, 104)",
+    "surface": "rgb(35, 57, 78)"
+  },
+  {
+    "theme": "dark",
+    "state": "tutorial neutral",
+    "width": 338,
+    "height": 46,
+    "border": "solid",
+    "stroke": "1px",
+    "color": "rgb(121, 138, 155)",
+    "surface": "rgb(35, 57, 78)"
+  },
+  {
+    "theme": "dark",
+    "state": "tutorial strip",
+    "width": 372,
+    "height": 46,
+    "border": "solid",
+    "stroke": "1px",
+    "color": "rgb(211, 149, 104)",
+    "surface": "rgb(20, 40, 63)"
+  }
+]

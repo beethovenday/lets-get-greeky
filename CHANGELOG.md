@@ -5,7 +5,7 @@ Application versions are module-specific and separate from product standards and
 ## Principal Parts Lab v0.20.1
 
 - Add a stored Multiple Accents setting and an effective override for active Require Exact Accents sessions.
-- Stabilize retrospective letter tile widths without changing stored Greek text.
+- Stabilize retrospective letter tile widths without changing stored Greek text. Restore a single solid copper active-answer boundary, including when empty or the dock is hidden.
 - Reconcile setup selections and results review with the approved references, including mobile review picker rows.
 
 ## Principal Parts Lab v0.20.0

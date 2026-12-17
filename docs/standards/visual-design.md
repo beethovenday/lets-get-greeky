@@ -31,7 +31,7 @@ Combine text and icon only when useful.
 Consistent icon meaning; semantic accuracy overrides library consistency.
 #### VIS-10
 
-Semantic color for selection, focus and evaluation.
+Semantic color for selection, focus and evaluation. In answer entry, preserve a single solid copper field boundary and show sequential focus independently of that boundary. The keyboard tutorial retains a neutral preview field and uses copper on the strip. Neutral dashed boundaries identify Expected or Reference values in review.
 #### VIS-11
 
 Neutral styling of legitimate decisions.

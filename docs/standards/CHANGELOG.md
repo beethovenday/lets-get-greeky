@@ -2,7 +2,7 @@
 
 [Product Standards Index](README.md)
 
-- 1.17 (2026-12-17): Record the approved Multiple Accents preference, exact-grading override and preserved isolated tutorial behavior. Exact Studio acceptance and student deployment remain separate.
+- 1.17 (2026-12-17): Record the approved Multiple Accents preference, exact-grading override and preserved isolated tutorial behavior. Reconcile active answer entry with the original solid copper boundary and restricted dashed reference treatment. Exact Studio acceptance and student deployment remain separate.
 
 - 1.16 (2026-12-17): Record the approved brand identity, language and Cerby usage direction. Track exact reference acceptance, asset rights and student adoption separately.
 
