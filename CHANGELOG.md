@@ -2,6 +2,12 @@
 
 Application versions are module-specific and separate from product standards and handbook versions.
 
+## Principal Parts Lab v0.20.1
+
+- Add a stored Multiple Accents setting and an effective override for active Require Exact Accents sessions.
+- Stabilize retrospective letter tile widths without changing stored Greek text.
+- Reconcile setup selections and results review with the approved references, including mobile review picker rows.
+
 ## Principal Parts Lab v0.20.0
 
 - Adopt the approved Greek keyboard with retrospective editing, direct Clear and Undo, layout and diacritic settings, and isolated tutorial.

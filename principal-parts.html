@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="application-version" content="0.20.0"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Let's Get Greeky | Principal Parts Lab</title><link rel="icon" href="favicon.ico?v=20261215-r01" sizes="16x16 32x32"><link rel="icon" type="image/png" href="favicon-32.png?v=20261215-r01" sizes="32x32"><link rel="icon" type="image/svg+xml" href="favicon.svg?v=20261215-r01" sizes="any"><link rel="apple-touch-icon" href="apple-touch-icon.png?v=20261215-r01" sizes="180x180"><link rel="stylesheet" href="foundation.css?v=4"><script src="appearance.js?v=1"></script><style>
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="application-version" content="0.20.1"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Let's Get Greeky | Principal Parts Lab</title><link rel="icon" href="favicon.ico?v=20261215-r01" sizes="16x16 32x32"><link rel="icon" type="image/png" href="favicon-32.png?v=20261215-r01" sizes="32x32"><link rel="icon" type="image/svg+xml" href="favicon.svg?v=20261215-r01" sizes="any"><link rel="apple-touch-icon" href="apple-touch-icon.png?v=20261215-r01" sizes="180x180"><link rel="stylesheet" href="foundation.css?v=4"><script src="appearance.js?v=1"></script><style>
 *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:400 var(--type-body)/var(--study-leading) var(--english-family)}header{background:var(--brand);color:#fff;padding:24px max(20px,calc((100% - 1100px)/2))}h1{margin:0;color:var(--brand-accent)}h2{margin-top:0}main{max-width:1140px;margin:auto;padding:var(--outer-gap)}section{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:16px}button,input,select{font:inherit}button{cursor:pointer;border:1px solid var(--control-line);background:var(--surface);color:var(--ink);border-radius:7px;padding:9px 12px}button.primary{background:var(--primary);color:var(--on-primary)}button:disabled{opacity:.45;cursor:default}input[type=text]{width:100%;padding:9px;border:1px solid var(--control-line);border-radius:6px}label{display:inline-flex;align-items:center;gap:6px;margin:5px 12px 5px 0}small,.muted{color:var(--muted)} .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px}.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0}.verb{border:1px solid var(--line);padding:12px;border-radius:8px;margin:10px 0}.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:8px}.good{color:var(--correct)}.bad{color:var(--incorrect)}.greek{font-family:Georgia,serif;font-size:22px}#printarea{display:none}@media print{header,main>section{display:none!important}#printarea{display:block!important}body{background:white;color:black}main{max-width:none;padding:0}table{width:100%;border-collapse:collapse}td,th{border:1px solid #aaa;padding:12px 5px}td{height:55px}.pagebreak{break-before:page}}@media(max-width:600px){main{padding:var(--outer-gap)}section{padding:13px}.fields{grid-template-columns:repeat(2,minmax(0,1fr))}}
 body { padding-bottom: var(--keyboard-height, 0px); }
 input[type=text] { color: var(--ink); background: var(--surface); }
@@ -598,6 +598,42 @@ html:has(#session-results:not([hidden]) #results-compact:not([inert])) {
 #session-results .review-response .definition-toggle { margin: 0; }
 #results-compact button { min-width: 0; }
 @media(max-width:375px) { #session-results .review-response { grid-template-columns: minmax(0,4.5rem) minmax(0,1fr); } }
+
+/* Restore the accepted preferences and 08D review geometry. */
+#practice-modes-view input.study-choice-input[type=checkbox], #retry-verbs input[type=checkbox],
+#session-results .definition-toggle input[type=checkbox] { border-radius: 0; }
+#practice-modes-view input.study-choice-input[type=checkbox]::after, #retry-verbs input[type=checkbox]::after,
+#session-results .definition-toggle input[type=checkbox]::after,
+#practice-modes-view .study-selection-mark.multiple::after { border-radius: 0; }
+#retry-verbs { display: grid; gap: var(--option-gap); margin-block: var(--option-gap); }
+#retry-verbs label, #session-results .definition-toggle { padding: .45rem .65rem; margin: 0; }
+#session-results :is(#result-review,.study-disclosure,#retry-options) { border: 0; background: transparent; }
+#session-results :is(#result-review,.study-disclosure,#retry-options) > summary {
+  border: 0; border-radius: 0; border-block-start: var(--divider) solid var(--line); padding-inline: 0;
+}
+#session-results .recall-breakdown { padding: .5rem .65rem; border: 1px solid var(--control-line); border-radius: var(--control-radius); }
+#session-results .recall-breakdown > div { padding-block: .275rem; }
+#session-results .result-metrics div { border: 0; background: transparent; padding: 0; }
+.result-metrics div { display:flex; flex-direction:column-reverse; }
+.result-metrics dd { font-size:1.75rem; font-weight:700; font-variant-numeric:tabular-nums; }
+#session-results .review-filters { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:var(--option-gap); }
+#session-results .review-filters label { margin:0; }
+#review-position { width: 100%; }
+#review-position[aria-expanded=true] .review-chevron { transform: rotate(180deg); }
+#review-position small { margin-inline-start:auto; white-space:nowrap; }
+#session-results #review-picker button { width:100%; min-width:0; padding:.45rem .65rem; }
+#review-picker button .greek { min-width:0; overflow-wrap:anywhere; }
+#review-picker button > span:last-child { flex:none; max-width:45%; overflow-wrap:anywhere; }
+.picker-outcome.correct { color:var(--correct); } .picker-outcome.incorrect { color:var(--incorrect); }
+#session-results .review-response .study-reference { border:1px dashed var(--reference-line); }
+#session-results .review-response .study-reference.label-below dt { margin-block-start:.2rem; }
+#session-results .review-response .study-reference.label-below { display:flex; flex-direction:column; align-items:stretch; }
+#results-nav button[data-result]:not([data-result=setup]) { flex:1 1 auto; font-size:var(--type-action); }
+#results-compact button:not(.primary) { border-color:transparent; background:transparent; text-decoration:underline; }
+#keyboard .letter { overflow:visible; }
+#keyboard .keyboard-more .binary-option { display:grid; gap:var(--label-gap); margin:0; }
+#keyboard .keyboard-more .study-binary { margin:0; padding:0; border:1px solid var(--control-line); }
+#multiple-accents-context:empty { display:none; }
 </style>
 <body class="study-module pp-module">
 <header id="lab-header">
@@ -760,7 +796,7 @@ html:has(#session-results:not([hidden]) #results-compact:not([inert])) {
 </dialog>
 <div id="printarea"></div></main>
 <script src="guidance.js"></script>
-<script src="greek-keyboard.js?v=0.20.0"></script>
+<script src="greek-keyboard.js?v=0.20.1"></script>
 <script>
 const data=[['λύω','λύσω','ἔλυσα','λέλυκα','λέλυμαι','ἐλύθην','loosen, release'],['παιδεύω','παιδεύσω','ἐπαίδευσα','πεπαίδευκα','πεπαίδευμαι','ἐπαιδεύθην','educate, train'],['λαμβάνω','λήψομαι','ἔλαβον','εἴληφα','εἴλημμαι','ἐλήφθην','take, receive'],['γράφω','γράψω','ἔγραψα','γέγραφα','γέγραμμαι','ἐγράφην','write'],['πέμπω','πέμψω','ἔπεμψα','πέπομφα','πέπεμμαι','ἐπέμφθην','send'],['ἄγω','ἄξω','ἤγαγον','ἦχα','ἦγμαι','ἤχθην','lead, bring'],['φέρω','οἴσω','ἤνεγκον','ἐνήνοχα','ἐνήνεγμαι','ἠνέχθην','carry, bear'],['ὁράω','ὄψομαι','εἶδον','ἑώρακα','ἑώραμαι','ὤφθην','see'],['ἀκούω','ἀκούσομαι','ἤκουσα','ἀκήκοα','—','ἠκούσθην','hear'],['εἰμί','ἔσομαι','—','—','—','—','be']];
 const $ = id => document.getElementById(id);
@@ -1198,14 +1234,45 @@ function positionReviewPicker() {
   const below = bottom - rect.bottom - 8;
   const above = rect.top - top - 8;
   const openAbove = below < Math.min(picker.scrollHeight, 320) && above > below;
-  picker.style.left = rect.left + 'px';
-  picker.style.width = rect.width + 'px';
+  const navigation = $('review-position').closest('nav').getBoundingClientRect();
+  const left = Math.max(navigation.left, (viewport?.offsetLeft ?? 0) + 8);
+  const right = Math.min(navigation.right, (viewport?.offsetLeft ?? 0) + (viewport?.width ?? innerWidth) - 8);
+  picker.style.left = left + 'px';
+  picker.style.width = Math.max(0, right - left) + 'px';
   picker.style.maxHeight = Math.max(44, Math.min(openAbove ? above : below, 320)) + 'px';
   picker.style.top = openAbove ? 'auto' : rect.bottom + 4 + 'px';
   picker.style.bottom = openAbove ? innerHeight - rect.top + 4 + 'px' : 'auto';
 }
 
-function mountReview(units, {unitLabel, filters = [['all','Review All',() => true],['missed','Review Missed',unit => unit.missed()]], render}) {
+function layoutReviewReferences() {
+  const ctx = document.createElement('canvas').getContext('2d');
+  for (const field of answerReview.querySelectorAll('.study-reference')) {
+    const label = field.querySelector('[data-reference-label]');
+    if (!label) continue;
+    const textWidth = element => {
+      const style = getComputedStyle(element);
+      ctx.font = `${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
+      return ctx.measureText(element.textContent).width;
+    };
+    const style = getComputedStyle(field);
+    const available = field.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
+    field.classList.toggle('label-below', textWidth(label) + textWidth(field.querySelector('dd')) +
+      parseFloat(style.columnGap) > available);
+  }
+}
+new ResizeObserver(layoutReviewReferences).observe(answerReview);
+
+function reviewOutcome(unit) {
+  const assessed = unit.entries.flatMap(({answer}) =>
+    answer.p === 6 ? [] : [answer, ...(answer.identification ? [answer.identification] : [])]);
+  const state = assessed.some(answer => answer.status === 'incorrect') ? 'incorrect'
+    : assessed.some(answer => answer.status === 'unanswered') ? 'unanswered'
+    : assessed.length ? 'correct' : '';
+  const symbol = {incorrect:'×', unanswered:'—', correct:'✓'}[state];
+  return symbol ? `<span class="picker-outcome ${state}" aria-hidden="true">${symbol}</span><span class="visually-hidden">${state} responses</span>` : '';
+}
+
+function mountReview(units, {unitLabel, filters = [['all','All Verbs',() => true],['missed','Missed Verbs',unit => unit.missed()]], render}) {
   let activeFilter = filters[0];
   let current = units[0];
   reviewControls.innerHTML = `<fieldset class="review-filters">
@@ -1214,12 +1281,12 @@ function mountReview(units, {unitLabel, filters = [['all','Review All',() => tru
   </fieldset>`;
   answerReview.innerHTML = `<h3 id="review-title" class="visually-hidden" tabindex="-1"></h3>
     <nav class="review-navigation" aria-label="${unitLabel} Review">
-      <button type="button" id="review-previous" aria-label="Previous ${unitLabel}">←</button>
+      <button type="button" id="review-previous" aria-label="Previous ${unitLabel}">‹</button>
       <div class="review-picker-container">
         <button type="button" id="review-position" aria-expanded="false" aria-controls="review-picker"></button>
         <div id="review-picker" popover="manual" role="group" aria-label="Go to ${unitLabel}" hidden></div>
       </div>
-      <button type="button" id="review-next" aria-label="Next ${unitLabel}">→</button>
+      <button type="button" id="review-next" aria-label="Next ${unitLabel}">›</button>
     </nav>
     <div id="review-item"></div>
     <p id="review-empty" role="status" hidden></p>
@@ -1250,13 +1317,16 @@ function mountReview(units, {unitLabel, filters = [['all','Review All',() => tru
       greek.lang = 'grc';
       greek.textContent = form;
       title.replaceChildren(greek, prompt ? ' · ' + prompt : '');
-      position.innerHTML = `<span class="greek" lang="grc">${esc(form)}</span><small>${index + 1} of ${collection.length}</small>`;
+      position.innerHTML = `<span class="greek" lang="grc">${esc(form)}</span><small>${index + 1} of ${collection.length}</small><span class="review-chevron" aria-hidden="true">⌄</span>`;
       position.setAttribute('aria-label', `Go to ${unitLabel}: ${current.title}, ${index + 1} of ${collection.length}`);
       picker.innerHTML = collection.map((unit, i) =>
-        `<button type="button" data-review-index="${i}" aria-pressed="${i === index}"><span class="greek" lang="grc">${esc(unit.title)}</span><small>${esc(unit.description?.() ?? (unit.missed() ? 'Needs review' : ''))}</small></button>`).join('');
+        `<button type="button" data-review-index="${i}" aria-pressed="${i === index}"><span class="greek" lang="grc">${esc(unit.title)}</span><span>${unit.description ? esc(unit.description()) : reviewOutcome(unit)}</span></button>`).join('');
       previous.disabled = index === 0;
       next.disabled = index === collection.length - 1;
-      if (current !== rendered) $('review-item').innerHTML = render(current);
+      if (current !== rendered) {
+        $('review-item').innerHTML = render(current);
+        layoutReviewReferences();
+      }
     }
     if (focusOnMove && (empty || current !== rendered)) {
       const target = empty ? reviewControls.querySelector('input:checked') : title;
@@ -2028,7 +2098,7 @@ function reviewCard(answer, index) {
         <span class="${answer.value.trim() ? typography : 'blank-value'}" lang="${answer.value.trim() ? language : 'en'}">${answer.value.trim() ? esc(answer.value) : 'Unanswered'}</span>
         ${definition ? '' : `<span aria-hidden="true">${answer.status === 'correct' ? '✓' : answer.status === 'incorrect' ? '×' : '—'}</span>`}
       </div>
-      ${answer.status !== 'correct' || note ? `<dl class="review-values"><div class="study-reference"><dt>${definition ? 'Reference' : 'Expected'}<span class="visually-hidden"> Answer</span></dt><dd class="${typography}" lang="${language}">${esc([answer.answer].flat().join(' · '))}</dd></div></dl>` : ''}
+      ${answer.status !== 'correct' || note ? `<dl class="review-values"><div class="study-reference"><dt><span data-reference-label>${definition ? 'Reference' : 'Expected'}</span><span class="visually-hidden"> Answer</span></dt><dd class="${typography}" lang="${language}">${esc([answer.answer].flat().join(' · '))}</dd></div></dl>` : ''}
       ${answer.kind === 'identification' && answer.status === 'correct' && answer.answer.length > 1
         ? `<p>Accepted positions: ${esc(answer.answer.join(' · '))}</p>` : ''}
       ${note ? `<p class="review-note">${esc(note)}</p>` : ''}
@@ -2057,7 +2127,7 @@ function renderWrittenResults(answers, counts, total) {
     counts[key] ? `<span class="${key}" style="flex-grow:${counts[key]}"></span>` : '').join('')}</div>
   <ul class="score-counts" aria-label="Assessed Answer Counts">${outcomes.map(([key, label]) =>
     `<li class="${key}">${counts[key]} ${label}</li>`).join('')}</ul>
-  <dl class="result-metrics"><div><dt>Correct Verbs</dt><dd id="verbs-correct"></dd></div><div><dt>Missed Verbs</dt><dd id="verbs-needing-review"></dd></div></dl>
+  <dl class="result-metrics"><div><dt>Correct</dt><dd id="verbs-correct"></dd></div><div><dt>Missed</dt><dd id="verbs-needing-review"></dd></div></dl>
   ${breakdown.size ? `<details class="study-disclosure"><summary>Principal Parts Breakdown</summary><dl class="recall-breakdown">${[...breakdown].map(([label, outcomes]) => `<div><dt>${esc(label)}</dt><dd>${outcomes.filter(status => status === 'correct').length} / ${outcomes.length}</dd></div>`).join('')}</dl></details>` : ''}
   ${hasDefinitions ? '<p><small>Definitions are self-assessed and excluded from the score.</small></p>' : ''}
   <p class="completion-message" id="perfect-round" hidden>Perfect round! May the optative be with you.</p>`, true);
@@ -2086,7 +2156,7 @@ function renderWrittenResults(answers, counts, total) {
   });
   $('retry-options').open = false;
   $('retry-verbs').innerHTML = pool.map(i =>
-    `<label class="study-choice"><input class="study-choice-input" type="checkbox" value="${i}"><span lang="grc">${data[i][0]}</span></label>`).join('');
+    `<label class="study-choice"><input class="study-choice-input" type="checkbox" value="${i}"><span class="greek" lang="grc">${data[i][0]}</span></label>`).join('');
   const retryInputs = [...$('retry-verbs').querySelectorAll('input')];
 
   function updateReview(changedVerb) {
@@ -2126,7 +2196,7 @@ function historyView(){$('history').innerHTML=read('history',[]).slice(0,5).map(
 const keyboard = $('keyboard');
 const greekKeyboard = new IntegratedGreekKeyboard(keyboard, {
   storageKey: 'greeky-keyboard-layout',
-  singleAccent: true,
+  exactAccentsRequired: field => Boolean(field?.matches('#practice input.greek')) && accentRule === 'strict',
   contextualAction: {
     label: 'No PP',
     accessibleLabel: 'No Principal Part',

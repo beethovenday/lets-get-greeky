@@ -8,7 +8,7 @@ async function verify(browser, width) {
   const errors = [];
   page.on('pageerror', error => errors.push(error.message));
   await page.goto(new URL("principal-parts.html", base).href);
-  assert.equal(await page.locator('[data-app-version]').innerText(), 'v0.20.0');
+  assert.equal(await page.locator('[data-app-version]').innerText(), 'v0.20.1');
   const id = name => page.locator('#' + name);
   const button = (name, context = page) => context.getByRole('button', {name, exact:true});
   const click = name => button(name).click();
@@ -169,7 +169,7 @@ async function verify(browser, width) {
   assert.equal(await id('review-title').innerText(),'λύω');
   assert.deepEqual(await id('review-item').locator('article').evaluateAll(items => items.map(x=>x.dataset.status)),['correct','incorrect','incorrect','correct']);
   assert.match(await id('review-item').innerText(),/ΛΎΩ/);
-  await review('Review Missed');
+  await review('Missed Verbs');
   await click('Next Verb');
   assert.deepEqual(await id('review-item').locator('article').evaluateAll(items => items.map(x=>x.dataset.status)),['correct','unanswered','unanswered','correct']);
   await page.evaluate(() => document.body.style.fontSize = '200%');

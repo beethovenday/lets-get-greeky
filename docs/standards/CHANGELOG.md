@@ -2,6 +2,8 @@
 
 [Product Standards Index](README.md)
 
+- 1.17 (2026-12-17): Record the approved Multiple Accents preference, exact-grading override and preserved isolated tutorial behavior. Exact Studio acceptance and student deployment remain separate.
+
 - 1.16 (2026-12-17): Record the approved brand identity, language and Cerby usage direction. Track exact reference acceptance, asset rights and student adoption separately.
 
 - 1.15 (2026-12-16): Reconcile the accepted keyboard r02 editing, settings, help, progression and submission requirements for the PP Lab Student Preview. Device and student-sharing acceptance remain separate.

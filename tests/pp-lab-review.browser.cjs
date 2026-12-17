@@ -214,13 +214,13 @@ async function verify(browser, width) {
   assert(await button('Previous Verb').isDisabled());
   assert.deepEqual(await options(), ['λύω','παιδεύω','εἰμί']);
   await button('Next Verb').click();
-  await review('Review Missed');
+  await review('Missed Verbs');
   assert.deepEqual(await options(), ['λύω','εἰμί']);
   assert.equal(await id('review-title').innerText(), 'λύω');
   await pick(1);
   assert(await button('Next Verb').isDisabled());
   assert.match(await id('review-item').innerText(), /Unanswered/);
-  await review('Review All');
+  await review('All Verbs');
   assert.equal(await id('review-title').innerText(), 'εἰμί');
   await pick(1);
   await page.getByRole('checkbox', {name:'Definition Missed'}).check();
@@ -267,6 +267,12 @@ async function verify(browser, width) {
   assert.equal(await id('results-compact').locator('details').count(),0);
   await id('review-position').click();
   assert(await id('review-picker').isVisible());
+  const rows = await id('review-picker').locator('button').evaluateAll(buttons => buttons.map(button=>{
+    const panel=button.parentElement;
+    const form=button.querySelector('.greek');
+    return [button.offsetWidth,panel.clientWidth,form.offsetWidth,button.scrollWidth];
+  }));
+  assert(rows.every(([width,panel,form,scroll])=>width>=panel-16&&form>20&&scroll<=width+1));
   await id('review-position').click();
   assert(await id('review-picker').isHidden());
   await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
@@ -285,7 +291,7 @@ async function verify(browser, width) {
   for (const [index, value] of [[0,'ἔσομαι'],[1,'—'],[2,'be']]) await field(index).fill(value);
   await button('Submit').click();
   await id('result-review-label').click();
-  await review('Review Missed');
+  await review('Missed Verbs');
   assert(await id('review-empty').isVisible());
   assert(await id('review-position').isHidden());
   assert.equal(await footerButton('Practice Missed (1 Verb)').count(),0);
@@ -325,7 +331,7 @@ async function recallRetries(browser) {
     await click('Submit');
     assert.match(await page.locator('#result-actions').innerText(), /50%/);
     await page.locator('#result-review-label').click();
-    await page.getByRole('radio', {name:'Review Missed'}).check();
+    await page.getByRole('radio', {name:'Missed Verbs'}).check();
     assert.equal(await page.locator('#review-picker button').count(), 1);
     assert(await page.getByRole('button', {name:'Next Verb', exact:true}).isDisabled());
     assert.equal(await page.locator('#review-item article').count(), 2);
