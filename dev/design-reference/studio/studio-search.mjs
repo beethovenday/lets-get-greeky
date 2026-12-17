@@ -37,7 +37,7 @@ function describe(entry) {
   const presentation=catalog[entry.id]??{group:'Other References',kind:'Reference'};
   const related=presentation.related??(presentation.group===resultsGroup && entry.id!==complete?[complete]:[]);
   return {...entry,...presentation,related,
-    search:[entry.search,entry.title,presentation.title,presentation.aliases,presentation.group,presentation.kind,entry.approvalSource].join(' ')};
+    search:[entry.search,entry.id,entry.title,presentation.title,presentation.aliases,presentation.group,presentation.kind,entry.approvalSource].join(' ')};
 }
 
 export function createSearchEntries(registry, records) {
