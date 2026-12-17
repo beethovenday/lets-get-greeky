@@ -179,6 +179,16 @@
     "revisions/LGG-CMP-BRAND-IDENTITY/r03/SHA256SUMS.json",
     "revisions/LGG-CMP-BRAND-IDENTITY/r03/LGG-CMP-BRAND-IDENTITY-r03.html",
     "revisions/LGG-CMP-BRAND-IDENTITY/r03/LGG-CMP-BRAND-IDENTITY-r03.json",
-    "revisions/LGG-CMP-BRAND-IDENTITY/r03/evidence/LGG-CMP-BRAND-IDENTITY-r03-2026-12-17-r03-verification.md"
+    "revisions/LGG-CMP-BRAND-IDENTITY/r03/evidence/LGG-CMP-BRAND-IDENTITY-r03-2026-12-17-r03-verification.md",
+    "revisions/LGG-CMP-GREEK-KEYBOARD/r03/SHA256SUMS.json",
+    "revisions/LGG-CMP-GREEK-KEYBOARD/r03/LGG-CMP-GREEK-KEYBOARD-r03.html",
+    "revisions/LGG-CMP-GREEK-KEYBOARD/r03/LGG-CMP-GREEK-KEYBOARD-r03.json",
+    "revisions/LGG-CMP-GREEK-KEYBOARD/r03/evidence/LGG-CMP-GREEK-KEYBOARD-r03-2026-12-17-r01-dark-ignore.png",
+    "revisions/LGG-CMP-GREEK-KEYBOARD/r03/evidence/LGG-CMP-GREEK-KEYBOARD-r03-2026-12-17-r01-dark-presence.png",
+    "revisions/LGG-CMP-GREEK-KEYBOARD/r03/evidence/LGG-CMP-GREEK-KEYBOARD-r03-2026-12-17-r01-dark-strict.png",
+    "revisions/LGG-CMP-GREEK-KEYBOARD/r03/evidence/LGG-CMP-GREEK-KEYBOARD-r03-2026-12-17-r01-light-ignore.png",
+    "revisions/LGG-CMP-GREEK-KEYBOARD/r03/evidence/LGG-CMP-GREEK-KEYBOARD-r03-2026-12-17-r01-light-presence.png",
+    "revisions/LGG-CMP-GREEK-KEYBOARD/r03/evidence/LGG-CMP-GREEK-KEYBOARD-r03-2026-12-17-r01-light-strict.png",
+    "revisions/LGG-CMP-GREEK-KEYBOARD/r03/evidence/LGG-CMP-GREEK-KEYBOARD-r03-2026-12-17-r01-verification.md"
   ]
 }

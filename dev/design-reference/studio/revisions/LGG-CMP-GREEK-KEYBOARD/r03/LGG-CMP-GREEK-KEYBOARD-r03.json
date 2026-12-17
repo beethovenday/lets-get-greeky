@@ -1,0 +1,72 @@
+{
+  "id": "LGG-CMP-GREEK-KEYBOARD",
+  "revision": "r03",
+  "created": "2026-12-17",
+  "status": "proposed",
+  "approval": null,
+  "title": "Multiple Accents",
+  "source": "LGG-CMP-GREEK-KEYBOARD-r03.html",
+  "rationale": "Permit multi-accent word editing while retaining the existing convenience for isolated forms. Exact grading requires the student to be able to enter every applicable mark.",
+  "baseline": {
+    "commit": "6a01b5cb8b3ec26f689202d4781757b88dc45c34",
+    "standards": [
+      "KB-07",
+      "KB-09",
+      "KB-12",
+      "SEL-04",
+      "GOV-18"
+    ]
+  },
+  "usage_contracts": [
+    {
+      "variant": "multiple-accents",
+      "use": "Place a compact joined On/Off after additional diacritics. The choice defaults Off and persists. Require Exact Accents forces effective On without replacing the stored choice.",
+      "avoid": "Do not alter text or assessment when selecting a preference. Keep isolated tutorial single-accent."
+    }
+  ],
+  "visual_spec": {
+    "standards": [
+      "SEL-04",
+      "KB-12"
+    ],
+    "geometry": "Joined neutral/copper On/Off of 44px minimum height, after existing settings. Disable the group with explanatory text under exact grading or the isolated tutorial."
+  },
+  "exceptions_and_open": [
+    "Physical-device, VoiceOver and viewport behavior remain separate.",
+    "Reference candidate covers only Multiple Accents. Accepted r02 remains authoritative for other keyboard treatments."
+  ],
+  "acceptance": [
+    {
+      "id": "MA-01",
+      "assertion": "Both stored values honored for Attempt/Ignore; Exact forces On and preserves stored choice."
+    },
+    {
+      "id": "MA-02",
+      "assertion": "Changing settings preserves existing text, caret and accent categories; deliberate edits follow the effective policy."
+    }
+  ],
+  "provenance": [
+    {
+      "authority": "https://github.com/beethovenday/lets-get-greeky/issues/58",
+      "scope": "Approved behavior direction. Exact candidate acceptance is pending."
+    }
+  ],
+  "superseded": [
+    "Blanket single-accent editing for PP Lab assessed Greek is superseded by the stored preference and exact-policy override."
+  ],
+  "implementation": {
+    "scope": "Synthetic Studio fixture. Uses the PP Lab keyboard logic with review controls only."
+  },
+  "composition_records": [
+    {
+      "id": "LGG-COMP-KB-MULTIPLE-ACCENTS",
+      "revision": "r03",
+      "view": "multiple-accents",
+      "status": "proposed",
+      "title": "Multiple Accents",
+      "kind": "Component",
+      "contract": "Joined On/Off, persisted; exact grading forces On without overwriting the stored value."
+    }
+  ],
+  "review_evidence": "evidence/LGG-CMP-GREEK-KEYBOARD-r03-2026-12-17-r01-verification.md"
+}
