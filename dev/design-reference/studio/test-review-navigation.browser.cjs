@@ -279,12 +279,36 @@ async function verifyKeyboard(browser) {
         await page.setViewportSize({width,height:840});
         for (const entry of brands) {
           await page.goto(new URL(entry.sourcePath,root)+'?'+new URLSearchParams({view:entry.view,appearance,scale}));
-          const content = page.locator('article:visible');
+          const content = page.locator(`article[data-view="${entry.view}"]:visible`);
           await content.getByRole('heading',{name:entry.title,exact:true}).waitFor();
           assert.equal(await content.count(),1);
           assert.equal(await page.locator('html').evaluate(el=>el.scrollWidth),width);
           assert.equal(await page.locator('html').getAttribute('data-appearance'),appearance);
-          assert.equal(await page.locator('img,svg').count(),0);
+          const glyphs = content.locator('.gamma-glyph');
+          if (['gamma','lockups'].includes(entry.view)) {
+            assert(await glyphs.count() >= 6);
+            assert((await glyphs.allTextContents()).every(value=>value.trim()==='γ'));
+            assert((await content.locator('svg path').evaluateAll(paths=>paths.map(path=>path.getAttribute('d')))).every(d=>d==='M64 28 L72 20'));
+            assert(await glyphs.first().evaluate(el=>getComputedStyle(el).fontFamily.startsWith('Georgia')));
+          } else assert.equal(await content.locator('svg:visible').count(),0);
+          const image = content.locator('img');
+          assert.equal(await image.count(), Number(entry.view==='cerby'));
+          if (entry.view==='cerby') {
+            await content.getByRole('img',{name:/Cerby/}).waitFor();
+            await image.evaluate(el=>el.decode());
+            assert.deepEqual(await image.evaluate(el=>[el.naturalWidth,el.naturalHeight]),[1535,1024]);
+          }
+          if (['wordmark','lettermark','cerby','language','lockups'].includes(entry.view)) {
+            await page.locator('body[data-brand-font=ready]').waitFor({state:'attached'});
+            const client = await page.context().newCDPSession(page);
+            await client.send('DOM.enable');
+            await client.send('CSS.enable');
+            const {root:documentNode}=await client.send('DOM.getDocument');
+            const {nodeId}=await client.send('DOM.querySelector',{nodeId:documentNode.nodeId,selector:'.brand-mark:not([hidden] *)'});
+            const {fonts}=await client.send('CSS.getPlatformFontsForNode',{nodeId});
+            assert(fonts.length && fonts.every(font=>font.isCustomFont && /Fraunces/i.test(font.familyName)));
+            await client.detach();
+          }
           if (entry.view==='palette') {
             const tokens = await page.locator('[data-token]').allTextContents();
             assert.deepEqual(tokens,appearance==='light'?['#F8F5EF','#192F44','#96572F']:['#14283F','#F8F5EF','#D39568']);

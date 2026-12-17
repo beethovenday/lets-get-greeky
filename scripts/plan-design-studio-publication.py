@@ -37,7 +37,11 @@ def publication_path(name):
     if not name.startswith(STUDIO):
         return False
     relative = name.removeprefix(STUDIO)
-    if relative in ROOT_FILES or relative in VALIDATION_FILES:
+    if relative in {
+        'revisions/LGG-CMP-BRAND-IDENTITY/r02/assets/Fraunces_700Bold.ttf',
+        'revisions/LGG-CMP-BRAND-IDENTITY/r02/assets/OFL.txt',
+        'revisions/LGG-CMP-BRAND-IDENTITY/r02/assets/LGG-BRAND-CERBY-Master-r01.webp',
+    } or relative in ROOT_FILES or relative in VALIDATION_FILES:
         return True
     if relative.startswith(('revisions/LGG-CMP-BRAND-FAVICON/', 'approvals/LGG-CMP-BRAND-FAVICON-')):
         return False
@@ -51,7 +55,7 @@ def publication_path(name):
 def accompanying_path(name):
     return (name.startswith(STUDIO) and name.removeprefix(STUDIO) in VALIDATION_FILES
             or bool(re.fullmatch(r'docs/(?:modules|standards)/[a-z-]+\.md', name))
-            or name in {'standards/index.html', 'dev/design-reference/README.md',
+            or name in {'scripts/plan-design-studio-publication.py', 'standards/index.html', 'dev/design-reference/README.md',
                         'dev/design-reference/compositions.md'})
 
 
