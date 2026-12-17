@@ -218,7 +218,7 @@
       "id": "LGG-COMP-KB-FOUNDATION",
       "kind": "composition",
       "candidate": "r02",
-      "approved": null,
+      "approved": "r02",
       "record": "revisions/LGG-CMP-GREEK-KEYBOARD/r02/LGG-CMP-GREEK-KEYBOARD-r02.json",
       "view": "foundation",
       "title": "Keyboard Foundation",
@@ -231,13 +231,13 @@
         "qwerty",
         "alphabetical"
       ],
-      "review_status": "Reviewable candidate"
+      "approval_source": "https://github.com/beethovenday/lets-get-greeky/issues/47#issuecomment-7796331220"
     },
     {
       "id": "LGG-COMP-KB-STRIP",
       "kind": "composition",
       "candidate": "r02",
-      "approved": null,
+      "approved": "r02",
       "record": "revisions/LGG-CMP-GREEK-KEYBOARD/r02/LGG-CMP-GREEK-KEYBOARD-r02.json",
       "view": "strip",
       "title": "Letter Selection Strip",
@@ -248,13 +248,13 @@
         "chunk",
         "horizontal"
       ],
-      "review_status": "Reviewable candidate"
+      "approval_source": "https://github.com/beethovenday/lets-get-greeky/issues/47#issuecomment-7796331220"
     },
     {
       "id": "LGG-COMP-KB-DIACRITICS",
       "kind": "composition",
       "candidate": "r02",
-      "approved": null,
+      "approved": "r02",
       "record": "revisions/LGG-CMP-GREEK-KEYBOARD/r02/LGG-CMP-GREEK-KEYBOARD-r02.json",
       "view": "marks",
       "title": "Diacritic Controls",
@@ -270,13 +270,13 @@
         "diaeresis",
         "breve"
       ],
-      "review_status": "Reviewable candidate"
+      "approval_source": "https://github.com/beethovenday/lets-get-greeky/issues/47#issuecomment-7796331220"
     },
     {
       "id": "LGG-COMP-KB-EDITING",
       "kind": "composition",
       "candidate": "r02",
-      "approved": null,
+      "approved": "r02",
       "record": "revisions/LGG-CMP-GREEK-KEYBOARD/r02/LGG-CMP-GREEK-KEYBOARD-r02.json",
       "view": "editing",
       "title": "Keyboard Editing Controls",
@@ -288,13 +288,13 @@
         "replacement",
         "deletion"
       ],
-      "review_status": "Reviewable candidate"
+      "approval_source": "https://github.com/beethovenday/lets-get-greeky/issues/47#issuecomment-7796331220"
     },
     {
       "id": "LGG-COMP-KB-ACTIONS",
       "kind": "composition",
       "candidate": "r02",
-      "approved": null,
+      "approved": "r02",
       "record": "revisions/LGG-CMP-GREEK-KEYBOARD/r02/LGG-CMP-GREEK-KEYBOARD-r02.json",
       "view": "actions",
       "title": "Keyboard Contextual Actions",
@@ -306,13 +306,13 @@
         "hide",
         "help"
       ],
-      "review_status": "Reviewable candidate"
+      "approval_source": "https://github.com/beethovenday/lets-get-greeky/issues/47#issuecomment-7796331220"
     },
     {
       "id": "LGG-COMP-KB-SETTINGS",
       "kind": "composition",
       "candidate": "r02",
-      "approved": null,
+      "approved": "r02",
       "record": "revisions/LGG-CMP-GREEK-KEYBOARD/r02/LGG-CMP-GREEK-KEYBOARD-r02.json",
       "view": "settings",
       "title": "Keyboard Settings Popover",
@@ -323,13 +323,13 @@
         "display",
         "flags"
       ],
-      "review_status": "Reviewable candidate"
+      "approval_source": "https://github.com/beethovenday/lets-get-greeky/issues/47#issuecomment-7796331220"
     },
     {
       "id": "LGG-COMP-KB-ANSWER",
       "kind": "composition",
       "candidate": "r02",
-      "approved": null,
+      "approved": "r02",
       "record": "revisions/LGG-CMP-GREEK-KEYBOARD/r02/LGG-CMP-GREEK-KEYBOARD-r02.json",
       "view": "answer",
       "title": "Keyboard and Answer Field",
@@ -343,13 +343,13 @@
         "answer",
         "field"
       ],
-      "review_status": "Reviewable candidate"
+      "approval_source": "https://github.com/beethovenday/lets-get-greeky/issues/47#issuecomment-7796331220"
     },
     {
       "id": "LGG-COMP-KB-TUTORIAL",
       "kind": "composition",
       "candidate": "r02",
-      "approved": null,
+      "approved": "r02",
       "record": "revisions/LGG-CMP-GREEK-KEYBOARD/r02/LGG-CMP-GREEK-KEYBOARD-r02.json",
       "view": "tutorial",
       "title": "Keyboard Tutorial",
@@ -361,13 +361,13 @@
         "replay",
         "return"
       ],
-      "review_status": "Reviewable candidate"
+      "approval_source": "https://github.com/beethovenday/lets-get-greeky/issues/47#issuecomment-7796331220"
     },
     {
       "id": "LGG-COMP-KB-COMPLETE",
       "kind": "composition",
       "candidate": "r02",
-      "approved": null,
+      "approved": "r02",
       "record": "revisions/LGG-CMP-GREEK-KEYBOARD/r02/LGG-CMP-GREEK-KEYBOARD-r02.json",
       "view": "complete",
       "title": "Complete Keyboard Experience",
@@ -383,7 +383,7 @@
         "incomplete",
         "work"
       ],
-      "review_status": "Reviewable candidate"
+      "approval_source": "https://github.com/beethovenday/lets-get-greeky/issues/47#issuecomment-7796331220"
     }
   ]
 }
