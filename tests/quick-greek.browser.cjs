@@ -414,7 +414,7 @@ async function principalParts(browser) {
   await page.locator('#keyboard [aria-label=Backspace]').click();
   assert.equal(await answer.inputValue(), '');
   await page.locator('#keyboard [data-action=hide]').click();
-  await button(page, 'Check Answers').click();
+  await button(page, 'Submit').click();
   assert.equal(await page.locator('#confirmation-submit').isVisible(), true);
   await button(page, 'Submit Anyway').click();
   assert.equal(await page.locator('#session-results').isVisible(), true);

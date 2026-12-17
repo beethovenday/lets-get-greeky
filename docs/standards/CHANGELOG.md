@@ -2,6 +2,8 @@
 
 [Product Standards Index](README.md)
 
+- 1.15 (2026-12-16): Reconcile the accepted keyboard r02 editing, settings, help, progression and submission requirements for the PP Lab Student Preview. Device and student-sharing acceptance remain separate.
+
 - 1.14 (2026-12-16): Record the owner-reviewed Studio publication request and independent live verification under GOV-13, GOV-15 and GOV-18. Keep owner merge and device acceptance separate.
 
 - 1.13 (2026-12-16): Clarify the single-trigger nonmodal disclosure rule in CTL-01. Record the 08D reference refinement and defer platform-wide empty-state design.

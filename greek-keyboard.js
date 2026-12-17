@@ -252,10 +252,11 @@ class GreekKeyboard {
     const initial = GreekKeyboard.letters(word)[0]?.text.normalize('NFD');
     const initialMarked = initial === 'α\u0313';
     const instructions = [
-      ['Type the Letters First', 'Enter αγορα without adding any marks.'],
-      ['Choose a Letter', 'Tap the initial α in the letter strip.'],
-      ['Add the Marks', initialMarked ? 'Select the final α in the letter strip, then tap the acute accent.'
-        : 'Select the initial α and tap the smooth breathing.'],
+      ['Type the Letters First', 'Type αγορα without adding any marks.'],
+      ['Choose a Letter', 'Select the first α in the letter strip.'],
+      ['Add the Marks', initialMarked
+        ? (this.selected === 4 ? 'Tap the acute accent.' : 'Select the final α.')
+        : (this.selected === 0 ? 'Tap the smooth breathing.' : 'Select the first α in the letter strip.')],
       ['Tutorial Complete', 'You can add, change or remove marks after typing the entire word.'],
     ];
     const [heading, copy] = instructions[step - 1];
@@ -282,7 +283,7 @@ class GreekKeyboard {
         ${[...row].map(letter => {
           const key = this.shift ? letter.toUpperCase() : letter;
           const label = letter === 'ς' && this.shift ? ' aria-label="Σ (Final Sigma)"' : '';
-          return `<button type="button" data-key="${key}"${label}>${key}</button>`;
+          return `<button type="button" data-key="${key}" lang="grc"${label}>${key}</button>`;
         }).join('')}
         ${index === 2 ? `<button type="button" data-action="backspace" aria-label="Backspace"><svg viewBox="0 0 24 24"
           width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -326,6 +327,7 @@ class GreekKeyboard {
       const button = document.createElement('button');
       button.type = 'button';
       button.className = 'letter greek';
+      button.lang = 'grc';
       button.dataset.letter = index;
       button.textContent = text === ' ' ? '␣' : GreekKeyboard.normalize(text);
       button.setAttribute('aria-label', `${index + 1}: ${text === ' ' ? 'space' : text}`);
@@ -480,5 +482,262 @@ class GreekKeyboard {
       this.toggleMore(false);
       if (event.detail === 0) this.root.querySelector('[data-action=more]').focus({preventScroll: true});
     }
+  }
+}
+
+// Integrates the accepted keyboard controls with an actual host answer field.
+class IntegratedGreekKeyboard extends GreekKeyboard {
+  constructor(root, options) {
+    super(root, options);
+    const toolbar = root.querySelector('.keyboard-tools');
+    const gear = toolbar.querySelector('[data-action=more]');
+    gear.innerHTML = '<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m10 3-1 3-3 1-3 3 2 2-1 3 3 2 3-1 1 4h3l1-3 3-1 3-3-2-2 1-3-3-2-3 1-1-4z"/><circle cx="12" cy="12" r="3"/></svg>';
+    gear.setAttribute('aria-label', 'Keyboard Settings');
+    gear.setAttribute('aria-controls', 'keyboard-settings');
+    gear.insertAdjacentHTML('afterend', '<button type="button" data-action="clear">Clear</button><button type="button" data-action="help"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M5 9h2m2 0h2m2 0h2m2 0h2M5 12h2m2 0h2m2 0h2m2 0h2M8 15h8"/></svg> Keyboard Help</button>');
+    this.clearButton = toolbar.querySelector('[data-action=clear]');
+    gear.after(this.more);
+    this.more.id = 'keyboard-settings';
+    this.more.setAttribute('popover', 'manual');
+    this.more.innerHTML = [
+      ['Letter Layout', 'radio', 'layout', [['qwerty', 'Greek QWERTY'], ['alphabetical', 'Alphabetical (Α–Ω)']]],
+      ['Additional Diacritics', 'checkbox', 'additional', [['6', 'Diaeresis'], ['8', 'Breve']]],
+    ].map(([name, type, key, choices]) => `<fieldset><legend>${name}</legend><div class="setting-options">${choices.map(([value,label]) => `<label><input name="${key}" value="${value}" type="${type}">${label}</label>`).join('')}</div></fieldset>`).join('');
+    this.additional = new Set();
+    for (const input of this.more.querySelectorAll('input')) {
+      input.checked = input.name === 'layout' ? input.value === this.layout : this.readMark(input.value);
+      if (input.name === 'additional' && input.checked) this.additional.add(+input.value);
+    }
+    this.more.addEventListener('change', ({target}) => {
+      if (target.name === 'layout') this.setLayout(target.value);
+      else {
+        if (target.checked) this.additional.add(+target.value);
+        else this.additional.delete(+target.value);
+        try {localStorage.setItem(this.storageKey + '-mark-' + target.value, target.checked ? 'on' : 'off');} catch {}
+        this.renderMarks();
+        this.drawLetters();
+      }
+    });
+    const marks = root.querySelector('.mark-keys');
+    root.querySelector('.letter-keys').before(marks);
+    const frame = document.createElement('div');
+    frame.className = 'field-window';
+    this.tutorialInput.before(frame);
+    frame.append(this.tutorialInput);
+    this.renderMarks();
+    const outside = event => !this.more.hidden && !this.more.contains(event.target) && !gear.contains(event.target);
+    document.addEventListener('pointerdown', event => {
+      if (!outside(event)) return;
+      event.preventDefault();
+      event.stopPropagation();
+    }, true);
+    document.addEventListener('click', event => {
+      if (!outside(event)) return;
+      this.toggleMore(false);
+      event.preventDefault();
+      event.stopImmediatePropagation();
+    }, true);
+    this.editor.addEventListener('pointerdown', event => {
+      const tile = event.target.closest('[data-letter]');
+      if (!tile || !event.isPrimary || event.button !== 0) return;
+      const hold = {x:event.clientX,y:event.clientY, index:+tile.dataset.letter};
+      this.hold = hold;
+      hold.timer = setTimeout(() => {
+        const unit = GreekKeyboard.letters(this.field.value)[hold.index];
+        if (!unit || this.hold !== hold) return;
+        this.ignoreClickUntil = performance.now() + 700;
+        this.selected = -1;
+        this.insertion = hold.index;
+        this.field.setSelectionRange(unit.end, unit.end);
+        this.drawLetters();
+        this.updateTutorial();
+      }, 500);
+    });
+    const cancel = () => {
+      clearTimeout(this.hold?.timer);
+      this.hold = null;
+    };
+    document.addEventListener('pointermove', event => {
+      if (this.hold && Math.hypot(event.clientX - this.hold.x, event.clientY - this.hold.y) > 8) cancel();
+    });
+    for (const type of ['pointercancel','pointerup','blur']) window.addEventListener(type, cancel);
+    this.editor.addEventListener('contextmenu', event => event.preventDefault());
+    this.editor.addEventListener('click', event => {
+      if (event.target !== this.editor || performance.now() < this.ignoreClickUntil) return;
+      const end = this.field.value.length;
+      this.selected = -1;
+      this.insertion = null;
+      this.field.setSelectionRange(end,end);
+      this.drawLetters();
+    });
+    this.toggleMore(false);
+  }
+
+  readMark(value) {
+    try {return localStorage.getItem(this.storageKey + '-mark-' + value) === 'on';} catch {return false;}
+  }
+
+  renderMarks() {
+    const groups = [['Accents',[0,1,2]],['Breathing',[3,4]],['Other',[5,...(this.additional.has(6) ? [6] : []),7,...(this.additional.has(8) ? [8] : [])]]];
+    this.root.querySelector('.mark-keys').innerHTML = groups.map(([name,indices]) =>
+      `<div class="mark-group" role="group" aria-label="${name}" style="--weight:${indices.length};--keys:${indices.length}"><strong>${name}</strong><div class="mark-buttons">${indices.map(index => GreekKeyboard.markButton(index)).join('')}</div></div>`).join('');
+  }
+
+  toggleMore(open) {
+    this.more.hidden = !open;
+    const gear = this.root.querySelector('[data-action=more]');
+    gear.setAttribute('aria-expanded', String(open));
+    if (open && !this.more.matches(':popover-open')) {
+      this.more.showPopover();
+      const rect = gear.getBoundingClientRect();
+      const visible = window.visualViewport;
+      const bottom = (visible?.offsetTop ?? 0) + (visible?.height ?? innerHeight);
+      const top = visible?.offsetTop ?? 0;
+      const below = bottom - rect.bottom - 8;
+      const above = rect.top - top - 8;
+      const height = this.more.scrollHeight + 2;
+      const useBelow = below >= height || below >= above;
+      this.more.style.maxHeight = Math.max(44, useBelow ? below : above) + 'px';
+      this.more.style.top = (useBelow ? rect.bottom + 4 : Math.max(top + 4, rect.top - this.more.offsetHeight - 4)) + 'px';
+      this.more.style.left = Math.max(8, Math.min(rect.left, innerWidth - this.more.offsetWidth - 8)) + 'px';
+    } else if (!open && this.more.matches(':popover-open')) this.more.hidePopover();
+  }
+
+  open(field, label) {
+    if (this.field !== field) {
+      clearTimeout(this.hold?.timer);
+      this.hold = null;
+      this.undo = null;
+      this.insertion = null;
+      this.field?.closest('.field-window')?.classList.remove('active');
+    }
+    const changedField = this.field !== field;
+    super.open(field,label);
+    if (changedField) {
+      const options = {signal: this.fieldEvents.signal};
+      const updateCaret = () => {this.insertion = null; this.drawLetters();};
+      field.addEventListener('click', updateCaret, options);
+      field.addEventListener('keyup', event => {
+        if (['ArrowLeft','ArrowRight','Home','End'].includes(event.key)) updateCaret();
+      }, options);
+    }
+    field.closest('.field-window')?.classList.toggle('active', !this.tutorial);
+    this.root.querySelector('[data-action=help]').hidden = Boolean(this.tutorial);
+    this.root.querySelector('[data-action=advance]').hidden = !this.tutorial && !label;
+    this.updateClear();
+  }
+
+  close() {
+    clearTimeout(this.hold?.timer);
+    this.hold = null;
+    this.field?.closest('.field-window')?.classList.remove('active');
+    this.undo = null;
+    super.close();
+  }
+
+  updateClear() {
+    if (!this.clearButton) return;
+    this.clearButton.innerHTML = this.undo ? '<span aria-hidden="true">↶</span> Undo' : 'Clear';
+    this.clearButton.disabled = !this.undo && !this.field?.value;
+  }
+
+  drawLetters() {
+    const savedScroll = this.editor.scrollLeft;
+    super.drawLetters();
+    const letters = GreekKeyboard.letters(this.field.value);
+    const target = this.selected >= 0 ? this.selected : letters.findIndex(letter => letter.end >= this.field.selectionEnd);
+    const tail = this.editor.children[target];
+    const width = this.editor.clientWidth;
+    this.editor.style.paddingInlineEnd = '4px';
+    if (width && this.editor.scrollWidth > width) {
+      this.editor.style.paddingInlineEnd = Math.round(width / 3) + 'px';
+    }
+    if (this.insertion !== null && this.insertion !== undefined && this.editor.children[this.insertion]) {
+      this.editor.children[this.insertion].dataset.insertion = '';
+    }
+    this.editor.scrollLeft = savedScroll;
+    const bounds = this.editor.getBoundingClientRect();
+    if (tail && width) {
+      const cell = tail.getBoundingClientRect();
+      if (cell.right > bounds.right - 4) this.editor.scrollLeft += Math.max(width / 3, cell.right - bounds.right + 4);
+      else if (cell.left < bounds.left + 4) this.editor.scrollLeft -= Math.max(width / 3, bounds.left - cell.left + 4);
+    }
+    const frame = this.field.closest('.field-window');
+    const style = getComputedStyle(this.field);
+    this.measure ??= document.createElement('canvas').getContext('2d');
+    this.measure.font = `${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
+    this.field.scrollLeft = 0;
+    const position = this.measure.measureText(this.field.value.slice(0,this.field.selectionEnd)).width + 12;
+    const total = this.measure.measureText(this.field.value).width + 24;
+    if (frame?.clientWidth) {
+      this.field.style.width = Math.ceil(Math.max(frame.clientWidth, total > frame.clientWidth ? total + frame.clientWidth / 3 : total)) + 'px';
+      if (position > frame.scrollLeft + frame.clientWidth - 16) frame.scrollLeft = Math.max(position - frame.clientWidth * 2 / 3, 0);
+      else if (position < frame.scrollLeft + 8) frame.scrollLeft = Math.max(position - frame.clientWidth / 3, 0);
+    }
+    const active = this.selection(letters);
+    const marks = letters[active]?.text.normalize('NFD') ?? '';
+    for (const button of this.root.querySelectorAll('[data-mark]')) {
+      button.setAttribute('aria-pressed', String(marks.includes(GreekKeyboard.marks[+button.dataset.mark][1])));
+    }
+    if (this.undo && this.undo.field.value) this.undo = null;
+    this.updateClear();
+  }
+
+  replace(value, start, end, selected, caret) {
+    this.insertion = null;
+    super.replace(value, start, end, selected, caret);
+  }
+
+  press(event) {
+    const button = event.target.closest('button');
+    if (!button || button.disabled || !this.field) return;
+    const suppressTileClick = button.hasAttribute('data-letter') && event.detail > 0 &&
+      performance.now() < this.ignoreClickUntil;
+    this.ignoreClickUntil = 0;
+    if (suppressTileClick) return;
+    if (button.dataset.action === 'help') {
+      this.startTutorial(this.field, button);
+    } else if (button.dataset.action === 'clear') {
+      if (this.undo) {
+        const {value, range, selected, insertion} = this.undo;
+        this.undo = null;
+        this.replace(value,0,this.field.value.length,selected,range[1]);
+        this.field.setSelectionRange(...range);
+        this.insertion = insertion;
+      } else {
+        const {value,selectionStart,selectionEnd,selectionDirection} = this.field;
+        this.undo = {field:this.field,value,range:[selectionStart,selectionEnd,selectionDirection],selected:this.selected,insertion:this.insertion};
+        this.replace('',0,value.length);
+      }
+      this.drawLetters();
+    } else {
+      if (button.dataset.letter !== undefined || button.dataset.action === 'end') this.insertion = null;
+      super.press(event);
+    }
+  }
+
+  startTutorial(field, returnFocus) {
+    const saved = {undo:this.undo,insertion:this.insertion};
+    super.startTutorial(field,returnFocus);
+    this.savedTutorial = saved;
+  }
+
+  finishTutorial() {
+    if (!this.tutorial) return;
+    const {field, wasOpen, returnFocus, selection, selected, advance} = this.tutorial;
+    GreekyGuidance.dismiss(GreekKeyboard.tutorialPreference);
+    this.hideTutorial();
+    if (wasOpen && field.isConnected) {
+      this.open(field,advance);
+      field.setSelectionRange(...selection);
+      this.selected = selected;
+      Object.assign(this,this.savedTutorial);
+      this.drawLetters();
+    } else {
+      this.close();
+      if (field.isConnected) field.setSelectionRange(...selection);
+    }
+    if (returnFocus && !returnFocus.closest('[hidden]')) returnFocus.focus({preventScroll: true});
+    else if (wasOpen && field.isConnected) field.focus({preventScroll: true});
   }
 }

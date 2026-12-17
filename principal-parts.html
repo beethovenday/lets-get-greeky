@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="application-version" content="0.19.4"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Let's Get Greeky | Principal Parts Lab</title><link rel="icon" href="favicon.ico?v=20261215-r01" sizes="16x16 32x32"><link rel="icon" type="image/png" href="favicon-32.png?v=20261215-r01" sizes="32x32"><link rel="icon" type="image/svg+xml" href="favicon.svg?v=20261215-r01" sizes="any"><link rel="apple-touch-icon" href="apple-touch-icon.png?v=20261215-r01" sizes="180x180"><link rel="stylesheet" href="foundation.css?v=4"><script src="appearance.js?v=1"></script><style>
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="application-version" content="0.20.0"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Let's Get Greeky | Principal Parts Lab</title><link rel="icon" href="favicon.ico?v=20261215-r01" sizes="16x16 32x32"><link rel="icon" type="image/png" href="favicon-32.png?v=20261215-r01" sizes="32x32"><link rel="icon" type="image/svg+xml" href="favicon.svg?v=20261215-r01" sizes="any"><link rel="apple-touch-icon" href="apple-touch-icon.png?v=20261215-r01" sizes="180x180"><link rel="stylesheet" href="foundation.css?v=4"><script src="appearance.js?v=1"></script><style>
 *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:400 var(--type-body)/var(--study-leading) var(--english-family)}header{background:var(--brand);color:#fff;padding:24px max(20px,calc((100% - 1100px)/2))}h1{margin:0;color:var(--brand-accent)}h2{margin-top:0}main{max-width:1140px;margin:auto;padding:var(--outer-gap)}section{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:16px}button,input,select{font:inherit}button{cursor:pointer;border:1px solid var(--control-line);background:var(--surface);color:var(--ink);border-radius:7px;padding:9px 12px}button.primary{background:var(--primary);color:var(--on-primary)}button:disabled{opacity:.45;cursor:default}input[type=text]{width:100%;padding:9px;border:1px solid var(--control-line);border-radius:6px}label{display:inline-flex;align-items:center;gap:6px;margin:5px 12px 5px 0}small,.muted{color:var(--muted)} .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px}.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0}.verb{border:1px solid var(--line);padding:12px;border-radius:8px;margin:10px 0}.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:8px}.good{color:var(--correct)}.bad{color:var(--incorrect)}.greek{font-family:Georgia,serif;font-size:22px}#printarea{display:none}@media print{header,main>section{display:none!important}#printarea{display:block!important}body{background:white;color:black}main{max-width:none;padding:0}table{width:100%;border-collapse:collapse}td,th{border:1px solid #aaa;padding:12px 5px}td{height:55px}.pagebreak{break-before:page}}@media(max-width:600px){main{padding:var(--outer-gap)}section{padding:13px}.fields{grid-template-columns:repeat(2,minmax(0,1fr))}}
 body { padding-bottom: var(--keyboard-height, 0px); }
 input[type=text] { color: var(--ink); background: var(--surface); }
@@ -173,7 +173,7 @@ main { padding-left: max(var(--outer-gap), env(safe-area-inset-left)); padding-r
   bottom: var(--viewport-inset, 0px);
   padding-left: max(8px, env(safe-area-inset-left), calc((100% - 570px) / 2));
   padding-right: max(8px, env(safe-area-inset-right), calc((100% - 570px) / 2));
-  max-height: min(calc(var(--visible-height, 100dvh) * .62), var(--targeted-dock-limit, 100dvh));
+  max-height: min(calc(var(--visible-height, 100dvh) * .62), var(--answer-dock-limit, 100dvh));
 }
 .score-heading p { margin: 0 0 6px; }
 .score-heading h3 { margin: 0 0 4px; font-size: clamp(1.35rem, 5vw, 1.8rem); }
@@ -299,7 +299,7 @@ main { padding-left: max(var(--outer-gap), env(safe-area-inset-left)); padding-r
   .keyboard-tools button { padding-inline: 5px; font-size: .8125rem; }
 }
 @media (max-height: 640px) {
-  #keyboard { max-height: min(calc(var(--visible-height, 100dvh) * .66), var(--targeted-dock-limit, 100dvh)); }
+  #keyboard { max-height: min(calc(var(--visible-height, 100dvh) * .66), var(--answer-dock-limit, 100dvh)); }
 }
 #keyboard[data-tutorial-step] {
   top: var(--viewport-top, 0px);
@@ -346,8 +346,6 @@ body:has(#keyboard[data-tutorial-step]) { overflow: hidden; }
   background: var(--surface); padding: 8px 0 max(8px, env(safe-area-inset-bottom)); border-top: 1px solid var(--line); }
 #card-title { scroll-margin-bottom: 70px; }
 
-[data-keyboard-layout="qwerty"] .letter-row-2 [data-action=backspace] { grid-column: span 2; }
-[data-keyboard-layout="alphabetical"] .letter-row-2 { grid-template-columns: repeat(10, minmax(0, 1fr)) minmax(0, 1.55fr); }
 .letter-row-2 [data-action=backspace] { min-height: 44px; }
 #keyboard-help[data-unseen] { background: var(--surface); border-color: var(--focus); }
 #keyboard-help { min-height: 44px; }
@@ -516,12 +514,96 @@ html:has(#session-results:not([hidden]) #results-compact:not([inert])) {
 #keyboard :is(.keyrow,.mark-buttons) button { border-radius: 6px; }
 .recall-identification button[aria-pressed=true],
 .progress-choices [aria-current] { box-shadow: inset 0 0 0 var(--selection-inset) var(--focus); }
+/* Shared Greek Keyboard r02, integrated with the Lab answer fields. */
+#keyboard .keyboard-tools { flex-wrap: wrap; gap: 2px; }
+#keyboard .keyboard-tools button { min-width: 44px; min-height: 44px; padding-inline: .4rem; background: transparent; border-color: transparent; }
+#keyboard .keyboard-tools [data-action=more] { margin: 0; }
+#keyboard .keyboard-tools [data-action=clear] { min-width: 5.2em; }
+#keyboard .keyboard-tools [data-action=context], #keyboard .keyboard-tools [data-action=hide] { margin-inline-start: auto; }
+#keyboard .keyboard-tools svg, #keyboard-help svg { display: inline-block; vertical-align: middle; }
+#keyboard .keyboard-bottom { display: grid; grid-template-columns: 56fr 44fr; }
+#keyboard .keyboard-bottom button { min-height: 44px; }
+#keyboard .letter-editor { min-height: 44px; padding-block: 0; }
+#keyboard .letter-scroll { flex: 1; min-height: 42px; align-items: center; touch-action: pan-x; scrollbar-width: none; }
+#keyboard .letter-end { flex: 0 0 44px; border: 0; background: transparent; }
+#keyboard .letter { position: relative; touch-action: pan-x; font: 400 1.375rem/1.2 Georgia, serif; }
+#keyboard .letter[aria-pressed=true] { background: var(--focus); color: var(--on-selection); }
+#keyboard .letter[data-insertion]::after { content: ""; position: absolute; inset-block: 1px; inset-inline-end: -3px; border-inline-end: 2px solid var(--focus); }
+#keyboard .mark-keys { display: flex; }
+#keyboard .mark-group { flex: var(--weight); }
+#keyboard .mark-buttons button[aria-pressed=true] { color: var(--focus); border-color: var(--focus); box-shadow: inset 0 0 0 1px var(--focus); font-weight: inherit; }
+#keyboard .keyrow [data-action=backspace] { min-height: 44px; }
+#keyboard .letter-row-0 { grid-template-columns: repeat(8, minmax(0, 1fr)); }
+#keyboard .letter-row-2 { grid-template-columns: minmax(26px, 1.15fr) repeat(8, minmax(0, 1fr)) minmax(32px, 1.45fr); }
+#keyboard[data-keyboard-layout=alphabetical] .letter-row-2 { grid-template-columns: minmax(26px, 1.15fr) repeat(9, minmax(0, 1fr)) minmax(32px, 1.45fr); }
+#keyboard button { border-radius: 6px; }
+#keyboard .keyboard-more { position: fixed; inset: auto; width: min(292px, calc(100vw - 16px)); margin: 0; color: var(--ink); }
+.keyboard-more fieldset { border: 0; padding: 0; margin: 0 0 .5rem; min-width: 0; }
+.keyboard-more .setting-options { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 6px; }
+.setting-options label { position: relative; display: grid; place-items: center; min-height: 44px; padding: .25rem; text-align: center; border: 1px solid var(--control-line); border-radius: 6px; overflow-wrap: anywhere; }
+.setting-options input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.setting-options label:has(:checked) { background: var(--focus); color: var(--on-selection); font-weight: 700; }
+.setting-options label:has(:focus-visible) { outline: 3px solid var(--focus); outline-offset: 2px; }
+.field-window { min-width: 0; overflow-x: auto; scrollbar-width: none; border: 1px solid var(--control-line); border-radius: 8px; background: var(--surface); }
+.field-window.active { border-color: var(--focus); }
+#practice .field-window input.study-field, #keyboard .field-window input.tutorial-word { display: block; max-width: none; min-width: 100%; border: 0; border-radius: 0; background: transparent; outline: none; box-shadow: none; }
+.field-window:has(input:focus-visible) { border-style: dashed; }
+#keyboard[data-tutorial-step] .letter-editor { border-color: var(--focus); outline: none; }
+#keyboard[data-tutorial-step] .mark-keys { outline: none; }
+.written-field { min-width: 0; }
+#grading-settings fieldset .option { position: relative; display: block; border-color: var(--control-line); }
+#grading-settings fieldset .option input { position: absolute; opacity: 0; inline-size: 1px; block-size: 1px; margin: 0; }
+#grading-settings fieldset .option:has(:checked) { color: var(--on-selection); background: var(--focus); font-weight: 700; }
+#grading-settings fieldset .option small { color: inherit; font-weight: 400; }
+#grading-settings fieldset .option:has(:focus-visible) { outline: 3px solid var(--focus); outline-offset: 2px; }
+@media(max-width:430px) { #keyboard .keyrow { gap: 2px; } #keyboard .mark-keys { gap: 4px; } }
+@media(max-width:430px) {
+  #keyboard .keyboard-tools button { padding-inline: .2rem; font-size: .8125rem; }
+  #keyboard .keyboard-tools [data-action=clear] { min-width: 3.75em; }
+  #keyboard .keyboard-tools [data-action=help] { font-size: .75rem; }
+  #keyboard .keyboard-tools [data-action=help] svg { width: 16px; }
+}
+/* Results and Review r02. Response state is independent from selection. */
+#session-results .study-disclosure { margin-block: var(--section-gap); }
+#session-results .study-disclosure > summary, #retry-options > summary { min-height: 44px; padding: .65rem .75rem; list-style: none; border: 1px solid var(--control-line); border-radius: 8px; display: flex; justify-content: space-between; align-items: center; cursor: pointer; }
+#session-results .study-disclosure > summary::-webkit-details-marker, #retry-options summary::-webkit-details-marker { display: none; }
+#session-results .study-disclosure > summary::after, #retry-options > summary::after { content: "⌄"; }
+#session-results details[open] > summary::after { transform: rotate(180deg); }
+#session-results .objective-score { font: 700 clamp(2.4rem, 7vw, 3.5rem)/1.1 system-ui; margin: 0; }
+.score-counts { gap: .4rem; }
+.result-metrics { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: var(--option-gap); }
+.result-metrics div { padding: .65rem; border: 1px solid var(--control-line); border-radius: 8px; background: var(--surface); }
+.result-metrics dt { font-weight: 600; }
+.result-metrics dd { font-size: 1.3rem; margin: 0; }
+.review-filter-count { margin-inline-start: auto; }
+#session-results .review-navigation { display: grid; grid-template-columns: 44px minmax(0,1fr) 44px; align-items: center; }
+.review-navigation > button { border-color: transparent; background: transparent; }
+.review-picker-container { position: relative; }
+#review-position { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .3rem; }
+#review-position .greek, #review-picker .greek { font-size: var(--type-greek); overflow-wrap: anywhere; }
+#review-picker { position: fixed; inset: auto; margin: 0; color: var(--ink); z-index: 2; max-height: min(40dvh, 18rem); overflow: auto; padding: .375rem; display: grid; gap: 4px; background: var(--surface); border: 1px solid var(--control-line); border-radius: 8px; }
+#review-picker button { display: flex; justify-content: space-between; gap: .35rem; align-items: center; text-align: start; }
+#review-picker button[aria-pressed=true] { box-shadow: inset 0 0 0 2px var(--focus); }
+#session-results .review-response { display: grid; grid-template-columns: minmax(0, 7rem) minmax(0,1fr); gap: var(--option-gap); padding: 0; border: 0; background: transparent; align-items: start; }
+#session-results .review-part { margin: 0; font: 600 var(--type-body)/1.3 system-ui; padding-block: .65rem; }
+.review-answer-stack { min-width: 0; display: grid; gap: var(--label-gap); }
+.review-answer { min-width: 0; min-height: 54px; padding: .45rem .65rem; border: 1px solid var(--control-line); border-radius: 8px; display: flex; justify-content: space-between; align-items: center; gap: .5rem; overflow-wrap: anywhere; background: var(--surface); }
+.review-answer .greek { font: 400 1.625rem/1.3 Georgia, serif; }
+.review-response[data-status=correct] .review-answer { background: var(--correct-fill); color: var(--correct); border-color: var(--correct); }
+.review-response[data-status=incorrect] .review-answer { background: var(--incorrect-fill); color: var(--incorrect); border-color: var(--incorrect); }
+#session-results .review-response .review-values { margin: 0; display: block; }
+#session-results .review-response .study-reference { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: var(--label-gap); }
+#session-results .review-response .study-reference dt { order: 1; margin-inline-start: auto; text-align: end; }
+#session-results .review-response .study-reference dd { overflow-wrap: anywhere; min-width: 0; }
+#session-results .review-response .definition-toggle { margin: 0; }
+#results-compact button { min-width: 0; }
+@media(max-width:375px) { #session-results .review-response { grid-template-columns: minmax(0,4.5rem) minmax(0,1fr); } }
 </style>
 <body class="study-module pp-module">
 <header id="lab-header">
   <div class="header-controls"><button type="button" id="practice-modes-back" onclick="openSetup('modes')" hidden><span aria-hidden="true">‹</span> Practice Modes</button>
   <button type="button" data-appearance-toggle aria-label="Dark Appearance" aria-pressed="false">Dark Appearance</button>
-  <button type="button" id="keyboard-help" class="study-utility">Keyboard Help</button></div>
+  <button type="button" id="keyboard-help" class="study-utility"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M5 9h2m2 0h2m2 0h2m2 0h2M5 12h2m2 0h2m2 0h2m2 0h2M8 15h8"/></svg> Keyboard Help</button></div>
   <div id="lab-brand"><div class="module-utilities"><a href="./">Let’s Get Greeky</a><small data-app-version></small></div>
   <h1>Principal Parts Lab</h1>
   <div>Leaving no principal part unexamined.</div></div>
@@ -616,9 +698,9 @@ html:has(#session-results:not([hidden]) #results-compact:not([inert])) {
         </div>
           <fieldset>
             <legend>Accents</legend>
-            <label class="option study-choice"><input class="study-choice-input" type="radio" name="accent" value="presence" checked><span>Require an Attempt (Default)<small>An accent must be present, but its type and placement are not graded.</small></span></label>
-            <label class="option study-choice"><input class="study-choice-input" type="radio" name="accent" value="strict"><span>Require Exact Accents<small>Accent type and placement must match an accepted answer.</small></span></label>
-            <label class="option study-choice"><input class="study-choice-input" type="radio" name="accent" value="ignore"><span>Ignore Accents<small>Accents are not considered when grading.</small></span></label>
+            <label class="option study-choice"><input type="radio" name="accent" value="presence" checked><span>Require an Attempt (Default)<small>An accent must be present, but its type and placement are not graded.</small></span></label>
+            <label class="option study-choice"><input type="radio" name="accent" value="strict"><span>Require Exact Accents<small>Accent type and placement must match an accepted answer.</small></span></label>
+            <label class="option study-choice"><input type="radio" name="accent" value="ignore"><span>Ignore Accents<small>Accents are not considered when grading.</small></span></label>
           </fieldset>
         <button onclick="restoreGrading()">Restore Default Grading Settings</button>
       </div>
@@ -651,17 +733,20 @@ html:has(#session-results:not([hidden]) #results-compact:not([inert])) {
 <section id="session-results" aria-labelledby="results-title" hidden>
   <h2 id="results-title" tabindex="-1">Session Results</h2>
   <div id="result-actions"></div>
-  <div id="review-controls"></div>
-  <div id="answer-review"></div>
+  <details id="result-review" class="study-disclosure">
+    <summary id="result-review-label">Review Answers</summary>
+    <div id="review-controls"></div>
+    <div id="answer-review"></div>
+  </details>
   <div id="study-result-options" hidden></div>
   <details id="retry-options" hidden>
-    <summary>More Practice Options</summary>
+    <summary>Practice Options</summary>
     <div class="bar" id="repeat-round" hidden><button onclick="run(pool)">Repeat This Round’s Verbs</button></div>
     <fieldset><legend>Select Verbs to Repeat</legend><div id="retry-verbs"></div></fieldset>
     <button id="retry-selected">Repeat Selected Verbs</button>
   </details>
   <nav class="results-nav" id="results-nav" aria-label="Next Round"></nav>
-  <nav id="results-compact" aria-label="Next Round" inert></nav>
+  <nav id="results-compact" aria-label="Next Round" hidden inert></nav>
 </section>
 <section id="keyboard" aria-label="Greek Keyboard" hidden></section>
 <dialog id="confirmation" aria-labelledby="confirmation-title" aria-describedby="confirmation-message">
@@ -675,7 +760,7 @@ html:has(#session-results:not([hidden]) #results-compact:not([inert])) {
 </dialog>
 <div id="printarea"></div></main>
 <script src="guidance.js"></script>
-<script src="greek-keyboard.js?v=0.19.4"></script>
+<script src="greek-keyboard.js?v=0.20.0"></script>
 <script>
 const data=[['λύω','λύσω','ἔλυσα','λέλυκα','λέλυμαι','ἐλύθην','loosen, release'],['παιδεύω','παιδεύσω','ἐπαίδευσα','πεπαίδευκα','πεπαίδευμαι','ἐπαιδεύθην','educate, train'],['λαμβάνω','λήψομαι','ἔλαβον','εἴληφα','εἴλημμαι','ἐλήφθην','take, receive'],['γράφω','γράψω','ἔγραψα','γέγραφα','γέγραμμαι','ἐγράφην','write'],['πέμπω','πέμψω','ἔπεμψα','πέπομφα','πέπεμμαι','ἐπέμφθην','send'],['ἄγω','ἄξω','ἤγαγον','ἦχα','ἦγμαι','ἤχθην','lead, bring'],['φέρω','οἴσω','ἤνεγκον','ἐνήνοχα','ἐνήνεγμαι','ἠνέχθην','carry, bear'],['ὁράω','ὄψομαι','εἶδον','ἑώρακα','ἑώραμαι','ὤφθην','see'],['ἀκούω','ἀκούσομαι','ἤκουσα','ἀκήκοα','—','ἠκούσθην','hear'],['εἰμί','ἔσομαι','—','—','—','—','be']];
 const $ = id => document.getElementById(id);
@@ -1010,6 +1095,8 @@ function showResults(summary, written = false) {
   unfinished = false;
   window.removeEventListener('beforeunload', warnBeforeExit);
   $('result-actions').innerHTML = summary;
+  $('result-review').open = false;
+  $('result-review-label').textContent = written ? 'Review Answers' : 'Review Cards';
   $('retry-options').hidden = !written;
   $('study-result-options').hidden = true;
   showView('session-results', 'results-title');
@@ -1020,20 +1107,25 @@ const reviewControls = $('review-controls');
 const resultsFooter = $('results-nav');
 const compactFooter = $('results-compact');
 const footerActions = {
-  missed: {label: '', run: null},
+  missed: {label: 'Practice Missed', run: null},
+  unsorted: {label: 'Practice Unsorted', run: null},
+  learning: {label: 'Practice Still Learning', run: null},
   restart: {label: 'Restart Full Set', run: () => run(original)},
   setup: {label: 'Return to Practice Modes', run: () => openSetup('modes')}
 };
 
-function resultButton(action) {
-  return `<button type="button" data-result="${action}">${esc(footerActions[action].label)}</button>`;
+function renderResultActions(keys) {
+  const markup = keys.map((key, i) =>
+    `<button type="button" class="${i === keys.length - 1 ? 'primary' : ''}" data-result="${key}">${footerActions[key].label}</button>`).join('');
+  const active = document.activeElement;
+  const activeFooter = resultsFooter.contains(active) ? resultsFooter : compactFooter.contains(active) ? compactFooter : null;
+  const focusedAction = activeFooter ? active.dataset.result : null;
+  resultsFooter.innerHTML = `<button type="button" class="study-utility" data-result="setup">${footerActions.setup.label}</button>` + markup;
+  compactFooter.innerHTML = `<div class="compact-actions-inner">${markup}</div>`;
+  if (focusedAction) (activeFooter.querySelector(`[data-result="${focusedAction}"]`) ?? activeFooter.querySelector('.primary'))?.focus({preventScroll: true});
+  updateResultsFooter();
 }
 
-resultsFooter.innerHTML = ['setup', 'restart', 'missed'].map(resultButton).join('');
-compactFooter.innerHTML = `<div class="compact-actions-inner">
-  ${resultButton('missed')}${resultButton('restart')}
-  <details><summary>More</summary><div>${resultButton('restart')}${resultButton('setup')}</div></details>
-</div>`;
 for (const footer of [resultsFooter, compactFooter]) {
   footer.addEventListener('click', event => {
     const action = event.target.closest('[data-result]')?.dataset.result;
@@ -1041,34 +1133,14 @@ for (const footer of [resultsFooter, compactFooter]) {
   });
 }
 
-const resultsMore = compactFooter.querySelector('details');
-document.addEventListener('click', event => {
-  if (resultsMore.open && !compactFooter.contains(event.target)) resultsMore.open = false;
-});
-compactFooter.addEventListener('keydown', event => {
-  if (event.key === 'Escape' && resultsMore.open) {
-    resultsMore.open = false;
-    resultsMore.querySelector('summary').focus();
-  }
-});
-
-function missedAction(ids, retry = () => run(ids)) {
-  const hasMissed = ids.length > 0;
-  footerActions.missed.label = `Practice Missed (${ids.length} ${ids.length === 1 ? 'Verb' : 'Verbs'})`;
-  footerActions.missed.run = hasMissed ? retry : null;
-  for (const footer of [resultsFooter, compactFooter]) {
-    const button = footer.querySelector('[data-result=missed]');
-    const restart = footer.querySelector('[data-result=restart]');
-    const focusMissed = button === document.activeElement && !hasMissed;
-    button.textContent = footerActions.missed.label;
-    button.hidden = !hasMissed;
-    button.classList.toggle('primary', hasMissed);
-    restart.classList.toggle('primary', !hasMissed);
-    if (footer === compactFooter) {
-      restart.hidden = hasMissed;
-      footer.querySelector('details [data-result=restart]').hidden = !hasMissed;
-    }
-    if (focusMissed) restart.focus({preventScroll: true});
+function missedAction(ids) {
+  footerActions.missed.run = ids.length ? () => run(ids) : null;
+  renderResultActions(ids.length ? ['restart', 'missed'] : ['restart']);
+  const missed = resultsFooter.querySelector('[data-result=missed]');
+  const accessibleLabel = `Practice Missed (${quantity(ids.length, 'Verb')})`;
+  if (missed) {
+    missed.setAttribute('aria-label', accessibleLabel);
+    compactFooter.querySelector('[data-result=missed]').setAttribute('aria-label', accessibleLabel);
   }
 }
 
@@ -1078,64 +1150,82 @@ function updateResultsFooter() {
   footerFrame = requestAnimationFrame(() => {
     footerFrame = undefined;
     if ($('session-results').hidden) return;
-    const dockHeight = compactFooter.offsetHeight;
-    const visibleBottom = window.visualViewport
-      ? window.visualViewport.offsetTop + window.visualViewport.height : window.innerHeight;
-    if (practiceMode === 'worksheet' && window.visualViewport?.scale === 1) {
-      // Use the rendered edge so browsers that already follow the visual viewport
-      // do not receive a second offset. Safe-area padding stays inside the dock.
-      const previous = parseFloat(compactFooter.style.getPropertyValue('--review-bottom')) || 0;
-      const next = previous + compactFooter.getBoundingClientRect().bottom - visibleBottom;
-      setViewportLength(compactFooter.style, '--review-bottom', next);
-    } else {
-      compactFooter.style.removeProperty('--review-bottom');
-    }
-    const fullVisible = resultsFooter.getBoundingClientRect().top <= visibleBottom - dockHeight;
-    document.documentElement.style.setProperty('--review-dock-height', `${fullVisible ? 0 : dockHeight}px`);
-    if (compactFooter.inert === fullVisible && resultsFooter.inert !== fullVisible) return;
+    const viewport = window.visualViewport;
+    const top = viewport?.offsetTop ?? 0;
+    const height = viewport?.height ?? innerHeight;
+    const bottom = top + height;
+    const bounds = resultsFooter.getBoundingClientRect();
+    const fullInView = bounds.bottom > top && bounds.top < bottom;
+    const wasCompact = !compactFooter.hidden;
     const active = document.activeElement;
-    const outgoing = fullVisible ? compactFooter : resultsFooter;
-    const incoming = fullVisible ? resultsFooter : compactFooter;
-    const transfer = outgoing.contains(active);
-    incoming.inert = false;
-    if (transfer) {
-      const action = active.dataset.result;
-      const more = compactFooter.querySelector('details');
-      if (!fullVisible && (action === 'setup' || action === 'restart')) more.open = true;
-      const equivalent = [...incoming.querySelectorAll('[data-result]')].find(button =>
-        button.dataset.result === action && !button.hidden);
-      (equivalent ?? incoming.querySelector('button:not([hidden])')).focus({preventScroll: true});
+    const action = active.closest('[data-result]')?.dataset.result;
+    compactFooter.hidden = !$('result-review').open || fullInView || bounds.top <= bottom;
+    if (!compactFooter.hidden) {
+      const oldInset = parseFloat(compactFooter.style.getPropertyValue('--review-bottom')) || 0;
+      setViewportLength(compactFooter.style, '--review-bottom', oldInset + compactFooter.getBoundingClientRect().bottom - bottom);
     }
-    outgoing.inert = true;
-    if (fullVisible) compactFooter.querySelector('details').open = false;
+    positionReviewPicker();
+    const dockHeight = compactFooter.offsetHeight;
+    if (dockHeight > height * .32) compactFooter.hidden = true;
+    setViewportLength(document.documentElement.style, '--review-dock-height', compactFooter.hidden ? 0 : dockHeight);
+    resultsFooter.inert = !compactFooter.hidden;
+    compactFooter.inert = compactFooter.hidden;
+    if (action && wasCompact !== !compactFooter.hidden) {
+      const incoming = compactFooter.hidden ? resultsFooter : compactFooter;
+      incoming.querySelector(`[data-result="${action}"]`)?.focus({preventScroll: true});
+    }
   });
 }
+$('result-review').addEventListener('toggle', updateResultsFooter);
 window.addEventListener('scroll', updateResultsFooter, {passive: true});
 window.addEventListener('resize', updateResultsFooter);
 window.visualViewport?.addEventListener('resize', updateResultsFooter);
-window.visualViewport?.addEventListener('scroll', () => {
-  if (practiceMode === 'worksheet') updateResultsFooter();
-});
-new ResizeObserver(updateResultsFooter).observe(compactFooter);
+window.visualViewport?.addEventListener('scroll', updateResultsFooter);
 
-function mountReview(units, {unitLabel, missedLabel = 'Review Missed', render}) {
-  let missedOnly = false;
+function positionReviewPicker() {
+  const picker = $('review-picker');
+  if (!picker || picker.hidden) return;
+  if (!$('result-review').open) {
+    picker.hidePopover();
+    picker.hidden = true;
+    $('review-position').setAttribute('aria-expanded', 'false');
+    return;
+  }
+  const viewport = window.visualViewport;
+  const top = viewport?.offsetTop ?? 0;
+  const bottom = top + (viewport?.height ?? innerHeight) - compactFooter.offsetHeight;
+  const rect = $('review-position').getBoundingClientRect();
+  const below = bottom - rect.bottom - 8;
+  const above = rect.top - top - 8;
+  const openAbove = below < Math.min(picker.scrollHeight, 320) && above > below;
+  picker.style.left = rect.left + 'px';
+  picker.style.width = rect.width + 'px';
+  picker.style.maxHeight = Math.max(44, Math.min(openAbove ? above : below, 320)) + 'px';
+  picker.style.top = openAbove ? 'auto' : rect.bottom + 4 + 'px';
+  picker.style.bottom = openAbove ? innerHeight - rect.top + 4 + 'px' : 'auto';
+}
+
+function mountReview(units, {unitLabel, filters = [['all','Review All',() => true],['missed','Review Missed',unit => unit.missed()]], render}) {
+  let activeFilter = filters[0];
   let current = units[0];
   reviewControls.innerHTML = `<fieldset class="review-filters">
     <legend class="visually-hidden">Review Filter</legend>
-    <label class="study-choice"><input class="study-choice-input" type="radio" name="review" value="all" checked>Review All</label>
-    <label class="study-choice"><input class="study-choice-input" type="radio" name="review" value="missed">${missedLabel}</label>
+    ${filters.map(([key,label,includes], i) => `<label class="study-choice"><input class="study-choice-input" type="radio" name="review" value="${key}" ${i ? '' : 'checked'}><span>${label}</span><span class="review-filter-count" data-filter-count="${key}">${units.filter(includes).length}</span></label>`).join('')}
   </fieldset>`;
-  answerReview.innerHTML = `<h3 id="review-title" class="review-title" tabindex="-1"></h3>
+  answerReview.innerHTML = `<h3 id="review-title" class="visually-hidden" tabindex="-1"></h3>
     <nav class="review-navigation" aria-label="${unitLabel} Review">
-      <div><button type="button" id="review-previous" aria-label="Previous ${unitLabel}">←</button><small id="previous-review-label" aria-hidden="true"></small></div>
-      <select id="review-position" aria-label="Review ${unitLabel}"></select>
-      <div><button type="button" id="review-next" aria-label="Next ${unitLabel}">→</button><small id="next-review-label" aria-hidden="true"></small></div>
+      <button type="button" id="review-previous" aria-label="Previous ${unitLabel}">←</button>
+      <div class="review-picker-container">
+        <button type="button" id="review-position" aria-expanded="false" aria-controls="review-picker"></button>
+        <div id="review-picker" popover="manual" role="group" aria-label="Go to ${unitLabel}" hidden></div>
+      </div>
+      <button type="button" id="review-next" aria-label="Next ${unitLabel}">→</button>
     </nav>
     <div id="review-item"></div>
     <p id="review-empty" role="status" hidden></p>
     <p id="review-position-status" class="visually-hidden" role="status"></p>`;
   const position = $('review-position');
+  const picker = $('review-picker');
   const previous = $('review-previous');
   const next = $('review-next');
   const title = $('review-title');
@@ -1143,13 +1233,16 @@ function mountReview(units, {unitLabel, missedLabel = 'Review Missed', render}) 
   let collection = [];
   let rendered;
   function refresh(focusOnMove = false) {
-    collection = missedOnly ? units.filter(unit => unit.missed()) : units;
+    collection = units.filter(activeFilter[2]);
+    for (const [key,,includes] of filters) {
+      reviewControls.querySelector(`[data-filter-count="${key}"]`).textContent = units.filter(includes).length;
+    }
     if (!collection.includes(current)) current = collection[0];
     const index = collection.indexOf(current);
     const empty = !current;
     for (const component of [title, nav, $('review-item')]) component.hidden = empty;
     $('review-empty').hidden = !empty;
-    $('review-empty').textContent = missedOnly ? 'Nothing to review in this group.' : 'No items in this round.';
+    $('review-empty').textContent = activeFilter[0] !== 'all' ? 'Nothing to review in this group.' : 'No items in this round.';
     $('review-position-status').textContent = empty ? '' : `${unitLabel} ${index + 1} of ${collection.length}: ${current.title}`;
     if (!empty) {
       const [form, prompt] = current.title.split(' · ');
@@ -1157,13 +1250,12 @@ function mountReview(units, {unitLabel, missedLabel = 'Review Missed', render}) 
       greek.lang = 'grc';
       greek.textContent = form;
       title.replaceChildren(greek, prompt ? ' · ' + prompt : '');
-      position.replaceChildren(...collection.map((unit, i) =>
-        new Option(`${i + 1}/${collection.length} · ${unit.title}`, i)));
-      position.value = index;
+      position.innerHTML = `<span class="greek" lang="grc">${esc(form)}</span><small>${index + 1} of ${collection.length}</small>`;
+      position.setAttribute('aria-label', `Go to ${unitLabel}: ${current.title}, ${index + 1} of ${collection.length}`);
+      picker.innerHTML = collection.map((unit, i) =>
+        `<button type="button" data-review-index="${i}" aria-pressed="${i === index}"><span class="greek" lang="grc">${esc(unit.title)}</span><small>${esc(unit.description?.() ?? (unit.missed() ? 'Needs review' : ''))}</small></button>`).join('');
       previous.disabled = index === 0;
       next.disabled = index === collection.length - 1;
-      $('previous-review-label').textContent = collection[index - 1]?.short ?? '';
-      $('next-review-label').textContent = collection[index + 1]?.short ?? '';
       if (current !== rendered) $('review-item').innerHTML = render(current);
     }
     if (focusOnMove && (empty || current !== rendered)) {
@@ -1183,9 +1275,35 @@ function mountReview(units, {unitLabel, missedLabel = 'Review Missed', render}) 
   }
   previous.onclick = () => go(collection.indexOf(current) - 1);
   next.onclick = () => go(collection.indexOf(current) + 1);
-  position.onchange = () => go(+position.value);
+  function togglePicker(open, restoreFocus = false) {
+    if (open) {
+      picker.hidden = false;
+      picker.showPopover();
+      positionReviewPicker();
+      picker.querySelector('[aria-pressed=true]')?.focus({preventScroll: true});
+    } else {
+      picker.hidePopover();
+      picker.hidden = true;
+    }
+    position.setAttribute('aria-expanded', String(open));
+    if (restoreFocus) position.focus({preventScroll: true});
+  }
+  position.onclick = () => togglePicker(picker.hidden);
+  picker.onclick = event => {
+    const option = event.target.closest('[data-review-index]');
+    if (!option) return;
+    go(+option.dataset.reviewIndex);
+    togglePicker(false, true);
+  };
+  nav.onkeydown = event => {
+    if (event.key === 'Escape' && !picker.hidden) togglePicker(false, true);
+  };
+  $('session-results').onclick = event => {
+    if (!nav.contains(event.target) && !picker.hidden) togglePicker(false);
+  };
   reviewControls.onchange = event => {
-    missedOnly = event.target.value === 'missed';
+    activeFilter = filters.find(([key]) => key === event.target.value) ?? filters[0];
+    togglePicker(false);
     refresh();
   };
   refresh();
@@ -1287,15 +1405,16 @@ function initWrittenRound() {
   renderWrittenPractice();
 }
 
-function field(index, last) {
+function field(index) {
   const question = questions[index];
   const attributes = question.p === 6
-    ? `class="study-field" lang="en" inputmode="text" enterkeyhint="${last ? 'done' : 'next'}" autocorrect="off"`
+    ? `class="study-field" lang="en" inputmode="text" ${index < questions.length - 1 ? 'enterkeyhint="next" ' : ''}autocorrect="off"`
     : 'class="greek study-field" lang="grc" inputmode="none"';
   const label = practiceMode === 'worksheet' ? question.prompt : question.prompt.replace(/ PP$/, ' Principal Part');
+  const greek = question.p !== 6;
   return `<div class="written-field"><label class="field-label study-field-label" for="a${index}">${esc(label)}</label>
-    <input type="text" ${attributes} id="a${index}" data-answer-index="${index}" value="${esc(writtenAnswers[index])}"
-      autocomplete="off" autocapitalize="off" spellcheck="false"></div>`;
+    ${greek ? '<div class="field-window">' : ''}<input type="text" ${attributes} id="a${index}" data-answer-index="${index}" value="${esc(writtenAnswers[index])}"
+      autocomplete="off" autocapitalize="off" spellcheck="false">${greek ? '</div>' : ''}</div>`;
 }
 
 function cardState(card) {
@@ -1315,11 +1434,11 @@ function identificationMarkup(index) {
   </fieldset>`;
 }
 
-function cardMarkup(card, last) {
+function cardMarkup(card) {
   const worksheet = practiceMode === 'worksheet';
   return `<div class="verb ${worksheet ? '' : 'recall-card'}">
     <h3 class="written-card-title study-prompt" tabindex="-1" lang="grc">${esc(card.title)}</h3>
-    <div class="${worksheet ? 'fields' : ''}">${card.fields.map(index => field(index, index === last)).join('')}</div>
+    <div class="${worksheet ? 'fields' : ''}">${card.fields.map(field).join('')}</div>
     ${practiceIdentify ? identificationMarkup(card.fields[0]) : ''}
   </div>`;
 }
@@ -1346,13 +1465,13 @@ function renderWrittenPractice() {
     </details>
     <button type="button" data-step="1" aria-label="Go to Next ${unit}" ${next}>→</button>
   </nav>` : ''}
-  ${focused ? cardMarkup(card, card.fields.at(-1))
-    : writtenCards.map(item => cardMarkup(item, item.fields.at(-1))).join('') || '<p>No questions match this selection.</p>'}
+  ${focused ? cardMarkup(card)
+    : writtenCards.map(cardMarkup).join('') || '<p>No questions match this selection.</p>'}
   <nav class="written-nav study-pair" aria-label="Written Practice Navigation">
     ${multiple ? `<button class="study-action" id="previous-card" data-step="-1" ${previous}><span aria-hidden="true">←</span> Previous ${unit}</button>` : ''}
     ${multiple && !next
-      ? `<button class="primary study-action" id="next-card" data-step="1">Next ${unit} <span aria-hidden="true">→</span></button>`
-      : '<button class="primary study-action" id="session-submit">Check Answers</button>'}
+      ? `<button class="primary study-action" id="next-card" data-step="1">Next <span aria-hidden="true">→</span></button>`
+      : '<button class="primary study-action" id="session-submit">Submit</button>'}
   </nav>`;
   practice.querySelectorAll('[data-step]').forEach(button => {
     button.onclick = () => goToCard(writtenCard + +button.dataset.step);
@@ -1422,7 +1541,7 @@ function goToAnswer(index, identification = false) {
 function focusIdentification() {
   dismissAnswerKeyboard();
   const group = $('identify-response');
-  const choice = group.querySelector('[aria-pressed=true]') ?? group.querySelector('button');
+  const choice = group.querySelector('button:not(:disabled)');
   choice.focus({preventScroll: true});
   group.scrollIntoView({block: 'nearest'});
 }
@@ -1485,26 +1604,32 @@ function renderRevealResults() {
   const learning = studyCards('learning');
   const known = studyCards('known');
   const unclassified = pool.length - study.classifications.size;
-  missedAction(learning);
+  const unsorted = pool.filter(id => !study.classifications.has(id));
+  footerActions.unsorted.run = () => run(unsorted);
+  footerActions.learning.run = () => run(learning);
   showResults(`<h3>Study Round Complete</h3>
     <ul class="score-counts" aria-label="Card Classifications">
       <li>Still Learning: ${learning.length}</li><li>Got It: ${known.length}</li><li>Unsorted: ${unclassified}</li>
     </ul>`);
   const units = pool.map(id => ({
     id, title: data[id][0], short: data[id][0],
-    missed: () => study.classifications.get(id) === 'learning'
+    missed: () => study.classifications.get(id) === 'learning',
+    description: () => studyGroups[study.classifications.get(id)] ?? 'Unsorted'
   }));
   mountReview(units, {
     unitLabel: 'Card',
-    missedLabel: 'Review Still Learning',
+    filters: [['all','Review All',() => true],['learning','Still Learning',unit => unit.missed()],
+      ['known','Got It',unit => study.classifications.get(unit.id) === 'known'],
+      ['unsorted','Unsorted',unit => !study.classifications.has(unit.id)]],
     render: unit => `<p>${studyGroups[study.classifications.get(unit.id)] ?? 'Unsorted'}</p>
-      <details class="review-card"><summary>Show Forms</summary><dl class="reveal-reference">
-        ${practiceParts.map(part => `<div><dt>${partLabel(part)}</dt>
-          <dd class="${part === 6 ? '' : 'greek'}" lang="${part === 6 ? 'en' : 'grc'}">${esc(data[unit.id][part])}</dd></div>`).join('')}
-      </dl></details>`
+      <dl class="reveal-reference">
+        ${practiceParts.map(part => `<div class="review-response"><dt class="review-part">${partLabel(part)}</dt>
+          <dd class="review-answer ${part === 6 ? '' : 'greek'}" lang="${part === 6 ? 'en' : 'grc'}">${esc(data[unit.id][part])}</dd></div>`).join('')}
+      </dl>`
   });
+  renderResultActions(['restart', ...(unsorted.length ? ['unsorted'] : []), ...(learning.length ? ['learning'] : [])]);
   $('study-result-options').hidden = false;
-  $('study-result-options').innerHTML = studyGroupActions();
+  $('study-result-options').innerHTML = `<details class="study-disclosure"><summary>Practice Options</summary>${studyGroupActions()}</details>`;
 }
 
 $('study-result-options').addEventListener('click', event => {
@@ -1840,13 +1965,13 @@ function submitAnswers() {
     grade();
     return;
   }
-  $('session-submit').focus({preventScroll: true});
+  $('session-submit')?.focus({preventScroll: true});
   confirmInApp({
-    title: 'Check Answers?',
+    title: 'Submit Answers?',
     counts: [['Answered', `${answered}/${total}`], ['Unanswered', `${unanswered.length}/${total}`]],
     action: 'Submit Anyway',
     onConfirm: grade,
-    cancel: 'Continue Practicing',
+    cancel: 'Continue Practice',
     reviewUnanswered: () => goToAnswer(unanswered[0].index, unanswered[0].identification)
   });
 }
@@ -1890,48 +2015,50 @@ function grade() {
 
 function reviewCard(answer, index) {
   const definition = answer.p === 6;
-  const prompt = answer.prompt;
+  const prompt = practiceMode === 'worksheet' && !definition ? ordinals[answer.p] : answer.prompt;
+  const note = answer.note === 'This form does not match the expected answer.' ? '' : answer.note;
   const status = outcomes.find(([key]) => key === answer.status)?.[1] ?? 'Self-assessed';
   const language = definition || answer.kind === 'identification' ? 'en' : 'grc';
   const typography = language === 'grc' ? 'greek' : '';
   const heading = practiceMode === 'reverse' ? 'h5' : 'h4';
-  return `<article class="review-card" data-status="${answer.status}" aria-labelledby="review-prompt-${index}">
-    <div class="review-heading">
-      <${heading} id="review-prompt-${index}">${esc(prompt)}</${heading}>
-      <span class="review-status">${status}<span class="study-evaluation-mark" aria-hidden="true">${answer.status === 'correct' ? ' ✓' : answer.status === 'incorrect' ? ' ×' : ''}</span></span>
+  return `<article class="review-card review-response" data-status="${answer.status}" aria-labelledby="review-prompt-${index}">
+    <${heading} class="review-part" id="review-prompt-${index}">${esc(prompt)}</${heading}>
+    <div class="review-answer-stack">
+      <div class="review-answer" role="group" aria-label="${definition ? 'Your Definition' : status}">
+        <span class="${answer.value.trim() ? typography : 'blank-value'}" lang="${answer.value.trim() ? language : 'en'}">${answer.value.trim() ? esc(answer.value) : 'Unanswered'}</span>
+        ${definition ? '' : `<span aria-hidden="true">${answer.status === 'correct' ? '✓' : answer.status === 'incorrect' ? '×' : '—'}</span>`}
+      </div>
+      ${answer.status !== 'correct' || note ? `<dl class="review-values"><div class="study-reference"><dt>${definition ? 'Reference' : 'Expected'}<span class="visually-hidden"> Answer</span></dt><dd class="${typography}" lang="${language}">${esc([answer.answer].flat().join(' · '))}</dd></div></dl>` : ''}
+      ${answer.kind === 'identification' && answer.status === 'correct' && answer.answer.length > 1
+        ? `<p>Accepted positions: ${esc(answer.answer.join(' · '))}</p>` : ''}
+      ${note ? `<p class="review-note">${esc(note)}</p>` : ''}
+      ${definition ? `<label class="definition-toggle study-choice"><input class="study-choice-input" type="checkbox" data-answer="${index}" ${answer.missed ? 'checked' : ''}>Definition Missed</label>` : ''}
     </div>
-    ${answer.status === 'correct' && !answer.note
-    ? `<p class="correct-form ${typography}" lang="${language}">${esc(answer.value)}</p>`
-    : `<dl class="review-values">
-      <div class="submitted-answer"><dt>Your Answer</dt><dd class="${typography}" lang="${answer.value.trim() ? language : 'en'}">${answer.value.trim() ? esc(answer.value) : '<span class="blank-value">Left blank</span>'}</dd></div>
-      <div class="study-reference"><dt>${definition ? 'Reference Answer' : 'Expected Answer'}</dt><dd class="${typography}" lang="${language}">${esc([answer.answer].flat().join(' · '))}</dd></div>
-    </dl>`}
-    ${answer.kind === 'identification' && answer.status === 'correct' && answer.answer.length > 1
-      ? `<p>Accepted positions: ${esc(answer.answer.join(' · '))}</p>` : ''}
-    ${answer.note ? `<p class="review-note">${esc(answer.note)}</p>` : ''}
-    ${definition ? `<label class="definition-toggle study-choice"><input class="study-choice-input" type="checkbox" data-answer="${index}" ${answer.missed ? 'checked' : ''}>Definition Missed</label>` : ''}
   </article>`;
+
 }
 
 function renderWrittenResults(answers, counts, total) {
   const hasDefinitions = answers.some(answer => answer.p === 6);
-  const score = total ? `${Math.round(counts.correct / total * 100)}% correct` : 'No principal part forms to score';
-  const breakdown = practiceIdentify ? `<p>${quantity(answers.length, 'question')} · ${total} assessed answers</p>
-    <dl class="recall-breakdown">
-      <div><dt>1st PP Recall</dt><dd>${answers.filter(answer => answer.status === 'correct').length}/${answers.length}</dd></div>
-      <div><dt>Principal Part Identification</dt><dd>${answers.filter(answer => answer.identification.status === 'correct').length}/${answers.length}</dd></div>
-    </dl>` : '';
-  showResults(`<div class="score-heading">
-    <p class="muted">Round ${round}</p>
-    <h3>${counts.correct} of ${practiceIdentify ? total : quantity(total, 'form')} correct</h3>
-    <p>${score}</p>
-    ${breakdown}
-  </div>
+  const score = total ? `${Math.round(counts.correct / total * 100)}%` : 'No principal part forms to score';
+  const breakdown = new Map();
+  for (const answer of answers) {
+    if (answer.p === 6) continue;
+    const category = practiceMode === 'reverse' ? '1st PP Recall' : partLabel(answer.p);
+    if (!breakdown.has(category)) breakdown.set(category, []);
+    breakdown.get(category).push(answer.status);
+    if (answer.identification) {
+      if (!breakdown.has('Principal Part Identification')) breakdown.set('Principal Part Identification', []);
+      breakdown.get('Principal Part Identification').push(answer.identification.status);
+    }
+  }
+  showResults(`<div class="score-heading"><h3 class="objective-score" aria-label="${score} objective accuracy">${score}</h3></div>
   <div class="score-bar" aria-hidden="true">${outcomes.map(([key]) =>
     counts[key] ? `<span class="${key}" style="flex-grow:${counts[key]}"></span>` : '').join('')}</div>
   <ul class="score-counts" aria-label="Assessed Answer Counts">${outcomes.map(([key, label]) =>
-    `<li class="${key}">${label} ${counts[key]}</li>`).join('')}</ul>
-  <p id="verbs-needing-review"></p>
+    `<li class="${key}">${counts[key]} ${label}</li>`).join('')}</ul>
+  <dl class="result-metrics"><div><dt>Correct Verbs</dt><dd id="verbs-correct"></dd></div><div><dt>Missed Verbs</dt><dd id="verbs-needing-review"></dd></div></dl>
+  ${breakdown.size ? `<details class="study-disclosure"><summary>Principal Parts Breakdown</summary><dl class="recall-breakdown">${[...breakdown].map(([label, outcomes]) => `<div><dt>${esc(label)}</dt><dd>${outcomes.filter(status => status === 'correct').length} / ${outcomes.length}</dd></div>`).join('')}</dl></details>` : ''}
   ${hasDefinitions ? '<p><small>Definitions are self-assessed and excluded from the score.</small></p>' : ''}
   <p class="completion-message" id="perfect-round" hidden>Perfect round! May the optative be with you.</p>`, true);
   const groups = new Map();
@@ -1966,7 +2093,8 @@ function renderWrittenResults(answers, counts, total) {
     const missedAnswers = answers.filter(answer => answer.missed);
     const missedVerbs = new Set(missedAnswers.map(answer => answer.i));
     const targets = pool.filter(id => missedVerbs.has(id));
-    $('verbs-needing-review').textContent = `${quantity(targets.length, 'verb')} to review`;
+    $('verbs-needing-review').textContent = targets.length;
+    $('verbs-correct').textContent = verbIds.length - targets.length;
     missedAction(targets);
     $('perfect-round').hidden = !total || missedAnswers.length > 0 || answers.some(answer => !answer.value.trim());
     $('repeat-round').hidden = pool.length === original.length || missedVerbs.size === pool.length;
@@ -1996,7 +2124,7 @@ function renderWrittenResults(answers, counts, total) {
 
 function historyView(){$('history').innerHTML=read('history',[]).slice(0,5).map(h=>`<p><small>${esc(h.date)} · ${esc(h.mode)} · ${h.n}/${h.total}</small></p>`).join('')}
 const keyboard = $('keyboard');
-const greekKeyboard = new GreekKeyboard(keyboard, {
+const greekKeyboard = new IntegratedGreekKeyboard(keyboard, {
   storageKey: 'greeky-keyboard-layout',
   singleAccent: true,
   contextualAction: {
@@ -2005,7 +2133,8 @@ const greekKeyboard = new GreekKeyboard(keyboard, {
     available: () => practiceMode === 'worksheet' || practiceMode === 'target',
     run: (field, replace) => {
       replace('—');
-      advanceFromKeyboard(field);
+      const next = followingAnswer(field);
+      if (next) goToAnswer(+next.dataset.answerIndex);
     }
   },
   onAdvance: advanceFromKeyboard,
@@ -2013,7 +2142,7 @@ const greekKeyboard = new GreekKeyboard(keyboard, {
     for (const id of ['lab-header', 'resume-bar', 'practice-modes-view', 'session', 'session-results']) $(id).inert = active;
     if (!active) updateKeyboardHelp();
   },
-  onUpdate: () => showActiveField()
+  onUpdate: () => { updateKeyboardHelp(); showActiveField(); }
 });
 const viewport = window.visualViewport;
 let keyboardFrame;
@@ -2025,6 +2154,9 @@ let lastVisibleTop;
 
 function updateKeyboardHelp() {
   const button = $('keyboard-help');
+  button.hidden = !keyboard.hidden;
+  const submit = $('session-submit');
+  if (submit) submit.hidden = !keyboard.hidden && keyboard.querySelector('[data-action=advance]')?.textContent === 'Submit';
   button.toggleAttribute('data-unseen', !GreekyGuidance.dismissed(GreekKeyboard.tutorialPreference));
 }
 
@@ -2062,11 +2194,11 @@ function showActiveField(align = false) {
     lastVisibleTop = visibleTop;
     const style = document.body.style;
     setViewportLength(style, '--visible-height', visibleHeight);
-    if (practiceMode === 'target' && field?.isConnected && !keyboard.hidden && !greekKeyboard.tutorial) {
+    if (field?.isConnected && !keyboard.hidden && !greekKeyboard.tutorial) {
       // Reserve space for the answer before measuring the dock in a short visual viewport.
-      setViewportLength(keyboard.style, '--targeted-dock-limit', Math.max(0, visibleHeight - field.offsetHeight - 24));
+      setViewportLength(keyboard.style, '--answer-dock-limit', Math.max(0, visibleHeight - field.offsetHeight - 24));
     } else {
-      keyboard.style.removeProperty('--targeted-dock-limit');
+      keyboard.style.removeProperty('--answer-dock-limit');
     }
     if (!field?.isConnected || $('session').hidden || confirmation.open) {
       style.removeProperty('--keyboard-height');
@@ -2081,7 +2213,7 @@ function showActiveField(align = false) {
     setViewportLength(style, '--keyboard-height', reserved);
     if (greekKeyboard.tutorial || (!alignField && !sizeChanged && !dockMoved)) return;
 
-    const bounds = field.getBoundingClientRect();
+    const bounds = (field.closest('.field-window') ?? field).getBoundingClientRect();
     const labelTop = field.labels[0]?.getBoundingClientRect().top ?? bounds.top;
     const top = visibleTop + 8;
     const bottom = Math.min(visibleBottom, keyboard.hidden ? visibleBottom : keyboard.getBoundingClientRect().top) - 12 - accessory;
@@ -2114,7 +2246,7 @@ function activateAnswerField(field) {
   trackedField = field;
   clearTimeout(settleTimer);
   if (greek) {
-    const label = practiceIdentify ? 'Identify PP' : nextQuestionIndex(field) !== null ? 'Next Question' : followingAnswer(field) ? 'Next' : 'Done';
+    const label = practiceIdentify || +field.dataset.answerIndex < questions.length - 1 ? 'Next' : 'Submit';
     greekKeyboard.open(field, label);
   } else {
     closeKeyboard();
@@ -2130,29 +2262,11 @@ function followingAnswer(field) {
   return questions[index + 1]?.i === questions[index].i ? answerField(index + 1) : null;
 }
 
-function nextAnswer(field) {
-  const next = followingAnswer(field);
-  if (next) {
-    next.focus({preventScroll: true});
-    activateAnswerField(next);
-  } else {
-    dismissAnswerKeyboard();
-  }
-}
-
-function nextQuestionIndex(field) {
-  const next = Number(field.dataset.answerIndex) + 1;
-  return (practiceMode === 'target' || practiceMode === 'reverse') && next < questions.length ? next : null;
-}
-
 function advanceFromKeyboard(field) {
-  if (practiceIdentify) {
-    focusIdentification();
-    return;
-  }
-  const next = nextQuestionIndex(field);
-  if (next === null) nextAnswer(field);
-  else goToAnswer(next);
+  const next = +field.dataset.answerIndex + 1;
+  if (practiceIdentify) focusIdentification();
+  else if (next < questions.length) goToAnswer(next);
+  else submitAnswers();
 }
 
 practice.addEventListener('input', event => {
@@ -2173,7 +2287,14 @@ practice.addEventListener('focusout', () => {
 practice.addEventListener('keydown', event => {
   if (event.key !== 'Enter' || event.isComposing || !event.target.matches('[data-answer-index]')) return;
   event.preventDefault();
-  if (!event.repeat) advanceFromKeyboard(event.target);
+  if (event.repeat) return;
+  if (!practiceIdentify && +event.target.dataset.answerIndex === questions.length - 1) {
+    // A native Return key is not labelled Submit. Put focus on the explicit action.
+    const submit = keyboard.hidden ? $('session-submit') : keyboard.querySelector('[data-action=advance]');
+    submit?.focus({preventScroll: true});
+    return;
+  }
+  advanceFromKeyboard(event.target);
 });
 
 // A touch can land on an already-focused field without a focus event. Handle a
@@ -2220,10 +2341,13 @@ document.addEventListener('click', event => {
 });
 $('session').addEventListener('pointerdown', event => {
   // Keep the layout stable until an explicit action actually activates.
-  if (event.target.closest('nav button, .session-nav button') && document.activeElement.matches('#practice input')) event.preventDefault();
+  if (event.target.closest('nav button, nav summary, .session-nav button') && document.activeElement.matches('#practice input')) event.preventDefault();
 });
 
-window.addEventListener('resize', () => showActiveField(true));
+window.addEventListener('resize', () => {
+  if (greekKeyboard.field) greekKeyboard.drawLetters();
+  showActiveField(true);
+});
 viewport?.addEventListener('resize', () => showActiveField());
 viewport?.addEventListener('scroll', () => showActiveField());
 new ResizeObserver(() => showActiveField(!keyboard.hidden)).observe(keyboard);

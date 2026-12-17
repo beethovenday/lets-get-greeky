@@ -110,3 +110,7 @@ Use the four SEL-04 treatments according to the control’s purpose. The Studio 
 The compact FLD-07 trailing label and below-field fallback apply to reviewed values only. The anchored picker, neutral review filters and viewport-dependent repetition actions may transfer to other modules after contextual verification and separate authorization. [Approved 08D scope](https://github.com/beethovenday/lets-get-greeky/issues/30)
 
 08D r02 recovers one trigger for nonmodal review pickers, a semantic review-filter name without visible duplication, and a single Practice Options disclosure. Preserve hidden group labels and current selections. Explore shared empty-state entry conditions separately before adoption across modules. [Owner review](https://github.com/beethovenday/lets-get-greeky/issues/32)
+
+### PP Lab Student Preview
+
+PP Lab adopts the accepted r02 keyboard, configuration preferences and Results and Review compositions. Quick Greek remains a regression consumer only. Maintain the grouping and session contracts while transferring component designs. Device and VoiceOver checks and the student-sharing gate remain outstanding.
