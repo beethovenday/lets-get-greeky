@@ -1,7 +1,7 @@
 {
-  "id": "studio-brand-identity-visual-r02-054",
+  "id": "studio-brand-identity-live-gamma-r03-054",
   "base": "20727c9b2a865110ca983ffd8d6863851fc5d847",
-  "scope": "Issue #54 publish partial Brand Identity r02 visuals using the exact Fraunces font and OFL and the unchanged authorized Cerby master. Preserve all seals and exclude Georgia artwork, derivatives and student application changes.",
+  "scope": "Publish sealed Brand Identity r02 and r03 with verified Fraunces/OFL and cleared Cerby. r03 uses literal device-font gamma plus the approved separate stroke. Preserve all seals and exclude Georgia files, extracted geometry, portable rasters and student changes.",
   "paths": [
     "dev/design-reference/studio/LGG-DS-Publication-Allowlist.json",
     "dev/design-reference/studio/LGG-DS-Registry-r01.json",
@@ -28,6 +28,10 @@
     "dev/design-reference/studio/revisions/LGG-CMP-BRAND-IDENTITY/r02/evidence/LGG-CMP-BRAND-IDENTITY-r02-2026-12-17-r02-wordmark-dark-390.png",
     "dev/design-reference/studio/revisions/LGG-CMP-BRAND-IDENTITY/r02/evidence/LGG-CMP-BRAND-IDENTITY-r02-2026-12-17-r02-wordmark-light-1080.png",
     "dev/design-reference/studio/revisions/LGG-CMP-BRAND-IDENTITY/r02/evidence/LGG-CMP-BRAND-IDENTITY-r02-2026-12-17-r02-wordmark-light-390.png",
+    "dev/design-reference/studio/revisions/LGG-CMP-BRAND-IDENTITY/r03/LGG-CMP-BRAND-IDENTITY-r03.html",
+    "dev/design-reference/studio/revisions/LGG-CMP-BRAND-IDENTITY/r03/LGG-CMP-BRAND-IDENTITY-r03.json",
+    "dev/design-reference/studio/revisions/LGG-CMP-BRAND-IDENTITY/r03/SHA256SUMS.json",
+    "dev/design-reference/studio/revisions/LGG-CMP-BRAND-IDENTITY/r03/evidence/LGG-CMP-BRAND-IDENTITY-r03-2026-12-17-r03-verification.md",
     "dev/design-reference/studio/test-publication.py",
     "dev/design-reference/studio/test-review-navigation.browser.cjs",
     "scripts/package-design-studio.py"

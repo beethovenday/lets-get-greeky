@@ -284,14 +284,20 @@ async function verifyKeyboard(browser) {
           assert.equal(await content.count(),1);
           assert.equal(await page.locator('html').evaluate(el=>el.scrollWidth),width);
           assert.equal(await page.locator('html').getAttribute('data-appearance'),appearance);
-          assert.equal(await page.locator('svg').count(),0);
+          const glyphs = content.locator('.gamma-glyph');
+          if (['gamma','lockups'].includes(entry.view)) {
+            assert(await glyphs.count() >= 6);
+            assert((await glyphs.allTextContents()).every(value=>value.trim()==='γ'));
+            assert((await content.locator('svg path').evaluateAll(paths=>paths.map(path=>path.getAttribute('d')))).every(d=>d==='M64 28 L72 20'));
+            assert(await glyphs.first().evaluate(el=>getComputedStyle(el).fontFamily.startsWith('Georgia')));
+          } else assert.equal(await content.locator('svg').count(),0);
           const image = content.getByRole('img');
           assert.equal(await image.count(), Number(entry.view==='cerby'));
           if (entry.view==='cerby') {
             await image.evaluate(el=>el.decode());
             assert.deepEqual(await image.evaluate(el=>[el.naturalWidth,el.naturalHeight]),[1535,1024]);
           }
-          if (['wordmark','lettermark','cerby','language'].includes(entry.view)) {
+          if (['wordmark','lettermark','cerby','language','lockups'].includes(entry.view)) {
             await page.locator('body[data-brand-font=ready]').waitFor({state:'attached'});
             const client = await page.context().newCDPSession(page);
             await client.send('DOM.enable');

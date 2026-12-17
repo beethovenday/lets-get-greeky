@@ -34,7 +34,8 @@ def package(source, destination, commit):
         if not path.is_file() or path.resolve()!=path: raise ValueError(f'Missing, non-regular or symlinked file: {relative}')
         if relative in BRAND_DISPLAY_ASSETS and digest(path) != BRAND_DISPLAY_ASSETS[relative]:
             raise ValueError(f'Brand display asset does not match the cleared source: {relative}')
-    if set(files).intersection(BRAND_DISPLAY_ASSETS) and not BRAND_DISPLAY_ASSETS.keys() <= set(files):
+    has_brand_visuals = any(relative.startswith('revisions/LGG-CMP-BRAND-IDENTITY/r03/') for relative in files)
+    if (has_brand_visuals or set(files).intersection(BRAND_DISPLAY_ASSETS)) and not BRAND_DISPLAY_ASSETS.keys() <= set(files):
         raise ValueError('Brand display assets must include the exact font license and cleared artwork.')
     registry=json.loads((studio/'LGG-DS-Registry-r01.json').read_text(encoding='utf-8'))
     registry['entries'] = [entry for entry in registry['entries'] if entry['id'] not in WITHHELD_REFERENCES]
