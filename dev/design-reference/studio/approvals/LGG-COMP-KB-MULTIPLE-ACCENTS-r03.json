@@ -1,0 +1,25 @@
+{
+  "id": "LGG-COMP-KB-MULTIPLE-ACCENTS",
+  "scope": "Joined On/Off, persisted; exact grading forces On without overwriting the stored value.",
+  "revision": "r03",
+  "owner": "beethovenday",
+  "date": "2026-12-17",
+  "decision": "approved",
+  "source_permalink": "https://github.com/beethovenday/lets-get-greeky/pull/59#issuecomment-7816404739",
+  "reviewed_commit": "538de33b10d5a8879fb1e5fcc0f1821af7855d50",
+  "reviewed_publication_commit": "66a042bc8fc1a498aa93d5ec5ba928f410b7d7d9",
+  "manifest_blob": "7f386e2e03a986c663cc48e33b0c709c12e0d809",
+  "manifest_sha256": "d671f812bc14eb5e4819d96c1cd091b71c5318772bcccd49a4c2dced0fa93bff",
+  "specimen_sha256": "cfdb85b8c0d9e99675af9e62f49716bd08eb1e7fb09ab382379859b2d7c42757",
+  "record_sha256": "53a924b3f6de0154dab29c61143a61e8187cc1d9bf2ee0edbd78a5aa18b155df",
+  "evidence_sha256": {
+    "evidence/LGG-CMP-GREEK-KEYBOARD-r03-2026-12-17-r01-dark-ignore.png": "15165e6dba15b36967dd1f2490967381a5741727c803a34010f00ca3f9c42a1a",
+    "evidence/LGG-CMP-GREEK-KEYBOARD-r03-2026-12-17-r01-dark-presence.png": "d90ab360e5cea768d794527fbe2a62ac2bdcbbaec7e9c08fd249db6f7ff57850",
+    "evidence/LGG-CMP-GREEK-KEYBOARD-r03-2026-12-17-r01-dark-strict.png": "ede800fb8eaafb995fd00609255d3773412f02449019879e16b429abfc088774",
+    "evidence/LGG-CMP-GREEK-KEYBOARD-r03-2026-12-17-r01-light-ignore.png": "cde396f5336d03a2d346d8301406a2ef906e7d9fa85a98e396f92aed0be2d39f",
+    "evidence/LGG-CMP-GREEK-KEYBOARD-r03-2026-12-17-r01-light-presence.png": "d62768849238df9ded70e4229a88d4bfce51f973b221b43736f02794d59b2fa1",
+    "evidence/LGG-CMP-GREEK-KEYBOARD-r03-2026-12-17-r01-light-strict.png": "7029e7dee44b74ee4e5014d80ba5e8ce2229d51e799e3b7ee161434336a2d145",
+    "evidence/LGG-CMP-GREEK-KEYBOARD-r03-2026-12-17-r01-verification.md": "833b4384e70e654b5b7787cc9afcbcaca2119366ef376cfe36b330e71685013f"
+  },
+  "verification_limits": "Exact published reference accepted. Native iOS marked-consonant placement, hardware-keyboard label-focus treatment, VoiceOver, viewport/scroll behavior and previously recorded user-testing items remain open."
+}
