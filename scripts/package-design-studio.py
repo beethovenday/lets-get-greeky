@@ -11,6 +11,11 @@ from tempfile import TemporaryDirectory
 STUDIO = Path('dev/design-reference/studio')
 ALLOWED_ROOT = {'index.html','review.html','studio-review.mjs','studio-search.mjs','LGG-DS-Registry-r01.json','LGG-DS-Workflow-2026-12-15-r01.md','LGG-DS-Publishing-2026-12-15-r01.md'}
 REVISION_PATH = re.compile(r'revisions/LGG-CMP-[A-Z0-9-]+/r\d{2,}/(?:LGG-CMP-[A-Z0-9-]+-r\d{2,}\.(?:html|json)|SHA256SUMS\.json|evidence/LGG-CMP-[A-Z0-9-]+-r\d{2,}-[a-z0-9-]+\.(?:jpg|png|md))\Z')
+BRAND_DISPLAY_ASSETS = {
+    'revisions/LGG-CMP-BRAND-IDENTITY/r02/assets/Fraunces_700Bold.ttf': '3404710f1fb8f8c147f2eb8e79c6f61439c06f462e853f0b104a69bf9cd02d65',
+    'revisions/LGG-CMP-BRAND-IDENTITY/r02/assets/LGG-BRAND-CERBY-Master-r01.webp': 'b29afac6961586bbd4c06b71d5533e30674f238f4f10d2f3bb45e32305301028',
+    'revisions/LGG-CMP-BRAND-IDENTITY/r02/assets/OFL.txt': 'bdf4c22802eaf804f998195871c6b8938aac2ac14b2d78a8bd66a6f1eced833b',
+}
 # Approval and distribution clearance are independent.
 WITHHELD_REFERENCES = {'LGG-CMP-BRAND-FAVICON'}
 WITHHELD_PATH = 'revisions/LGG-CMP-BRAND-FAVICON/'
@@ -24,9 +29,14 @@ def package(source, destination, commit):
     files=paths['files']
     if paths['visibility']!='public' or len(files)!=len(set(files)) or not ALLOWED_ROOT.issubset(files): raise ValueError('Invalid publication list')
     for relative in files:
-        if relative.startswith(WITHHELD_PATH) or (relative not in ALLOWED_ROOT and not REVISION_PATH.fullmatch(relative)): raise ValueError(f'Non-allowlisted file type or path: {relative}')
+        if relative.startswith(WITHHELD_PATH) or (relative not in ALLOWED_ROOT and relative not in BRAND_DISPLAY_ASSETS and not REVISION_PATH.fullmatch(relative)): raise ValueError(f'Non-allowlisted file type or path: {relative}')
         path=studio/relative
         if not path.is_file() or path.resolve()!=path: raise ValueError(f'Missing, non-regular or symlinked file: {relative}')
+        if relative in BRAND_DISPLAY_ASSETS and digest(path) != BRAND_DISPLAY_ASSETS[relative]:
+            raise ValueError(f'Brand display asset does not match the cleared source: {relative}')
+    has_brand_visuals = any(relative.startswith('revisions/LGG-CMP-BRAND-IDENTITY/r03/') for relative in files)
+    if (has_brand_visuals or set(files).intersection(BRAND_DISPLAY_ASSETS)) and not BRAND_DISPLAY_ASSETS.keys() <= set(files):
+        raise ValueError('Brand display assets must include the exact font license and cleared artwork.')
     registry=json.loads((studio/'LGG-DS-Registry-r01.json').read_text(encoding='utf-8'))
     registry['entries'] = [entry for entry in registry['entries'] if entry['id'] not in WITHHELD_REFERENCES]
     for entry in registry['entries']:

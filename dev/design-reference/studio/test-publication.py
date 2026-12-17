@@ -45,7 +45,17 @@ with TemporaryDirectory() as tmp:
     assert all(entry['candidate']=='r02' and entry['approved']=='r02' for entry in results)
     assert len(published['entries'])==27
     assert len([entry for entry in published['entries'] if entry['id'].startswith('LGG-COMP-BRAND-')])==7
-    assert not any(p.suffix in {'.woff','.woff2','.ttf','.webp'} for p in artifact.rglob('*'))
+    brand_assets=Path('revisions/LGG-CMP-BRAND-IDENTITY/r02/assets')
+    assert {p.relative_to(artifact).as_posix() for p in artifact.rglob('*') if p.suffix in {'.woff','.woff2','.ttf','.webp'}} == {
+        (brand_assets/'Fraunces_700Bold.ttf').as_posix(), (brand_assets/'LGG-BRAND-CERBY-Master-r01.webp').as_posix(),
+    }
+    for name in ('Fraunces_700Bold.ttf','LGG-BRAND-CERBY-Master-r01.webp','OFL.txt'):
+        assert (artifact/brand_assets/name).read_bytes() == (studio/brand_assets/name).read_bytes()
+    license_file=studio/brand_assets/'OFL.txt'
+    original_license=license_file.read_bytes()
+    license_file.write_bytes(b'Altered license')
+    assert build('altered-license').returncode != 0
+    license_file.write_bytes(original_license)
     for rev in ('r01','r02'):
         assert (test/'clean'/f'revisions/LGG-CMP-RESULTS-REVIEW/{rev}/LGG-CMP-RESULTS-REVIEW-{rev}.html').is_file()
     assert 'LGG-CMP-BRAND-FAVICON' in (studio/'LGG-DS-Registry-r01.json').read_text()
