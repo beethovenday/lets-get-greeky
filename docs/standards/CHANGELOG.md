@@ -2,6 +2,8 @@
 
 [Product Standards Index](README.md)
 
+- 1.14 (2026-12-16): Record the owner-reviewed Studio publication request and independent live verification under GOV-13, GOV-15 and GOV-18. Keep owner merge and device acceptance separate.
+
 - 1.13 (2026-12-16): Clarify the single-trigger nonmodal disclosure rule in CTL-01. Record the 08D reference refinement and defer platform-wide empty-state design.
 
 - 1.12 (2026-12-16): Scope trailing Expected and Reference labels and overflow fallback to compact Results and Review fields under FLD-07. Record the approved PP Lab 08D compositions and contextual repetition actions without production adoption.
