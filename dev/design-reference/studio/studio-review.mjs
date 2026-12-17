@@ -1,12 +1,12 @@
 import {loadCatalog} from './studio-search.mjs';
 
-const params = new URLSearchParams(location.search);
-const title = document.querySelector('#title');
-const status = document.querySelector('#status');
-const frame = document.querySelector('#specimen');
-const standalone = document.querySelector('#standalone');
+export async function startReview() {
+  const params = new URLSearchParams(location.search);
+  const title = document.querySelector('#title');
+  const status = document.querySelector('#status');
+  const frame = document.querySelector('#specimen');
+  const standalone = document.querySelector('#standalone');
 
-try {
   const entries = await loadCatalog();
   const entry = entries.find(item => item.id === params.get('id') &&
     item.revision === params.get('rev') && item.view === params.get('view'));
@@ -32,7 +32,4 @@ try {
   standalone.hidden = false;
   frame.src = specimen.href;
   frame.hidden = false;
-} catch {
-  title.textContent = 'Reference unavailable';
-  status.textContent = 'Choose the current revision and view from the Design Studio catalog.';
 }

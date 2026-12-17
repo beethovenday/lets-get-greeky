@@ -45,7 +45,8 @@ const root = new URL(process.env.LGG_STUDIO_TEST_URL ?? 'http://localhost:3307/d
     await page.frameLocator('iframe').getByRole('heading',{name:'Practice Preferences'}).waitFor();
 
     const approvalRoute = new URL('review.html?id=LGG-COMP-08D-NAVIGATION&rev=r02&view=navigation',root);
-    await page.route('**/LGG-DS-Registry-r01.json',async route=>{
+    const registryRequest=/LGG-DS-Registry-r01(?:\.[0-9a-f]{16})?\.json$/;
+    await page.route(registryRequest,async route=>{
       const response=await route.fetch();
       const registry=await response.json();
       const entry=registry.entries.find(e=>e.id==='LGG-COMP-08D-NAVIGATION');
@@ -55,7 +56,7 @@ const root = new URL(process.env.LGG_STUDIO_TEST_URL ?? 'http://localhost:3307/d
     });
     await page.goto(approvalRoute.href);
     await page.getByText('r02 · Reviewable candidate',{exact:true}).waitFor();
-    await page.unroute('**/LGG-DS-Registry-r01.json');
+    await page.unroute(registryRequest);
     await page.reload();
     await page.getByText('r02 · Approved reference',{exact:true}).waitFor();
 

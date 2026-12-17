@@ -25,3 +25,10 @@ The owner disabled pull request previews and automatic promotion. The preview en
 Issue #26 authorizes publishing preference r02 for review after the owner merges the source PR. Preserve publishing branch history and its branch-only Amplify build script. Use the merged source commit and record it in the publishing commit message. Preference r01 remains linked as historical evidence.
 
 The public Studio packager omits the independently approved favicon record and its revision directory from the published registry and asset list pending clearance of the Georgia outline rights. The canonical Git registry and approval record remain intact. The Studio index uses the previous published favicon exposure. Keep the exact exclusion until separately cleared. [Issue #26](https://github.com/beethovenday/lets-get-greeky/issues/26)
+
+
+## Shell compatibility checks
+
+Build and serve the exact publication artifact. The packager emits fingerprinted module and catalog URLs from allowlisted inputs, and writes the publishing commit into the catalog HTML and `studio-build.json`. Immutable specimen URLs and seals remain stable. Verify the same-origin upgrade from the previous publication with a warm browser, including stale modules, missing assets, and a server returning HTML for a module URL. The catalog must retain its build identifier and standalone fallback when startup fails. Review pages must retain Back to Design Studio. Check the custom domain before describing a rollout as verified.
+
+Issue #38 reproduced the reported stuck loading states by combining the affected shell with the previous search module. Hosted logs and the owner’s device console were unavailable, so the local reproduction establishes a plausible cause. [Incident and owner-held evidence provenance](https://github.com/beethovenday/lets-get-greeky/issues/38)
