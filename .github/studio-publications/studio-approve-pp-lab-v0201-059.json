@@ -1,0 +1,13 @@
+{
+  "id": "studio-approve-pp-lab-v0201-059",
+  "base": "3af7cfcf448e1f45d132f33adefbd0a62afbd541",
+  "scope": "Publish exact owner approvals for Multiple Accents r03, Answer Fields r02, and Keyboard and Answer Field r04. Preserve seals, historical reviews, and student runtime.",
+  "paths": [
+    "dev/design-reference/studio/LGG-DS-Registry-r01.json",
+    "dev/design-reference/studio/approvals/LGG-CMP-ANSWER-FIELDS-r02.json",
+    "dev/design-reference/studio/approvals/LGG-COMP-KB-ANSWER-r04.json",
+    "dev/design-reference/studio/approvals/LGG-COMP-KB-MULTIPLE-ACCENTS-r03.json",
+    "dev/design-reference/studio/test-publication.py",
+    "dev/design-reference/studio/test-search.mjs"
+  ]
+}

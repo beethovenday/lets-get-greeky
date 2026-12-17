@@ -329,7 +329,7 @@
       "id": "LGG-COMP-KB-ANSWER",
       "kind": "composition",
       "candidate": "r04",
-      "approved": "r02",
+      "approved": "r04",
       "record": "revisions/LGG-CMP-GREEK-KEYBOARD/r04/LGG-CMP-GREEK-KEYBOARD-r04.json",
       "view": "answer",
       "title": "Keyboard and Answer Field",
@@ -343,7 +343,7 @@
         "answer",
         "field"
       ],
-      "approval_source": "https://github.com/beethovenday/lets-get-greeky/issues/47#issuecomment-7796331220",
+      "approval_source": "https://github.com/beethovenday/lets-get-greeky/pull/59#issuecomment-7816404739",
       "historical_approval": {
         "revision": "r02",
         "record": "revisions/LGG-CMP-GREEK-KEYBOARD/r02/LGG-CMP-GREEK-KEYBOARD-r02.json",
@@ -523,7 +523,7 @@
       "id": "LGG-COMP-KB-MULTIPLE-ACCENTS",
       "kind": "composition",
       "candidate": "r03",
-      "approved": null,
+      "approved": "r03",
       "record": "revisions/LGG-CMP-GREEK-KEYBOARD/r03/LGG-CMP-GREEK-KEYBOARD-r03.json",
       "view": "multiple-accents",
       "title": "Multiple Accents",
@@ -533,13 +533,13 @@
         "Require Exact Accents",
         "joined On/Off"
       ],
-      "review_status": "Reviewable candidate"
+      "approval_source": "https://github.com/beethovenday/lets-get-greeky/pull/59#issuecomment-7816404739"
     },
     {
       "id": "LGG-CMP-ANSWER-FIELDS",
       "kind": "component",
       "candidate": "r02",
-      "approved": null,
+      "approved": "r02",
       "record": "revisions/LGG-CMP-ANSWER-FIELDS/r02/LGG-CMP-ANSWER-FIELDS-r02.json",
       "title": "Answer Fields",
       "view": "fields",
@@ -555,11 +555,11 @@
         "dashed",
         "solid copper"
       ],
-      "review_status": "Reviewable candidate",
       "historical_candidate": {
         "revision": "r01",
         "record": "revisions/LGG-CMP-ANSWER-FIELDS/r01/LGG-CMP-ANSWER-FIELDS-r01.json"
-      }
+      },
+      "approval_source": "https://github.com/beethovenday/lets-get-greeky/pull/59#issuecomment-7816404739"
     }
   ]
 }
