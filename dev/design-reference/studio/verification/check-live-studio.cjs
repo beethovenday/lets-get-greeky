@@ -21,13 +21,17 @@ const read = name => fs.readFileSync(path.join(artifact,name));
   try {
     const page = await browser.newPage({viewport:{width:390,height:844}});
     page.setDefaultTimeout(12000);
+    // This is an origin smoke check. The separate local suite covers warm caches.
+    const cdp = await page.context().newCDPSession(page);
+    await cdp.send('Network.enable');
+    await cdp.send('Network.setCacheDisabled',{cacheDisabled:true});
     const responses = new Map();
     const failures = [];
     page.on('pageerror',error=>failures.push(error.name));
     page.on('requestfailed',request=>{
       // Navigating away from an iframe can cancel its previous document load.
       if (request.failure()?.errorText !== 'net::ERR_ABORTED' || !request.isNavigationRequest()) {
-        failures.push(new URL(request.url()).pathname);
+        failures.push(new URL(request.url()).pathname+' '+request.failure()?.errorText);
       }
     });
     page.on('response',response=>{
@@ -46,6 +50,7 @@ const read = name => fs.readFileSync(path.join(artifact,name));
         'https://github.com/beethovenday/lets-get-greeky/commit/'+expected);
       await page.locator('#search-results li').last().waitFor();
       assert.equal(await page.locator('#search-results li').count(),entries.length);
+      await page.waitForLoadState('networkidle');
     }
     const homepage=await page.goto(new URL('?verify='+Date.now(),base).href);
     assert(homepage.ok());
@@ -87,6 +92,7 @@ const read = name => fs.readFileSync(path.join(artifact,name));
       assert.equal(specimen.pathname,'/'+entry.sourcePath);
       assert.equal(specimen.searchParams.get('view'),entry.view);
       await page.frameLocator('#specimen').locator('main').waitFor({state:'attached'});
+      await page.waitForLoadState('networkidle');
       await page.getByRole('link',{name:'Back to Design Studio',exact:true}).click();
       await page.waitForURL(base.href);
       await loadedBuild();
