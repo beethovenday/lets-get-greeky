@@ -1,0 +1,63 @@
+name: Verify live Design Studio
+
+on:
+  workflow_dispatch:
+    inputs:
+      publishing_commit:
+        description: Full commit SHA on design-studio-publish
+        required: true
+        type: string
+  push:
+    branches: [main]
+    paths: [.github/workflows/studio-live-verification.yml]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    env:
+      REQUESTED_COMMIT: ${{ inputs.publishing_commit }}
+      STUDIO_ARTIFACT: ${{ runner.temp }}/lgg-studio-artifact
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Resolve trusted publication source
+        run: |
+          set -euo pipefail
+          [[ "$GITHUB_REF" == refs/heads/main ]]
+          git fetch --no-tags origin refs/heads/design-studio-publish:refs/remotes/origin/design-studio-publish
+          branch=refs/remotes/origin/design-studio-publish
+          expected=${REQUESTED_COMMIT:-$(git rev-parse "$branch")}
+          [[ "$expected" =~ ^[0-9a-f]{40}$ ]]
+          if [[ "$expected" != "$(git rev-parse "$branch")" ]]; then
+            echo 'Expected commit must match the current design-studio-publish head.' >&2
+            exit 1
+          fi
+          printf 'STUDIO_COMMIT=%s\n' "$expected" >> "$GITHUB_ENV"
+          printf '## Design Studio live verification\n\nExpected: `%s`\n\nStarted: %s\n\nRun: %s/%s/actions/runs/%s\n\n' \
+            "$expected" "$(date -u +%FT%TZ)" "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID" >> "$GITHUB_STEP_SUMMARY"
+          git worktree add --detach "$RUNNER_TEMP/lgg-studio-source" "$expected"
+          (
+            cd "$RUNNER_TEMP/lgg-studio-source"
+            python3 scripts/package-design-studio.py --output "$STUDIO_ARTIFACT" --commit "$expected"
+          )
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: '22.15.0'
+      - name: Install pinned browser tooling
+        run: |
+          npm ci --prefix dev/design-reference/studio/verification --ignore-scripts
+          dev/design-reference/studio/verification/node_modules/.bin/playwright install --with-deps chromium
+      - name: Verify exact live build over HTTPS
+        run: python3 dev/design-reference/studio/verification/poll-live-studio.py
+      - name: Check live catalog and review routes with Chromium
+        run: node dev/design-reference/studio/verification/check-live-studio.cjs
+      - name: Report final result
+        if: always()
+        env:
+          JOB_STATUS: ${{ job.status }}
+        run: printf '\nFinal result: **%s**. This read-only job checks the live Studio and does not publish or approve a reference.\n' "$JOB_STATUS" >> "$GITHUB_STEP_SUMMARY"
