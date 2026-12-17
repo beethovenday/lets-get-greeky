@@ -1,0 +1,23 @@
+{
+  "id": "studio-answer-fields-presentation-r02-061",
+  "base": "525da225a87e66ae3b0378c69f07b1d7cb3da0e9",
+  "scope": "Publish only the sealed Answer Fields r02 presentation candidate and visual-state workflow guidance. Preserve the r01 historical link, Keyboard and Answer Field r04, other candidate/approval pointers and student runtime.",
+  "paths": [
+    "dev/design-reference/studio/LGG-DS-Publication-Allowlist.json",
+    "dev/design-reference/studio/LGG-DS-Registry-r01.json",
+    "dev/design-reference/studio/LGG-DS-Workflow-2026-12-15-r01.md",
+    "dev/design-reference/studio/revisions/LGG-CMP-ANSWER-FIELDS/r02/LGG-CMP-ANSWER-FIELDS-r02.html",
+    "dev/design-reference/studio/revisions/LGG-CMP-ANSWER-FIELDS/r02/LGG-CMP-ANSWER-FIELDS-r02.json",
+    "dev/design-reference/studio/revisions/LGG-CMP-ANSWER-FIELDS/r02/SHA256SUMS.json",
+    "dev/design-reference/studio/revisions/LGG-CMP-ANSWER-FIELDS/r02/evidence/LGG-CMP-ANSWER-FIELDS-r02-2026-12-17-r01-dark-320.png",
+    "dev/design-reference/studio/revisions/LGG-CMP-ANSWER-FIELDS/r02/evidence/LGG-CMP-ANSWER-FIELDS-r02-2026-12-17-r01-dark-390.png",
+    "dev/design-reference/studio/revisions/LGG-CMP-ANSWER-FIELDS/r02/evidence/LGG-CMP-ANSWER-FIELDS-r02-2026-12-17-r01-light-320.png",
+    "dev/design-reference/studio/revisions/LGG-CMP-ANSWER-FIELDS/r02/evidence/LGG-CMP-ANSWER-FIELDS-r02-2026-12-17-r01-light-390.png",
+    "dev/design-reference/studio/revisions/LGG-CMP-ANSWER-FIELDS/r02/evidence/LGG-CMP-ANSWER-FIELDS-r02-2026-12-17-r01-verification.md",
+    "dev/design-reference/studio/studio-search.mjs",
+    "dev/design-reference/studio/test-publication.py",
+    "dev/design-reference/studio/test-review-navigation.browser.cjs",
+    "dev/design-reference/studio/validate-studio.py",
+    "scripts/package-design-studio.py"
+  ]
+}

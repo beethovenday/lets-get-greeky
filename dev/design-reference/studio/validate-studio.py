@@ -43,6 +43,19 @@ def main():
             for name, checksum in manifest.items():
                 check(digest(path.parent / name) == checksum, f"Tampered file: {name}")
             check(data["source"] in manifest, "Reference source missing")
+        previous = entry.get("historical_candidate")
+        if previous:
+            previous_revision = previous["revision"]
+            check(re.fullmatch(r"r\d{2,}", previous_revision) and int(previous_revision[1:]) < int(rev[1:]), "Invalid archived candidate revision")
+            previous_dir = ROOT / "revisions" / data["id"] / previous_revision
+            previous_record = previous_dir / f'{data["id"]}-{previous_revision}.json'
+            check(ROOT / previous["record"] == previous_record, "Wrong archived candidate record")
+            previous_data = read(previous_record)
+            check(previous_data["id"] == data["id"] and previous_data["revision"] == previous_revision
+                  and previous_data["status"] == "proposed" and previous_data["approval"] is None
+                  and previous_data["source"] == f'{data["id"]}-{previous_revision}.html', "Invalid archived candidate record")
+            for name, sha in read(previous_dir / "SHA256SUMS.json").items():
+                check(digest(previous_dir / name) == sha, f"Archived candidate bytes changed: {name}")
         archive = entry.get("historical_approval")
         if archive:
             historic_revision = archive["revision"]

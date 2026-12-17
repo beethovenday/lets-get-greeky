@@ -40,7 +40,7 @@ def package(source, destination, commit):
     registry=json.loads((studio/'LGG-DS-Registry-r01.json').read_text(encoding='utf-8'))
     registry['entries'] = [entry for entry in registry['entries'] if entry['id'] not in WITHHELD_REFERENCES]
     for entry in registry['entries']:
-        for record in (entry['record'], entry.get('historical_approval',{}).get('record')):
+        for record in (entry['record'], entry.get('historical_approval',{}).get('record'), entry.get('historical_candidate',{}).get('record')):
             if record is not None and record not in files:
                 raise ValueError(f'Search record unavailable in public package: {record}')
     records = {entry['record'] for entry in registry['entries']}
