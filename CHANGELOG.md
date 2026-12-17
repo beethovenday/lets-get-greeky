@@ -2,6 +2,12 @@
 
 Application versions are module-specific and separate from product standards and handbook versions.
 
+## Principal Parts Lab v0.20.0
+
+- Adopt the approved Greek keyboard with retrospective editing, direct Clear and Undo, layout and diacritic settings, and isolated tutorial.
+- Use deliberate Next and Submit, same-item No PP progression, and summary-first Results and Review with a direct picker and contextual repeat actions.
+- Retain standalone configuration disclosures, stored grading choices, combined printing, all four practice modes and original retry snapshots.
+
 ## Principal Parts Lab v0.19.4
 
 - Add the portable LGG gamma favicon and touch icon.

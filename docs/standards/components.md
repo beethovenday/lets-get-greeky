@@ -15,10 +15,10 @@ Greek QWERTY and alphabetical layouts; preserve preference.
 Letters first, marks retrospectively.
 #### KB-04
 
-Selectable letter strip with visible selection. Tapping a Greek letter key replaces the letter explicitly selected in the strip, preserving its marks, surrounding text and retrospective selection. Direct answer-field interaction clears retrospective selection and honors the intended caret or ordinary text selection. The empty space after the last strip letter is an accessible end-of-answer target, including for horizontally scrolling answers. Using that target clears retrospective selection and puts the caret at the end without changing or evaluating the answer. Changing fields clears the prior retrospective selection.
+Selectable letter strip with visible selection. Tapping a Greek letter key replaces the letter explicitly selected in the strip, preserving its marks, surrounding text and retrospective selection. Direct answer-field interaction clears retrospective selection and honors the intended caret or ordinary text selection. The empty space after the last strip letter is an accessible end-of-answer target, including for horizontally scrolling answers. Using that target clears retrospective selection and puts the caret at the end without changing or evaluating the answer. Changing fields clears the prior retrospective selection. Use copper fill with a contrasting regular Greek glyph and pressed semantics, without an underline or added bar. Long press optionally inserts at the caret after the whole grapheme. Direct answer-field caret placement provides the alternative.
 #### KB-05
 
-Add, replace and remove diacritics retrospectively.
+Add, replace and remove diacritics retrospectively. An applied mark retains a neutral surface, copper symbol and thicker inset boundary without an added bar. Expose pressed state and preserve independently visible keyboard focus.
 #### KB-06
 
 Same accent/breathing toggles off.
@@ -39,7 +39,7 @@ Groups Accents, Breathing, Other.
 Legible symbols including ᾳ for iota subscript.
 #### KB-12
 
-Diaeresis and breve in More.
+Keyboard Settings is a compact, anchored gear popover. Persist the exclusive layout and independent Diaeresis and Breve preferences. Both additional marks default off for new preferences and join the existing Other mark row when enabled. Put the mark row immediately below the letter strip.
 #### KB-13
 
 Shift, Space, independent dismissal.
@@ -54,22 +54,22 @@ Delete preceding character or selected text.
 Enlarged accessible Backspace at right end of bottom letter row.
 #### KB-17
 
-Clear in More, active field only, with Undo.
+Provide direct Clear for the active field. Undo occupies the same toolbar slot and restores the exact value, caret or range direction, and retrospective selection. End the opportunity on a content-changing edit or field/session transition. A no-op preserves it.
 #### KB-18
 
 Cursor-aware editing and selection. Without an active retrospective letter selection, letter keys insert at the cursor or replace the ordinary text selection. After either exit in KB-04, Backspace again acts on the ordinary caret or text selection.
 #### KB-19
 
-Contextual input progression. When the next answer uses the same input method, retain the active keyboard and transfer focus directly. Dismiss or change it when requested, when the input method changes, when input is complete, or when the exercise requires it. Progression never silently submits assessed work.
+Contextual input progression. When the next answer uses the same input method, retain the active keyboard and transfer focus directly. Dismiss or change it when requested, when the input method changes, when input is complete, or when the exercise requires it. Use Next for internal assessed progression and Submit only for deliberate final assessment submission, including incomplete-work recovery. Reverse Recall identification receives focus without automatic selection. Progression never silently submits assessed work.
 #### KB-20
 
-No PP where relevant inserts em dash counted as entered.
+No PP where relevant inserts an em dash counted as entered. Advance only to a subsequent answer field within the same question or verb item. Never change items or submit from No PP.
 #### KB-21
 
 No PP availability independent of expected answer.
 #### KB-22
 
-Keep the active input visible during entry and keyboard transitions. Avoid unnecessary dismissal, reopening, viewport movement and focus loss.
+Keep the active input visible during entry and keyboard transitions. Avoid unnecessary dismissal, reopening, viewport movement and focus loss. Synchronize the strip and one actual answer field with independent horizontal scrolling in roughly one-third-view chunks. Keep End stationary. Provide directly labelled Keyboard Help with a keyboard icon and preserve access when the dock is hidden. During the isolated tutorial, apply the instructional copper boundary to the strip and preserve underlying work.
 #### KB-23
 
 Reliable opening on tap, including already-focused field.
