@@ -30,9 +30,15 @@ export function createSearchEntries(registry, records) {
 }
 
 async function loadJSON(path) {
-  const response=await fetch(path);
-  if(!response.ok)throw Error('Could not load '+path);
-  return response.json();
+  const controller=new AbortController();
+  const timer=setTimeout(()=>controller.abort(),8000);
+  try {
+    const response=await fetch(path,{signal:controller.signal});
+    if(!response.ok)throw Error('Could not load '+path);
+    return await response.json();
+  } finally {
+    clearTimeout(timer);
+  }
 }
 
 export async function loadCatalog() {
@@ -47,7 +53,7 @@ export function reviewHref(entry, preview={}) {
   return 'review.html?'+query;
 }
 
-if (typeof document!=='undefined' && document.querySelector('#studio-search')) {
+export async function startCatalog() {
   const input=document.querySelector('#studio-search'),clear=document.querySelector('#studio-clear'),status=document.querySelector('#search-status'),results=document.querySelector('#search-results');
   const render=(entries)=>{
     const matches=matchEntries(entries,input.value);
@@ -69,24 +75,15 @@ if (typeof document!=='undefined' && document.querySelector('#studio-search')) {
       results.append(li);
     }
   };
-  loadCatalog().then(entries=>{
-    for(const link of document.querySelectorAll('[data-review-id]')){
-      const entry=entries.find(item=>item.id===link.dataset.reviewId);
-      if(!entry)continue;
-      link.href=reviewHref(entry);
-      link.textContent=entry.title+' · '+entry.revision+' · '+entry.status;
-      link.parentElement.hidden=false;
-    }
-    input.addEventListener('input',()=>render(entries));
-    clear.addEventListener('click',()=>{input.value='';render(entries);input.focus()});
-    render(entries);
-  }).catch(()=>{status.textContent='Reference index unavailable. The embedded specimen is still usable. Refresh or serve the studio over HTTP.';});
-  loadJSON('studio-build.json').then(build=>{
-    if(build.commit) {
-      const link=document.createElement('a');
-      link.href='https://github.com/beethovenday/lets-get-greeky/commit/'+encodeURIComponent(build.commit);
-      link.textContent=build.commit.slice(0,7);
-      document.querySelector('#studio-build').append(' · Published build ',link);
-    }
-  }).catch(()=>{}); // Local source previews do not require the generated deployment metadata.
+  const entries=await loadCatalog();
+  for(const link of document.querySelectorAll('[data-review-id]')){
+    const entry=entries.find(item=>item.id===link.dataset.reviewId);
+    if(!entry)continue;
+    link.href=reviewHref(entry);
+    link.textContent=entry.title+' · '+entry.revision+' · '+entry.status;
+    link.parentElement.hidden=false;
+  }
+  input.addEventListener('input',()=>render(entries));
+  clear.addEventListener('click',()=>{input.value='';render(entries);input.focus()});
+  render(entries);
 }

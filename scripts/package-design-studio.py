@@ -45,16 +45,40 @@ def package(source, destination, commit):
             if not path.is_file() or path.resolve()!=path or not path.is_relative_to(parent) or digest(path)!=sha: raise ValueError(f'Sealed reference mismatch: {path}')
         if str((parent/source_ref).relative_to(studio)) not in files: raise ValueError('Missing runnable reference')
     if not re.fullmatch(r'[0-9a-f]{40}',commit): raise ValueError('Build commit must be a full SHA')
+    # Use distinct physical URLs for mutable shell dependencies so a cached
+    # older module cannot be linked into a new page, even if queries are ignored.
+    registry_name = 'LGG-DS-Registry-r01.json'
+    registry_bytes = (json.dumps(registry, indent=2, ensure_ascii=False) + '\n').encode('utf-8')
+    def fingerprint(name, contents):
+        suffix = Path(name).suffix
+        return f'{Path(name).stem}.{hashlib.sha256(contents).hexdigest()[:16]}{suffix}'
+
+    registry_url = fingerprint(registry_name, registry_bytes)
+    search = (studio/'studio-search.mjs').read_bytes().replace(registry_name.encode(), registry_url.encode())
+    search_url = fingerprint('studio-search.mjs', search)
+    review = (studio/'studio-review.mjs').read_bytes().replace(b'./studio-search.mjs', ('./'+search_url).encode())
+    review_url = fingerprint('studio-review.mjs', review)
+
     with TemporaryDirectory(prefix='.lgg-studio-',dir=destination.parent) as tmp:
         stage=Path(tmp)/'site'
         stage.mkdir()
         for relative in files:
             target=stage/relative
             target.parent.mkdir(parents=True,exist_ok=True)
-            if relative == 'LGG-DS-Registry-r01.json':
-                target.write_text(json.dumps(registry, indent=2, ensure_ascii=False) + '\n', encoding='utf-8')
-            else:
+            if relative == registry_name:
+                target.write_bytes(registry_bytes)
+            elif relative == 'index.html':
+                build_link = f' · Published build <a href="https://github.com/beethovenday/lets-get-greeky/commit/{commit}">{commit[:7]}</a>'
+                target.write_text((studio/relative).read_text(encoding='utf-8')
+                                  .replace('./studio-search.mjs', './'+search_url)
+                                  .replace('<!-- studio-build -->', build_link), encoding='utf-8')
+            elif relative == 'review.html':
+                target.write_bytes((studio/relative).read_bytes().replace(b'./studio-review.mjs', ('./'+review_url).encode()))
+            elif relative not in ('studio-search.mjs', 'studio-review.mjs'):
                 shutil.copyfile(studio/relative,target)
+        (stage/registry_url).write_bytes(registry_bytes)
+        (stage/search_url).write_bytes(search)
+        (stage/review_url).write_bytes(review)
         (stage/'studio-build.json').write_text(json.dumps({'commit':commit,'visibility':'public'},indent=2)+'\n')
         stage.rename(destination)
 
