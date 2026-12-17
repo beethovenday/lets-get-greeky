@@ -3,6 +3,7 @@
   "base": "cc55a9f5e2e019c386fba7a9fc8721cb24e71326",
   "scope": "Issue #44 approved catalog organization, scoped review destinations and permanent catalog workflow. Preserve sealed references and approvals.",
   "paths": [
+    "dev/design-reference/studio/LGG-DS-Publishing-2026-12-15-r01.md",
     "dev/design-reference/studio/LGG-DS-Workflow-2026-12-15-r01.md",
     "dev/design-reference/studio/index.html",
     "dev/design-reference/studio/review.html",
