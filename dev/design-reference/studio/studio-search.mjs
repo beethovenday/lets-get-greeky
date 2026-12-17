@@ -18,7 +18,10 @@ const family='LGG-CMP-PREFERENCES';
 const keyboard='LGG-COMP-KEYBOARD-PREFERENCES';
 const grading='LGG-COMP-GRADING-PREFERENCES';
 const complete='LGG-COMP-08D-COMPOSITION';
+const answerFields='LGG-CMP-ANSWER-FIELDS';
 const catalog={
+  [answerFields]:{group:components,kind:'Component',related:['LGG-COMP-KB-ANSWER','LGG-COMP-08D-RESPONSE']},
+  'LGG-COMP-KB-ANSWER':{group:keyboardGroup,kind:'Composition',related:[answerFields,'LGG-COMP-08D-RESPONSE']},
   [family]:{browse:false,group:compositions,kind:'Composition'},
   [family+'/joined-binary']:{title:'On/Off Switch',group:components,kind:'Component',aliases:'switch toggle binary on off',related:[grading,family]},
   [family+'/named-exclusive']:{title:'Exclusive Preference Buttons',group:components,kind:'Component',aliases:'exclusive radio preference buttons layout',isolate:'#keyboard-form fieldset:first-child',related:[keyboard,grading,family]},
@@ -30,7 +33,7 @@ const catalog={
   'LGG-COMP-08D-SUMMARY':{group:resultsGroup,kind:'Component',focus:'#summary',isolate:'section[aria-labelledby="results-title"]',hide:'#breakdown'},
   'LGG-COMP-08D-BREAKDOWN':{group:resultsGroup,kind:'Component',focus:'#breakdown'},
   'LGG-COMP-08D-NAVIGATION':{title:'Review Navigation and Verb Selector',group:resultsGroup,kind:'Composition',aliases:'dropdown expando verb picker selector',focus:'#navigation'},
-  'LGG-COMP-08D-RESPONSE':{title:'Answer Review Fields',group:resultsGroup,kind:'Component',aliases:'dashed border expected answer response field',focus:'#responses'},
+  'LGG-COMP-08D-RESPONSE':{title:'Answer Review Fields',group:resultsGroup,kind:'Component',aliases:'dashed border expected answer response field',focus:'#responses',related:[answerFields,'LGG-COMP-KB-ANSWER']},
   'LGG-COMP-08D-DEFINITION':{title:'Definition Review',group:resultsGroup,kind:'Composition',focus:'.definition'},
   'LGG-COMP-08D-REVEAL':{group:resultsGroup,kind:'Screen',focus:'#summary'},
   'LGG-COMP-08D-ACTIONS':{title:'Repeat Practice Actions',group:resultsGroup,kind:'Composition',aliases:'retry restart missed repeat practice actions',focus:'#options',expand:'#options'},
@@ -59,6 +62,17 @@ export function createSearchEntries(registry, records) {
     const base={id:entry.id,referenceKind:composition?.kind,title:entry.title??entry.id,recordPath,sourcePath,revision:entry.candidate,status,approvalSource,view:entry.view??'all',rationale:record.rationale,contract:composition?.contract,component:record.usage_contracts?.find(item=>item.variant===entry.view),standards:record.baseline?.standards};
     const text=[entry.id,entry.title,entry.kind,entry.keywords,entry.candidate,record.baseline?.standards,composition??record.rationale,composition?[]:record.usage_contracts,composition?[]:record.superseded].map(x=>typeof x==='string'?x:JSON.stringify(x)).join(' ');
     const result=[{...base,search:text}];
+    const archive = entry.historical_approval;
+    if (archive && archive.revision!==entry.candidate) {
+      const historical = records.get(archive.record);
+      const archivedComposition = historical.composition_records?.find(c=>c.id===entry.id);
+      result.push({...base,browse:false,revision:archive.revision,status:'Approved reference',
+        approvalSource:archive.source,recordPath:archive.record,
+        sourcePath:archive.record.replace(/[^/]+$/,historical.source),
+        rationale:historical.rationale,standards:historical.baseline?.standards,
+        contract:archivedComposition?.contract,
+        component:historical.usage_contracts?.find(item=>item.variant===entry.view)});
+    }
     // Individual preference variants are convenient search destinations within the sealed family.
     if(entry.id==='LGG-CMP-PREFERENCES')for(const variant of record.usage_contracts??[]){
       const view=variantViews[variant.variant];
@@ -82,7 +96,7 @@ async function loadJSON(path) {
 
 export async function loadCatalog() {
   const registry=await loadJSON('LGG-DS-Registry-r01.json');
-  const paths=[...new Set(registry.entries.map(entry=>entry.record))];
+  const paths=[...new Set(registry.entries.flatMap(entry=>[entry.record,entry.historical_approval?.record].filter(Boolean)))];
   const records=new Map(await Promise.all(paths.map(async path=>[path,await loadJSON(path)])));
   return createSearchEntries(registry,records);
 }

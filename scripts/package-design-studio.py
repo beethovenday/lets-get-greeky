@@ -40,7 +40,9 @@ def package(source, destination, commit):
     registry=json.loads((studio/'LGG-DS-Registry-r01.json').read_text(encoding='utf-8'))
     registry['entries'] = [entry for entry in registry['entries'] if entry['id'] not in WITHHELD_REFERENCES]
     for entry in registry['entries']:
-        if entry['record'] not in files: raise ValueError(f"Search record unavailable in public package: {entry['record']}")
+        for record in (entry['record'], entry.get('historical_approval',{}).get('record')):
+            if record is not None and record not in files:
+                raise ValueError(f'Search record unavailable in public package: {record}')
     records = {entry['record'] for entry in registry['entries']}
     # Historical references linked from the Studio still require seal verification.
     records.update(name for name in files if name.startswith('revisions/') and name.endswith('.json') and not name.endswith('/SHA256SUMS.json'))

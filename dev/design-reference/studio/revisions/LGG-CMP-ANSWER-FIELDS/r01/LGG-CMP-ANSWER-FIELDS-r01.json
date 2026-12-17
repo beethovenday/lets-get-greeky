@@ -1,0 +1,72 @@
+{
+  "id": "LGG-CMP-ANSWER-FIELDS",
+  "revision": "r01",
+  "created": "2026-12-17",
+  "status": "proposed",
+  "approval": null,
+  "title": "Answer Fields",
+  "source": "LGG-CMP-ANSWER-FIELDS-r01.html",
+  "rationale": "Keep real active entry and objective evaluation distinct, with reference-only dashed boundaries.",
+  "baseline": {
+    "standards": [
+      "FLD-01",
+      "FLD-04",
+      "FLD-06",
+      "FLD-07",
+      "FLD-08",
+      "FLD-09",
+      "FLD-10",
+      "VIS-10",
+      "VIS-13",
+      "VIS-14",
+      "KB-22",
+      "A11Y-05",
+      "A11Y-08"
+    ]
+  },
+  "usage_contracts": [
+    {
+      "variant": "fields",
+      "use": "Editable fields are solid and neutral before activation, solid copper while active. Keyboard focus underlines the field label. Review outcomes use approved semantic states and accessible statuses.",
+      "avoid": "Reserve thin neutral dashes for Expected and Reference. Keep tutorial preview neutral and the instructional strip copper."
+    }
+  ],
+  "visual_spec": {
+    "standards": [
+      "FLD-07",
+      "VIS-10",
+      "KB-22"
+    ],
+    "geometry": "1px boundary, 8px radius and 54px minimum height; 26px Georgia Greek, functional light/dark tokens."
+  },
+  "acceptance": [
+    {
+      "id": "AF-01",
+      "assertion": "Real touch and keyboard focus preserve one boundary, field dimensions and input behavior in both appearances."
+    },
+    {
+      "id": "AF-02",
+      "assertion": "Read-only statuses, neutral references and the tutorial exception remain distinct at default and enlarged size."
+    }
+  ],
+  "provenance": [
+    {
+      "authority": "https://github.com/beethovenday/lets-get-greeky/issues/61",
+      "scope": "Approved reference content and focus correction. Exact seal pending."
+    },
+    {
+      "authority": "https://github.com/beethovenday/lets-get-greeky/issues/47#issuecomment-7794258236",
+      "scope": "Single active copper boundary."
+    }
+  ],
+  "superseded": [
+    "Dashed active borders are superseded for editable fields."
+  ],
+  "exceptions_and_open": [
+    "Device focus, VoiceOver, viewport and Greek shaping verification remain separate."
+  ],
+  "implementation": {
+    "scope": "Synthetic reference, no student application changes."
+  },
+  "review_evidence": "evidence/LGG-CMP-ANSWER-FIELDS-r01-2026-12-17-r01-verification.md"
+}

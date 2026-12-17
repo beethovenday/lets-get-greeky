@@ -1,0 +1,28 @@
+{
+  "id": "studio-answer-fields-r01-keyboard-r04-061",
+  "base": "66a042bc8fc1a498aa93d5ec5ba928f410b7d7d9",
+  "scope": "Publish independent Answer Fields r01 and Keyboard and Answer Field r04 candidates and evidence. Preserve approved r02, Multiple Accents r03, Brand Identity and all historical seals. No student runtime changes.",
+  "paths": [
+    "dev/design-reference/studio/LGG-DS-Publication-Allowlist.json",
+    "dev/design-reference/studio/LGG-DS-Registry-r01.json",
+    "dev/design-reference/studio/revisions/LGG-CMP-ANSWER-FIELDS/r01/LGG-CMP-ANSWER-FIELDS-r01.html",
+    "dev/design-reference/studio/revisions/LGG-CMP-ANSWER-FIELDS/r01/LGG-CMP-ANSWER-FIELDS-r01.json",
+    "dev/design-reference/studio/revisions/LGG-CMP-ANSWER-FIELDS/r01/SHA256SUMS.json",
+    "dev/design-reference/studio/revisions/LGG-CMP-ANSWER-FIELDS/r01/evidence/LGG-CMP-ANSWER-FIELDS-r01-2026-12-17-r01-dark-states.png",
+    "dev/design-reference/studio/revisions/LGG-CMP-ANSWER-FIELDS/r01/evidence/LGG-CMP-ANSWER-FIELDS-r01-2026-12-17-r01-light-states.png",
+    "dev/design-reference/studio/revisions/LGG-CMP-ANSWER-FIELDS/r01/evidence/LGG-CMP-ANSWER-FIELDS-r01-2026-12-17-r01-verification.md",
+    "dev/design-reference/studio/revisions/LGG-CMP-GREEK-KEYBOARD/r04/LGG-CMP-GREEK-KEYBOARD-r04.html",
+    "dev/design-reference/studio/revisions/LGG-CMP-GREEK-KEYBOARD/r04/LGG-CMP-GREEK-KEYBOARD-r04.json",
+    "dev/design-reference/studio/revisions/LGG-CMP-GREEK-KEYBOARD/r04/SHA256SUMS.json",
+    "dev/design-reference/studio/revisions/LGG-CMP-GREEK-KEYBOARD/r04/evidence/LGG-CMP-GREEK-KEYBOARD-r04-2026-12-17-r01-dark-active.png",
+    "dev/design-reference/studio/revisions/LGG-CMP-GREEK-KEYBOARD/r04/evidence/LGG-CMP-GREEK-KEYBOARD-r04-2026-12-17-r01-light-active.png",
+    "dev/design-reference/studio/revisions/LGG-CMP-GREEK-KEYBOARD/r04/evidence/LGG-CMP-GREEK-KEYBOARD-r04-2026-12-17-r01-verification.md",
+    "dev/design-reference/studio/studio-search.mjs",
+    "dev/design-reference/studio/test-publication-cache.browser.cjs",
+    "dev/design-reference/studio/test-publication.py",
+    "dev/design-reference/studio/test-review-navigation.browser.cjs",
+    "dev/design-reference/studio/test-search.mjs",
+    "dev/design-reference/studio/validate-studio.py",
+    "scripts/package-design-studio.py"
+  ]
+}

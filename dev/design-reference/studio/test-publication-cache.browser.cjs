@@ -11,7 +11,7 @@ const review = 'review.html?id=LGG-COMP-08D-NAVIGATION&rev=r02&view=navigation';
 const types = {'.json':'application/json','.html':'text/html','.mjs':'text/javascript','.png':'image/png'};
 const statuses = {
   listing: '15 matching references',
-  groupedListing: '31 matching references',
+  groupedListing: '32 matching references',
   brokenListing: 'Loading the reference index…',
   unavailable: 'Reference index unavailable.'
 };
