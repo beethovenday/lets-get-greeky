@@ -8,6 +8,8 @@
 .search-input{display:grid;gap:4px;flex:1;min-width:min(100%,14rem);font-weight:600}
 input[type=search]{font:inherit;min-width:0;width:100%;min-height:44px;color:#192f44;background:#fff;border:1px solid #7b7c76;border-radius:6px;padding:8px 10px}
 .search-row button{font:inherit;background:#f8f5ef;color:#192f44;border:1px solid #7b7c76;border-radius:6px;min-height:44px;padding:8px 14px;cursor:pointer}
+#search-results section{margin-top:1rem}
+#search-results h3{margin:0}
 .search-results{margin:8px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:8px}
 .search-results li{border:1px solid #c6c3bb;border-radius:8px;padding:9px 12px;min-width:0}
 .search-results a{display:flex;align-items:center;min-height:44px;font-weight:650;overflow-wrap:anywhere}
@@ -15,13 +17,13 @@ input[type=search]{font:inherit;min-width:0;width:100%;min-height:44px;color:#19
 #studio-build{overflow-wrap:anywhere}
 </style></head><body><header><p>Let's Get Greeky</p><h1>Design Studio</h1></header><main>
 <p class="meta" id="studio-build">Design reference library · not the student app<!-- studio-build --></p>
-<p id="featured-review" hidden><a data-review-id="LGG-COMP-08D-COMPOSITION"></a> · <a href="https://github.com/beethovenday/lets-get-greeky/issues/34">Owner approval</a> · <a href="revisions/LGG-CMP-RESULTS-REVIEW/r01/LGG-CMP-RESULTS-REVIEW-r01.html">Superseded r01 candidate</a></p>
+
 <p><a href="LGG-DS-Workflow-2026-12-15-r01.md">Approved Design Studio workflow</a></p>
 <section class="search-panel" aria-labelledby="search-title">
   <h2 id="search-title">Find a design reference</h2>
   <div class="search-row"><label class="search-input">Search components and compositions<input id="studio-search" type="search" placeholder="e.g. switch, grading, SEL-04" autocomplete="off"></label><button id="studio-clear" type="button">Clear Search</button></div>
   <p class="meta" id="search-status" role="status">The catalog is unavailable until Studio scripts load. The preview and standalone specimen are available below.</p>
-  <ul id="search-results" class="search-results"></ul>
+  <div id="search-results"></div>
 </section>
 <div class="work"><section aria-labelledby="title"><h2 id="title" tabindex="-1">Configuration Preferences</h2><p class="status">LGG-CMP-PREFERENCES · r02 · Approved reference</p>
 <div class="controls">
@@ -39,7 +41,8 @@ input[type=search]{font:inherit;min-width:0;width:100%;min-height:44px;color:#19
 <details><summary>Behavior and exclusions</summary><p>Native exclusive radio groups and independent checkboxes, selectable by keyboard or pointer. No live persistence, grading, session launch or keyboard relocation in this demonstration. Two actions, Reveal classification, and academic answers are not binary preferences.</p></details>
 <details><summary>What remains open</summary><p>Production adoption, broader physical-device testing and VoiceOver verification remain open. Accent terminology remains deferred. Worksheet Presentation remains a named single choice until separately reconciled. No keyboard settings placement change or Card Sorting preference.</p></details>
 <details open><summary>Exact specification and evidence</summary><p><a href="revisions/LGG-CMP-PREFERENCES/r02/LGG-CMP-PREFERENCES-r02.json">Machine-readable component and composition record</a></p><p><a href="LGG-DS-Workflow-2026-12-15-r01.md">Preservation workflow and approval protocol</a></p><p><a href="revisions/LGG-CMP-PREFERENCES/r02/LGG-CMP-PREFERENCES-r02.html">Standalone sealed specimen</a></p><p>Historical screenshot is owner-held. <a href="revisions/LGG-CMP-PREFERENCES/r01/LGG-CMP-PREFERENCES-r01.html">Open historical r01 specimen</a>.</p></details>
-</aside></div></main>
+</aside></div>
+<p class="meta"><a href="revisions/LGG-CMP-RESULTS-REVIEW/r01/LGG-CMP-RESULTS-REVIEW-r01.html">Superseded Results and Review r01 standalone specimen</a></p></main>
 <script>
 (() => {
 const source="revisions/LGG-CMP-PREFERENCES/r02/LGG-CMP-PREFERENCES-r02.html",frame=document.querySelector("#reference"),open=document.querySelector("#open");

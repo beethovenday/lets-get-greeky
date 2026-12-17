@@ -28,6 +28,12 @@ Link each pending or approved review through the shared Studio review shell, inc
 
 Provide a clearly labeled standalone specimen link for exact viewport and device testing. Verify the catalog route and return path at mobile and desktop sizes and enlarged text. Confirm the framed specimen scrolls, receives focus and preserves interactions such as anchored pickers and compact actions. Use standalone mode whenever browser chrome, exact viewport height or device behavior is under review. Keep historical sealed artifacts accessible as explicitly labeled standalone evidence. [Owner decision](https://github.com/beethovenday/lets-get-greeky/issues/36)
 
+## Catalog organization
+
+Group browse by purpose. A component is a reusable UI element, a composition shows multiple elements working together, and a screen shows the complete experience. Use ordinary-language names in browse, with registry ID, exact revision, provenance and related references inside the review details. Index aliases, everyday terms, technical terms, module names and standard IDs for search.
+
+Every listed destination must reveal a distinct subject or experience. Scope single-component examples to their own state and behavior, focus a composition on its intended section, and keep a complete-screen view for context. Return each visible destination once. Preserve exact review IDs and old deep links even when a compatibility entry is omitted from browse. Keep approval status visible and retain untouched standalone sealed specimens. Shared catalog placement describes a reusable reference, without implying production adoption. [Owner decision](https://github.com/beethovenday/lets-get-greeky/issues/44)
+
 ## Locking a revision
 
 Every reviewable revision is sealed at a Git commit. Changes to any reference source/specification require a new rNN directory, even if the change is minor. Record supersession; never overwrite the prior bytes. In an approval-only commit, add a separate `approvals/<ID>-rNN.json` containing owner, date, explicit decision, owner-approved scope, source permalink, reviewed Git commit, reviewed manifest digest, and (if present) capture-evidence digest. Update only the index pointer; do not edit the revision record. Rejected or superseded candidates remain available with an explicit disposition. A canonical conflict requires a separately approved standards change, changelog and generated handbook update. Canonical standards take precedence meanwhile.

@@ -8,6 +8,38 @@ export function matchEntries(entries, query) {
 const variantViews = {'joined-binary':'binary','named-exclusive':'keyboard','independent-display-flags':'keyboard','ordinary-target':'targets'};
 const variantTitles = {'joined-binary':'Joined On/Off','named-exclusive':'Named Exclusive Preference','independent-display-flags':'Independent Display Flags','ordinary-target':'Ordinary Target Selection'};
 
+const components='Shared Components';
+const compositions='Shared Compositions';
+const resultsGroup='Principal Parts Lab · Results and Review';
+const family='LGG-CMP-PREFERENCES';
+const keyboard='LGG-COMP-KEYBOARD-PREFERENCES';
+const grading='LGG-COMP-GRADING-PREFERENCES';
+const complete='LGG-COMP-08D-COMPOSITION';
+const catalog={
+  [family]:{browse:false,group:compositions,kind:'Composition'},
+  [family+'/joined-binary']:{title:'On/Off Switch',group:components,kind:'Component',aliases:'switch toggle binary on off',related:[grading,family]},
+  [family+'/named-exclusive']:{title:'Exclusive Preference Buttons',group:components,kind:'Component',aliases:'exclusive radio preference buttons layout',isolate:'#keyboard-form fieldset:first-child',related:[keyboard,grading,family]},
+  [family+'/independent-display-flags']:{title:'Independent Preference Buttons',group:components,kind:'Component',aliases:'independent checkbox display flags toggles',isolate:'#keyboard-form fieldset:last-child',related:[keyboard,family]},
+  [family+'/ordinary-target']:{title:'Single and Multiple Selection Cards',group:components,kind:'Component',aliases:'radio checkbox selection cards ordinary target single multiple',related:[family]},
+  [keyboard]:{group:compositions,kind:'Composition',related:[family+'/named-exclusive',family+'/independent-display-flags',family]},
+  [grading]:{group:compositions,kind:'Composition',aliases:'accents breathing grading accent policy',related:[family+'/joined-binary',family+'/named-exclusive',family]},
+  [complete]:{title:'Complete Results Screen',group:resultsGroup,kind:'Screen',related:['LGG-COMP-08D-SUMMARY','LGG-COMP-08D-NAVIGATION','LGG-COMP-08D-ACTIONS']},
+  'LGG-COMP-08D-SUMMARY':{group:resultsGroup,kind:'Component',focus:'#summary',isolate:'section[aria-labelledby="results-title"]',hide:'#breakdown'},
+  'LGG-COMP-08D-BREAKDOWN':{group:resultsGroup,kind:'Component',focus:'#breakdown'},
+  'LGG-COMP-08D-NAVIGATION':{title:'Review Navigation and Verb Selector',group:resultsGroup,kind:'Composition',aliases:'dropdown expando verb picker selector',focus:'#navigation'},
+  'LGG-COMP-08D-RESPONSE':{title:'Answer Review Fields',group:resultsGroup,kind:'Component',aliases:'dashed border expected answer response field',focus:'#responses'},
+  'LGG-COMP-08D-DEFINITION':{title:'Definition Review',group:resultsGroup,kind:'Composition',focus:'.definition'},
+  'LGG-COMP-08D-REVEAL':{group:resultsGroup,kind:'Screen',focus:'#summary'},
+  'LGG-COMP-08D-ACTIONS':{title:'Repeat Practice Actions',group:resultsGroup,kind:'Composition',aliases:'retry restart missed repeat practice actions',focus:'#options',expand:'#options'},
+};
+
+function describe(entry) {
+  const presentation=catalog[entry.id]??{group:'Other References',kind:'Reference'};
+  const related=presentation.related??(presentation.group===resultsGroup && entry.id!==complete?[complete]:[]);
+  return {...entry,...presentation,related,
+    search:[entry.search,entry.title,presentation.title,presentation.aliases,presentation.group,presentation.kind,entry.approvalSource].join(' ')};
+}
+
 export function createSearchEntries(registry, records) {
   return registry.entries.flatMap(entry => {
     const record=records.get(entry.record);
@@ -17,16 +49,16 @@ export function createSearchEntries(registry, records) {
     const approved=entry.approved ?? null;
     const status=approved===entry.candidate?'Approved reference':approved?'Candidate revision · approved revision '+approved:(entry.review_status??'Draft reference');
     const approvalSource=approved===entry.candidate?entry.approval_source:null;
-    const base={id:entry.id,title:entry.title??entry.id,recordPath,sourcePath,revision:entry.candidate,status,approvalSource,view:entry.view??'all'};
+    const base={id:entry.id,title:entry.title??entry.id,recordPath,sourcePath,revision:entry.candidate,status,approvalSource,view:entry.view??'all',rationale:record.rationale,contract:composition?.contract,component:record.usage_contracts?.find(item=>item.variant===entry.view),standards:record.baseline?.standards};
     const text=[entry.id,entry.title,entry.kind,entry.keywords,entry.candidate,record.baseline?.standards,composition??record.rationale,composition?[]:record.usage_contracts,composition?[]:record.superseded].map(x=>typeof x==='string'?x:JSON.stringify(x)).join(' ');
     const result=[{...base,search:text}];
     // Individual preference variants are convenient search destinations within the sealed family.
     if(entry.id==='LGG-CMP-PREFERENCES')for(const variant of record.usage_contracts??[]){
       const view=variantViews[variant.variant];
-      if(view)result.push({...base,id:entry.id+'/'+variant.variant,title:variantTitles[variant.variant],view,search:[variantTitles[variant.variant],entry.keywords,record.baseline?.standards,variant.authority,variant.use,variant.do_not_use,variant.semantics,variant.visual].join(' ')});
+      if(view)result.push({...base,id:entry.id+'/'+variant.variant,title:variantTitles[variant.variant],view,component:variant,search:[variantTitles[variant.variant],entry.keywords,record.baseline?.standards,variant.authority,variant.use,variant.do_not_use,variant.semantics,variant.visual].join(' ')});
     }
     return result;
-  });
+  }).map(describe);
 }
 
 async function loadJSON(path) {
@@ -56,33 +88,30 @@ export function reviewHref(entry, preview={}) {
 export async function startCatalog() {
   const input=document.querySelector('#studio-search'),clear=document.querySelector('#studio-clear'),status=document.querySelector('#search-status'),results=document.querySelector('#search-results');
   const render=(entries)=>{
-    const matches=matchEntries(entries,input.value);
+    const matches=matchEntries(entries.filter(entry=>entry.browse!==false),input.value);
     results.replaceChildren();
     status.textContent=matches.length?matches.length+' matching '+(matches.length===1?'reference':'references'):'No matching references. Try a component, module or standard ID.';
-    for(const entry of matches){
-      const li=document.createElement('li'),link=document.createElement('a'),meta=document.createElement('p');
-      link.textContent=entry.title;
-      link.href=reviewHref(entry);
-      meta.className='meta';
-      meta.textContent=entry.id+' · '+entry.revision+' · '+entry.status;
-      if(entry.approvalSource) {
-        const approval=document.createElement('a');
-        approval.href=entry.approvalSource;
-        approval.textContent='Owner approval';
-        meta.append(' · ',approval);
+    for(const group of [components,compositions,resultsGroup,'Other References']){
+      const grouped=matches.filter(entry=>entry.group===group);
+      if(!grouped.length)continue;
+      const section=document.createElement('section'), heading=document.createElement('h3'), list=document.createElement('ul');
+      heading.textContent=group;
+      list.className='search-results';
+      section.append(heading,list);
+      if(group===resultsGroup)grouped.sort((a,b)=>Number(b.id===complete)-Number(a.id===complete));
+      for(const entry of grouped){
+        const item=document.createElement('li'),link=document.createElement('a'),meta=document.createElement('p');
+        link.textContent=entry.title;
+        link.href=reviewHref(entry);
+        meta.className='meta';
+        meta.textContent=entry.kind+' · '+entry.status;
+        item.append(link,meta);
+        list.append(item);
       }
-      li.append(link,meta);
-      results.append(li);
+      results.append(section);
     }
   };
   const entries=await loadCatalog();
-  for(const link of document.querySelectorAll('[data-review-id]')){
-    const entry=entries.find(item=>item.id===link.dataset.reviewId);
-    if(!entry)continue;
-    link.href=reviewHref(entry);
-    link.textContent=entry.title+' · '+entry.revision+' · '+entry.status;
-    link.parentElement.hidden=false;
-  }
   input.addEventListener('input',()=>render(entries));
   clear.addEventListener('click',()=>{input.value='';render(entries);input.focus()});
   render(entries);
