@@ -4,7 +4,7 @@ const {chromium} = require('playwright');
 const root = new URL(process.env.LGG_STUDIO_TEST_URL ?? 'http://localhost:3307/dev/design-reference/studio/');
 
 async function verifyKeyboard(browser) {
-  const base = new URL('revisions/LGG-CMP-GREEK-KEYBOARD/r01/LGG-CMP-GREEK-KEYBOARD-r01.html',root);
+  const base = new URL('revisions/LGG-CMP-GREEK-KEYBOARD/r02/LGG-CMP-GREEK-KEYBOARD-r02.html',root);
   const page=await browser.newPage({viewport:{width:390,height:844}});
   page.setDefaultTimeout(4500);
   const errors=[];
@@ -145,6 +145,70 @@ async function verifyKeyboard(browser) {
     if(process.env.LGG_CHECK_GEORGIA) assert.deepEqual(fonts.map(f=>f.familyName),['Georgia']);
   }
   assert.deepEqual(errors,[]);
+  for(const appearance of ['light','dark']){
+    await go('marks',appearance);
+    const selected=page.locator('[data-letter="0"]');
+    const plain=page.locator('[data-letter="1"]');
+    const smooth=action('Smooth Breathing');
+    const unmarked=action('Rough Breathing');
+    const visual=locator=>locator.evaluate(el=>{
+      const style=getComputedStyle(el);
+      const rgb=style.backgroundColor.match(/\d+/g).map(Number);
+      const grayscale=0.2126*rgb[0]+0.7152*rgb[1]+0.0722*rgb[2];
+      const {x,y,width,height}=el.getBoundingClientRect();
+      return {background:style.backgroundColor, grayscale, shadow:style.boxShadow,
+        decoration:style.textDecorationLine, weight:style.fontWeight, font:style.fontFamily,
+        after:getComputedStyle(el,'::after').content, bounds:[x,y,width,height]};
+    });
+    const filled=await visual(selected);
+    const neutral=await visual(plain);
+    assert.equal(await selected.getAttribute('aria-pressed'),'true');
+    assert.equal(filled.decoration,'none');
+    assert.equal(filled.after,'none');
+    assert.equal(filled.font,neutral.font);
+    assert.equal(filled.weight,'400');
+    assert(Math.abs(filled.grayscale-neutral.grayscale)>75);
+    const pressed=await visual(smooth);
+    const other=await visual(unmarked);
+    assert.equal(pressed.background,other.background);
+    assert.match(pressed.shadow,/inset/);
+    assert.equal(other.shadow,'none');
+    assert.equal(pressed.after,'none');
+    assert.equal(pressed.decoration,'none');
+    assert.equal(await smooth.getAttribute('aria-pressed'),'true');
+    assert.equal(await unmarked.getAttribute('aria-pressed'),'false');
+    await smooth.click();
+    assert.deepEqual((await visual(smooth)).bounds,pressed.bounds);
+    assert.equal(await smooth.getAttribute('aria-pressed'),'false');
+    await smooth.click();
+    await settings().click();
+    for(const name of ['Diaeresis','Breve']){
+      const option=page.getByRole('checkbox',{name});
+      if(!await option.isChecked()) await option.locator('..').click();
+    }
+    await settings().click();
+    for(const name of ['Acute','Iota Subscript','Diaeresis','Breve']){
+      await action(name).click();
+      assert.equal(await action(name).getAttribute('aria-pressed'),'true');
+      assert.equal((await visual(action(name))).after,'none');
+    }
+    for(const code of ['\u0313','\u0301','\u0345','\u0308','\u0306']){
+      assert((await answer().inputValue()).normalize('NFD').includes(code));
+    }
+    assert.equal(await action('Iota Subscript').locator('.greek').textContent(),'ᾳ');
+    assert.equal(await action('Macron').locator('path').getAttribute('d'),'M5 12h14');
+    await page.keyboard.press('Tab');
+    await smooth.focus();
+    assert.equal(await smooth.evaluate(el=>el.matches(':focus-visible')),true);
+    assert.equal(await smooth.evaluate(el=>getComputedStyle(el).outlineStyle),'solid');
+    if(process.env.LGG_KEYBOARD_CAPTURE_DIR){
+      const capture=async label=>page.screenshot({path:require('node:path').join(process.env.LGG_KEYBOARD_CAPTURE_DIR,
+        'LGG-CMP-GREEK-KEYBOARD-r02-2026-12-17-r02-'+appearance+'-390-'+label+'.png')});
+      await capture('selected-and-applied');
+      await page.addStyleTag({content:'main { filter: grayscale(1); }'});
+      await capture('grayscale-selection');
+    }
+  }
   await page.close();
 }
 
