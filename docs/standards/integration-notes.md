@@ -114,3 +114,7 @@ The compact FLD-07 trailing label and below-field fallback apply to reviewed val
 ### PP Lab Student Preview
 
 PP Lab adopts the accepted r02 keyboard, configuration preferences and Results and Review compositions. Quick Greek remains a regression consumer only. Maintain the grouping and session contracts while transferring component designs. Device and VoiceOver checks and the student-sharing gate remain outstanding.
+
+### PP Lab v0.20.1 approved references
+
+Answer Fields r02 is the canonical component reference for editable and reviewed field states. Keyboard and Answer Field r04 documents the same rules in the keyboard composition. Multiple Accents r03 specifies the stored preference and effective override for Require Exact Accents. Exact reference approval does not close native iOS marked-consonant positioning, hardware-keyboard label focus, VoiceOver, or existing viewport and user-testing items.

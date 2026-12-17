@@ -56,3 +56,19 @@ for(const entry of results){
   assert.equal(approval.manifest_sha256,familyApproval.manifest_sha256);
 }
 console.log('PASS: all eight 08D catalog routes display exact revision approval.');
+
+const acceptedPreview = new Map([
+  ['LGG-COMP-KB-MULTIPLE-ACCENTS','r03'],
+  ['LGG-CMP-ANSWER-FIELDS','r02'],
+  ['LGG-COMP-KB-ANSWER','r04'],
+]);
+for (const [id, revision] of acceptedPreview) {
+  const current = visible.find(entry=>entry.id===id);
+  assert.equal(current.revision,revision);
+  assert.equal(current.status,'Approved reference');
+  const proof = JSON.parse(fs.readFileSync(new URL(`./approvals/${id}-${revision}.json`,import.meta.url),'utf8'));
+  assert.equal(current.approvalSource,proof.source_permalink);
+}
+assert(visible.find(entry=>entry.id==='LGG-CMP-ANSWER-FIELDS').related.includes('LGG-COMP-KB-ANSWER'));
+assert.equal(records.find(entry=>entry.id==='LGG-COMP-KB-ANSWER'&&entry.revision==='r02').status,'Approved reference');
+console.log('PASS: exact Preview references and historical keyboard approval.');

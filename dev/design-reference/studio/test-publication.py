@@ -44,11 +44,13 @@ with TemporaryDirectory() as tmp:
     assert len(results)==8
     assert all(entry['candidate']=='r02' and entry['approved']=='r02' for entry in results)
     answer_view=next(entry for entry in published['entries'] if entry['id']=='LGG-COMP-KB-ANSWER')
-    assert answer_view['approved']=='r02' and answer_view['candidate']=='r04'
+    assert answer_view['approved']=='r04' and answer_view['candidate']=='r04'
     assert (artifact/answer_view['historical_approval']['record']).is_file()
     answer_fields=next(entry for entry in published['entries'] if entry['id']=='LGG-CMP-ANSWER-FIELDS')
-    assert answer_fields['candidate']=='r02' and answer_fields['approved'] is None
+    assert answer_fields['candidate']=='r02' and answer_fields['approved']=='r02'
     assert (artifact/answer_fields['historical_candidate']['record']).is_file()
+    accents=next(entry for entry in published['entries'] if entry['id']=='LGG-COMP-KB-MULTIPLE-ACCENTS')
+    assert accents['candidate']==accents['approved']=='r03'
     assert len(published['entries'])==29
     assert len([entry for entry in published['entries'] if entry['id'].startswith('LGG-COMP-BRAND-')])==7
     brand_assets=Path('revisions/LGG-CMP-BRAND-IDENTITY/r02/assets')

@@ -1,0 +1,23 @@
+{
+  "id": "LGG-CMP-ANSWER-FIELDS",
+  "scope": "Reusable Answer Fields component, including static states, real entry, reviewed values and the tutorial exception.",
+  "revision": "r02",
+  "owner": "beethovenday",
+  "date": "2026-12-17",
+  "decision": "approved",
+  "source_permalink": "https://github.com/beethovenday/lets-get-greeky/pull/59#issuecomment-7816404739",
+  "reviewed_commit": "0ffce34a1245d1b175b2c2973ce8d4d2e44d1c27",
+  "reviewed_publication_commit": "3af7cfcf448e1f45d132f33adefbd0a62afbd541",
+  "manifest_blob": "dd97f0292e10e34781d27d291d5306d422b409b4",
+  "manifest_sha256": "7e511ba11af42be629efe693fe7cf0f2a83aaf7a1cb1340ad206e5a0ceb1373d",
+  "specimen_sha256": "2c49b645b7438c85635445fbcf695eca68ec8c17391b9b96e9bd1a3bdbdaa041",
+  "record_sha256": "d4252f30daabcb6e3336b46181278f10bafb74b0cc223961206639880843821f",
+  "evidence_sha256": {
+    "evidence/LGG-CMP-ANSWER-FIELDS-r02-2026-12-17-r01-dark-320.png": "9df48ffbf0735d2b6531e2e860ec7b783a7aeac94924c5cc9d65e789ba87bda8",
+    "evidence/LGG-CMP-ANSWER-FIELDS-r02-2026-12-17-r01-dark-390.png": "7cbe7f52eb68f9abb9fa4e88258f538b660860bc8375a999b70f70e3d7a69049",
+    "evidence/LGG-CMP-ANSWER-FIELDS-r02-2026-12-17-r01-light-320.png": "c64ed7262e3279f7ffa4481030733a1905f6104ee56d04e1444ec903577a3c32",
+    "evidence/LGG-CMP-ANSWER-FIELDS-r02-2026-12-17-r01-light-390.png": "1f55b763550bee5c81a5d1e032a152d8d614c7b3b1048bb2f15d86a637513240",
+    "evidence/LGG-CMP-ANSWER-FIELDS-r02-2026-12-17-r01-verification.md": "d978842fd22be7b703de2417be385fde3ea2ceac0cfa91879aca59884162341b"
+  },
+  "verification_limits": "Exact published reference accepted. Native iOS marked-consonant placement, hardware-keyboard label-focus treatment, VoiceOver, viewport/scroll behavior and previously recorded user-testing items remain open."
+}
