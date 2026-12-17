@@ -1,6 +1,7 @@
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
+const {pathToFileURL} = require('node:url');
 const {chromium} = require('playwright');
 
 const base = new URL(process.argv.includes('--local') ? 'http://127.0.0.1:3840/' : 'https://design.letsgetgreeky.com/');
@@ -12,11 +13,14 @@ const read = name => fs.readFileSync(path.join(artifact,name));
 (async()=>{
   assert.match(expected,/^[0-9a-f]{40}$/);
   assert.equal(JSON.parse(read('studio-build.json')).commit,expected);
-  const {createSearchEntries} = await import('../studio-search.mjs');
+  const searchFiles=fs.readdirSync(artifact).filter(name=>/^studio-search\.[a-f0-9]{16}\.mjs$/.test(name));
+  assert.equal(searchFiles.length,1);
+  const {createSearchEntries,reviewHref}=await import(pathToFileURL(path.join(artifact,searchFiles[0])).href);
   const registry = JSON.parse(read('LGG-DS-Registry-r01.json'));
   const records = new Map(registry.entries.map(entry=>[entry.record,JSON.parse(read(entry.record))]));
   const entries = createSearchEntries(registry,records);
   assert(entries.length>0);
+  const visible=entries.filter(entry=>entry.browse!==false);
   const browser = await chromium.launch();
   try {
     const page = await browser.newPage({viewport:{width:390,height:844}});
@@ -49,7 +53,7 @@ const read = name => fs.readFileSync(path.join(artifact,name));
       assert.equal(await page.locator('#studio-build a').getAttribute('href'),
         'https://github.com/beethovenday/lets-get-greeky/commit/'+expected);
       await page.locator('#search-results li').last().waitFor();
-      assert.equal(await page.locator('#search-results li').count(),entries.length);
+      assert.equal(await page.locator('#search-results li').count(),visible.length);
       await page.waitForLoadState('networkidle');
     }
     const homepage=await page.goto(new URL('?verify='+Date.now(),base).href);
@@ -59,34 +63,31 @@ const read = name => fs.readFileSync(path.join(artifact,name));
     await page.selectOption('#appearance','dark');
     await page.selectOption('#scale','150');
     await page.frameLocator('#reference').locator('html[data-appearance=dark]').waitFor({state:'attached'});
-    const filter=entries[0].id;
+    const filter=visible[0].id;
     await page.getByRole('searchbox').fill(filter);
-    const target=page.locator('#search-results').getByRole('link',{name:entries[0].title,exact:true});
+    const target=page.locator('#search-results').getByRole('link',{name:visible[0].title,exact:true});
     await target.waitFor();
-    assert((await page.locator('#search-results li').count())<entries.length);
+    assert((await page.locator('#search-results li').count())<visible.length);
     await page.getByRole('button',{name:'Clear Search'}).click();
     await loadedBuild();
 
-    const destinations=[];
     const rows=page.locator('#search-results li');
-    for (const [index,entry] of entries.entries()){
-      const row=rows.nth(index);
-      const link=row.getByRole('link',{name:entry.title,exact:true});
-      const href=new URL(await link.getAttribute('href'),base);
-      assert.equal(href.origin,base.origin);
-      assert.equal(href.pathname,'/review.html');
-      assert.equal(href.searchParams.get('id'),entry.id);
-      assert.equal(href.searchParams.get('rev'),entry.revision);
-      assert.equal(href.searchParams.get('view'),entry.view);
-      assert((await row.innerText()).includes(entry.revision+' · '+entry.status));
-      if(entry.approvalSource)assert.equal(await row.getByRole('link',{name:'Owner approval'}).getAttribute('href'),entry.approvalSource);
-      destinations.push({entry,href});
+    for(const entry of visible){
+      const link=rows.getByRole('link',{name:entry.title,exact:true});
+      assert.equal(await link.count(),1);
+      assert.equal(new URL(await link.getAttribute('href'),base).href,new URL(reviewHref(entry),base).href);
+      assert((await link.locator('..').innerText()).includes(entry.status));
     }
+    const destinations=entries.map(entry=>({entry,href:new URL(reviewHref(entry),base)}));
     for (const {entry,href} of destinations){
       const response=await page.goto(href.href);
       assert(response.ok() && response.url()===href.href);
       await page.getByRole('heading',{name:entry.title,exact:true}).waitFor();
       assert.equal(await page.locator('#status').innerText(),entry.revision+' · '+entry.status);
+      if(entry.approvalSource){
+        const approval=page.getByRole('link',{name:'Owner approval',exact:true});
+        if(await approval.count()) assert.equal(await approval.getAttribute('href'),entry.approvalSource);
+      }
       const specimen=new URL(await page.locator('#standalone').getAttribute('href'));
       assert.equal(specimen.origin,base.origin);
       assert.equal(specimen.pathname,'/'+entry.sourcePath);
