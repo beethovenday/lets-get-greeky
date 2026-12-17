@@ -140,6 +140,16 @@
     "revisions/LGG-CMP-GREEK-KEYBOARD/r02/evidence/LGG-CMP-GREEK-KEYBOARD-r02-2026-12-17-r02-dark-390-selected-and-applied.png",
     "revisions/LGG-CMP-GREEK-KEYBOARD/r02/evidence/LGG-CMP-GREEK-KEYBOARD-r02-2026-12-17-r02-light-390-grayscale-selection.png",
     "revisions/LGG-CMP-GREEK-KEYBOARD/r02/evidence/LGG-CMP-GREEK-KEYBOARD-r02-2026-12-17-r02-light-390-selected-and-applied.png",
-    "revisions/LGG-CMP-GREEK-KEYBOARD/r02/evidence/LGG-CMP-GREEK-KEYBOARD-r02-2026-12-17-r02-verification.md"
+    "revisions/LGG-CMP-GREEK-KEYBOARD/r02/evidence/LGG-CMP-GREEK-KEYBOARD-r02-2026-12-17-r02-verification.md",
+    "approvals/LGG-CMP-GREEK-KEYBOARD-r02.json",
+    "approvals/LGG-COMP-KB-FOUNDATION-r02.json",
+    "approvals/LGG-COMP-KB-STRIP-r02.json",
+    "approvals/LGG-COMP-KB-DIACRITICS-r02.json",
+    "approvals/LGG-COMP-KB-EDITING-r02.json",
+    "approvals/LGG-COMP-KB-ACTIONS-r02.json",
+    "approvals/LGG-COMP-KB-SETTINGS-r02.json",
+    "approvals/LGG-COMP-KB-ANSWER-r02.json",
+    "approvals/LGG-COMP-KB-TUTORIAL-r02.json",
+    "approvals/LGG-COMP-KB-COMPLETE-r02.json"
   ]
 }

@@ -25,3 +25,5 @@ The nine r01 Studio specimens are reviewable candidates for the approved design 
 Physical-device and VoiceOver verification, intermittent scroll bounce, No PP user testing, Reverse Recall identification-section composition and the temporary production Clear/Undo exception carry forward.
 
 The r02 candidate supersedes the r01 selection decorations only. Retrospective letters retain copper fill and contrasting regular Greek. Applied marks retain a neutral surface, copper symbol and thicker inset boundary. The historical r01 seal remains available. [Issue #47 correction](https://github.com/beethovenday/lets-get-greeky/issues/47#issuecomment-7796157959) · [r02 specification](studio/revisions/LGG-CMP-GREEK-KEYBOARD/r02/LGG-CMP-GREEK-KEYBOARD-r02.json)
+
+The owner accepted the exact published r02 family and all nine views on December 16, 2026. The approval records preserve the reviewed source, publication commit, and evidence digests. Student implementation is tracked separately in Issue #50. [Exact revision approval](https://github.com/beethovenday/lets-get-greeky/issues/47#issuecomment-7796331220)

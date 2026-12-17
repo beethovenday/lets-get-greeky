@@ -1,0 +1,19 @@
+{
+  "id": "studio-keyboard-r02-acceptance-050",
+  "base": "800030dac1072bf6fe5106735d738af45d050ca0",
+  "scope": "Publish exact owner acceptance metadata for the sealed keyboard r02 family and all nine views. Preserve every revision and student runtime.",
+  "paths": [
+    "dev/design-reference/studio/LGG-DS-Publication-Allowlist.json",
+    "dev/design-reference/studio/LGG-DS-Registry-r01.json",
+    "dev/design-reference/studio/approvals/LGG-CMP-GREEK-KEYBOARD-r02.json",
+    "dev/design-reference/studio/approvals/LGG-COMP-KB-ACTIONS-r02.json",
+    "dev/design-reference/studio/approvals/LGG-COMP-KB-ANSWER-r02.json",
+    "dev/design-reference/studio/approvals/LGG-COMP-KB-COMPLETE-r02.json",
+    "dev/design-reference/studio/approvals/LGG-COMP-KB-DIACRITICS-r02.json",
+    "dev/design-reference/studio/approvals/LGG-COMP-KB-EDITING-r02.json",
+    "dev/design-reference/studio/approvals/LGG-COMP-KB-FOUNDATION-r02.json",
+    "dev/design-reference/studio/approvals/LGG-COMP-KB-SETTINGS-r02.json",
+    "dev/design-reference/studio/approvals/LGG-COMP-KB-STRIP-r02.json",
+    "dev/design-reference/studio/approvals/LGG-COMP-KB-TUTORIAL-r02.json"
+  ]
+}
