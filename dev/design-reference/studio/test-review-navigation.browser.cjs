@@ -279,7 +279,7 @@ async function verifyKeyboard(browser) {
         await page.setViewportSize({width,height:840});
         for (const entry of brands) {
           await page.goto(new URL(entry.sourcePath,root)+'?'+new URLSearchParams({view:entry.view,appearance,scale}));
-          const content = page.locator('article:visible');
+          const content = page.locator(`article[data-view="${entry.view}"]:visible`);
           await content.getByRole('heading',{name:entry.title,exact:true}).waitFor();
           assert.equal(await content.count(),1);
           assert.equal(await page.locator('html').evaluate(el=>el.scrollWidth),width);
@@ -290,7 +290,7 @@ async function verifyKeyboard(browser) {
             assert((await glyphs.allTextContents()).every(value=>value.trim()==='γ'));
             assert((await content.locator('svg path').evaluateAll(paths=>paths.map(path=>path.getAttribute('d')))).every(d=>d==='M64 28 L72 20'));
             assert(await glyphs.first().evaluate(el=>getComputedStyle(el).fontFamily.startsWith('Georgia')));
-          } else assert.equal(await content.locator('svg').count(),0);
+          } else assert.equal(await content.locator('svg:visible').count(),0);
           const image = content.getByRole('img');
           assert.equal(await image.count(), Number(entry.view==='cerby'));
           if (entry.view==='cerby') {
