@@ -277,6 +277,7 @@ async function verifyKeyboard(browser) {
     assert.deepEqual(fieldsHistory.map(entry=>[entry.revision,entry.browse!==false]),[['r02',true],['r01',false]]);
     await page.goto(new URL(reviewHref(answerEntry),root).href);
     const related=page.locator('#related-reviews');
+    await page.locator('#details summary').click();
     await related.getByRole('link',{name:'Keyboard and Answer Field',exact:true}).waitFor();
     await related.getByRole('link',{name:'Answer Review Fields',exact:true}).waitFor();
     const answerHistory = reviewed.filter(entry=>entry.id==='LGG-COMP-KB-ANSWER');
