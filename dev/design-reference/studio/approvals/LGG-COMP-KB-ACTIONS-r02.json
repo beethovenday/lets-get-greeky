@@ -1,0 +1,24 @@
+{
+  "id": "LGG-COMP-KB-ACTIONS",
+  "scope": "Keep Help, Hide, Clear or Undo and conditional No PP discoverable. Use Next internally and Submit for deliberate assessment.",
+  "revision": "r02",
+  "owner": "beethovenday",
+  "date": "2026-12-16",
+  "decision": "approved",
+  "source_permalink": "https://github.com/beethovenday/lets-get-greeky/issues/47#issuecomment-7796331220",
+  "reviewed_commit": "a5492fa139f5a6970c3856fb429ef58dafaac6e7",
+  "reviewed_publication_commit": "800030dac1072bf6fe5106735d738af45d050ca0",
+  "manifest_blob": "d60859a35a795dfcd05e5aceadefeb86e7175b2d",
+  "manifest_sha256": "026809f85ddf00bcc936ec8ee22e628f926ae607f661d17586826b0704915531",
+  "specimen_sha256": "9cae2e4675ce44790d51067b1df35611b6f10b1d860c7fa5ff2dd908c873d949",
+  "record_sha256": "87be77ca646b1527e33e210c85039db8c965a79c643695eb02957aa7aefa9afd",
+  "evidence_sha256": {
+    "evidence/LGG-CMP-GREEK-KEYBOARD-r02-2026-12-17-r02-dark-390-grayscale-selection.png": "d27dfa31effc24cb3d6b5fa5b9c325a55e0c914af36b98851f05df8d33bfda7d",
+    "evidence/LGG-CMP-GREEK-KEYBOARD-r02-2026-12-17-r02-dark-390-selected-and-applied.png": "673f1db5269720ed87d61d27200bcb0cc67b3bce57f5d3777523f98aa3e4520a",
+    "evidence/LGG-CMP-GREEK-KEYBOARD-r02-2026-12-17-r02-light-390-grayscale-selection.png": "813d01409f94a53e8ffd32850255354f4d7d204d92e16d250158a7afe11dadd5",
+    "evidence/LGG-CMP-GREEK-KEYBOARD-r02-2026-12-17-r02-light-390-selected-and-applied.png": "f645ad223d2ad5318bd7955e32422848a9312c87efb55e933d6e4b0d0d49089d",
+    "evidence/LGG-CMP-GREEK-KEYBOARD-r02-2026-12-17-r02-verification.md": "581e3bce1683c13845a55f862969522f7d84f208fbdf52ae7e0c95f5ab15e587"
+  },
+  "verification_limits": "Owner accepted the exact live reference. Font fallback, broader physical device and VoiceOver, viewport, intermittent scroll bounce and recorded user testing remain open.",
+  "family_approval": "LGG-CMP-GREEK-KEYBOARD-r02.json"
+}
