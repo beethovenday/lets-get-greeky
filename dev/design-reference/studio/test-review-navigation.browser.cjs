@@ -3,9 +3,155 @@ const {chromium} = require('playwright');
 
 const root = new URL(process.env.LGG_STUDIO_TEST_URL ?? 'http://localhost:3307/dev/design-reference/studio/');
 
+async function verifyKeyboard(browser) {
+  const base = new URL('revisions/LGG-CMP-GREEK-KEYBOARD/r01/LGG-CMP-GREEK-KEYBOARD-r01.html',root);
+  const page=await browser.newPage({viewport:{width:390,height:844}});
+  page.setDefaultTimeout(4500);
+  const errors=[];
+  page.on('pageerror',error=>errors.push(error.message));
+  const action=name=>page.getByRole('button',{name,exact:true});
+  const answer=(n=0)=>page.locator('#answer-'+n);
+  const key=letter=>page.locator('[data-key="'+letter+'"]');
+  const settings=()=>action('Keyboard Settings');
+  const result=page.getByRole('status');
+  const go=async(view='complete',appearance='light',scale='100')=>{
+    await page.goto(base+'?'+new URLSearchParams({view,appearance,scale}));
+    await key('α').waitFor({state:'attached'});
+  };
+  await go();
+  assert.equal(await key('α').evaluate(el=>getComputedStyle(el).fontFamily.split(',')[0]),'Georgia');
+  assert.equal(await key('α').evaluate(el=>getComputedStyle(el).fontSize),'22px');
+  assert.equal(await key('α').evaluate(el=>el.getBoundingClientRect().height),41);
+  await settings().click();
+  const dia=page.getByRole('checkbox',{name:'Diaeresis'}), breve=page.getByRole('checkbox',{name:'Breve'});
+  assert(!await dia.isChecked() && !await breve.isChecked());
+  for(const [d,b] of [[true,false],[true,true],[false,true],[false,false]]){
+    if(await dia.isChecked()!==d) await dia.locator('..').click();
+    if(await breve.isChecked()!==b) await breve.locator('..').click();
+    assert.equal(await page.locator('[data-mark="6"]').count(),Number(d));
+    assert.equal(await page.locator('[data-mark="8"]').count(),Number(b));
+  }
+  await page.getByRole('radio',{name:'Alphabetical (Α–Ω)'}).locator('..').click();
+  assert.equal(await page.locator('.letter-row-0 [data-key]').allTextContents().then(x=>x.join('')),'αβγδεζηθ');
+  await page.getByRole('radio',{name:'Greek QWERTY'}).locator('..').click();
+  await dia.focus();
+  await page.keyboard.press('Escape');
+  assert.equal(await page.locator(':focus').getAttribute('aria-label'),'Keyboard Settings');
+  if(await page.locator('#keyboard-settings').isVisible()) await settings().click();
+  await key('α').click();
+  await action('Acute').click();
+  assert.equal(await answer().inputValue(),'ά');
+  assert.equal(await action('Acute').getAttribute('aria-pressed'),'true');
+  await action('Grave').click();
+  assert.equal(await answer().inputValue(),'ὰ');
+  await action('Grave').click();
+  assert.equal(await answer().inputValue(),'α');
+  await key('β').click();
+  await action('Clear').click();
+  assert.equal(await answer().inputValue(),'');
+  await action('Undo').click();
+  assert.equal(await answer().inputValue(),'αβ');
+  const tile=page.locator('[data-letter="0"]');
+  const box=await tile.boundingBox();
+  await page.mouse.move(box.x+box.width/2,box.y+box.height/2);
+  await page.mouse.down();
+  await page.waitForTimeout(560);
+  await page.mouse.up();
+  await page.locator('[data-insertion]').waitFor();
+  await key('γ').click();
+  assert.equal(await answer().inputValue(),'αγβ');
+  await action('Backspace').click();
+  assert.equal(await answer().inputValue(),'αβ');
+  await answer().evaluate(el=>el.setSelectionRange(0,2,'backward'));
+  await key('δ').click();
+  assert.equal(await answer().inputValue(),'δ');
+  await action('Keyboard Help').click();
+  const tutorial=page.getByRole('textbox',{name:'Tutorial Word'});
+  for(const letter of 'αγορα') await key(letter).click();
+  await page.locator('[data-letter="0"]').click();
+  await action('Smooth Breathing').click();
+  await page.locator('[data-letter="4"]').click();
+  await action('Acute').click();
+  assert.equal(await tutorial.inputValue(),'ἀγορά');
+  await action('Return to Practice').click();
+  assert.equal(await answer().inputValue(),'δ');
+  await action('Hide Keyboard').click();
+  await action('Keyboard Help').click();
+  await action('Close Tutorial').click();
+  assert(await action('Keyboard Help').isVisible());
+  assert.equal(await answer().inputValue(),'δ');
+  await answer().click();
+  await action('No PP').click();
+  assert.equal(await answer().inputValue(),'—');
+  await action('No PP').click();
+  assert.equal(await answer(1).inputValue(),'—');
+  assert.equal(await page.locator(':focus').getAttribute('id'),'answer-2');
+  await action('Next').click();
+  assert.match(await page.locator('#context').innerText(),/Verb 2 of 2/);
+
+  await page.locator('#mode').selectOption('targeted');
+  await action('No PP').click();
+  assert.match(await page.locator('#context').innerText(),/Question 1 of 2/);
+  await action('Next').click();
+  await action('No PP').click();
+  assert.match(await page.locator('#context').innerText(),/Question 2 of 2/);
+  assert.equal(await result.innerText(),'');
+  await action('Hide Keyboard').click();
+  await action('Submit').click();
+  assert.match(await result.innerText(),/Submitted/);
+
+  await page.locator('#mode').selectOption('reverse');
+  await key('α').click();
+  await action('Next').click();
+  assert.equal(await answer().inputValue(),'α');
+  assert.equal(await page.locator(':focus').getAttribute('value'),'2nd');
+  assert.equal(await page.locator('[name=ordinal]:checked').count(),0);
+  await action('Next').click();
+  await action('Next').click();
+  await action('Submit').click();
+  const incomplete=page.getByRole('dialog');
+  assert.match(await incomplete.innerText(),/3 responses/);
+  await action('Continue Practice').click();
+  assert(!await incomplete.isVisible());
+  await action('Submit').click();
+  await action('Review Unanswered').click();
+  await page.getByText(/Question 1 of 2/).waitFor();
+  assert.match(await page.locator('#context').innerText(),/Question 1 of 2/);
+  assert.equal(await answer().inputValue(),'α');
+
+  for(const appearance of ['light','dark']){
+    for(const [width,height,scale] of [[320,740,'100'],[390,844,'100'],[430,932,'200'],[844,390,'150']]){
+      await page.setViewportSize({width,height});
+      await go('answer',appearance,scale);
+      assert.equal(await page.locator('html').evaluate(el=>el.scrollWidth),width);
+      assert.equal(await page.locator('html').evaluate(el=>getComputedStyle(el).getPropertyValue('--copper').trim()),appearance==='light'?'#96572F':'#D39568');
+      const status=await page.locator('.letter-scroll').evaluate(el=>[el.clientWidth,el.scrollWidth]);
+      assert(status[1]>status[0]);
+      await action('Move Caret to End').click();
+      const offsets=await page.evaluate(()=>[document.querySelector('.letter-scroll').scrollLeft,document.querySelector('.field-window').scrollLeft]);
+      if(width<600) assert(offsets.every(offset=>offset>0),JSON.stringify({width,height,scale,offsets}));
+    }
+  }
+  await page.setViewportSize({width:390,height:844});
+  const client=await page.context().newCDPSession(page);
+  await client.send('DOM.enable');
+  await client.send('CSS.enable');
+  await go('marks');
+  const {root:documentRoot}=await client.send('DOM.getDocument');
+  for(const selector of ['.letter-scroll .letter:first-child','.letter-scroll .letter:nth-child(2)','#answer-0','.letter-row-0 [data-key]']){
+    const {nodeId}=await client.send('DOM.querySelector',{nodeId:documentRoot.nodeId,selector});
+    const {fonts}=await client.send('CSS.getPlatformFontsForNode',{nodeId});
+    console.log(selector,fonts.map(f=>f.familyName+':'+f.glyphCount).join(', '));
+    if(process.env.LGG_CHECK_GEORGIA) assert.deepEqual(fonts.map(f=>f.familyName),['Georgia']);
+  }
+  assert.deepEqual(errors,[]);
+  await page.close();
+}
+
 (async()=>{
   const browser = await chromium.launch({executablePath:process.env.CHROMIUM_PATH});
   try {
+    await verifyKeyboard(browser);
     const page = await browser.newPage({viewport:{width:1280,height:900}});
     page.setDefaultTimeout(7000);
     await page.goto(root.href);
@@ -14,8 +160,8 @@ const root = new URL(process.env.LGG_STUDIO_TEST_URL ?? 'http://localhost:3307/d
     const sources=new Map(await Promise.all(entries.map(async entry=>[
       entry.record,await (await page.request.get(new URL(entry.record,root).href)).json()
     ])));
-    const reviewed=createSearchEntries({entries},sources).filter(e=>e.id.startsWith('LGG-COMP-08D-') || e.id.includes('PREFERENCES'));
-    assert.equal(reviewed.length,15);
+    const reviewed=createSearchEntries({entries},sources).filter(e=>e.id.startsWith('LGG-COMP-08D-') || e.id.includes('PREFERENCES') || e.id.startsWith('LGG-COMP-KB-'));
+    assert.equal(reviewed.length,24);
     await page.locator('#search-results').getByRole('link',{name:'Complete Results Screen',exact:true}).waitFor();
     assert.equal(await page.locator('#search-results li').count(),reviewed.filter(e=>e.browse!==false).length);
     for (const entry of reviewed) {
@@ -31,7 +177,7 @@ const root = new URL(process.env.LGG_STUDIO_TEST_URL ?? 'http://localhost:3307/d
       direct.setDefaultTimeout(7000);
       await direct.goto(route.href);
       await direct.getByRole('heading',{name:entry.title,exact:true}).waitFor();
-      assert.match(await direct.locator('#status').innerText(),/r02 · Approved reference/);
+      assert.equal(await direct.locator('#status').innerText(),entry.revision + ' · ' + entry.status);
       const source = new URL(await direct.getByRole('link',{name:'Open standalone specimen'}).getAttribute('href'));
       assert.equal(source.searchParams.get('view'),entry.view??'all');
       assert.equal(new URL(await direct.locator('iframe').getAttribute('src')).href,source.href);
@@ -67,7 +213,7 @@ const root = new URL(process.env.LGG_STUDIO_TEST_URL ?? 'http://localhost:3307/d
     await page.getByRole('searchbox').fill('zz-no-such-design-reference');
     await page.getByText(/No matching references/).waitFor();
     await page.getByRole('button',{name:'Clear Search'}).click();
-    assert.equal(await page.locator('#search-results section').count(),3);
+    assert.equal(await page.locator('#search-results section').count(),4);
     await page.selectOption('#view','binary');
     await page.selectOption('#appearance','dark');
     await page.selectOption('#scale','200');
@@ -148,6 +294,6 @@ const root = new URL(process.env.LGG_STUDIO_TEST_URL ?? 'http://localhost:3307/d
       await page.getByRole('link',{name:'Back to Design Studio'}).click();
       assert.equal(page.url(),root.href);
     }
-    console.log('PASS: fifteen catalog and compatibility routes, deep links, candidate and approved states, preview settings, focus, picker, dock, standalone geometry and history-independent return.');
+    console.log('PASS: 24 catalog and compatibility routes, deep links, candidate and approved states, preview settings, focus, picker, dock, standalone geometry and history-independent return.');
   } finally { await browser.close(); }
 })().catch(error=>{console.error(error);process.exitCode=1});
