@@ -224,8 +224,8 @@ async function verifyKeyboard(browser) {
     const sources=new Map(await Promise.all(entries.map(async entry=>[
       entry.record,await (await page.request.get(new URL(entry.record,root).href)).json()
     ])));
-    const reviewed=createSearchEntries({entries},sources).filter(e=>e.id.startsWith('LGG-COMP-08D-') || e.id.includes('PREFERENCES') || e.id.startsWith('LGG-COMP-KB-'));
-    assert.equal(reviewed.length,24);
+    const reviewed=createSearchEntries({entries},sources).filter(e=>e.id.startsWith('LGG-COMP-08D-') || e.id.includes('PREFERENCES') || e.id.startsWith('LGG-COMP-KB-') || e.id.startsWith('LGG-COMP-BRAND-'));
+    assert.equal(reviewed.length,31);
     await page.locator('#search-results').getByRole('link',{name:'Complete Results Screen',exact:true}).waitFor();
     assert.equal(await page.locator('#search-results li').count(),reviewed.filter(e=>e.browse!==false).length);
     for (const entry of reviewed) {
@@ -272,12 +272,39 @@ async function verifyKeyboard(browser) {
       await direct.close();
     }
 
+    const brands = reviewed.filter(entry => entry.id.startsWith('LGG-COMP-BRAND-'));
+    assert.equal(brands.length, 7);
+    for (const appearance of ['light','dark']) {
+      for (const [width,scale] of [[320,'200'],[1080,'100']]) {
+        await page.setViewportSize({width,height:840});
+        for (const entry of brands) {
+          await page.goto(new URL(entry.sourcePath,root)+'?'+new URLSearchParams({view:entry.view,appearance,scale}));
+          const content = page.locator('article:visible');
+          await content.getByRole('heading',{name:entry.title,exact:true}).waitFor();
+          assert.equal(await content.count(),1);
+          assert.equal(await page.locator('html').evaluate(el=>el.scrollWidth),width);
+          assert.equal(await page.locator('html').getAttribute('data-appearance'),appearance);
+          assert.equal(await page.locator('img,svg').count(),0);
+          if (entry.view==='palette') {
+            const tokens = await page.locator('[data-token]').allTextContents();
+            assert.deepEqual(tokens,appearance==='light'?['#F8F5EF','#192F44','#96572F']:['#14283F','#F8F5EF','#D39568']);
+            await page.locator('select').focus();
+            await page.keyboard.press(appearance==='light'?'ArrowDown':'ArrowUp');
+            assert.notEqual(await page.locator('html').getAttribute('data-appearance'),appearance);
+          }
+        }
+      }
+    }
+    await page.setViewportSize({width:1280,height:900});
+    await page.goto(root.href);
+    await page.getByRole('searchbox').fill('Grumble');
+    await page.locator('#search-results').getByRole('link',{name:'Cerby Mascot Usage',exact:true}).waitFor();
     await page.getByRole('searchbox').fill('dashed border expected answer');
     await page.locator('#search-results').getByRole('link',{name:'Answer Review Fields',exact:true}).waitFor();
     await page.getByRole('searchbox').fill('zz-no-such-design-reference');
     await page.getByText(/No matching references/).waitFor();
     await page.getByRole('button',{name:'Clear Search'}).click();
-    assert.equal(await page.locator('#search-results section').count(),4);
+    assert.equal(await page.locator('#search-results section').count(),5);
     await page.selectOption('#view','binary');
     await page.selectOption('#appearance','dark');
     await page.selectOption('#scale','200');
@@ -358,6 +385,6 @@ async function verifyKeyboard(browser) {
       await page.getByRole('link',{name:'Back to Design Studio'}).click();
       assert.equal(page.url(),root.href);
     }
-    console.log('PASS: 24 catalog and compatibility routes, deep links, candidate and approved states, preview settings, focus, picker, dock, standalone geometry and history-independent return.');
+    console.log('PASS: 31 catalog and compatibility routes, deep links, candidate and approved states, preview settings, focus, picker, dock, standalone geometry and history-independent return.');
   } finally { await browser.close(); }
 })().catch(error=>{console.error(error);process.exitCode=1});
