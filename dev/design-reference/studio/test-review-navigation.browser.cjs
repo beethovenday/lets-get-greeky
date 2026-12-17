@@ -225,7 +225,7 @@ async function verifyKeyboard(browser) {
       entry.record,await (await page.request.get(new URL(entry.record,root).href)).json()
     ])));
     const reviewed=createSearchEntries({entries},sources).filter(e=>e.id.startsWith('LGG-COMP-08D-') || e.id.includes('PREFERENCES') || e.id.startsWith('LGG-COMP-KB-') || e.id.startsWith('LGG-COMP-BRAND-'));
-    assert.equal(reviewed.length,31);
+    assert.equal(reviewed.length,32);
     await page.locator('#search-results').getByRole('link',{name:'Complete Results Screen',exact:true}).waitFor();
     assert.equal(await page.locator('#search-results li').count(),reviewed.filter(e=>e.browse!==false).length);
     for (const entry of reviewed) {
@@ -272,6 +272,28 @@ async function verifyKeyboard(browser) {
       await direct.close();
     }
 
+    const accentEntry = reviewed.find(entry=>entry.id==='LGG-COMP-KB-MULTIPLE-ACCENTS');
+    for (const appearance of ['light','dark']) {
+      for (const grading of ['presence','ignore','strict']) {
+        const context = await browser.newContext({viewport:{width:390,height:844}});
+        try {
+          const standalone = await context.newPage();
+          await standalone.goto(new URL(accentEntry.sourcePath,root)+'?'+new URLSearchParams({appearance,grading}));
+          await standalone.getByRole('button',{name:'Keyboard Settings'}).click();
+          const options=standalone.getByRole('group',{name:'Multiple Accents'});
+          const on=options.getByRole('radio',{name:'On'});
+          const off=options.getByRole('radio',{name:'Off'});
+          assert.equal(await on.isChecked(),grading==='strict');
+          assert.equal(await on.isDisabled(),grading==='strict');
+          if(grading==='strict') assert.match(await standalone.locator('#multiple-accents-context').innerText(),/Require Exact Accents/);
+          else {
+            assert(await off.isChecked());
+            await on.evaluate(input=>input.closest('label').click());
+            assert(await on.isChecked());
+          }
+        } finally {await context.close();}
+      }
+    }
     const brands = reviewed.filter(entry => entry.id.startsWith('LGG-COMP-BRAND-'));
     assert.equal(brands.length, 7);
     for (const appearance of ['light','dark']) {
@@ -409,6 +431,6 @@ async function verifyKeyboard(browser) {
       await page.getByRole('link',{name:'Back to Design Studio'}).click();
       assert.equal(page.url(),root.href);
     }
-    console.log('PASS: 31 catalog and compatibility routes, deep links, candidate and approved states, preview settings, focus, picker, dock, standalone geometry and history-independent return.');
+    console.log('PASS: 32 catalog and compatibility routes, deep links, candidate and approved states, preview settings, focus, picker, dock, standalone geometry and history-independent return.');
   } finally { await browser.close(); }
 })().catch(error=>{console.error(error);process.exitCode=1});

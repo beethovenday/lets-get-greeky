@@ -1,0 +1,22 @@
+{
+  "id": "studio-keyboard-multiple-accents-r03-058",
+  "base": "78a02ca0f31eb585626987caf197a06b3bb51b8b",
+  "scope": "Publish only the Issue #58 Multiple Accents r03 candidate and evidence. Preserve all brand entries, earlier seals and exact approval pointers. No student runtime changes.",
+  "paths": [
+    "dev/design-reference/studio/LGG-DS-Publication-Allowlist.json",
+    "dev/design-reference/studio/LGG-DS-Registry-r01.json",
+    "dev/design-reference/studio/revisions/LGG-CMP-GREEK-KEYBOARD/r03/LGG-CMP-GREEK-KEYBOARD-r03.html",
+    "dev/design-reference/studio/revisions/LGG-CMP-GREEK-KEYBOARD/r03/LGG-CMP-GREEK-KEYBOARD-r03.json",
+    "dev/design-reference/studio/revisions/LGG-CMP-GREEK-KEYBOARD/r03/SHA256SUMS.json",
+    "dev/design-reference/studio/revisions/LGG-CMP-GREEK-KEYBOARD/r03/evidence/LGG-CMP-GREEK-KEYBOARD-r03-2026-12-17-r01-dark-ignore.png",
+    "dev/design-reference/studio/revisions/LGG-CMP-GREEK-KEYBOARD/r03/evidence/LGG-CMP-GREEK-KEYBOARD-r03-2026-12-17-r01-dark-presence.png",
+    "dev/design-reference/studio/revisions/LGG-CMP-GREEK-KEYBOARD/r03/evidence/LGG-CMP-GREEK-KEYBOARD-r03-2026-12-17-r01-dark-strict.png",
+    "dev/design-reference/studio/revisions/LGG-CMP-GREEK-KEYBOARD/r03/evidence/LGG-CMP-GREEK-KEYBOARD-r03-2026-12-17-r01-light-ignore.png",
+    "dev/design-reference/studio/revisions/LGG-CMP-GREEK-KEYBOARD/r03/evidence/LGG-CMP-GREEK-KEYBOARD-r03-2026-12-17-r01-light-presence.png",
+    "dev/design-reference/studio/revisions/LGG-CMP-GREEK-KEYBOARD/r03/evidence/LGG-CMP-GREEK-KEYBOARD-r03-2026-12-17-r01-light-strict.png",
+    "dev/design-reference/studio/revisions/LGG-CMP-GREEK-KEYBOARD/r03/evidence/LGG-CMP-GREEK-KEYBOARD-r03-2026-12-17-r01-verification.md",
+    "dev/design-reference/studio/test-publication-cache.browser.cjs",
+    "dev/design-reference/studio/test-publication.py",
+    "dev/design-reference/studio/test-review-navigation.browser.cjs"
+  ]
+}
