@@ -1,6 +1,7 @@
 """Check isolated design artifact exclusions and tamper handling."""
 from pathlib import Path
 from tempfile import TemporaryDirectory
+import hashlib
 import shutil
 import json
 import subprocess
@@ -18,6 +19,18 @@ with TemporaryDirectory() as tmp:
     def build(dest):
         return subprocess.run(['python3',str(SCRIPT),'--source',str(source),'--output',str(test/dest),'--commit','0'*40],capture_output=True,text=True)
     assert build('clean').returncode==0
+    artifact=test/'clean'
+    for name in ('studio-search','studio-review'):
+        assets=list(artifact.glob(f'{name}.*.mjs'))
+        assert len(assets)==1
+        assert assets[0].stem.split('.')[-1]==hashlib.sha256(assets[0].read_bytes()).hexdigest()[:16]
+        assert not (artifact/f'{name}.mjs').exists()
+        shell='index.html' if name=='studio-search' else 'review.html'
+        assert assets[0].name in (artifact/shell).read_text()
+    registry_alias,=artifact.glob('LGG-DS-Registry-r01.*.json')
+    assert registry_alias.read_bytes()==(artifact/'LGG-DS-Registry-r01.json').read_bytes()
+    assert registry_alias.name in next(artifact.glob('studio-search.*.mjs')).read_text()
+    assert 'Published build' in (artifact/'index.html').read_text()
     assert not (test/'clean'/'private-record.txt').exists()
     assert not (test/'clean'/'syntax-lab').exists()
     brand='revisions/LGG-CMP-BRAND-FAVICON/r01'
