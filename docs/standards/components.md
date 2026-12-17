@@ -24,7 +24,7 @@ Add, replace and remove diacritics retrospectively. An applied mark retains a ne
 Same accent/breathing toggles off.
 #### KB-07
 
-A different mark in the same category replaces the selected letter’s mark. In single-accent contexts, adding an accent to a different letter moves the accent within that word. Multiple-accent contexts retain accents on other letters. The exercise selects the editing context.
+A different mark in the same category replaces the selected letter’s mark. In single-accent contexts, adding an accent to a different letter moves the accent within that word. Multiple-accent contexts retain accents on other letters. For PP Lab assessed Greek, Multiple Accents defaults Off and is stored as an input preference. Require Exact Accents forces effective On for the active session without changing the stored value. The isolated tutorial retains single-accent editing.
 #### KB-08
 
 Preserve other diacritic categories.
@@ -39,7 +39,7 @@ Groups Accents, Breathing, Other.
 Legible symbols including ᾳ for iota subscript.
 #### KB-12
 
-Keyboard Settings is a compact, anchored gear popover. Persist the exclusive layout and independent Diaeresis and Breve preferences. Both additional marks default off for new preferences and join the existing Other mark row when enabled. Put the mark row immediately below the letter strip.
+Keyboard Settings is a compact, anchored gear popover. Persist the exclusive layout and independent Diaeresis and Breve preferences. Both additional marks default off for new preferences and join the existing Other mark row when enabled. Use a compact joined On/Off control for Multiple Accents. Explain the context-required state when Exact grading overrides it. Put the mark row immediately below the letter strip.
 #### KB-13
 
 Shift, Space, independent dismissal.
@@ -69,7 +69,7 @@ No PP where relevant inserts an em dash counted as entered. Advance only to a su
 No PP availability independent of expected answer.
 #### KB-22
 
-Keep the active input visible during entry and keyboard transitions. Avoid unnecessary dismissal, reopening, viewport movement and focus loss. Synchronize the strip and one actual answer field with independent horizontal scrolling in roughly one-third-view chunks. Keep End stationary. Provide directly labelled Keyboard Help with a keyboard icon and preserve access when the dock is hidden. During the isolated tutorial, apply the instructional copper boundary to the strip and preserve underlying work.
+Keep the active input visible during entry and keyboard transitions. Avoid unnecessary dismissal, reopening, viewport movement and focus loss. The tutorial preview keeps a solid neutral field boundary and a visible focus cue. Its instructional copper boundary belongs to the letter strip. Synchronize the strip and one actual answer field with independent horizontal scrolling in roughly one-third-view chunks. Keep End stationary. Provide directly labelled Keyboard Help with a keyboard icon and preserve access when the dock is hidden. During the isolated tutorial, apply the instructional copper boundary to the strip and preserve underlying work.
 #### KB-23
 
 Reliable opening on tap, including already-focused field.
@@ -83,7 +83,7 @@ Tutorial: actual shared keyboard, separate tutorial input, underlying session pr
 
 #### FLD-01
 
-Persistent meaningful labels.
+Persistent meaningful labels. Inactive editable fields have a solid functional boundary. Active entry, including an empty answer, has one solid copper boundary on the neutral surface. Keep real focus and a visible label cue independent of dock visibility. Use dashed borders only for neutral Expected or Reference review values.
 #### FLD-02
 
 Essential helper text outside, preferably below field.

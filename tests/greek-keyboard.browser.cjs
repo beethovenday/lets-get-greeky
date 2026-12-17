@@ -465,7 +465,7 @@ async function modes(browser) {
   await named(keyboard, 'Submit').click();
   assert.ok(await page.locator('#session-results').isVisible());
   await page.locator('#result-review-label').click();
-  await page.getByRole('radio', {name:'Review Missed'}).check();
+  await page.getByRole('radio', {name:'Missed Verbs'}).check();
   assert.match(await page.locator('#session-results').textContent(), /Missing .*accent/);
   assert.match(await page.locator('#session-results').textContent(), /50%/);
   await named(page.locator('#lab-header'), 'Practice Modes').tap();
@@ -554,7 +554,7 @@ async function stabilization(browser) {
   page.on('pageerror', error => errors.push(error));
   // The old URL must never be requested by a new application document.
   await page.route('**/greek-keyboard.js', route => route.abort());
-  const keyboardURL = page.waitForRequest(request => request.url() === new URL('greek-keyboard.js?v=0.20.0', base).href);
+  const keyboardURL = page.waitForRequest(request => request.url() === new URL('greek-keyboard.js?v=0.20.1', base).href);
   await page.addInitScript(() => {
     const viewport = new EventTarget();
     Object.assign(viewport, {scale: 1, offsetTop: 0, height: 640});
@@ -562,7 +562,7 @@ async function stabilization(browser) {
   });
   await setup(page, 'target');
   await keyboardURL;
-  assert.equal(await page.locator('[data-app-version]').innerText(), 'v0.20.0');
+  assert.equal(await page.locator('[data-app-version]').innerText(), 'v0.20.1');
   const dock = page.locator('#keyboard');
   const field = page.locator('#practice input[data-answer-index]');
   await field.tap();
@@ -647,6 +647,107 @@ async function stabilization(browser) {
   console.log('Versioned asset, restored accents, focus handoff and short/offset visual viewport adjustments passed');
 }
 
+async function multipleAccents(browser) {
+  const page = await browser.newPage({viewport:{width:390,height:844}});
+  page.setDefaultTimeout(6500);
+  const dock = page.locator('#keyboard');
+  const setting = dock.getByRole('group',{name:'Multiple Accents'});
+  const choose = async option => {
+    await named(dock, 'Keyboard Settings').click();
+    const checked = setting.getByRole('radio',{name:option});
+    await checked.evaluate(el=>el.closest('label').click());
+    await named(dock, 'Keyboard Settings').click();
+  };
+  try {
+    for (const rule of ['presence','ignore','strict']) {
+      for (const stored of [false,true]) {
+        await page.goto(new URL('principal-parts.html',base).href);
+        await page.evaluate(value=>localStorage.setItem('greeky-keyboard-layout-multiple-accents',value?'on':'off'),stored);
+        await page.reload();
+        await page.locator('#mode-configuration > summary').click();
+        await page.locator(`label:has([name=accent][value=${rule}])`).click();
+        await named(page,'Start Practice').click();
+        const field=page.locator('#a0');
+        await field.fill('άβα α');
+        await named(dock,'Keyboard Settings').click();
+        const forced = rule==='strict';
+        assert.equal(await setting.getByRole('radio',{name:'On'}).isChecked(),forced||stored);
+        assert.equal(await setting.getByRole('radio',{name:'On'}).isDisabled(),forced);
+        if(forced) assert.match(await dock.locator('#multiple-accents-context').innerText(),/Require Exact Accents/);
+        await named(dock,'Keyboard Settings').click();
+        await dock.locator('[data-letter="2"]').click();
+        await named(dock,'Acute').click();
+        assert.equal(await field.inputValue(),forced||stored?'άβά α':'αβά α');
+        assert.equal(await page.evaluate(()=>localStorage.getItem('greeky-keyboard-layout-multiple-accents')),stored?'on':'off');
+        await named(dock,'Grave').click();
+        assert.equal(await field.inputValue(),forced||stored?'άβὰ α':'αβὰ α');
+        await named(dock,'Clear').click();
+        await named(dock,'Undo').click();
+        assert.equal(await field.inputValue(),forced||stored?'άβὰ α':'αβὰ α');
+        if (!forced) {
+          await choose(stored?'Off':'On');
+          assert.equal(await page.evaluate(()=>localStorage.getItem('greeky-keyboard-layout-multiple-accents')),stored?'off':'on');
+          assert.equal(await field.inputValue(),stored?'άβὰ α':'αβὰ α');
+        }
+      }
+    }
+  } finally {await page.close();}
+  console.log('Multiple Accents: all six grading/persistence contexts, replacement and Undo passed');
+}
+
+async function answerFieldFocus(browser) {
+  for (const appearance of ['light','dark']) {
+    const page = await browser.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true});
+    try {
+      await page.addInitScript(theme=>localStorage.setItem('greeky.appearance.v1',theme),appearance);
+      await page.goto(new URL('principal-parts.html',base).href);
+      await named(page,'Start Practice').click();
+      const greek=page.locator('#a0'), next=page.locator('#a1'), english=page.locator('#a5');
+      const dock=page.locator('#keyboard');
+      const frame=field=>field.locator('..');
+      const style=field=>frame(field).evaluate(el=>{
+        const css=getComputedStyle(el), rect=el.getBoundingClientRect();
+        return {border:css.borderTopStyle, color:css.borderTopColor, width:css.borderTopWidth, w:rect.width,h:rect.height};
+      });
+      const focus=appearance==='dark'?'rgb(211, 149, 104)':'rgb(150, 87, 47)';
+      const neutral=appearance==='dark'?'rgb(121, 138, 155)':'rgb(123, 124, 118)';
+      const before=await style(greek);
+      assert.equal(before.color,neutral);
+      assert.equal(await greek.inputValue(),'');
+      await greek.tap();
+      const active=await style(greek);
+      assert.deepEqual(active,{...before,border:'solid',color:focus,width:'1px'});
+      assert.equal(await greek.evaluate(el=>getComputedStyle(el).borderTopWidth),'0px');
+      await greek.fill('ἀνθρώπων'.repeat(8));
+      await named(dock,'Move Caret to End').click();
+      assert(await frame(greek).evaluate(el=>el.scrollLeft>0));
+      assert.deepEqual(await style(greek),active);
+      await named(dock,'Hide Keyboard').click();
+      assert(await dock.isHidden());
+      assert.deepEqual(await style(greek),active);
+      await page.keyboard.press('Tab');
+      assert(await next.evaluate(el=>el===document.activeElement));
+      assert.equal((await style(next)).color,focus);
+      assert.equal((await style(greek)).color,neutral);
+      assert.equal(await page.locator('label[for=a1]').evaluate(el=>getComputedStyle(el).textDecorationLine),'underline');
+      await named(dock,'Next').click();
+      assert(await page.locator('#a2').evaluate(el=>el===document.activeElement));
+      await english.tap();
+      assert(await dock.isHidden());
+      assert.equal((await style(english)).color,focus);
+      await named(page,'Keyboard Help').click();
+      const preview=page.getByRole('textbox',{name:'Tutorial Word'});
+      assert.equal((await style(preview)).color,neutral);
+      assert.equal((await style(preview)).border,'solid');
+      assert(await preview.evaluate(el=>el===document.activeElement));
+      assert.equal(await dock.locator('.letter-editor').evaluate(el=>getComputedStyle(el).borderTopColor),focus);
+      await named(dock,'Close Tutorial').click();
+      assert.equal(await greek.inputValue(),'ἀνθρώπων'.repeat(8));
+    } finally {await page.close();}
+  }
+  console.log('Answer fields: solid neutral and copper boundaries, empty and long answers, native entry, Tab, Next, dock dismissal and tutorial passed');
+}
+
 (async () => {
   const browser = await chromium.launch({executablePath: process.env.CHROMIUM_PATH});
   try {
@@ -654,6 +755,8 @@ async function stabilization(browser) {
     await keyboardPractice(browser, 390, 740);
     await modes(browser);
     await stabilization(browser);
+    await multipleAccents(browser);
+    await answerFieldFocus(browser);
   } finally {
     await browser.close();
   }

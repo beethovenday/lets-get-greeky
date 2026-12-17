@@ -76,3 +76,5 @@ Investigate actual entry paths and shared treatments for no cards, no filtered r
 The owner accepted the exact sealed r02 reference. Student preview adopts the approved keyboard in Principal Parts Lab. Track actual-site acceptance separately.
 
 Carry forward No PP terminology and same-item automatic advancement user testing, Reverse Recall identification-section composition, Georgia Greek Extended coverage, physical-device and VoiceOver testing, provisional 08B viewport behavior and intermittent scroll bounce.
+
+Future connected-text and composition environments require multiple-accent editing by design. This remains separate from PP Lab adoption. Native iOS shaping for invalid combining-mark sequences remains a device verification item.

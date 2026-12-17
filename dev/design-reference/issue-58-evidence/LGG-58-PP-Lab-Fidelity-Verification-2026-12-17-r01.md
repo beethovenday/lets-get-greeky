@@ -1,0 +1,16 @@
+# Issue #58 · PP Lab production candidate v0.20.1
+
+## Baseline and references
+
+Current main after the Brand Identity merge still had PP Lab v0.20.0 and its matching keyboard URL. The captured baseline comes from that source. The owner’s raw iPhone media was unavailable for direct inspection. The observations and original evidence hashes remain in [the PR #52 intake](https://github.com/beethovenday/lets-get-greeky/pull/52#issuecomment-7811664863). Actual production before/after screenshots are paired at 390 px in each appearance, with selected existing Preferences r02 and 08D r02 reference states alongside them. The responsive measurements cover 320/375/390/414/430 CSS px, enlarged text, landscape and desktop.
+
+- The picker now uses the full review navigation width, with readable Greek rows and trailing response icons or Reveal classification. The trigger retains position and a disclosure cue. The visual viewport constrains the popover; boundary navigation, same-trigger dismissal and filter independence remain in place.
+- The setup and repeat interfaces retain native choice semantics. Multiple options use square indicators. Worksheet Presentation, joined controls, accent policy labels, printing, stored values and disclosure behavior are preserved.
+- Results preserve objective denominators and separate verb counts. Correct/Missed labels, review filters, divider treatment, padded breakdown, compact/full actions and 1px dashed neutral references follow the accepted 08D requirements. Long reference values move the label below the reference field and align it to the trailing edge.
+- The answer field retains the existing single copper active boundary. Tile layout depends on base-letter advance while the renderer receives the literal full grapheme. Invalid marks and combinations remain permitted.
+
+## Verified and open
+
+All 78 automated model and packaging tests passed, plus the PP Lab keyboard, recall and review suites, Quick Greek browser regression, and appearance checks. The keyboard suite exercised the six grading/preference cases and preserved text, storage, replacement and Undo. A separate Chromium production probe applied and removed all nine marks on alpha, phi and sigma, checked pressed state and confirmed stable tile widths in all 27 cases. With local Georgia, CDP reported Georgia for acute on alpha. Phi and sigma with acute used Liberation Serif in the strip, and the answer included both fonts. This confirms mixed shaping in the local environment. It does not resolve the reported iOS acute placement in the native answer or reviewed value.
+
+No font binaries or alternate learning font are introduced. Device evidence and owner disposition are needed for the remaining shaping exception. Exact Studio revision acceptance is a prerequisite for merging the student candidate. After owner merge and Amplify completion, check displayed v0.20.1 and the matching keyboard request in fresh and warm sessions. On physical iPhone recheck native marked placement, long answers, picker, review dock and scroll behavior. VoiceOver, provisional 08B, intermittent scroll bounce and existing design and academic deferrals remain open. Roll back through an owner-reviewed revert of the application PR if necessary. Student sharing depends on actual-device acceptance.

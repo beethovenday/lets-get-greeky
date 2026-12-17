@@ -329,7 +329,7 @@ class GreekKeyboard {
       button.className = 'letter greek';
       button.lang = 'grc';
       button.dataset.letter = index;
-      button.textContent = text === ' ' ? '␣' : GreekKeyboard.normalize(text);
+      button.textContent = text === ' ' ? '␣' : text;
       button.setAttribute('aria-label', `${index + 1}: ${text === ' ' ? 'space' : text}`);
       button.setAttribute('aria-pressed', index === selected);
       return button;
@@ -385,6 +385,10 @@ class GreekKeyboard {
     }
   }
 
+  usesSingleAccent() {
+    return this.singleAccent;
+  }
+
   applyMark(index) {
     const units = GreekKeyboard.letters(this.field.value);
     const selected = this.selection(units);
@@ -398,7 +402,7 @@ class GreekKeyboard {
     const updated = existing.filter(value => !group.includes(value));
     if (!removing) updated.push(mark);
     const marked = GreekKeyboard.normalize(base + updated.join(''));
-    if (this.singleAccent && category === 'accent' && !removing && !existing.some(value => group.includes(value))) {
+    if (this.usesSingleAccent() && category === 'accent' && !removing && !existing.some(value => group.includes(value))) {
       this.moveAccent(units, selected, marked, group);
     } else {
       this.replace(marked, letter.start, letter.end, this.selected);
@@ -503,13 +507,31 @@ class IntegratedGreekKeyboard extends GreekKeyboard {
       ['Letter Layout', 'radio', 'layout', [['qwerty', 'Greek QWERTY'], ['alphabetical', 'Alphabetical (Α–Ω)']]],
       ['Additional Diacritics', 'checkbox', 'additional', [['6', 'Diaeresis'], ['8', 'Breve']]],
     ].map(([name, type, key, choices]) => `<fieldset><legend>${name}</legend><div class="setting-options">${choices.map(([value,label]) => `<label><input name="${key}" value="${value}" type="${type}">${label}</label>`).join('')}</div></fieldset>`).join('');
+    this.exactAccentsRequired = options.exactAccentsRequired ?? (() => false);
+    this.multipleAccents = false;
+    try {this.multipleAccents = localStorage.getItem(this.storageKey + '-multiple-accents') === 'on';} catch {}
     this.additional = new Set();
     for (const input of this.more.querySelectorAll('input')) {
       input.checked = input.name === 'layout' ? input.value === this.layout : this.readMark(input.value);
       if (input.name === 'additional' && input.checked) this.additional.add(+input.value);
     }
+    this.more.insertAdjacentHTML('beforeend', `<div class="binary-option">
+      <span id="multiple-accents-label">Multiple Accents</span>
+      <fieldset class="study-binary" aria-labelledby="multiple-accents-label" aria-describedby="multiple-accents-context">
+        <label><input type="radio" name="multiple-accents" value="on">On</label>
+        <label><input type="radio" name="multiple-accents" value="off">Off</label>
+      </fieldset>
+      <small id="multiple-accents-context" role="status"></small>
+    </div>`);
+    this.accentsControl = this.more.querySelector('fieldset.study-binary');
+    this.updateAccentSetting();
     this.more.addEventListener('change', ({target}) => {
-      if (target.name === 'layout') this.setLayout(target.value);
+      if (target.name === 'multiple-accents') {
+        if (this.accentsControl.disabled) return;
+        this.multipleAccents = target.value === 'on';
+        try {localStorage.setItem(this.storageKey + '-multiple-accents', this.multipleAccents ? 'on' : 'off');} catch {}
+        this.updateAccentSetting();
+      } else if (target.name === 'layout') this.setLayout(target.value);
       else {
         if (target.checked) this.additional.add(+target.value);
         else this.additional.delete(+target.value);
@@ -522,7 +544,12 @@ class IntegratedGreekKeyboard extends GreekKeyboard {
     root.querySelector('.letter-keys').before(marks);
     const frame = document.createElement('div');
     frame.className = 'field-window';
-    this.tutorialInput.before(frame);
+    this.tutorialInput.id = 'keyboard-tutorial-word';
+    const tutorialLabel = document.createElement('label');
+    tutorialLabel.className = 'tutorial-field-label';
+    tutorialLabel.htmlFor = this.tutorialInput.id;
+    tutorialLabel.textContent = 'Tutorial Word';
+    this.tutorialInput.before(tutorialLabel, frame);
     frame.append(this.tutorialInput);
     this.renderMarks();
     const outside = event => !this.more.hidden && !this.more.contains(event.target) && !gear.contains(event.target);
@@ -573,6 +600,19 @@ class IntegratedGreekKeyboard extends GreekKeyboard {
     this.toggleMore(false);
   }
 
+  usesSingleAccent() {
+    return Boolean(this.tutorial) || !(this.exactAccentsRequired(this.field) || this.multipleAccents);
+  }
+
+  updateAccentSetting() {
+    const forced = Boolean(this.tutorial) || this.exactAccentsRequired(this.field);
+    this.accentsControl.disabled = forced;
+    this.accentsControl.querySelector(`[value="${this.usesSingleAccent() ? 'off' : 'on'}"]`).checked = true;
+    this.more.querySelector('#multiple-accents-context').textContent = this.tutorial
+      ? 'The tutorial uses one accent per word.'
+      : forced ? 'Require Exact Accents turns this on for this session.' : '';
+  }
+
   readMark(value) {
     try {return localStorage.getItem(this.storageKey + '-mark-' + value) === 'on';} catch {return false;}
   }
@@ -588,6 +628,7 @@ class IntegratedGreekKeyboard extends GreekKeyboard {
     const gear = this.root.querySelector('[data-action=more]');
     gear.setAttribute('aria-expanded', String(open));
     if (open && !this.more.matches(':popover-open')) {
+      this.updateAccentSetting();
       this.more.showPopover();
       const rect = gear.getBoundingClientRect();
       const visible = window.visualViewport;
@@ -645,6 +686,17 @@ class IntegratedGreekKeyboard extends GreekKeyboard {
     const savedScroll = this.editor.scrollLeft;
     super.drawLetters();
     const letters = GreekKeyboard.letters(this.field.value);
+    // A fallback mark may have a nonzero advance. Keep tile layout tied to
+    // the base letter while preserving the entire grapheme for shaping.
+    this.measure ??= document.createElement('canvas').getContext('2d');
+    for (const [index, tile] of [...this.editor.children].entries()) {
+      const style = getComputedStyle(tile);
+      this.measure.font = `${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
+      const base = letters[index].text.normalize('NFD').replace(/\p{M}/gu, '') || '◌';
+      const padding = parseFloat(style.paddingInlineStart) + parseFloat(style.paddingInlineEnd) +
+        parseFloat(style.borderInlineStartWidth) + parseFloat(style.borderInlineEndWidth);
+      tile.style.inlineSize = Math.ceil(this.measure.measureText(base).width + padding) + 'px';
+    }
     const target = this.selected >= 0 ? this.selected : letters.findIndex(letter => letter.end >= this.field.selectionEnd);
     const tail = this.editor.children[target];
     const width = this.editor.clientWidth;
