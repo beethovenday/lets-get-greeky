@@ -1,0 +1,197 @@
+name: Publish requested Design Studio revision
+
+on:
+  push:
+    branches: [main]
+    paths: [".github/studio-publications/*.json"]
+  workflow_dispatch:
+    inputs:
+      source:
+        description: Exact source SHA of the owner merge on main
+        required: true
+        type: string
+      dry_run:
+        description: Build and verify the staged package without pushing
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: design-studio-publication
+  cancel-in-progress: false
+
+jobs:
+  gate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      pull-requests: read
+    outputs:
+      mode: ${{ steps.plan.outputs.mode }}
+      source: ${{ steps.plan.outputs.source }}
+      prior: ${{ steps.plan.outputs.prior }}
+      request_id: ${{ steps.plan.outputs.request_id }}
+      paths: ${{ steps.plan.outputs.paths }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Verify owner merge and requested paths
+        id: plan
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REQUESTED_SOURCE: ${{ inputs.source }}
+        run: |
+          set -euo pipefail
+          [[ "$GITHUB_REF" == refs/heads/main ]]
+          source=${REQUESTED_SOURCE:-$GITHUB_SHA}
+          [[ "$source" =~ ^[0-9a-f]{40}$ ]]
+          git fetch --no-tags origin refs/heads/main:refs/remotes/origin/main refs/heads/design-studio-publish:refs/remotes/origin/design-studio-publish
+          git merge-base --is-ancestor "$source" origin/main
+          if [[ -z "$(git diff --name-only "$source^1" "$source" -- ':(glob).github/studio-publications/*.json')" ]]; then
+            echo 'mode=skip' >> "$GITHUB_OUTPUT"
+            echo 'No publication request in this merge.' >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          pulls="$RUNNER_TEMP/studio-pulls.json"
+          gh api "repos/$GITHUB_REPOSITORY/commits/$source/pulls" --jq '.[].number' > "$RUNNER_TEMP/studio-pull-ids"
+          while IFS= read -r pr; do
+            [[ "$pr" =~ ^[0-9]+$ ]]
+            gh api "repos/$GITHUB_REPOSITORY/pulls/$pr"
+          done < "$RUNNER_TEMP/studio-pull-ids" | jq -s . > "$pulls"
+          result=$(python3 scripts/plan-design-studio-publication.py "$source" "$pulls")
+          printf 'source=%s\n' "$source" >> "$GITHUB_OUTPUT"
+          jq -r '"mode=\(.mode)","prior=\(.prior // "")","request_id=\(.id // "")","paths=\(.paths // [] | @json)"' <<< "$result" >> "$GITHUB_OUTPUT"
+
+  publish:
+    needs: gate
+    if: needs.gate.outputs.mode == 'publish' || needs.gate.outputs.mode == 'existing'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    permissions:
+      contents: write
+    outputs:
+      commit: ${{ steps.release.outputs.commit }}
+    env:
+      SOURCE: ${{ needs.gate.outputs.source }}
+      PRIOR: ${{ needs.gate.outputs.prior }}
+      REQUEST_ID: ${{ needs.gate.outputs.request_id }}
+      PATHS: ${{ needs.gate.outputs.paths }}
+      MODE: ${{ needs.gate.outputs.mode }}
+      DRY_RUN: ${{ inputs.dry_run == true }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ needs.gate.outputs.source }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Stage and verify the isolated publication
+        id: stage
+        run: |
+          set -euo pipefail
+          [[ "$(git rev-parse HEAD)" == "$SOURCE" ]]
+          git fetch --no-tags origin refs/heads/design-studio-publish:refs/remotes/origin/design-studio-publish
+          [[ "$(git rev-parse origin/design-studio-publish)" == "$PRIOR" ]]
+          dest="$RUNNER_TEMP/studio-publication-source"
+          artifact="$RUNNER_TEMP/studio-publication-artifact"
+          git worktree add --detach "$dest" "$PRIOR"
+          python3 scripts/test-design-studio-publication.py
+          python3 scripts/build-handbook.py --check
+          python3 dev/design-reference/studio/test-publication.py
+          node dev/design-reference/studio/test-search.mjs
+          node --test tests/*.test.mjs
+          if [[ "$MODE" == publish ]]; then
+            mapfile -t files < <(jq -r '.[]' <<< "$PATHS")
+            (( ${#files[@]} > 0 ))
+            git -C "$dest" restore --source "$SOURCE" --staged --worktree -- "${files[@]}"
+            git -C "$dest" diff --cached --exit-code -- amplify.yml
+            ! git -C "$dest" diff --cached --quiet
+            (
+              cd "$dest"
+              python3 dev/design-reference/studio/validate-studio.py --base "$PRIOR"
+              node dev/design-reference/studio/test-search.mjs
+              python3 dev/design-reference/studio/test-publication.py
+            )
+            git -C "$dest" -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+              commit -m "Publish Studio request $REQUEST_ID" -m "$(printf 'Studio-Source: %s\nStudio-Request: %s' "$SOURCE" "$REQUEST_ID")"
+          fi
+          expected=$(git -C "$dest" rev-parse HEAD)
+          (cd "$dest" && python3 scripts/package-design-studio.py --output "$artifact" --commit "$expected")
+          python3 scripts/package-design-studio.py --output "$RUNNER_TEMP/studio-expected-artifact" --commit "$expected"
+          diff -qr "$artifact" "$RUNNER_TEMP/studio-expected-artifact"
+          printf 'STUDIO_COMMIT=%s\nSTUDIO_ARTIFACT=%s\nSTUDIO_WORKTREE=%s\n' "$expected" "$artifact" "$dest" >> "$GITHUB_ENV"
+          printf 'Source: `%s`. Staged publication: `%s`. Request: `%s`.\n\n' "$SOURCE" "$expected" "$REQUEST_ID" >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22.15.0'
+      - name: Exercise exact staged artifact
+        run: |
+          set -euo pipefail
+          npm ci --prefix dev/design-reference/studio/verification --ignore-scripts
+          dev/design-reference/studio/verification/node_modules/.bin/playwright install --with-deps chromium
+          python3 -m http.server 3840 --bind 127.0.0.1 --directory "$STUDIO_ARTIFACT" > "$RUNNER_TEMP/studio-http.log" 2>&1 &
+          server=$!
+          trap 'kill "$server"' EXIT
+          curl --fail --silent --retry 3 --retry-connrefused http://127.0.0.1:3840/studio-build.json >/dev/null
+          node dev/design-reference/studio/verification/check-live-studio.cjs --local
+      - name: Push only the verified publishing commit
+        id: release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          if [[ "$DRY_RUN" == true ]]; then
+            echo 'Dry run passed. No publication push.' >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          [[ "$(git ls-remote origin refs/heads/design-studio-publish | cut -f1)" == "$PRIOR" ]]
+          if [[ "$MODE" == publish ]]; then
+            git -C "$STUDIO_WORKTREE" -c credential.helper= -c 'credential.helper=!gh auth git-credential' push origin HEAD:refs/heads/design-studio-publish
+            echo 'Publication push completed. Awaiting live verification.' >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo 'This request is already the current publication. Rechecking live.' >> "$GITHUB_STEP_SUMMARY"
+          fi
+          printf 'commit=%s\n' "$STUDIO_COMMIT" >> "$GITHUB_OUTPUT"
+
+  verify:
+    needs: publish
+    if: needs.publish.outputs.commit != ''
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    env:
+      STUDIO_COMMIT: ${{ needs.publish.outputs.commit }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22.15.0'
+      - name: Rebuild the exact publication package for comparison
+        run: |
+          set -euo pipefail
+          [[ "$STUDIO_COMMIT" =~ ^[0-9a-f]{40}$ ]]
+          git fetch --no-tags origin refs/heads/design-studio-publish:refs/remotes/origin/design-studio-publish
+          [[ "$(git rev-parse origin/design-studio-publish)" == "$STUDIO_COMMIT" ]]
+          dest="$RUNNER_TEMP/studio-published-source"
+          artifact="$RUNNER_TEMP/studio-live-artifact"
+          git worktree add --detach "$dest" "$STUDIO_COMMIT"
+          (cd "$dest" && python3 scripts/package-design-studio.py --output "$artifact")
+          printf 'STUDIO_ARTIFACT=%s\n' "$artifact" >> "$GITHUB_ENV"
+          printf 'Publication: `%s`. Run: %s/%s/actions/runs/%s.\n\n' "$STUDIO_COMMIT" "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID" >> "$GITHUB_STEP_SUMMARY"
+      - name: Install pinned browser tooling
+        run: |
+          npm ci --prefix dev/design-reference/studio/verification --ignore-scripts
+          dev/design-reference/studio/verification/node_modules/.bin/playwright install --with-deps chromium
+      - name: Verify exact live build over HTTPS
+        run: python3 dev/design-reference/studio/verification/poll-live-studio.py
+      - name: Check live catalog and review routes
+        run: node dev/design-reference/studio/verification/check-live-studio.cjs
+      - name: Report failed verification
+        if: failure()
+        run: |
+          echo 'Live verification failed. Review the Amplify build and verifier output, then dispatch an authorized retry. No rollback ran.' >> "$GITHUB_STEP_SUMMARY"

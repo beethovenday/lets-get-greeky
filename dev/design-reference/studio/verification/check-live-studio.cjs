@@ -3,7 +3,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const {chromium} = require('playwright');
 
-const base = new URL('https://design.letsgetgreeky.com/');
+const base = new URL(process.argv.includes('--local') ? 'http://127.0.0.1:3840/' : 'https://design.letsgetgreeky.com/');
 const artifact = process.env.STUDIO_ARTIFACT;
 const expected = process.env.STUDIO_COMMIT;
 const summary = process.env.GITHUB_STEP_SUMMARY;
