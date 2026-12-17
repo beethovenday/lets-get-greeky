@@ -291,9 +291,10 @@ async function verifyKeyboard(browser) {
             assert((await content.locator('svg path').evaluateAll(paths=>paths.map(path=>path.getAttribute('d')))).every(d=>d==='M64 28 L72 20'));
             assert(await glyphs.first().evaluate(el=>getComputedStyle(el).fontFamily.startsWith('Georgia')));
           } else assert.equal(await content.locator('svg:visible').count(),0);
-          const image = content.getByRole('img');
+          const image = content.locator('img');
           assert.equal(await image.count(), Number(entry.view==='cerby'));
           if (entry.view==='cerby') {
+            await content.getByRole('img',{name:/Cerby/}).waitFor();
             await image.evaluate(el=>el.decode());
             assert.deepEqual(await image.evaluate(el=>[el.naturalWidth,el.naturalHeight]),[1535,1024]);
           }
