@@ -73,6 +73,15 @@ export function createSearchEntries(registry, records) {
         contract:archivedComposition?.contract,
         component:historical.usage_contracts?.find(item=>item.variant===entry.view)});
     }
+    const previous = entry.historical_candidate;
+    if (previous && previous.revision!==entry.candidate) {
+      const previousRecord=records.get(previous.record);
+      result.push({...base,browse:false,revision:previous.revision,status:'Archived candidate',
+        approvalSource:null,recordPath:previous.record,
+        sourcePath:previous.record.replace(/[^/]+$/,previousRecord?.source??previous.record.split('/').at(-1).replace(/\.json$/,'.html')),
+        rationale:previousRecord?.rationale??base.rationale,
+        component:previousRecord?.usage_contracts?.find(item=>item.variant===entry.view)});
+    }
     // Individual preference variants are convenient search destinations within the sealed family.
     if(entry.id==='LGG-CMP-PREFERENCES')for(const variant of record.usage_contracts??[]){
       const view=variantViews[variant.variant];
@@ -96,7 +105,7 @@ async function loadJSON(path) {
 
 export async function loadCatalog() {
   const registry=await loadJSON('LGG-DS-Registry-r01.json');
-  const paths=[...new Set(registry.entries.flatMap(entry=>[entry.record,entry.historical_approval?.record].filter(Boolean)))];
+  const paths=[...new Set(registry.entries.flatMap(entry=>[entry.record,entry.historical_approval?.record,entry.historical_candidate?.record].filter(Boolean)))];
   const records=new Map(await Promise.all(paths.map(async path=>[path,await loadJSON(path)])));
   return createSearchEntries(registry,records);
 }

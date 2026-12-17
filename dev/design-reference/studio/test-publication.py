@@ -46,6 +46,9 @@ with TemporaryDirectory() as tmp:
     answer_view=next(entry for entry in published['entries'] if entry['id']=='LGG-COMP-KB-ANSWER')
     assert answer_view['approved']=='r02' and answer_view['candidate']=='r04'
     assert (artifact/answer_view['historical_approval']['record']).is_file()
+    answer_fields=next(entry for entry in published['entries'] if entry['id']=='LGG-CMP-ANSWER-FIELDS')
+    assert answer_fields['candidate']=='r02' and answer_fields['approved'] is None
+    assert (artifact/answer_fields['historical_candidate']['record']).is_file()
     assert len(published['entries'])==29
     assert len([entry for entry in published['entries'] if entry['id'].startswith('LGG-COMP-BRAND-')])==7
     brand_assets=Path('revisions/LGG-CMP-BRAND-IDENTITY/r02/assets')
