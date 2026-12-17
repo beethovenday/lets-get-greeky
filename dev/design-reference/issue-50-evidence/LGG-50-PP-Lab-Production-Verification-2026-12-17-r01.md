@@ -28,3 +28,5 @@ Physical-device and VoiceOver verification, provisional 08B viewport and intermi
 ## Reproduce verification
 
 Serve the repository with `python3 -m http.server 3000` and set `GREEK_TEST_URL=http://localhost:3000/`. With Playwright available, run the keyboard, PP Lab recall, PP Lab review, foundation and Quick Greek browser suites in `tests/`. Run `node --test tests/*.test.mjs`, `python3 scripts/check-app-release.py`, `python3 scripts/build-handbook.py --check`, and the public packaging check. The public package excludes Studio, development evidence, Vocab Vortex and Syntax Lab. The PP Lab portion of the Quick Greek browser smoke suite uses the new Submit label. Quick Greek runtime is unchanged.
+
+The candidate passed 78 automated model and packaging tests, the keyboard and tutorial suite, PP Lab recall and review suites, the Quick Greek browser suite at 320/375/390/430/1024 px, the four-combination appearance check, and handbook browser checks. A focused 320 px check measured Backspace at 44 × 44 px in both keyboard layouts. Release-version and handbook-freshness checks passed.
