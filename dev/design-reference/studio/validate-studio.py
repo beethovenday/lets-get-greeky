@@ -43,6 +43,20 @@ def main():
             for name, checksum in manifest.items():
                 check(digest(path.parent / name) == checksum, f"Tampered file: {name}")
             check(data["source"] in manifest, "Reference source missing")
+        archive = entry.get("historical_approval")
+        if archive:
+            historic_revision = archive["revision"]
+            check(re.fullmatch(r"r\d{2,}", historic_revision), "Invalid historical revision")
+            historic_dir = ROOT / "revisions" / data["id"] / historic_revision
+            historic_record = historic_dir / f'{data["id"]}-{historic_revision}.json'
+            historic_seal = historic_dir / "SHA256SUMS.json"
+            historic_approval = read(ROOT / "approvals" / f"{ident}-{historic_revision}.json")
+            check(ROOT / archive["record"] == historic_record, "Wrong historical review record")
+            check(historic_approval["decision"] == "approved"
+                  and historic_approval["source_permalink"] == archive["source"]
+                  and historic_approval["manifest_sha256"] == digest(historic_seal), "Historical approval mismatch")
+            for name, sha in read(historic_seal).items():
+                check(digest(historic_dir / name) == sha, f"Historical bytes changed: {name}")
         approved = entry["approved"]
         if approved is not None:
             check(isinstance(approved, str) and re.fullmatch(r"r\d{2,}", approved), "Invalid approved pointer")

@@ -1,0 +1,188 @@
+{
+  "schema_version": 1,
+  "id": "LGG-CMP-GREEK-KEYBOARD",
+  "revision": "r04",
+  "created": "2026-12-17",
+  "status": "proposed",
+  "approval": null,
+  "title": "Keyboard and Answer Field",
+  "source": "LGG-CMP-GREEK-KEYBOARD-r04.html",
+  "rationale": "Keep answer entry, retrospective letter selection and diacritic editing in one stable composition. Let students progress deliberately and recover unfinished responses.",
+  "baseline": {
+    "commit": "e2d4e624e313dd2e23f15ff24b6458aed2026b7c",
+    "standards": [
+      "GOV-13",
+      "GOV-15",
+      "GOV-18",
+      "VIS-10",
+      "NAV-05",
+      "KB-17",
+      "KB-20",
+      "INT-01",
+      "REC-02"
+    ]
+  },
+  "visual_spec": {
+    "standards": [
+      "GOV-13",
+      "GOV-15",
+      "GOV-18",
+      "VIS-10",
+      "NAV-05",
+      "KB-17",
+      "KB-20",
+      "INT-01",
+      "REC-02"
+    ],
+    "font": {
+      "family": "Georgia",
+      "key_size_px": 22,
+      "answer_size_rem": 1.625,
+      "weight": 400
+    },
+    "geometry_px": {
+      "ordinary_key_min_height": 41,
+      "backspace_min_height": 44,
+      "key_radius": 6,
+      "key_border": 1,
+      "standard_gap": 4,
+      "narrow_gap": 2,
+      "strip_tile_min_width": 30,
+      "answer_min_height": 54
+    },
+    "functional_colors": {
+      "light": {
+        "page": "#EFEAE1",
+        "dock": "#F8F5EF",
+        "text": "#192F44",
+        "border": "#7B7C76",
+        "selection": "#96572F",
+        "selection_text": "#FFFFFF",
+        "primary": "#192F44"
+      },
+      "dark": {
+        "page": "#14283F",
+        "dock": "#23394E",
+        "text": "#F8F5EF",
+        "border": "#798A9B",
+        "selection": "#D39568",
+        "selection_text": "#14283F",
+        "primary": "#D39568"
+      }
+    }
+  },
+  "usage_contracts": [
+    {
+      "variant": "answer",
+      "use": "One solid copper active boundary and visible field-label focus cue. Accept empty, filled and long answers. Keep tutorial preview neutral with copper on the strip.",
+      "avoid": "No dashed active border, double copper or fabricated focus."
+    }
+  ],
+  "composition_records": [
+    {
+      "id": "LGG-COMP-KB-ANSWER",
+      "revision": "r04",
+      "view": "answer",
+      "status": "proposed",
+      "title": "Keyboard and Answer Field",
+      "kind": "Composition",
+      "contract": "One actual answer field with a solid single active copper boundary, independent focus cue and synchronized editing."
+    }
+  ],
+  "acceptance": [
+    {
+      "id": "AF-KB-01",
+      "assertion": "Actual pointer and keyboard focus, dock dismissal and tutorial preserve the approved border geometry, real caret and work."
+    }
+  ],
+  "provenance": [
+    {
+      "section": "01",
+      "title": "Keyboard Foundation",
+      "authority": "https://github.com/beethovenday/lets-get-greeky/issues/47",
+      "scope": "Approved design direction; exact sealed revision awaits owner acceptance"
+    },
+    {
+      "section": "02",
+      "title": "Letter Selection Strip",
+      "authority": "https://github.com/beethovenday/lets-get-greeky/issues/47#issuecomment-7793037124",
+      "scope": "Approved design direction; exact sealed revision awaits owner acceptance"
+    },
+    {
+      "section": "03",
+      "title": "Diacritic Controls",
+      "authority": "https://github.com/beethovenday/lets-get-greeky/issues/47#issuecomment-7793205315",
+      "scope": "Approved design direction; exact sealed revision awaits owner acceptance"
+    },
+    {
+      "section": "04",
+      "title": "Keyboard Editing Controls",
+      "authority": "https://github.com/beethovenday/lets-get-greeky/issues/47#issuecomment-7793438736",
+      "scope": "Approved design direction; exact sealed revision awaits owner acceptance"
+    },
+    {
+      "section": "05",
+      "title": "Keyboard Contextual Actions",
+      "authority": "https://github.com/beethovenday/lets-get-greeky/issues/47#issuecomment-7793647320",
+      "scope": "Approved design direction; exact sealed revision awaits owner acceptance"
+    },
+    {
+      "section": "06",
+      "title": "Keyboard Settings Popover",
+      "authority": "https://github.com/beethovenday/lets-get-greeky/issues/47#issuecomment-7793913539",
+      "scope": "Approved design direction; exact sealed revision awaits owner acceptance"
+    },
+    {
+      "section": "07",
+      "title": "Keyboard and Answer Field",
+      "authority": "https://github.com/beethovenday/lets-get-greeky/issues/47#issuecomment-7794258236",
+      "scope": "Approved design direction; exact sealed revision awaits owner acceptance"
+    },
+    {
+      "section": "08",
+      "title": "Keyboard Tutorial",
+      "authority": "https://github.com/beethovenday/lets-get-greeky/issues/47#issuecomment-7794719190",
+      "scope": "Approved design direction; exact sealed revision awaits owner acceptance"
+    },
+    {
+      "section": "09",
+      "title": "Complete Keyboard Experience",
+      "authority": "https://github.com/beethovenday/lets-get-greeky/issues/47#issuecomment-7795161496",
+      "scope": "Approved design direction; exact sealed revision awaits owner acceptance"
+    },
+    {
+      "section": "02/03",
+      "title": "Live selection-decoration correction",
+      "authority": "https://github.com/beethovenday/lets-get-greeky/issues/47#issuecomment-7796157959",
+      "scope": "Remove only selection underlines and applied-mark bars; preserve literal notation and independent focus."
+    },
+    {
+      "authority": "https://github.com/beethovenday/lets-get-greeky/issues/61",
+      "scope": "Corrects active-field presentation only; exact r04 acceptance pending."
+    }
+  ],
+  "superseded": [
+    "Section 09 replaces contextual Next Question/Identify PP/Done and equivalent Check Answers labels in this assessed PP Lab reference.",
+    "Section 09 replaces No PP cross-item behavior and earlier final-key dismissal-only direction.",
+    "Direct labelled Keyboard Help supersedes the question-mark treatment.",
+    "New specimens initialize both optional marks off; saved values prevail.",
+    "The r01 tile underline and applied-mark bar are removed. Fill versus outline and boundary weight carry the visual distinction alongside pressed semantics.",
+    "The r02 focus-visible dashed active-field rule is superseded within the r04 Keyboard and Answer Field candidate."
+  ],
+  "exceptions_and_open": [
+    "Physical devices, VoiceOver and mobile toolbar transitions require follow-up.",
+    "No PP wording and automatic same-item progression need user testing.",
+    "Reverse Recall identification-section composition, provisional 08B viewport behavior and intermittent scroll bounce remain open.",
+    "Temporary production Clear/Undo exception, deferred modules and restricted content boundaries carry forward.",
+    "The local Georgia version lacks Greek Extended glyphs. Chromium used a fallback for marked Greek. Consistent marked/unmarked Georgia rendering remains unresolved; captures are behavior and geometry evidence.",
+    "Historical owner captures and font binaries are outside the package."
+  ],
+  "implementation": {
+    "scope": "Only the Keyboard and Answer Field candidate pointer moves; existing accepted and pending references remain intact.",
+    "fixtures": "Synthetic two-item Worksheet, Targeted Recall, Reverse Recall with identification, and a separate tutorial word",
+    "code_provenance": "Unicode editing and key/icon primitives from greek-keyboard.js at the baseline; Studio adapters and fixtures sealed inline",
+    "review": "Nine catalog destinations, one runnable family, standalone access through each review shell"
+  },
+  "review_evidence": "evidence/LGG-CMP-GREEK-KEYBOARD-r04-2026-12-17-r01-verification.md",
+  "supersedes_revision": "r02"
+}

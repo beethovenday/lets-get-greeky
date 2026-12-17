@@ -189,6 +189,18 @@
     "revisions/LGG-CMP-GREEK-KEYBOARD/r03/evidence/LGG-CMP-GREEK-KEYBOARD-r03-2026-12-17-r01-light-ignore.png",
     "revisions/LGG-CMP-GREEK-KEYBOARD/r03/evidence/LGG-CMP-GREEK-KEYBOARD-r03-2026-12-17-r01-light-presence.png",
     "revisions/LGG-CMP-GREEK-KEYBOARD/r03/evidence/LGG-CMP-GREEK-KEYBOARD-r03-2026-12-17-r01-light-strict.png",
-    "revisions/LGG-CMP-GREEK-KEYBOARD/r03/evidence/LGG-CMP-GREEK-KEYBOARD-r03-2026-12-17-r01-verification.md"
+    "revisions/LGG-CMP-GREEK-KEYBOARD/r03/evidence/LGG-CMP-GREEK-KEYBOARD-r03-2026-12-17-r01-verification.md",
+    "revisions/LGG-CMP-ANSWER-FIELDS/r01/SHA256SUMS.json",
+    "revisions/LGG-CMP-ANSWER-FIELDS/r01/LGG-CMP-ANSWER-FIELDS-r01.html",
+    "revisions/LGG-CMP-ANSWER-FIELDS/r01/LGG-CMP-ANSWER-FIELDS-r01.json",
+    "revisions/LGG-CMP-ANSWER-FIELDS/r01/evidence/LGG-CMP-ANSWER-FIELDS-r01-2026-12-17-r01-dark-states.png",
+    "revisions/LGG-CMP-ANSWER-FIELDS/r01/evidence/LGG-CMP-ANSWER-FIELDS-r01-2026-12-17-r01-light-states.png",
+    "revisions/LGG-CMP-ANSWER-FIELDS/r01/evidence/LGG-CMP-ANSWER-FIELDS-r01-2026-12-17-r01-verification.md",
+    "revisions/LGG-CMP-GREEK-KEYBOARD/r04/SHA256SUMS.json",
+    "revisions/LGG-CMP-GREEK-KEYBOARD/r04/LGG-CMP-GREEK-KEYBOARD-r04.html",
+    "revisions/LGG-CMP-GREEK-KEYBOARD/r04/LGG-CMP-GREEK-KEYBOARD-r04.json",
+    "revisions/LGG-CMP-GREEK-KEYBOARD/r04/evidence/LGG-CMP-GREEK-KEYBOARD-r04-2026-12-17-r01-dark-active.png",
+    "revisions/LGG-CMP-GREEK-KEYBOARD/r04/evidence/LGG-CMP-GREEK-KEYBOARD-r04-2026-12-17-r01-light-active.png",
+    "revisions/LGG-CMP-GREEK-KEYBOARD/r04/evidence/LGG-CMP-GREEK-KEYBOARD-r04-2026-12-17-r01-verification.md"
   ]
 }
