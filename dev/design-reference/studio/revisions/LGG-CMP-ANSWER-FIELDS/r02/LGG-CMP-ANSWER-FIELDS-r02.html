@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Answer Fields · Studio r02</title>
+<style>
+:root{color-scheme:light;--page:#efeae1;--surface:#f8f5ef;--ink:#192f44;--border:#7b7c76;--focus:#96572f;--reference:#686661;--correct:#106427;--correct-fill:#cceecf;--incorrect:#a10e0e;--incorrect-fill:#f5c5c1}
+:root[data-appearance=dark]{color-scheme:dark;--page:#14283f;--surface:#23394e;--ink:#f8f5ef;--border:#798a9b;--focus:#d39568;--reference:#b6b3ac;--correct:#8af3a7;--correct-fill:#1f5a4c;--incorrect:#fabbba;--incorrect-fill:#582d3a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--ink);font:1rem/1.3 system-ui,sans-serif}
+main{max-width:48rem;margin:auto;padding:.875rem}
+h1{font-size:1.5rem}h2{font-size:1.25rem}
+label,.field-title{display:block;font-weight:600;margin:0 0 .25rem}
+.edit{margin-bottom:.75rem}
+.comparison{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem;margin-block:.75rem 1.25rem}
+.comparison figure{min-width:0;margin:0}
+.comparison figcaption{font-weight:600;margin-block-end:.25rem}
+.comparison .field{display:flex;align-items:center;padding:.45rem .625rem;min-height:max(54px,calc(3.0125rem + 2px))}
+.comparison .active-sample{border-color:var(--focus)}
+@media(max-width:28rem){.comparison{grid-template-columns:minmax(0,1fr)}}
+.field{min-height:54px;background:var(--surface);border:1px solid var(--border);border-radius:8px;overflow-wrap:anywhere}
+.edit .field:focus-within{border-color:var(--focus)}
+.edit:has(input:focus-visible) > label{text-decoration:underline;text-underline-offset:.2em}
+input{display:block;width:100%;min-width:0;min-height:52px;padding:.45rem .625rem;border:0;border-radius:inherit;outline:none;background:transparent;color:inherit;font:inherit}
+.greek{font:400 1.625rem/1.3 Georgia,"Times New Roman",serif}
+select,button{font:inherit;color:inherit;background:var(--surface);border:1px solid var(--border);border-radius:8px;min-height:44px;padding:.3rem .55rem;max-width:100%}
+select:focus-visible,button:focus-visible,.strip:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.read,.reference{margin-bottom:.625rem}
+.read .field,.reference .field{display:flex;align-items:center;justify-content:space-between;gap:.375rem;padding:.45rem .625rem}
+.read .field > :first-child,.reference .greek{min-width:0}
+.read.correct .field{border-color:var(--correct);background:var(--correct-fill);color:var(--correct)}
+.read.incorrect .field{border-color:var(--incorrect);background:var(--incorrect-fill);color:var(--incorrect)}
+.reference .field{border-color:var(--reference);border-style:dashed}
+.reference .inside{white-space:nowrap;font-size:.875rem}
+.reference .outside{display:none;text-align:end;font-size:.875rem;padding-top:.15rem}
+.reference.below .inside{display:none}
+.reference.below .outside{display:block}
+.tutorial .edit .field:focus-within{border-color:var(--border)}
+.strip{padding:.45rem .625rem;border:1px solid var(--focus);border-radius:8px;background:var(--surface);margin-bottom:.625rem}
+</style>
+</head>
+<body>
+<main>
+<h1>Answer Fields</h1>
+<label for="appearance">Appearance</label>
+<select id="appearance"><option value="light">Light</option><option value="dark">Dark</option></select>
+<section aria-labelledby="entry">
+<h2 id="entry">Editable answers</h2>
+<h3>Illustrated states</h3>
+<div class="comparison" aria-label="Editable field state comparison"><figure><figcaption>Inactive · Empty</figcaption><div class="field"></div></figure><figure><figcaption>Inactive · Filled</figcaption><div class="field"><span class="greek" lang="grc">ἔλυσα</span></div></figure><figure><figcaption>Active · Empty</figcaption><div class="field active-sample"></div></figure><figure><figcaption>Active · Filled</figcaption><div class="field active-sample"><span class="greek" lang="grc">ἔλυσα</span></div></figure></div>
+<h3>Interactive examples</h3>
+<div class="edit"><label for="empty">Greek answer, empty</label><div class="field"><input id="empty" class="greek" lang="grc" spellcheck="false"></div></div>
+<div class="edit"><label for="filled">Greek answer, filled</label><div class="field"><input id="filled" class="greek" lang="grc" spellcheck="false" value="ἀνθρώπων ἠγορασμένων προσεληλυθότων"></div></div>
+<div class="edit"><label for="definition">Definition</label><div class="field"><input id="definition" inputmode="text"></div></div>
+</section>
+<section aria-labelledby="review">
+<h2 id="review">Reviewed answers</h2>
+<div class="read correct" role="group" aria-label="Correct"><p class="field-title">Correct</p><div class="field"><span class="greek" lang="grc">ἔλυσα</span><span aria-hidden="true">✓</span></div></div>
+<div class="read incorrect" role="group" aria-label="Incorrect"><p class="field-title">Incorrect</p><div class="field"><span class="greek" lang="grc">ἔλυσε</span><span aria-hidden="true">×</span></div></div>
+<div class="read" role="group" aria-label="Unanswered"><p class="field-title">Unanswered</p><div class="field">Unanswered <span aria-hidden="true">—</span></div></div>
+<div class="reference" role="group" aria-label="Expected Answer"><div class="field"><span class="greek" lang="grc">ἠγορασάμην</span><span class="inside" aria-hidden="true">Expected</span></div><div class="outside" aria-hidden="true">Expected</div></div>
+<div class="reference" role="group" aria-label="Reference Answer"><div class="field"><span>to buy, purchase</span><span class="inside" aria-hidden="true">Reference</span></div><div class="outside" aria-hidden="true">Reference</div></div>
+</section>
+<section class="tutorial" aria-labelledby="tutorial">
+<h2 id="tutorial">Keyboard tutorial exception</h2>
+<div class="edit"><label for="preview">Tutorial word</label><div class="field"><input id="preview" class="greek" lang="grc" spellcheck="false" value="ἀγορά"></div></div>
+<div class="strip greek" role="group" aria-label="Tutorial letter strip" lang="grc">ἀ γ ο ρ ά</div>
+</section>
+</main>
+<script>
+const query=new URLSearchParams(location.search);
+const appearance=document.querySelector('#appearance');
+appearance.value=query.get('appearance')==='dark'?'dark':'light';
+const scale=query.get('scale');
+if(['150','200'].includes(scale)) document.documentElement.style.fontSize=scale+'%';
+function applyAppearance(){ document.documentElement.dataset.appearance=appearance.value; }
+appearance.addEventListener('change',applyAppearance);
+applyAppearance();
+const canvas=document.createElement('canvas').getContext('2d');
+function textWidth(node) {
+  const style=getComputedStyle(node);
+  canvas.font=[style.fontWeight,style.fontSize,style.fontFamily].join(' ');
+  return canvas.measureText(node.textContent).width;
+}
+function alignReferences(){
+  for(const group of document.querySelectorAll('.reference')){
+    const field=group.querySelector('.field'), css=getComputedStyle(field);
+    const available=field.clientWidth-parseFloat(css.paddingLeft)-parseFloat(css.paddingRight);
+    group.classList.toggle('below', textWidth(field.firstElementChild)+textWidth(group.querySelector('.inside'))+parseFloat(css.columnGap)>available);
+  }
+}
+new ResizeObserver(alignReferences).observe(document.querySelector('main'));
+document.fonts.ready.then(alignReferences);
+</script>
+</body>
+</html>
