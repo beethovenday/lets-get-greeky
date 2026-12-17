@@ -32,3 +32,13 @@ The public Studio packager omits the independently approved favicon record and i
 Build and serve the exact publication artifact. The packager emits fingerprinted module and catalog URLs from allowlisted inputs, and writes the publishing commit into the catalog HTML and `studio-build.json`. Immutable specimen URLs and seals remain stable. Verify the same-origin upgrade from the previous publication with a warm browser, including stale modules, missing assets, and a server returning HTML for a module URL. The catalog must retain its build identifier and standalone fallback when startup fails. Review pages must retain Back to Design Studio. Check the custom domain before describing a rollout as verified.
 
 Issue #38 reproduced the reported stuck loading states by combining the affected shell with the previous search module. Hosted logs and the owner’s device console were unavailable, so the local reproduction establishes a plausible cause. [Incident and owner-held evidence provenance](https://github.com/beethovenday/lets-get-greeky/issues/38)
+
+## Independent live verification
+
+The read-only **Verify live Design Studio** workflow runs on a standard GitHub-hosted Ubuntu runner when its workflow file changes on main. To repeat it, open the repository’s Actions tab, select **Verify live Design Studio**, choose **Run workflow** on main and enter the full current SHA of `design-studio-publish`. Review the run summary for the expected and observed SHA, HTTPS result, timestamp and browser checks. A stale build, inaccessible site or failed smoke check fails the run. The workflow does not publish or use AWS credentials. Standard public GitHub runners require no new paid service.
+
+The live check starts Chromium with an empty browser context and compares it with the exact publication package. Use the local cache-transition suite for warm-cache regressions. Physical phone and VoiceOver acceptance remain separate. Automatic publishing is gated on a successful independent run.
+
+## Catalog publication
+
+Issue #44 publishes the organized catalog through an owner-reviewed request. Before pushing, compare the catalog, its scoped review destinations and all compatibility routes against the exact staged package. The verifier checks the live build and opens listed and unlisted routes after publication. Keep standalone specimen URLs and approval history intact. [Catalog decision](https://github.com/beethovenday/lets-get-greeky/issues/44)

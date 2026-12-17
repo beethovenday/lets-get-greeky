@@ -5,12 +5,28 @@ import {matchEntries,createSearchEntries} from './studio-search.mjs';
 const registry=JSON.parse(fs.readFileSync(new URL('./LGG-DS-Registry-r01.json',import.meta.url),'utf8'));
 const map=new Map(registry.entries.map(e=>[e.record,JSON.parse(fs.readFileSync(new URL(e.record,import.meta.url),'utf8'))]));
 const records=createSearchEntries(registry,map);
-for(const [query,title] of [['joined on off','Joined On/Off'],['diaeresis','Keyboard Preferences'],['require exact accents','Grading Settings'],['SEL-04','Configuration Preferences'],['PP Lab','Grading Settings'],['independent display flags','Independent Display Flags'],['copper','Joined On/Off'],['gamma favicon','Gamma favicon']]){
-  assert(matchEntries(records,query).some(e=>e.title===title),query);
+const visible=records.filter(entry=>entry.browse!==false);
+for(const [query,title] of [
+  ['switch toggle binary','On/Off Switch'],
+  ['radio checkbox selection','Single and Multiple Selection Cards'],
+  ['accents breathing grading','Grading Settings'],
+  ['dropdown expando verb picker','Review Navigation and Verb Selector'],
+  ['dashed border expected answer','Answer Review Fields'],
+  ['retry restart missed','Repeat Practice Actions'],
+  ['independent display flags','Independent Preference Buttons'],
+  ['SEL-04','On/Off Switch'],['PP Lab','Complete Results Screen']
+]){
+  const matches=matchEntries(visible,query);
+  assert(matches.some(entry=>entry.title===title),query);
+  assert.equal(new Set(matches.map(entry=>entry.id)).size,matches.length);
 }
-assert.equal(matchEntries(records,'zz-no-such-design-reference').length,0);
-assert.equal(matchEntries(records,'').length,records.length);
-console.log('PASS: variant, terminology, standard and module search; empty and no-result query.');
+assert.equal(matchEntries(visible,'zz-no-such-design-reference').length,0);
+assert.equal(matchEntries(visible,'').length,visible.length);
+assert.equal(visible.filter(entry=>entry.group==='Shared Components').length,4);
+assert.equal(visible.filter(entry=>entry.group==='Shared Compositions').length,2);
+assert.equal(visible.filter(entry=>entry.group.startsWith('Principal Parts Lab')).length,8);
+assert.equal(records.find(entry=>entry.id==='LGG-CMP-PREFERENCES').browse,false);
+console.log('PASS: grouped browse, search aliases, standards, no-result, and distinct destinations.');
 
 const favicon=matchEntries(records,'gamma favicon').find(entry=>entry.id==='LGG-CMP-BRAND-FAVICON');
 const approval=JSON.parse(fs.readFileSync(new URL('./approvals/LGG-CMP-BRAND-FAVICON-r01.json',import.meta.url),'utf8'));
