@@ -9,7 +9,9 @@ on:
         type: string
   push:
     branches: [main]
-    paths: [.github/workflows/studio-live-verification.yml]
+    paths:
+      - .github/workflows/studio-live-verification.yml
+      - dev/design-reference/studio/verification/**
 
 permissions:
   contents: read
