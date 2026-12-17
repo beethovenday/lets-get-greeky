@@ -11,6 +11,7 @@ const review = 'review.html?id=LGG-COMP-08D-NAVIGATION&rev=r02&view=navigation';
 const types = {'.json':'application/json','.html':'text/html','.mjs':'text/javascript','.png':'image/png'};
 const statuses = {
   listing: '15 matching references',
+  groupedListing: '14 matching references',
   brokenListing: 'Loading the reference index…',
   unavailable: 'Reference index unavailable.'
 };
@@ -62,7 +63,7 @@ async function waitText(locator, phrase) {
     await waitText(warm.locator('#status'),'r02 · Approved reference');
     await warm.frameLocator('#specimen').locator('#trigger').waitFor();
     await warm.getByRole('link',{name:'Back to Design Studio'}).click();
-    await waitText(warm.locator('#search-status'),statuses.listing);
+    await waitText(warm.locator('#search-status'),statuses.groupedListing);
     assert.equal(errors.length,previousErrors);
     assert(!requests.slice(warmRequests).includes('studio-search.mjs'));
     assert(requests.slice(warmRequests).some(value=>/^studio-search\.[0-9a-f]{16}\.mjs$/.test(value)));
@@ -72,12 +73,12 @@ async function waitText(locator, phrase) {
     const freshErrors=[];
     fresh.on('pageerror',error=>freshErrors.push(error.message));
     await fresh.goto(base);
-    await waitText(fresh.locator('#search-status'),statuses.listing);
+    await waitText(fresh.locator('#search-status'),statuses.groupedListing);
     await fresh.frameLocator('#reference').getByRole('heading',{name:'Keyboard Preferences'}).waitFor();
     await fresh.getByRole('searchbox').fill('review navigation');
-    assert(await fresh.locator('#search-results').getByRole('link',{name:'Review Navigation',exact:true}).isVisible());
+    assert(await fresh.locator('#search-results').getByRole('link',{name:'Review Navigation and Verb Selector',exact:true}).isVisible());
     await fresh.getByRole('button',{name:'Clear Search'}).click();
-    await waitText(fresh.locator('#search-status'),statuses.listing);
+    await waitText(fresh.locator('#search-status'),statuses.groupedListing);
     assert.equal(freshErrors.length,0);
     for(const asset of fs.readdirSync(fixedBuild).filter(name=>/\.[\da-f]{16}\.(mjs|json)$/.test(name))){
       const response=await fresh.request.get(base+asset);
