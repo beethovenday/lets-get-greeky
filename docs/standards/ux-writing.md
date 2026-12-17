@@ -70,3 +70,9 @@ Module means a dedicated area organized around a learning objective. Mode means 
 #### UXW-20
 
 The module defines content, modes, mechanics and configuration boundaries. Learners choose targets and applicable configuration within those boundaries. The purpose of a preference distinguishes configuration from settings even when both persist. Use concrete labels such as Target Verbs, Target Words or Target Topics. A module and its signature mode may share a name.
+
+### Brand language and Cerby
+
+Use “Your Ancient Greek Study Companion” when introducing the product to an unfamiliar audience. Use “Serious about Greek. Not so serious about ourselves.” selectively as the personality tagline. Use “A little Greek goes a long way.” as optional encouragement. Keep each phrase optional and give it the role it was approved for. Keep existing product positioning and design philosophy distinct from these phrases.
+
+Cerby is the three-headed puppy companion. Lex is curious, analytical and thoughtful. Goob (Goober) is playful and enthusiastic. Grumble is affectionately grumpy or exasperated. Use the full, unchanged master in cleared welcome, About, and brand contexts, separately approved module illustrations, suitable empty or error states, and occasional proportionate celebrations. Keep mascot behavior independent of student performance. Preserve functional guidance and keep the mascot separate from the logo.
