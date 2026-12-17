@@ -224,8 +224,8 @@ async function verifyKeyboard(browser) {
     const sources=new Map(await Promise.all(entries.map(async entry=>[
       entry.record,await (await page.request.get(new URL(entry.record,root).href)).json()
     ])));
-    const reviewed=createSearchEntries({entries},sources).filter(e=>e.id.startsWith('LGG-COMP-08D-') || e.id.includes('PREFERENCES') || e.id.startsWith('LGG-COMP-KB-') || e.id.startsWith('LGG-COMP-BRAND-'));
-    assert.equal(reviewed.length,32);
+    const reviewed=createSearchEntries({entries},sources).filter(e=>e.id.startsWith('LGG-COMP-08D-') || e.id.includes('PREFERENCES') || e.id.startsWith('LGG-COMP-KB-') || e.id.startsWith('LGG-COMP-BRAND-') || e.id==='LGG-CMP-ANSWER-FIELDS');
+    assert.equal(reviewed.length,34);
     await page.locator('#search-results').getByRole('link',{name:'Complete Results Screen',exact:true}).waitFor();
     assert.equal(await page.locator('#search-results li').count(),reviewed.filter(e=>e.browse!==false).length);
     for (const entry of reviewed) {
@@ -271,6 +271,30 @@ async function verifyKeyboard(browser) {
       assert.equal(direct.url(),root.href);
       await direct.close();
     }
+
+    const answerEntry = reviewed.find(entry=>entry.id==='LGG-CMP-ANSWER-FIELDS');
+    const answerHistory = reviewed.filter(entry=>entry.id==='LGG-COMP-KB-ANSWER');
+    assert.deepEqual(answerHistory.map(entry=>[entry.revision,entry.browse!==false]),[['r04',true],['r02',false]]);
+    for(const appearance of ['light','dark']){
+      await page.setViewportSize({width:320,height:780});
+      await page.goto(new URL(answerEntry.sourcePath,root)+'?'+new URLSearchParams({appearance,scale:'200'}));
+      await page.locator('#empty').click();
+      const focus = appearance==='dark'?'rgb(211, 149, 104)':'rgb(150, 87, 47)';
+      const border = selector=>page.locator(selector).evaluate(el=>{
+        const css=getComputedStyle(el);return [css.borderTopStyle,css.borderTopWidth,css.borderTopColor];
+      });
+      assert.deepEqual(await border('.edit:has(#empty) .field'),['solid','1px',focus]);
+      await page.keyboard.press('Tab');
+      assert(await page.locator('#filled').evaluate(el=>document.activeElement===el));
+      assert.equal(await page.locator('label[for=filled]').evaluate(el=>getComputedStyle(el).textDecorationLine),'underline');
+      assert.equal((await border('.reference .field >> nth=0'))[0],'dashed');
+      assert.equal(await page.locator('html').evaluate(el=>el.scrollWidth),320);
+    }
+    await page.setViewportSize({width:1280,height:900});
+    await page.goto(root.href);
+    await page.getByRole('searchbox').fill('solid copper');
+    await page.locator('#search-results').getByRole('link',{name:'Answer Fields',exact:true}).waitFor();
+    await page.getByRole('button',{name:'Clear Search'}).click();
 
     const accentEntry = reviewed.find(entry=>entry.id==='LGG-COMP-KB-MULTIPLE-ACCENTS');
     for (const appearance of ['light','dark']) {
@@ -431,6 +455,6 @@ async function verifyKeyboard(browser) {
       await page.getByRole('link',{name:'Back to Design Studio'}).click();
       assert.equal(page.url(),root.href);
     }
-    console.log('PASS: 32 catalog and compatibility routes, deep links, candidate and approved states, preview settings, focus, picker, dock, standalone geometry and history-independent return.');
+    console.log('PASS: 34 catalog and compatibility routes, deep links, candidate and approved states, preview settings, focus, picker, dock, standalone geometry and history-independent return.');
   } finally { await browser.close(); }
 })().catch(error=>{console.error(error);process.exitCode=1});

@@ -328,9 +328,9 @@
     {
       "id": "LGG-COMP-KB-ANSWER",
       "kind": "composition",
-      "candidate": "r02",
+      "candidate": "r04",
       "approved": "r02",
-      "record": "revisions/LGG-CMP-GREEK-KEYBOARD/r02/LGG-CMP-GREEK-KEYBOARD-r02.json",
+      "record": "revisions/LGG-CMP-GREEK-KEYBOARD/r04/LGG-CMP-GREEK-KEYBOARD-r04.json",
       "view": "answer",
       "title": "Keyboard and Answer Field",
       "keywords": [
@@ -343,7 +343,12 @@
         "answer",
         "field"
       ],
-      "approval_source": "https://github.com/beethovenday/lets-get-greeky/issues/47#issuecomment-7796331220"
+      "approval_source": "https://github.com/beethovenday/lets-get-greeky/issues/47#issuecomment-7796331220",
+      "historical_approval": {
+        "revision": "r02",
+        "record": "revisions/LGG-CMP-GREEK-KEYBOARD/r02/LGG-CMP-GREEK-KEYBOARD-r02.json",
+        "source": "https://github.com/beethovenday/lets-get-greeky/issues/47#issuecomment-7796331220"
+      }
     },
     {
       "id": "LGG-COMP-KB-TUTORIAL",
@@ -527,6 +532,28 @@
         "preferences",
         "Require Exact Accents",
         "joined On/Off"
+      ],
+      "review_status": "Reviewable candidate"
+    },
+    {
+      "id": "LGG-CMP-ANSWER-FIELDS",
+      "kind": "component",
+      "candidate": "r01",
+      "approved": null,
+      "record": "revisions/LGG-CMP-ANSWER-FIELDS/r01/LGG-CMP-ANSWER-FIELDS-r01.json",
+      "title": "Answer Fields",
+      "view": "fields",
+      "keywords": [
+        "active",
+        "answer fields",
+        "input",
+        "focus",
+        "expected",
+        "reference",
+        "review",
+        "tutorial",
+        "dashed",
+        "solid copper"
       ],
       "review_status": "Reviewable candidate"
     }

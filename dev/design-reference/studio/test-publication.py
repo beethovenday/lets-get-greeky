@@ -43,7 +43,10 @@ with TemporaryDirectory() as tmp:
     results=[entry for entry in published['entries'] if entry['id'].startswith('LGG-COMP-08D-')]
     assert len(results)==8
     assert all(entry['candidate']=='r02' and entry['approved']=='r02' for entry in results)
-    assert len(published['entries'])==28
+    answer_view=next(entry for entry in published['entries'] if entry['id']=='LGG-COMP-KB-ANSWER')
+    assert answer_view['approved']=='r02' and answer_view['candidate']=='r04'
+    assert (artifact/answer_view['historical_approval']['record']).is_file()
+    assert len(published['entries'])==29
     assert len([entry for entry in published['entries'] if entry['id'].startswith('LGG-COMP-BRAND-')])==7
     brand_assets=Path('revisions/LGG-CMP-BRAND-IDENTITY/r02/assets')
     assert {p.relative_to(artifact).as_posix() for p in artifact.rglob('*') if p.suffix in {'.woff','.woff2','.ttf','.webp'}} == {

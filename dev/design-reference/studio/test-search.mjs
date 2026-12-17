@@ -14,7 +14,7 @@ for(const [query,title] of [
   ['dashed border expected answer','Answer Review Fields'],
   ['retry restart missed','Repeat Practice Actions'],
   ['independent display flags','Independent Preference Buttons'],
-  ['SEL-04','On/Off Switch'],['PP Lab','Complete Results Screen']
+  ['SEL-04','On/Off Switch'],['PP Lab','Complete Results Screen'],['solid copper','Answer Fields']
 ]){
   const matches=matchEntries(visible,query);
   assert(matches.some(entry=>entry.title===title),query);
@@ -22,7 +22,7 @@ for(const [query,title] of [
 }
 assert.equal(matchEntries(visible,'zz-no-such-design-reference').length,0);
 assert.equal(matchEntries(visible,'').length,visible.length);
-assert.equal(visible.filter(entry=>entry.group==='Shared Components').length,4);
+assert.equal(visible.filter(entry=>entry.group==='Shared Components').length,5);
 assert.equal(visible.filter(entry=>entry.group==='Shared Compositions').length,2);
 assert.equal(visible.filter(entry=>entry.group.startsWith('Principal Parts Lab')).length,8);
 assert.equal(records.find(entry=>entry.id==='LGG-CMP-PREFERENCES').browse,false);
