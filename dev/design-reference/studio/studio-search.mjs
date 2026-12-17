@@ -10,6 +10,7 @@ const variantTitles = {'joined-binary':'Joined On/Off','named-exclusive':'Named 
 
 const components='Shared Components';
 const compositions='Shared Compositions';
+const brandGroup='Brand Identity';
 const keyboardGroup='Shared Greek Keyboard';
 const keyboardExperience='LGG-COMP-KB-COMPLETE';
 const resultsGroup='Principal Parts Lab · Results and Review';
@@ -38,7 +39,9 @@ const catalog={
 function describe(entry) {
   const presentation=catalog[entry.id]??(entry.id.startsWith('LGG-COMP-KB-')
     ? {group:keyboardGroup,kind:entry.referenceKind}
-    : {group:'Other References',kind:'Reference'});
+    : entry.id.startsWith('LGG-COMP-BRAND-')
+      ? {group:brandGroup,kind:entry.referenceKind}
+      : {group:'Other References',kind:'Reference'});
   const related=presentation.related??(presentation.group===resultsGroup && entry.id!==complete?[complete]:presentation.group===keyboardGroup && entry.id!==keyboardExperience?[keyboardExperience]:[]);
   return {...entry,...presentation,related,
     search:[entry.search,entry.id,entry.title,presentation.title,presentation.aliases,presentation.group,presentation.kind,entry.approvalSource].join(' ')};
@@ -95,7 +98,7 @@ export async function startCatalog() {
     const matches=matchEntries(entries.filter(entry=>entry.browse!==false),input.value);
     results.replaceChildren();
     status.textContent=matches.length?matches.length+' matching '+(matches.length===1?'reference':'references'):'No matching references. Try a component, module or standard ID.';
-    for(const group of [components,compositions,resultsGroup,keyboardGroup,'Other References']){
+    for(const group of [components,compositions,resultsGroup,keyboardGroup,brandGroup,'Other References']){
       const grouped=matches.filter(entry=>entry.group===group);
       if(!grouped.length)continue;
       const section=document.createElement('section'), heading=document.createElement('h3'), list=document.createElement('ul');

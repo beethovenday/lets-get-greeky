@@ -384,6 +384,135 @@
         "work"
       ],
       "approval_source": "https://github.com/beethovenday/lets-get-greeky/issues/47#issuecomment-7796331220"
+    },
+    {
+      "id": "LGG-COMP-BRAND-PALETTE",
+      "kind": "composition",
+      "title": "Brand Palette",
+      "candidate": "r01",
+      "approved": null,
+      "record": "revisions/LGG-CMP-BRAND-IDENTITY/r01/LGG-CMP-BRAND-IDENTITY-r01.json",
+      "view": "palette",
+      "keywords": [
+        "copper",
+        "navy",
+        "midnight",
+        "ink",
+        "off-white",
+        "brand",
+        "color"
+      ],
+      "review_status": "Reviewable candidate"
+    },
+    {
+      "id": "LGG-COMP-BRAND-WORDMARK",
+      "kind": "composition",
+      "title": "Full Wordmark Specification",
+      "candidate": "r01",
+      "approved": null,
+      "record": "revisions/LGG-CMP-BRAND-IDENTITY/r01/LGG-CMP-BRAND-IDENTITY-r01.json",
+      "view": "wordmark",
+      "keywords": [
+        "wordmark",
+        "full",
+        "identity",
+        "Fraunces",
+        "typography"
+      ],
+      "review_status": "Reviewable candidate"
+    },
+    {
+      "id": "LGG-COMP-BRAND-LETTERMARK",
+      "kind": "composition",
+      "title": "LGG Lettermark Specification",
+      "candidate": "r01",
+      "approved": null,
+      "record": "revisions/LGG-CMP-BRAND-IDENTITY/r01/LGG-CMP-BRAND-IDENTITY-r01.json",
+      "view": "lettermark",
+      "keywords": [
+        "LGG",
+        "abbreviation",
+        "lettermark",
+        "monogram",
+        "uppercase"
+      ],
+      "review_status": "Reviewable candidate"
+    },
+    {
+      "id": "LGG-COMP-BRAND-GAMMA-B",
+      "kind": "composition",
+      "title": "Revised Gamma B Specification",
+      "candidate": "r01",
+      "approved": null,
+      "record": "revisions/LGG-CMP-BRAND-IDENTITY/r01/LGG-CMP-BRAND-IDENTITY-r01.json",
+      "view": "gamma",
+      "keywords": [
+        "gamma",
+        "favicon",
+        "small",
+        "icon",
+        "outline",
+        "licensing"
+      ],
+      "review_status": "Reviewable candidate"
+    },
+    {
+      "id": "LGG-COMP-BRAND-LOCKUPS",
+      "kind": "composition",
+      "title": "Logo Lockup Geometry",
+      "candidate": "r01",
+      "approved": null,
+      "record": "revisions/LGG-CMP-BRAND-IDENTITY/r01/LGG-CMP-BRAND-IDENTITY-r01.json",
+      "view": "lockups",
+      "keywords": [
+        "horizontal",
+        "stacked",
+        "tiled",
+        "monochrome",
+        "optical",
+        "bottom",
+        "clear",
+        "space"
+      ],
+      "review_status": "Reviewable candidate"
+    },
+    {
+      "id": "LGG-COMP-BRAND-LANGUAGE",
+      "kind": "composition",
+      "title": "Brand Language and Taglines",
+      "candidate": "r01",
+      "approved": null,
+      "record": "revisions/LGG-CMP-BRAND-IDENTITY/r01/LGG-CMP-BRAND-IDENTITY-r01.json",
+      "view": "language",
+      "keywords": [
+        "descriptor",
+        "personality",
+        "encouragement",
+        "taglines",
+        "brand",
+        "voice"
+      ],
+      "review_status": "Reviewable candidate"
+    },
+    {
+      "id": "LGG-COMP-BRAND-CERBY",
+      "kind": "composition",
+      "title": "Cerby Mascot Usage",
+      "candidate": "r01",
+      "approved": null,
+      "record": "revisions/LGG-CMP-BRAND-IDENTITY/r01/LGG-CMP-BRAND-IDENTITY-r01.json",
+      "view": "cerby",
+      "keywords": [
+        "Cerberus",
+        "mascot",
+        "puppy",
+        "Lex",
+        "Goob",
+        "Goober",
+        "Grumble",
+        "master"
+      ],
+      "review_status": "Reviewable candidate"
     }
   ]
 }
