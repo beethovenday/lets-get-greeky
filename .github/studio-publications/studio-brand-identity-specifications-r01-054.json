@@ -1,0 +1,25 @@
+{
+  "id": "studio-brand-identity-specifications-r01-054",
+  "base": "19bacda15488ec5fff8a16cdea1c0ab7442a993d",
+  "scope": "Issue #54 publish only seven cleared Brand Identity r01 specification views and synthetic browser captures. Exclude all font binaries, Georgia outlines and derivatives, assembled artwork, private review boards and Cerby master. Preserve existing references and student runtime.",
+  "paths": [
+    "dev/design-reference/studio/LGG-DS-Publication-Allowlist.json",
+    "dev/design-reference/studio/LGG-DS-Registry-r01.json",
+    "dev/design-reference/studio/revisions/LGG-CMP-BRAND-IDENTITY/r01/LGG-CMP-BRAND-IDENTITY-r01.html",
+    "dev/design-reference/studio/revisions/LGG-CMP-BRAND-IDENTITY/r01/LGG-CMP-BRAND-IDENTITY-r01.json",
+    "dev/design-reference/studio/revisions/LGG-CMP-BRAND-IDENTITY/r01/SHA256SUMS.json",
+    "dev/design-reference/studio/revisions/LGG-CMP-BRAND-IDENTITY/r01/evidence/LGG-CMP-BRAND-IDENTITY-r01-2026-12-17-r01-cerby-dark-390.png",
+    "dev/design-reference/studio/revisions/LGG-CMP-BRAND-IDENTITY/r01/evidence/LGG-CMP-BRAND-IDENTITY-r01-2026-12-17-r01-cerby-light-390.png",
+    "dev/design-reference/studio/revisions/LGG-CMP-BRAND-IDENTITY/r01/evidence/LGG-CMP-BRAND-IDENTITY-r01-2026-12-17-r01-language-dark-320.png",
+    "dev/design-reference/studio/revisions/LGG-CMP-BRAND-IDENTITY/r01/evidence/LGG-CMP-BRAND-IDENTITY-r01-2026-12-17-r01-language-light-320.png",
+    "dev/design-reference/studio/revisions/LGG-CMP-BRAND-IDENTITY/r01/evidence/LGG-CMP-BRAND-IDENTITY-r01-2026-12-17-r01-lockups-dark-1080.png",
+    "dev/design-reference/studio/revisions/LGG-CMP-BRAND-IDENTITY/r01/evidence/LGG-CMP-BRAND-IDENTITY-r01-2026-12-17-r01-lockups-light-1080.png",
+    "dev/design-reference/studio/revisions/LGG-CMP-BRAND-IDENTITY/r01/evidence/LGG-CMP-BRAND-IDENTITY-r01-2026-12-17-r01-palette-dark-390.png",
+    "dev/design-reference/studio/revisions/LGG-CMP-BRAND-IDENTITY/r01/evidence/LGG-CMP-BRAND-IDENTITY-r01-2026-12-17-r01-palette-light-390.png",
+    "dev/design-reference/studio/revisions/LGG-CMP-BRAND-IDENTITY/r01/evidence/LGG-CMP-BRAND-IDENTITY-r01-2026-12-17-r01-verification.md",
+    "dev/design-reference/studio/studio-search.mjs",
+    "dev/design-reference/studio/test-publication-cache.browser.cjs",
+    "dev/design-reference/studio/test-publication.py",
+    "dev/design-reference/studio/test-review-navigation.browser.cjs"
+  ]
+}
