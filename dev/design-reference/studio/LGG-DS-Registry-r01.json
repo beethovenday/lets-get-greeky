@@ -213,6 +213,177 @@
         "Results and Review"
       ],
       "approval_source": "https://github.com/beethovenday/lets-get-greeky/issues/34"
+    },
+    {
+      "id": "LGG-COMP-KB-FOUNDATION",
+      "kind": "composition",
+      "candidate": "r01",
+      "approved": null,
+      "record": "revisions/LGG-CMP-GREEK-KEYBOARD/r01/LGG-CMP-GREEK-KEYBOARD-r01.json",
+      "view": "foundation",
+      "title": "Keyboard Foundation",
+      "keywords": [
+        "Greek",
+        "glyph",
+        "Georgia",
+        "keyboard",
+        "keys",
+        "qwerty",
+        "alphabetical"
+      ],
+      "review_status": "Reviewable candidate"
+    },
+    {
+      "id": "LGG-COMP-KB-STRIP",
+      "kind": "composition",
+      "candidate": "r01",
+      "approved": null,
+      "record": "revisions/LGG-CMP-GREEK-KEYBOARD/r01/LGG-CMP-GREEK-KEYBOARD-r01.json",
+      "view": "strip",
+      "title": "Letter Selection Strip",
+      "keywords": [
+        "grapheme",
+        "selection",
+        "End",
+        "chunk",
+        "horizontal"
+      ],
+      "review_status": "Reviewable candidate"
+    },
+    {
+      "id": "LGG-COMP-KB-DIACRITICS",
+      "kind": "composition",
+      "candidate": "r01",
+      "approved": null,
+      "record": "revisions/LGG-CMP-GREEK-KEYBOARD/r01/LGG-CMP-GREEK-KEYBOARD-r01.json",
+      "view": "marks",
+      "title": "Diacritic Controls",
+      "keywords": [
+        "acute",
+        "grave",
+        "circumflex",
+        "smooth",
+        "rough",
+        "breathing",
+        "iota",
+        "macron",
+        "diaeresis",
+        "breve"
+      ],
+      "review_status": "Reviewable candidate"
+    },
+    {
+      "id": "LGG-COMP-KB-EDITING",
+      "kind": "composition",
+      "candidate": "r01",
+      "approved": null,
+      "record": "revisions/LGG-CMP-GREEK-KEYBOARD/r01/LGG-CMP-GREEK-KEYBOARD-r01.json",
+      "view": "editing",
+      "title": "Keyboard Editing Controls",
+      "keywords": [
+        "Clear",
+        "Undo",
+        "caret",
+        "insertion",
+        "replacement",
+        "deletion"
+      ],
+      "review_status": "Reviewable candidate"
+    },
+    {
+      "id": "LGG-COMP-KB-ACTIONS",
+      "kind": "composition",
+      "candidate": "r01",
+      "approved": null,
+      "record": "revisions/LGG-CMP-GREEK-KEYBOARD/r01/LGG-CMP-GREEK-KEYBOARD-r01.json",
+      "view": "actions",
+      "title": "Keyboard Contextual Actions",
+      "keywords": [
+        "Next",
+        "Submit",
+        "No",
+        "PP",
+        "hide",
+        "help"
+      ],
+      "review_status": "Reviewable candidate"
+    },
+    {
+      "id": "LGG-COMP-KB-SETTINGS",
+      "kind": "composition",
+      "candidate": "r01",
+      "approved": null,
+      "record": "revisions/LGG-CMP-GREEK-KEYBOARD/r01/LGG-CMP-GREEK-KEYBOARD-r01.json",
+      "view": "settings",
+      "title": "Keyboard Settings Popover",
+      "keywords": [
+        "popover",
+        "layout",
+        "independent",
+        "display",
+        "flags"
+      ],
+      "review_status": "Reviewable candidate"
+    },
+    {
+      "id": "LGG-COMP-KB-ANSWER",
+      "kind": "composition",
+      "candidate": "r01",
+      "approved": null,
+      "record": "revisions/LGG-CMP-GREEK-KEYBOARD/r01/LGG-CMP-GREEK-KEYBOARD-r01.json",
+      "view": "answer",
+      "title": "Keyboard and Answer Field",
+      "keywords": [
+        "long",
+        "word",
+        "input",
+        "joined",
+        "scrolling",
+        "Greek",
+        "answer",
+        "field"
+      ],
+      "review_status": "Reviewable candidate"
+    },
+    {
+      "id": "LGG-COMP-KB-TUTORIAL",
+      "kind": "composition",
+      "candidate": "r01",
+      "approved": null,
+      "record": "revisions/LGG-CMP-GREEK-KEYBOARD/r01/LGG-CMP-GREEK-KEYBOARD-r01.json",
+      "view": "tutorial",
+      "title": "Keyboard Tutorial",
+      "keywords": [
+        "Keyboard",
+        "Help",
+        "four",
+        "steps",
+        "replay",
+        "return"
+      ],
+      "review_status": "Reviewable candidate"
+    },
+    {
+      "id": "LGG-COMP-KB-COMPLETE",
+      "kind": "composition",
+      "candidate": "r01",
+      "approved": null,
+      "record": "revisions/LGG-CMP-GREEK-KEYBOARD/r01/LGG-CMP-GREEK-KEYBOARD-r01.json",
+      "view": "complete",
+      "title": "Complete Keyboard Experience",
+      "keywords": [
+        "worksheet",
+        "targeted",
+        "recall",
+        "reverse",
+        "recall",
+        "identification",
+        "native",
+        "English",
+        "incomplete",
+        "work"
+      ],
+      "review_status": "Reviewable candidate"
     }
   ]
 }
