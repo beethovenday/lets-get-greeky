@@ -2,6 +2,8 @@
 
 [Product Standards Index](README.md)
 
+- 1.16 (2026-12-17): Record the approved brand identity, language and Cerby usage direction. Track exact reference acceptance, asset rights and student adoption separately.
+
 - 1.15 (2026-12-16): Reconcile the accepted keyboard r02 editing, settings, help, progression and submission requirements for the PP Lab Student Preview. Device and student-sharing acceptance remain separate.
 
 - 1.14 (2026-12-16): Record the owner-reviewed Studio publication request and independent live verification under GOV-13, GOV-15 and GOV-18. Keep owner merge and device acceptance separate.
