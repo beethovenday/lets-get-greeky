@@ -217,9 +217,9 @@
     {
       "id": "LGG-COMP-KB-FOUNDATION",
       "kind": "composition",
-      "candidate": "r01",
+      "candidate": "r02",
       "approved": null,
-      "record": "revisions/LGG-CMP-GREEK-KEYBOARD/r01/LGG-CMP-GREEK-KEYBOARD-r01.json",
+      "record": "revisions/LGG-CMP-GREEK-KEYBOARD/r02/LGG-CMP-GREEK-KEYBOARD-r02.json",
       "view": "foundation",
       "title": "Keyboard Foundation",
       "keywords": [
@@ -236,9 +236,9 @@
     {
       "id": "LGG-COMP-KB-STRIP",
       "kind": "composition",
-      "candidate": "r01",
+      "candidate": "r02",
       "approved": null,
-      "record": "revisions/LGG-CMP-GREEK-KEYBOARD/r01/LGG-CMP-GREEK-KEYBOARD-r01.json",
+      "record": "revisions/LGG-CMP-GREEK-KEYBOARD/r02/LGG-CMP-GREEK-KEYBOARD-r02.json",
       "view": "strip",
       "title": "Letter Selection Strip",
       "keywords": [
@@ -253,9 +253,9 @@
     {
       "id": "LGG-COMP-KB-DIACRITICS",
       "kind": "composition",
-      "candidate": "r01",
+      "candidate": "r02",
       "approved": null,
-      "record": "revisions/LGG-CMP-GREEK-KEYBOARD/r01/LGG-CMP-GREEK-KEYBOARD-r01.json",
+      "record": "revisions/LGG-CMP-GREEK-KEYBOARD/r02/LGG-CMP-GREEK-KEYBOARD-r02.json",
       "view": "marks",
       "title": "Diacritic Controls",
       "keywords": [
@@ -275,9 +275,9 @@
     {
       "id": "LGG-COMP-KB-EDITING",
       "kind": "composition",
-      "candidate": "r01",
+      "candidate": "r02",
       "approved": null,
-      "record": "revisions/LGG-CMP-GREEK-KEYBOARD/r01/LGG-CMP-GREEK-KEYBOARD-r01.json",
+      "record": "revisions/LGG-CMP-GREEK-KEYBOARD/r02/LGG-CMP-GREEK-KEYBOARD-r02.json",
       "view": "editing",
       "title": "Keyboard Editing Controls",
       "keywords": [
@@ -293,9 +293,9 @@
     {
       "id": "LGG-COMP-KB-ACTIONS",
       "kind": "composition",
-      "candidate": "r01",
+      "candidate": "r02",
       "approved": null,
-      "record": "revisions/LGG-CMP-GREEK-KEYBOARD/r01/LGG-CMP-GREEK-KEYBOARD-r01.json",
+      "record": "revisions/LGG-CMP-GREEK-KEYBOARD/r02/LGG-CMP-GREEK-KEYBOARD-r02.json",
       "view": "actions",
       "title": "Keyboard Contextual Actions",
       "keywords": [
@@ -311,9 +311,9 @@
     {
       "id": "LGG-COMP-KB-SETTINGS",
       "kind": "composition",
-      "candidate": "r01",
+      "candidate": "r02",
       "approved": null,
-      "record": "revisions/LGG-CMP-GREEK-KEYBOARD/r01/LGG-CMP-GREEK-KEYBOARD-r01.json",
+      "record": "revisions/LGG-CMP-GREEK-KEYBOARD/r02/LGG-CMP-GREEK-KEYBOARD-r02.json",
       "view": "settings",
       "title": "Keyboard Settings Popover",
       "keywords": [
@@ -328,9 +328,9 @@
     {
       "id": "LGG-COMP-KB-ANSWER",
       "kind": "composition",
-      "candidate": "r01",
+      "candidate": "r02",
       "approved": null,
-      "record": "revisions/LGG-CMP-GREEK-KEYBOARD/r01/LGG-CMP-GREEK-KEYBOARD-r01.json",
+      "record": "revisions/LGG-CMP-GREEK-KEYBOARD/r02/LGG-CMP-GREEK-KEYBOARD-r02.json",
       "view": "answer",
       "title": "Keyboard and Answer Field",
       "keywords": [
@@ -348,9 +348,9 @@
     {
       "id": "LGG-COMP-KB-TUTORIAL",
       "kind": "composition",
-      "candidate": "r01",
+      "candidate": "r02",
       "approved": null,
-      "record": "revisions/LGG-CMP-GREEK-KEYBOARD/r01/LGG-CMP-GREEK-KEYBOARD-r01.json",
+      "record": "revisions/LGG-CMP-GREEK-KEYBOARD/r02/LGG-CMP-GREEK-KEYBOARD-r02.json",
       "view": "tutorial",
       "title": "Keyboard Tutorial",
       "keywords": [
@@ -366,9 +366,9 @@
     {
       "id": "LGG-COMP-KB-COMPLETE",
       "kind": "composition",
-      "candidate": "r01",
+      "candidate": "r02",
       "approved": null,
-      "record": "revisions/LGG-CMP-GREEK-KEYBOARD/r01/LGG-CMP-GREEK-KEYBOARD-r01.json",
+      "record": "revisions/LGG-CMP-GREEK-KEYBOARD/r02/LGG-CMP-GREEK-KEYBOARD-r02.json",
       "view": "complete",
       "title": "Complete Keyboard Experience",
       "keywords": [

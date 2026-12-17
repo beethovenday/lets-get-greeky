@@ -1,0 +1,331 @@
+{
+  "schema_version": 1,
+  "id": "LGG-CMP-GREEK-KEYBOARD",
+  "revision": "r02",
+  "created": "2026-12-17",
+  "status": "proposed",
+  "approval": null,
+  "title": "Shared Greek Keyboard",
+  "source": "LGG-CMP-GREEK-KEYBOARD-r02.html",
+  "rationale": "Keep answer entry, retrospective letter selection and diacritic editing in one stable composition. Let students progress deliberately and recover unfinished responses.",
+  "baseline": {
+    "commit": "e2d4e624e313dd2e23f15ff24b6458aed2026b7c",
+    "standards": [
+      "GOV-13",
+      "GOV-15",
+      "GOV-18",
+      "VIS-10",
+      "NAV-05",
+      "KB-17",
+      "KB-20",
+      "INT-01",
+      "REC-02"
+    ]
+  },
+  "visual_spec": {
+    "standards": [
+      "GOV-13",
+      "GOV-15",
+      "GOV-18",
+      "VIS-10",
+      "NAV-05",
+      "KB-17",
+      "KB-20",
+      "INT-01",
+      "REC-02"
+    ],
+    "font": {
+      "family": "Georgia",
+      "key_size_px": 22,
+      "answer_size_rem": 1.625,
+      "weight": 400
+    },
+    "geometry_px": {
+      "ordinary_key_min_height": 41,
+      "backspace_min_height": 44,
+      "key_radius": 6,
+      "key_border": 1,
+      "standard_gap": 4,
+      "narrow_gap": 2,
+      "strip_tile_min_width": 30,
+      "answer_min_height": 54
+    },
+    "functional_colors": {
+      "light": {
+        "page": "#EFEAE1",
+        "dock": "#F8F5EF",
+        "text": "#192F44",
+        "border": "#7B7C76",
+        "selection": "#96572F",
+        "selection_text": "#FFFFFF",
+        "primary": "#192F44"
+      },
+      "dark": {
+        "page": "#14283F",
+        "dock": "#23394E",
+        "text": "#F8F5EF",
+        "border": "#798A9B",
+        "selection": "#D39568",
+        "selection_text": "#14283F",
+        "primary": "#D39568"
+      }
+    }
+  },
+  "usage_contracts": [
+    {
+      "variant": "foundation",
+      "use": "Use the approved Greek QWERTY or alphabetical key geometry and functional palette with Georgia Greek glyphs.",
+      "avoid": "Do not distribute font binaries or reuse the specimen as a student keyboard."
+    },
+    {
+      "variant": "strip",
+      "use": "Select one grapheme retrospectively with a copper fill and a contrasting regular Greek glyph without a selection underline or added bar; keep the End utility stationary and move only the caret.",
+      "avoid": "Do not wrap the strip or couple its horizontal position to the answer field."
+    },
+    {
+      "variant": "marks",
+      "use": "Expose pressed state, a neutral surface, copper symbol and thicker inset copper boundary without an added bar for applied marks. Optional marks remain in Other.",
+      "avoid": "Do not use evaluation styling or add a secondary mark row."
+    },
+    {
+      "variant": "editing",
+      "use": "Clear and Undo share a stable location. Long-press a tile to insert after it, or place the caret in the answer field.",
+      "avoid": "Do not clear undo on a no-op; do not change Shift, Space, or Backspace semantics."
+    },
+    {
+      "variant": "actions",
+      "use": "Keep Help, Hide, Clear or Undo and conditional No PP discoverable. Use Next internally and Submit for deliberate assessment.",
+      "avoid": "No PP must never advance to another item or submit work."
+    },
+    {
+      "variant": "settings",
+      "use": "Use a single anchored nonmodal popover for exclusive layout and independent additional marks; preserve active work.",
+      "avoid": "No nested settings or extra Close action. Both optional marks start off without a saved preference."
+    },
+    {
+      "variant": "answer",
+      "use": "Keep one actual input with synchronized editing and independent horizontal viewports. Move the answer and strip by chunks as the active letter approaches an edge.",
+      "avoid": "Do not duplicate input or move the field vertically on each keystroke."
+    },
+    {
+      "variant": "tutorial",
+      "use": "Guide typing, retrospective selection and adaptive mark placement using a separate practice word and the same controls.",
+      "avoid": "Only the tutorial strip takes the instructional copper boundary; do not modify underlying work."
+    },
+    {
+      "variant": "complete",
+      "use": "Demonstrate Worksheet, Targeted Recall and Reverse Recall transitions with synthetic work and explicit final submission.",
+      "avoid": "No student session, grading integration or new identification-section composition."
+    }
+  ],
+  "composition_records": [
+    {
+      "id": "LGG-COMP-KB-FOUNDATION",
+      "revision": "r02",
+      "view": "foundation",
+      "status": "proposed",
+      "title": "Keyboard Foundation",
+      "kind": "Component",
+      "contract": "Use the approved Greek QWERTY or alphabetical key geometry and functional palette with Georgia Greek glyphs."
+    },
+    {
+      "id": "LGG-COMP-KB-STRIP",
+      "revision": "r02",
+      "view": "strip",
+      "status": "proposed",
+      "title": "Letter Selection Strip",
+      "kind": "Component",
+      "contract": "Select one grapheme retrospectively with a copper fill and a contrasting regular Greek glyph without a selection underline or added bar; keep the End utility stationary and move only the caret."
+    },
+    {
+      "id": "LGG-COMP-KB-DIACRITICS",
+      "revision": "r02",
+      "view": "marks",
+      "status": "proposed",
+      "title": "Diacritic Controls",
+      "kind": "Component",
+      "contract": "Expose pressed state, a neutral surface, copper symbol and thicker inset copper boundary without an added bar for applied marks. Optional marks remain in Other."
+    },
+    {
+      "id": "LGG-COMP-KB-EDITING",
+      "revision": "r02",
+      "view": "editing",
+      "status": "proposed",
+      "title": "Keyboard Editing Controls",
+      "kind": "Component",
+      "contract": "Clear and Undo share a stable location. Long-press a tile to insert after it, or place the caret in the answer field."
+    },
+    {
+      "id": "LGG-COMP-KB-ACTIONS",
+      "revision": "r02",
+      "view": "actions",
+      "status": "proposed",
+      "title": "Keyboard Contextual Actions",
+      "kind": "Component",
+      "contract": "Keep Help, Hide, Clear or Undo and conditional No PP discoverable. Use Next internally and Submit for deliberate assessment."
+    },
+    {
+      "id": "LGG-COMP-KB-SETTINGS",
+      "revision": "r02",
+      "view": "settings",
+      "status": "proposed",
+      "title": "Keyboard Settings Popover",
+      "kind": "Composition",
+      "contract": "Use a single anchored nonmodal popover for exclusive layout and independent additional marks; preserve active work."
+    },
+    {
+      "id": "LGG-COMP-KB-ANSWER",
+      "revision": "r02",
+      "view": "answer",
+      "status": "proposed",
+      "title": "Keyboard and Answer Field",
+      "kind": "Composition",
+      "contract": "Keep one actual input with synchronized editing and independent horizontal viewports. Move the answer and strip by chunks as the active letter approaches an edge."
+    },
+    {
+      "id": "LGG-COMP-KB-TUTORIAL",
+      "revision": "r02",
+      "view": "tutorial",
+      "status": "proposed",
+      "title": "Keyboard Tutorial",
+      "kind": "Composition",
+      "contract": "Guide typing, retrospective selection and adaptive mark placement using a separate practice word and the same controls."
+    },
+    {
+      "id": "LGG-COMP-KB-COMPLETE",
+      "revision": "r02",
+      "view": "complete",
+      "status": "proposed",
+      "title": "Complete Keyboard Experience",
+      "kind": "Screen",
+      "contract": "Demonstrate Worksheet, Targeted Recall and Reverse Recall transitions with synthetic work and explicit final submission."
+    }
+  ],
+  "acceptance": [
+    {
+      "id": "KB-R01-01",
+      "assertion": "Use the approved Greek QWERTY or alphabetical key geometry and functional palette with Georgia Greek glyphs."
+    },
+    {
+      "id": "KB-R01-02",
+      "assertion": "Select one grapheme retrospectively with a copper fill and a contrasting regular Greek glyph without a selection underline or added bar; keep the End utility stationary and move only the caret."
+    },
+    {
+      "id": "KB-R01-03",
+      "assertion": "Expose pressed state, a neutral surface, copper symbol and thicker inset copper boundary without an added bar for applied marks. Optional marks remain in Other."
+    },
+    {
+      "id": "KB-R01-04",
+      "assertion": "Clear and Undo share a stable location. Long-press a tile to insert after it, or place the caret in the answer field."
+    },
+    {
+      "id": "KB-R01-05",
+      "assertion": "Keep Help, Hide, Clear or Undo and conditional No PP discoverable. Use Next internally and Submit for deliberate assessment."
+    },
+    {
+      "id": "KB-R01-06",
+      "assertion": "Use a single anchored nonmodal popover for exclusive layout and independent additional marks; preserve active work."
+    },
+    {
+      "id": "KB-R01-07",
+      "assertion": "Keep one actual input with synchronized editing and independent horizontal viewports. Move the answer and strip by chunks as the active letter approaches an edge."
+    },
+    {
+      "id": "KB-R01-08",
+      "assertion": "Guide typing, retrospective selection and adaptive mark placement using a separate practice word and the same controls."
+    },
+    {
+      "id": "KB-R01-09",
+      "assertion": "Demonstrate Worksheet, Targeted Recall and Reverse Recall transitions with synthetic work and explicit final submission."
+    },
+    {
+      "id": "KB-R02-01",
+      "assertion": "In Light and Dark and when viewed in grayscale, fill and boundary weight distinguish selected tiles and applied marks. Preserve focus independently, keep geometry stable, and retain literal iota subscript and macron artwork."
+    }
+  ],
+  "provenance": [
+    {
+      "section": "01",
+      "title": "Keyboard Foundation",
+      "authority": "https://github.com/beethovenday/lets-get-greeky/issues/47",
+      "scope": "Approved design direction; exact sealed revision awaits owner acceptance"
+    },
+    {
+      "section": "02",
+      "title": "Letter Selection Strip",
+      "authority": "https://github.com/beethovenday/lets-get-greeky/issues/47#issuecomment-7793037124",
+      "scope": "Approved design direction; exact sealed revision awaits owner acceptance"
+    },
+    {
+      "section": "03",
+      "title": "Diacritic Controls",
+      "authority": "https://github.com/beethovenday/lets-get-greeky/issues/47#issuecomment-7793205315",
+      "scope": "Approved design direction; exact sealed revision awaits owner acceptance"
+    },
+    {
+      "section": "04",
+      "title": "Keyboard Editing Controls",
+      "authority": "https://github.com/beethovenday/lets-get-greeky/issues/47#issuecomment-7793438736",
+      "scope": "Approved design direction; exact sealed revision awaits owner acceptance"
+    },
+    {
+      "section": "05",
+      "title": "Keyboard Contextual Actions",
+      "authority": "https://github.com/beethovenday/lets-get-greeky/issues/47#issuecomment-7793647320",
+      "scope": "Approved design direction; exact sealed revision awaits owner acceptance"
+    },
+    {
+      "section": "06",
+      "title": "Keyboard Settings Popover",
+      "authority": "https://github.com/beethovenday/lets-get-greeky/issues/47#issuecomment-7793913539",
+      "scope": "Approved design direction; exact sealed revision awaits owner acceptance"
+    },
+    {
+      "section": "07",
+      "title": "Keyboard and Answer Field",
+      "authority": "https://github.com/beethovenday/lets-get-greeky/issues/47#issuecomment-7794258236",
+      "scope": "Approved design direction; exact sealed revision awaits owner acceptance"
+    },
+    {
+      "section": "08",
+      "title": "Keyboard Tutorial",
+      "authority": "https://github.com/beethovenday/lets-get-greeky/issues/47#issuecomment-7794719190",
+      "scope": "Approved design direction; exact sealed revision awaits owner acceptance"
+    },
+    {
+      "section": "09",
+      "title": "Complete Keyboard Experience",
+      "authority": "https://github.com/beethovenday/lets-get-greeky/issues/47#issuecomment-7795161496",
+      "scope": "Approved design direction; exact sealed revision awaits owner acceptance"
+    },
+    {
+      "section": "02/03",
+      "title": "Live selection-decoration correction",
+      "authority": "https://github.com/beethovenday/lets-get-greeky/issues/47#issuecomment-7796157959",
+      "scope": "Remove only selection underlines and applied-mark bars; preserve literal notation and independent focus."
+    }
+  ],
+  "superseded": [
+    "Section 09 replaces contextual Next Question/Identify PP/Done and equivalent Check Answers labels in this assessed PP Lab reference.",
+    "Section 09 replaces No PP cross-item behavior and earlier final-key dismissal-only direction.",
+    "Direct labelled Keyboard Help supersedes the question-mark treatment.",
+    "New specimens initialize both optional marks off; saved values prevail.",
+    "The r01 tile underline and applied-mark bar are removed. Fill versus outline and boundary weight carry the visual distinction alongside pressed semantics."
+  ],
+  "exceptions_and_open": [
+    "Physical devices, VoiceOver and mobile toolbar transitions require follow-up.",
+    "No PP wording and automatic same-item progression need user testing.",
+    "Reverse Recall identification-section composition, provisional 08B viewport behavior and intermittent scroll bounce remain open.",
+    "Temporary production Clear/Undo exception, deferred modules and restricted content boundaries carry forward.",
+    "The local Georgia version lacks Greek Extended glyphs. Chromium used a fallback for marked Greek. Consistent marked/unmarked Georgia rendering remains unresolved; captures are behavior and geometry evidence.",
+    "Historical owner captures and font binaries are outside the package."
+  ],
+  "implementation": {
+    "scope": "Standalone Studio fixtures only",
+    "fixtures": "Synthetic two-item Worksheet, Targeted Recall, Reverse Recall with identification, and a separate tutorial word",
+    "code_provenance": "Unicode editing and key/icon primitives from greek-keyboard.js at the baseline; Studio adapters and fixtures sealed inline",
+    "review": "Nine catalog destinations, one runnable family, standalone access through each review shell"
+  },
+  "review_evidence": "evidence/LGG-CMP-GREEK-KEYBOARD-r02-2026-12-17-r02-verification.md",
+  "supersedes_revision": "r01"
+}

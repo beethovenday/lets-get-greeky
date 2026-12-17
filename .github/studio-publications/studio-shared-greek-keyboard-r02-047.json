@@ -1,0 +1,18 @@
+{
+  "id": "studio-shared-greek-keyboard-r02-047",
+  "base": "780656d3d84eb02ef14101a577318fc7c737cf23",
+  "scope": "Issue #47 targeted selection-decoration correction. Publish the exact sealed r02 Studio reviewable candidates and matched verification evidence. Preserve r01, prior approvals, and student runtime.",
+  "paths": [
+    "dev/design-reference/studio/LGG-DS-Publication-Allowlist.json",
+    "dev/design-reference/studio/LGG-DS-Registry-r01.json",
+    "dev/design-reference/studio/revisions/LGG-CMP-GREEK-KEYBOARD/r02/LGG-CMP-GREEK-KEYBOARD-r02.html",
+    "dev/design-reference/studio/revisions/LGG-CMP-GREEK-KEYBOARD/r02/LGG-CMP-GREEK-KEYBOARD-r02.json",
+    "dev/design-reference/studio/revisions/LGG-CMP-GREEK-KEYBOARD/r02/SHA256SUMS.json",
+    "dev/design-reference/studio/revisions/LGG-CMP-GREEK-KEYBOARD/r02/evidence/LGG-CMP-GREEK-KEYBOARD-r02-2026-12-17-r02-dark-390-grayscale-selection.png",
+    "dev/design-reference/studio/revisions/LGG-CMP-GREEK-KEYBOARD/r02/evidence/LGG-CMP-GREEK-KEYBOARD-r02-2026-12-17-r02-dark-390-selected-and-applied.png",
+    "dev/design-reference/studio/revisions/LGG-CMP-GREEK-KEYBOARD/r02/evidence/LGG-CMP-GREEK-KEYBOARD-r02-2026-12-17-r02-light-390-grayscale-selection.png",
+    "dev/design-reference/studio/revisions/LGG-CMP-GREEK-KEYBOARD/r02/evidence/LGG-CMP-GREEK-KEYBOARD-r02-2026-12-17-r02-light-390-selected-and-applied.png",
+    "dev/design-reference/studio/revisions/LGG-CMP-GREEK-KEYBOARD/r02/evidence/LGG-CMP-GREEK-KEYBOARD-r02-2026-12-17-r02-verification.md",
+    "dev/design-reference/studio/test-review-navigation.browser.cjs"
+  ]
+}
