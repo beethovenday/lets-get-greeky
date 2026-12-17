@@ -11,6 +11,7 @@ An interactive Ancient Greek study companion
 - [Shared Component Standards](docs/standards/components.md)
 - [Accessibility Requirements](docs/standards/accessibility.md)
 - [Module Documentation](docs/modules/README.md)
+- [Research and Usability Evidence](docs/research/README.md)
 - [Standards Changelog](docs/standards/CHANGELOG.md)
 
 ## Principal Parts Lab v0.10 and Shared Keyboard
