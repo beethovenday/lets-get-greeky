@@ -2,6 +2,8 @@
 
 [Product Standards Index](README.md)
 
+- 1.19 (2026-12-18): Record Treatment E for the evaluated horizontal Gamma B and Fraunces full-wordmark specimens. Retain existing artwork licensing, responsive composition and verification boundaries.
+
 - 1.18 (2026-12-17): Record knowledge accessibility and student-directed practice scope under DP-21 and INT-39. Record the preference for student activation of weekly course sets and the outstanding provenance of the earlier calendar decision. Clarify authorized resource access and defer interface, architecture and eligibility implementation.
 
 - 1.17 (2026-12-17): Record the approved Multiple Accents preference, exact-grading override and preserved isolated tutorial behavior. Reconcile active answer entry with the original solid copper boundary and restricted dashed reference treatment. Exact Studio acceptance and student deployment remain separate.

@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Brand Identity · Studio r04</title>
+<style>
+:root{color-scheme:light;--surface:#F8F5EF;--base:#192F44;--copper:#96572F}
+:root[data-appearance="dark"]{color-scheme:dark;--surface:#14283F;--base:#F8F5EF;--copper:#D39568}
+*{box-sizing:border-box}body{margin:0;background:var(--surface);color:var(--base);font:1rem/1.45 system-ui,sans-serif}
+main{max-width:50rem;margin:auto;padding:clamp(.875rem,4vw,2rem);overflow-wrap:anywhere}
+h1{font-size:1.6rem;line-height:1.15;margin:.25rem 0 1rem}h2{font-size:1.15rem}
+label{display:inline-flex;align-items:center;gap:.5rem;flex-wrap:wrap}
+select{color:inherit;background:var(--surface);border:1px solid currentColor;padding:.35rem;border-radius:.375rem;min-height:44px;font:inherit;max-width:100%}
+:focus-visible{outline:3px solid var(--copper);outline-offset:3px}a{color:var(--copper)}[hidden]{display:none!important}
+dl{margin:1rem 0}dt{font-weight:700;margin-top:.55rem}dd{margin-inline-start:0}section+section{margin-top:1rem}
+.swatches{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,9rem),1fr));gap:.5rem}
+.swatches li{border:1px solid currentColor;border-radius:.5rem;padding:.7rem;min-height:4rem;display:grid}
+.swatches li:nth-child(2){background:var(--base);color:var(--surface)}
+.swatches li:nth-child(3){background:var(--copper);color:var(--surface)}
+.brand-phrase{font-size:1.25rem;font-weight:650;color:var(--copper)}
+
+@font-face{font-family:LGGFraunces;src:url("../r02/assets/Fraunces_700Bold.ttf") format("truetype");font-style:normal;font-weight:700;font-display:block}
+.brand-board{display:grid;gap:.625rem;padding:clamp(.75rem,4vw,2rem);border:1px solid var(--copper);border-radius:.5rem;margin:1rem 0}
+.brand-mark{font:700 var(--mark-size,clamp(2rem,6vw,3.875rem))/1.15 LGGFraunces,serif;letter-spacing:normal;font-synthesis:none;margin:0}
+.brand-mark span{color:var(--copper)}
+.brand-lettermark{--mark-size:clamp(3rem,9vw,5.125rem);color:var(--copper)}
+.brand-mark.mono,.brand-mark.mono span{color:var(--base)}
+.brand-board .brand-phrase{margin:0}
+.cerby-master{display:block;width:100%;height:auto;max-width:46rem;margin-inline:auto}
+body:not([data-brand-font="ready"]) .brand-mark,body[data-brand-font="ready"] #font-status{display:none}
+
+.gamma-grid{display:grid;gap:1rem}
+.gamma-demo{--size:100px;display:inline-grid;place-items:center;position:relative;inline-size:var(--size);block-size:var(--size);flex:none;color:var(--copper)}
+.gamma-demo.tiled{background:#14283F;color:#D39568;border-radius:16%}
+.gamma-glyph{position:absolute;inset-inline:0;text-align:center;top:50%;font:400 calc(var(--size) * .66)/1 Georgia,"Times New Roman",serif;transform:translateY(var(--glyph-y,0px))}
+.gamma-stroke{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.baseline{display:inline-block;inline-size:0;block-size:0}
+.lockup{display:flex;align-items:end;gap:clamp(.5rem,3vw,1.3125rem);isolation:isolate}
+.lockup .gamma-demo{--size:clamp(2.6rem,12.4vw,8.375rem)}
+.lockup:has(.brand-lettermark) .gamma-demo:not(.tiled){--size:clamp(2.6rem,15.8vw,10.6875rem)}
+.lockup .gamma-demo.tiled{--size:clamp(2.6rem,8vw,3.4375rem)}
+.lockup .brand-mark{min-width:0}
+.lockup .gamma-demo:not(.tiled){transform:translateY(var(--optical-y,0px))}
+.lockup .tiled{transform:translateY(var(--optical-y,0px))}
+.lockup.stacked{flex-direction:column;align-items:center;text-align:center}
+.lockup.stacked .gamma-demo{transform:none}
+.lockup.mono .gamma-demo,.lockup.mono .brand-mark,.lockup.mono .brand-mark span{color:var(--base)}
+.gamma-sizes{display:flex;align-items:end;flex-wrap:wrap;gap:1rem}
+.gamma-sizes figure{margin:0;text-align:center}
+.gamma-sizes figcaption{font-size:.875rem}
+/* Reproduce the owner-reviewed captures at their exact viewport and text sizes. */
+@media (width:390px){html:not([style]) [data-horizontal-wordmark]>.brand-mark{transform:translateX(-21.5px)}}
+@media (width:768px){html:not([style]) [data-horizontal-wordmark]>.brand-mark{transform:translateX(-40.25px)}}
+@media (width:1080px){html:not([style]) [data-horizontal-wordmark]>.brand-mark{transform:translateX(-48.75px)}}
+</style>
+<main><label>Appearance <select><option value="light">Light</option><option value="dark">Dark</option></select></label><p id="font-status" role="status">Loading the sealed Fraunces font…</p><article data-view="palette" hidden><h1>Brand Palette</h1><p>Brand colors adapt to the brand surface. Functional selection, evaluation and focus tokens keep their existing assignments.</p>
+<ul class="swatches"><li><b>Surface</b><code data-token="surface"></code></li><li><b>Base ink</b><code data-token="base"></code></li><li><b>Copper</b><code data-token="copper"></code></li></ul>
+<dl><dt>Deep Navy</dt><dd>#14283F</dd><dt>Midnight Ink</dt><dd>#192F44</dd><dt>Warm Off-White</dt><dd>#F8F5EF</dd></dl></article><article data-view="wordmark" hidden><h1>Full Wordmark</h1><div class="brand-board"><p class="brand-mark">Let’s Get <span>Greeky</span></p></div><h2>Single-ink reproduction</h2><div class="brand-board"><p class="brand-mark mono">Let’s Get <span>Greeky</span></p></div><dl><dt>Exact text</dt><dd>Let’s Get Greeky</dd><dt>Typeface</dt><dd>Fraunces Bold (700), upright, natural tracking</dd><dt>Color runs</dt><dd>Base ink for “Let’s Get”. Copper for “Greeky”.</dd><dt>Single-ink reproduction</dt><dd>White over dark or dark ink over light.</dd></dl><p>Standalone wordmark. See the separate interim live-text lockups.</p></article><article data-view="lettermark" hidden><h1>LGG Lettermark</h1><div class="brand-board"><p class="brand-mark brand-lettermark">LGG</p></div><h2>Single-ink reproduction</h2><div class="brand-board"><p class="brand-mark brand-lettermark mono">LGG</p></div><dl><dt>Exact text</dt><dd>LGG</dd><dt>Typeface</dt><dd>Upright Fraunces Bold (700), natural tracking</dd><dt>Primary reproduction</dt><dd>All copper, adapted to Light or Dark.</dd><dt>Secondary reproduction</dt><dd>Single white or dark ink as appropriate.</dd></dl><p>Standalone lettermark.</p></article><article data-view="gamma" hidden><h1>Revised Gamma B</h1><p><strong>Interim live-text rendering.</strong> Gamma uses device-installed Georgia Regular when available. Fallback and visible alignment can vary by device.</p><div class="brand-board"><span class="gamma-demo" role="img" aria-label="Gamma B"><span class="gamma-glyph" lang="el">γ<i class="baseline"></i></span><svg class="gamma-stroke" viewBox="0 0 100 100" aria-hidden="true"><path d="M64 28 L72 20" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg></span><div class="gamma-sizes"><figure><span class="gamma-demo tiled" style="--size:16px" role="img" aria-label="Gamma B"><span class="gamma-glyph" lang="el">γ<i class="baseline"></i></span><svg class="gamma-stroke" viewBox="0 0 100 100" aria-hidden="true"><path d="M64 28 L72 20" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg></span><figcaption>16 px</figcaption></figure><figure><span class="gamma-demo tiled" style="--size:32px" role="img" aria-label="Gamma B"><span class="gamma-glyph" lang="el">γ<i class="baseline"></i></span><svg class="gamma-stroke" viewBox="0 0 100 100" aria-hidden="true"><path d="M64 28 L72 20" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg></span><figcaption>32 px</figcaption></figure><figure><span class="gamma-demo tiled" style="--size:48px" role="img" aria-label="Gamma B"><span class="gamma-glyph" lang="el">γ<i class="baseline"></i></span><svg class="gamma-stroke" viewBox="0 0 100 100" aria-hidden="true"><path d="M64 28 L72 20" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg></span><figcaption>48 px</figcaption></figure><figure><span class="gamma-demo tiled" style="--size:64px" role="img" aria-label="Gamma B"><span class="gamma-glyph" lang="el">γ<i class="baseline"></i></span><svg class="gamma-stroke" viewBox="0 0 100 100" aria-hidden="true"><path d="M64 28 L72 20" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg></span><figcaption>64 px</figcaption></figure><figure><span class="gamma-demo tiled" style="--size:100px" role="img" aria-label="Gamma B"><span class="gamma-glyph" lang="el">γ<i class="baseline"></i></span><svg class="gamma-stroke" viewBox="0 0 100 100" aria-hidden="true"><path d="M64 28 L72 20" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg></span><figcaption>100 px</figcaption></figure></div></div><p>Gamma B retains the existing gamma shape. The shorter decorative stroke is a brand detail without linguistic meaning.</p><dl><dt>Tile</dt><dd>100 × 100 units, radius 16, navy #14283F</dd><dt>Tile ink</dt><dd>#D39568</dd><dt>Revised stroke</dt><dd><code>M64 28 L72 20</code>, 4 units, round caps</dd><dt>Unboxed</dt><dd>Use appearance-specific copper.</dd><dt>Fallback</dt><dd>Keep the existing no-stroke alternative separate.</dd></dl><p>The existing production favicon is a separate asset. The portable Gamma B outline and favicon exports are future work.</p></article><article data-view="lockups" hidden><h1>Logo Lockups</h1><p><strong>Interim live-text rendering.</strong> Gamma uses device-installed Georgia Regular when available. Fallback and visible alignment can vary by device.</p><h2>Horizontal wordmark</h2><div class="brand-board"><div class="lockup" data-horizontal-wordmark><span class="gamma-demo" aria-hidden="true"><span class="gamma-glyph" lang="el">γ<i class="baseline"></i></span><svg class="gamma-stroke" viewBox="0 0 100 100" aria-hidden="true"><path d="M64 28 L72 20" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg></span><p class="brand-mark">Let’s Get <span>Greeky</span><i class="baseline"></i></p></div></div><h2>Horizontal LGG</h2><div class="brand-board"><div class="lockup "><span class="gamma-demo" aria-hidden="true"><span class="gamma-glyph" lang="el">γ<i class="baseline"></i></span><svg class="gamma-stroke" viewBox="0 0 100 100" aria-hidden="true"><path d="M64 28 L72 20" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg></span><p class="brand-mark brand-lettermark">LGG<i class="baseline"></i></p></div></div><h2>Tiled wordmark</h2><div class="brand-board"><div class="lockup "><span class="gamma-demo tiled" aria-hidden="true"><span class="gamma-glyph" lang="el">γ<i class="baseline"></i></span><svg class="gamma-stroke" viewBox="0 0 100 100" aria-hidden="true"><path d="M64 28 L72 20" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg></span><p class="brand-mark">Let’s Get <span>Greeky</span><i class="baseline"></i></p></div></div><h2>Tiled LGG</h2><div class="brand-board"><div class="lockup "><span class="gamma-demo tiled" aria-hidden="true"><span class="gamma-glyph" lang="el">γ<i class="baseline"></i></span><svg class="gamma-stroke" viewBox="0 0 100 100" aria-hidden="true"><path d="M64 28 L72 20" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg></span><p class="brand-mark brand-lettermark">LGG<i class="baseline"></i></p></div></div><h2>Stacked wordmark</h2><div class="brand-board"><div class="lockup stacked"><span class="gamma-demo" aria-hidden="true"><span class="gamma-glyph" lang="el">γ<i class="baseline"></i></span><svg class="gamma-stroke" viewBox="0 0 100 100" aria-hidden="true"><path d="M64 28 L72 20" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg></span><p class="brand-mark">Let’s Get <span>Greeky</span><i class="baseline"></i></p></div></div><h2>Stacked LGG</h2><div class="brand-board"><div class="lockup stacked"><span class="gamma-demo" aria-hidden="true"><span class="gamma-glyph" lang="el">γ<i class="baseline"></i></span><svg class="gamma-stroke" viewBox="0 0 100 100" aria-hidden="true"><path d="M64 28 L72 20" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg></span><p class="brand-mark brand-lettermark">LGG<i class="baseline"></i></p></div></div><h2>Single-ink horizontal</h2><div class="brand-board"><div class="lockup mono"><span class="gamma-demo" aria-hidden="true"><span class="gamma-glyph" lang="el">γ<i class="baseline"></i></span><svg class="gamma-stroke" viewBox="0 0 100 100" aria-hidden="true"><path d="M64 28 L72 20" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg></span><p class="brand-mark">Let’s Get <span>Greeky</span><i class="baseline"></i></p></div></div><p>Treatment E applies at the evaluated 390, 768 and 1080 CSS pixel viewport widths at default text scale. The approved visible-ink gaps are 4.25, 8 and 9.75 CSS pixels respectively. Other viewing conditions retain the r03 layout for reference.</p><p>For horizontal marks, align the gamma descender or tile bottom with the lowest visible wordmark ink. The final <i>y</i> descender counts. Center stacked variants within their own vertical composition.</p><dl><dt>Primary horizontal</dt><dd>Unboxed gamma with either the full wordmark or LGG.</dd><dt>Alternatives</dt><dd>Standalone full mark or LGG, tiled horizontal variants, centered stacks, monochrome marks and gamma alone.</dd></dl><h2>1080 px review proportions</h2><dl><dt>Horizontal full</dt><dd>62 px type, 62 px visible gamma, 21 px gap</dd><dt>Horizontal short</dt><dd>82 px type, 79 px visible gamma, about 28 px gap</dd><dt>Tiled short</dt><dd>40 px type, 55 px tile, about 14 px gap</dd><dt>Stacked full</dt><dd>42 px type, 60 px visible gamma</dd></dl><p>Final clear space and responsive minimums require verified artwork. These values describe the approved review proportions.</p></article><article data-view="language" hidden><h1>Brand Language and Taglines</h1><p>Wordmark-only compositions. Each approved line has a separate use.</p><section><h2>Product descriptor</h2><div class="brand-board"><p class="brand-mark">Let’s Get <span>Greeky</span></p><p class="brand-phrase">Your Ancient Greek Study Companion</p></div><p>Introduce LGG to an unfamiliar audience.</p></section><section><h2>Personality tagline</h2><div class="brand-board"><p class="brand-mark">Let’s Get <span>Greeky</span></p><p class="brand-phrase">Serious about Greek. Not so serious about ourselves.</p></div><p>Use selectively in brand communications.</p></section><section><h2>Encouragement</h2><div class="brand-board"><p class="brand-mark">Let’s Get <span>Greeky</span></p><p class="brand-phrase">A little Greek goes a long way.</p></div><p>Use optionally in a warm welcome or suitable encouragement context.</p></section><section><h2>Product positioning</h2><p>Let's Get Greeky doesn't teach Ancient Greek. It helps you practice the Ancient Greek you've already learned.</p><h2>Design philosophy</h2><p>Make the interface easier. Preserve the learning challenge.</p></section></article><article data-view="cerby" hidden><h1>Cerby Mascot Usage</h1><p>Welcome composition with the standalone wordmark.</p><div class="brand-board"><p class="brand-mark">Let’s Get <span>Greeky</span></p><img class="cerby-master" src="../r02/assets/LGG-BRAND-CERBY-Master-r01.webp" width="1535" height="1024" alt="Cerby, a charcoal and tan three-headed puppy with three distinct expressions."><p class="brand-phrase">Serious about Greek. Not so serious about ourselves.</p></div><p>Cerby is a welcoming companion. Use the original full illustration in brand communications, suitable welcome and About pages, separately approved module illustrations, appropriate empty or error states, or occasional proportionate celebrations.</p><dl><dt>Lex</dt><dd>Curious, analytical and thoughtful</dd><dt>Goob (Goober)</dt><dd>Playful and enthusiastic</dd><dt>Grumble</dt><dd>Affectionately grumpy and exasperated</dd></dl><h2>Welcome composition</h2><ol><li>Place the wordmark above the full illustration. The gamma lockup is documented separately.</li><li>Scale the unmodified artwork and keep the whole image visible.</li><li>Place the optional personality tagline below the illustration.</li></ol><p>Preserve the artwork, including its markings, colors and framing. Keep Cerby out of assessment, performance-conditioned affection or disappointment, and functional guidance. The separate owner master is recorded in <a href="https://github.com/beethovenday/lets-get-greeky/pull/53">PR #53</a>. The Studio displays the unchanged master under the owner’s display authorization.</p></article></main>
+<script>
+const query = new URLSearchParams(location.search);
+const articles = [...document.querySelectorAll('[data-view]')];
+const active = articles.find(article => article.dataset.view === query.get('view')) || articles[0];
+active.hidden = false;
+document.title = active.querySelector('h1').textContent + ' · Studio r04';
+const scale = query.get('scale');
+if (['150','200'].includes(scale)) document.documentElement.style.fontSize = scale + '%';
+const appearance = document.querySelector('select');
+appearance.value = query.get('appearance') === 'dark' ? 'dark' : 'light';
+function applyAppearance() {
+  document.documentElement.dataset.appearance = appearance.value;
+  const styles = getComputedStyle(document.documentElement);
+  for (const token of document.querySelectorAll('[data-token]')) {
+    token.textContent = styles.getPropertyValue('--' + token.dataset.token).trim();
+  }
+}
+appearance.addEventListener('change', applyAppearance);
+applyAppearance();
+document.fonts.load('700 32px LGGFraunces', 'Let’s Get Greeky LGG').then(faces => {
+  if (!faces.length || faces.some(face => face.status !== 'loaded')) throw new Error('Font unavailable');
+  document.body.dataset.brandFont = 'ready';
+  alignInk();
+}).catch(() => {
+  document.querySelector('#font-status').textContent = 'The sealed Fraunces font is unavailable. The typographic specimen is hidden.';
+});
+
+const canvas = document.createElement('canvas').getContext('2d');
+function descent(element, text) {
+  const style = getComputedStyle(element);
+  canvas.font = [style.fontWeight, style.fontSize, style.fontFamily].join(' ');
+  return canvas.measureText(text).actualBoundingBoxDescent;
+}
+function alignInk() {
+  for (const glyph of active.querySelectorAll('.gamma-glyph')) {
+    const tile = glyph.parentElement;
+    const lockup = tile.closest('.lockup');
+    glyph.style.removeProperty('--glyph-y');
+    tile.style.removeProperty('--optical-y');
+    const box = tile.getBoundingClientRect();
+    glyph.style.removeProperty('font-size');
+    const originalSize = parseFloat(getComputedStyle(glyph).fontSize);
+    const lower = descent(glyph,'γ');
+    const height = lower + canvas.measureText('γ').actualBoundingBoxAscent;
+    if (height > 0) glyph.style.fontSize = (originalSize * .4624 * box.height / height) + 'px';
+    const base = glyph.querySelector('.baseline').getBoundingClientRect().top;
+    const offset = box.top + box.height * .83 - base - descent(glyph,'γ');
+    glyph.style.setProperty('--glyph-y', offset + 'px');
+    if (!lockup || lockup.classList.contains('stacked') || document.body.dataset.brandFont !== 'ready') continue;
+    const mark = lockup.querySelector('.brand-mark');
+    const text = mark.textContent.trim();
+    const markBottom = mark.querySelector('.baseline').getBoundingClientRect().top + descent(mark,text);
+    const gammaBottom = tile.classList.contains('tiled') ? box.bottom : box.top + box.height * .83;
+    tile.style.setProperty('--optical-y', (markBottom - gammaBottom) + 'px');
+  }
+}
+document.fonts.ready.then(alignInk);
+new ResizeObserver(alignInk).observe(active);
+</script>
+</html>
