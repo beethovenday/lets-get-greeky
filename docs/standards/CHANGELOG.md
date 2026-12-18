@@ -2,6 +2,8 @@
 
 [Product Standards Index](README.md)
 
+- 1.22 (2026-12-18): Record desktop homepage Treatment B and the student staging-to-production review workflow under GOV-21. Preserve design-reference, access, and separate release-authorization boundaries.
+
 - 1.21 (2026-12-18): Record owner-approved B1 homepage language and centered Philosophy & Process positioning; supersede descender-inclusive unboxed horizontal gamma alignment with capital-L bottom-ink alignment, preserving horizontal spacing and separate Studio and release gates.
 
 - 1.20 (2026-12-18): Record the approved Cerby transparent-derivative preparation standard and preserve the compact welcome direction, with separate publication and student adoption gates.
