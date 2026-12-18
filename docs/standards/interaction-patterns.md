@@ -123,3 +123,9 @@ Put overall performance before focused review. Use the review unit appropriate t
 #### INT-38
 
 Retry missed content with the original mode and applicable configuration while narrowing study targets. Deduplicate targets according to the mode and preserve the original full set across successive retry rounds. Review filters do not define retry targets.
+
+#### INT-39
+
+Students control which vocabulary, grammatical concepts and other material they include in practice. Course alignment and academic-context preferences may suggest initial selections. Recommendations may help students choose without silently changing selections or diagnosing their reasoning. Selection does not establish knowledge, mastery or completion.
+
+Treat vocabulary and grammatical eligibility independently. Selecting a verb does not imply readiness to practice every principal part. Evaluate compatibility across the full academic task, including the prompt, prerequisites, expected answers, distractors and relationships. Preserve legitimate analyses and avoid revealing answers to fit a filter. Exclude an incompatible task or redesign it through academically defensible curation. Apply existing compatibility and launch requirements. Shared eligibility rules and their implementation remain open.

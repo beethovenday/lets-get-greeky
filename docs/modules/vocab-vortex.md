@@ -39,6 +39,8 @@ The owner-supplied 47 scenarios and eight follow-ups are reconciled in `tests/vo
 Defer linked course copies and exclusions, saved dynamic combinations, vocabulary suggestions, folders and pinning, academic-context preferences, persistent compatible refinements and a full session manager. Future retention choices remain seven days, thirty days by default, ninety days, and until discarded. Any future session expiration must leave saved sets and completed history intact. Shared vocabulary data, grading reuse and course or textbook references require separate integration and permission decisions.
 
 
+The [approved shared strategy](../standards/future-exploration.md#practice-scope-and-academic-context) prefers student activation of weekly course sets. Activation contributes to the active pool. Saving a combined collection is a separate choice. Preserve lexical deduplication, source membership and temporary additions. Course collections and linked updates, exclusions and dynamic combinations remain future integration work. Academic-context preferences may inform relevance under [DP-21](../standards/design-principles.md#dp-21).
+
 ## Physical Acceptance Checklist
 
 - After merge and Pages deployment, confirm Vocab Vortex displays v0.1 in Chrome for iOS. Check narrow portrait and landscape, enlarged text, and Light and Dark appearance.

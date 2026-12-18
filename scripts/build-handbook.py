@@ -11,9 +11,9 @@ STANDARDS = ROOT / "docs/standards"
 MODULES = ROOT / "docs/modules"
 OUTPUT = ROOT / "standards/index.html"
 CATEGORIES = {
-    "design-principles": ("DP", 20),
+    "design-principles": ("DP", 21),
     "navigation": ("NAV", 12),
-    "interaction-patterns": ("INT", 38),
+    "interaction-patterns": ("INT", 39),
     "components": ("KB", 24, "FLD", 10, "SEL", 9, "REC", 10, "CTL", 2),
     "visual-design": ("VIS", 14),
     "ux-writing": ("UXW", 20),
@@ -31,6 +31,13 @@ LINKS.update({
     "README.md": "#browse",
     "https://github.com/beethovenday/lets-get-greeky/blob/main/dev/design-reference/studio/LGG-DS-Workflow-2026-12-15-r01.md": "https://github.com/beethovenday/lets-get-greeky/blob/main/dev/design-reference/studio/LGG-DS-Workflow-2026-12-15-r01.md",
     "future-exploration.md": "#future-exploration",
+    "design-principles.md#dp-21": "#dp-21",
+    "interaction-patterns.md#int-39": "#int-39",
+    "../standards/interaction-patterns.md#int-39": "#int-39",
+    "integration-notes.md#knowledge-accessibility-and-practice-scope": (
+        "https://github.com/beethovenday/lets-get-greeky/blob/main/docs/standards/"
+        "integration-notes.md#knowledge-accessibility-and-practice-scope"
+    ),
     "../docs/standards/README.md": "#browse",
     "visual-design.md#approved-future-appearance": "#visual-design",
 })

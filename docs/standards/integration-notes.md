@@ -31,6 +31,16 @@ Prefer a single GitHub Actions Pages artifact containing the existing static app
 
 The repository and Pages site are public. Restrict both handbook generation and its search index to owner-cleared material. Exclude usability observations, instructor material without distribution permission, internal engineering notes, drafts, and files outside the allowlist. Review what the existing root publisher already exposes, including Markdown, before assuming a file is private. Audit the complete future deploy artifact as well as rendered pages. Repository contributor access and site visitor access remain separate. The integration introduces no handbook build and leaves Pages settings and application files intact.
 
+## Knowledge Accessibility and Practice Scope
+
+On December 17, 2026, the product owner approved the strategic direction in *LGG — Knowledge Accessibility, Practice Scope & Academic Resources*. [DP-21](design-principles.md#dp-21) records the distinction between access, relevance and practice eligibility. [INT-39](interaction-patterns.md#int-39) records student control and whole-task compatibility. These extend DP-11, DP-12, DP-14 and INT-03, INT-09, INT-36. Evidence from [U01, U13, U15, U16 and U18](../research/usability-evidence.md#findings) informs the direction. The owner’s approval establishes the strategy.
+
+For future course collections, prefer student-directed activation of weekly sets. Instructors determine progression, schedules change, and parallel calendar maintenance adds author burden and risks assuming instructional authority. The handoff refers to an earlier calendar-automation decision. The repository history, available design records and GitHub discussion reviewed for this integration did not establish its original wording, approval or scope. Formal historical supersession remains open pending recovery of that record. The December 17 direction governs new proposals.
+
+Preserve the active vocabulary pool, temporary and saved refinements, effective eligible pool, lexical deduplication and source membership. Academic-context preferences may inform relevance. Quick Greek remains the broad practice entry point and dedicated modules retain specialized depth. Shared content and mechanics, including Reverse Recall, require separate integration decisions. See [Future Exploration](future-exploration.md#practice-scope-and-academic-context).
+
+Authorized resource access is independent of practice activation. Apply [GOV-01–03](quality-and-governance.md#gov-01) and [GOV-07–08](quality-and-governance.md#gov-07), including existing restrictions on assessment and passage material, and keep private permission details and confidential research outside public records. This strategy establishes no new publication permissions. Apply existing governance and verification before any implementation.
+
 ## Cross-Module Decision Tracking
 
 Record meaningful module decisions here when they may affect other modules, shared components or standards. Capture the origin, applicability, approval and follow-up. Track implementation, deployment and verification independently. Broader adoption, exceptions and canonical wording changes require explicit product-owner approval.

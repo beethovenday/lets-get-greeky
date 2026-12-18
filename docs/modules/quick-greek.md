@@ -14,6 +14,10 @@ The approved direction is for Quick Greek to become the broad practice entry poi
 
 After deployment, verify v0.5.2 on Chrome for iOS. Try one correct and incorrect answer for each mechanic, then leave and return to a partially completed multi-answer parsing. Check that feedback remains near the response and that progress and interaction guidance remain visible at enlarged text sizes.
 
+## Practice Scope Strategy
+
+[DP-21](../standards/design-principles.md#dp-21) and [INT-39](../standards/interaction-patterns.md#int-39) guide future general practice. Preserve existing topic and mechanic compatibility and all legitimate parsing analyses. Shared vocabulary and grammatical scope must eventually consider eligibility across the complete task. Shared content, persistence, defaults and interface remain open.
+
 ## Stage 02 controls
 
 Topic and question-type groups retain independent selections and explicit Select All and Clear All actions. Question choices keep their established evaluation timing and grading. Leading markers represent selection and trailing checks or crosses represent academic evaluation.
