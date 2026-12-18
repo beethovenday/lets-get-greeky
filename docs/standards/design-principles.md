@@ -68,3 +68,9 @@ Measure What Matters. Display What's Useful: contextual metrics and preferences.
 #### DP-20
 
 Design for Accessibility and Mobile Usability From the Beginning: fundamental requirements.
+
+#### DP-21
+
+Knowledge Accessibility and Practice Relevance: Make knowledge accessible. Make practice relevant. Distinguish availability (authorized information a student may consult), relevance (what is surfaced for the current context), and eligibility (what may appear in practice). Academic level, course progression, practice preferences, and performance may inform relevance or practice choices. They must not unnecessarily gate access to authorized information. For example, a student may consult a reference on the genitive absolute without choosing to practice it.
+
+Support curiosity with relevant defaults and low overhead. Beginning courses may introduce grammar progressively, while intermediate and advanced courses may emphasize reading and individualized reinforcement. Respect the instructor’s actual progression and the student’s choices. Avoid mandatory progression systems and labels that imply locked progress or mastery. Apply existing permissions, intellectual property and academic restrictions to resource access.

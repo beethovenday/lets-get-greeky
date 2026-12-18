@@ -8,6 +8,8 @@ Practice Modes shows Target Verbs above the four mode choices, with Configure Mo
 
 Reveal Cards, Worksheet, Targeted Recall and Reverse Recall retain their study mechanics. Worksheet has One Verb at a Time and Full Worksheet. Reveal Cards uses optional Still Learning and Got It classifications, with button and swipe equivalence and no mastery claim. Default assessed grading requires correct breathing and an accent attempt. Reveal Cards hides objective grading controls. Definitions are self-assessed against references and excluded from objective scoring. Incomplete submission preserves direct review, continued practice and intentional submission.
 
+The [shared practice scope strategy](../standards/interaction-patterns.md#int-39) treats lexical and grammatical eligibility independently. Preserve independent selection of verbs and principal parts. Any future reuse of Reverse Recall requires separate academic and integration review.
+
 ## Retained Requirements
 
 - Principal parts are case-insensitive. Optional macrons and breves do not affect grading. No PP inserts an em dash and advances only to a subsequent field in the same item without submission.

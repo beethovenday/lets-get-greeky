@@ -42,6 +42,14 @@ Check eligibility and educational variety before starting. Allow practice with s
 
 Open questions include shared architecture for lexical entries, forms, principal parts and curated exercises, eligibility and variety thresholds, suggestion criteria, management and removal of refinements, applicability beyond the originating mode, and how fixed passages fit. Distinguish vocabulary familiarity, mastery and suitability. Clarify shared vocabulary management and Vocab Vortex’s dedicated practice role. A visit may contain several practice activities, and an activity may eventually resume across visits. Keep student-facing session semantics separate from storage, authentication and cross-device implementation. Algorithms, persistence, accounts and integration remain deferred.
 
+### Practice Scope and Academic Context
+
+The approved direction is recorded in [DP-21](design-principles.md#dp-21) and [INT-39](interaction-patterns.md#int-39). Explore persistent student-controlled grammatical scope and contextual refinements. Resolve defaults, scope taxonomy, task dependency and eligibility rules, and persistence before implementation. Define how a course or academic-context preference can surface relevant material while keeping authorized resources available and leaving practice choices to the student.
+
+Prefer student-directed activation of weekly course sets. Adding a set to the active pool and saving a combined collection serve different purposes. Retain student control of the active pool, temporary additions, saved refinements, effective eligible content, deduplication by lexical identity and source membership. Linked collection updates, personal exclusions and saved dynamic combinations require separate decisions about lifecycle and ownership. See the [decision record and historical evidence status](integration-notes.md#knowledge-accessibility-and-practice-scope).
+
+Explore navigation for academic resources, vocabulary management, persistent practice scope and practice activities. Destination structure and interface remain open. Evaluate shared eligible content and reusable mechanics such as Reverse Recall. Keep module roles, current navigation, Philosophy & Process work and outstanding module and device acceptance work in their existing scopes.
+
 ### Future Personalized Practice
 
 Explore recommendations and review sets based on demonstrated performance and student-identified needs. Direct students toward practice. Performance tracking, mastery models and automated recommendation or review-set generation remain deferred. Preserve Quick Greek’s existing reinforcement. The December 10 landing-page prototypes, multiple-parsing redesign, automatic parsing submission, and expanded parsing schemas also remain deferred.
@@ -49,7 +57,7 @@ Explore recommendations and review sets based on demonstrated performance and st
 
 ## Academic References and Practice Follow-Up
 
-Explore appropriate academic references and approved instructor-aligned textbook links. Explore student-controlled practice summaries for focused instructor conversations and performance-informed practice recommendations that do not diagnose a student’s reasoning. No reference integration, summary sharing or recommendation engine is approved for implementation here.
+Explore accessible instructor-authorized handouts, scholarly references and instructor-aligned textbook links. Resource access is independent of practice activation. Preserve attribution, wording and academic authority. Confirm explicit permission for hosting, reformatting, distribution and the intended audience before reproducing instructor materials. Permission to use material as a reference covers only that use. Preserve existing assessment and passage restrictions. Resource selection, access presentation, provenance handling and permission verification remain open. Explore student-controlled practice summaries for focused instructor conversations and performance-informed practice recommendations that do not diagnose a student’s reasoning. No reference integration, summary sharing or recommendation engine is approved for implementation here.
 
 ## Contextual Dismissal
 
