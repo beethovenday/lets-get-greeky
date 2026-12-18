@@ -7,6 +7,7 @@ Development-only. The library distinguishes decisions from deployment and verifi
 | [Design Studio](studio/LGG-DS-Workflow-2026-12-15-r01.md) | Owner-approved workflow for revisioned, runnable references, rationale, acceptance contracts and matched browser evidence; [review index](studio/LGG-DS-Registry-r01.json) |
 | [Foundations and components](foundations-and-components.md) | Functional tokens, contextual states, implementation references and superseded treatments |
 | [Composed experiences](compositions.md) | PP Lab 08A–08E, status, approved behaviors and verification |
+| [Cerby master provenance](brand/LGG-BRAND-Cerby-Master-Provenance-2026-12-18-r01.md) | Official artwork source, checksum and sealed master link |
 | [Provenance manifest](provenance.md) | Source types, archived evidence names and hashes, pinned commits and missing originals |
 | [08A configuration reconciliation](08a-reconciliation.md) | Newly recovered screenshot inventory, production differences and proposed corrective verification |
 | [Recovered evidence manifest](LGG-DRL-02-Received-Evidence-Manifest-2026-12-15-r01.md) | Received ZIP checksums, source classifications and absent inventory entries |
