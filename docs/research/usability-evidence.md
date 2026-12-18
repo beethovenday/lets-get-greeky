@@ -28,7 +28,6 @@ The product owner provided two firsthand reports of a session in which seven peo
 | U16 | A participant asked whether LGG could serve as an instructor companion resource. | Supports exploration of course-aligned supplemental practice. No institutional endorsement or mandatory use was established. |
 | U17 | A participant suggested submitting original sentences for other students to analyze. | Future Syntax Lab exploration. Address validation, ambiguity, moderation, attribution, and privacy before considering authoritative grading. |
 | U18 | A participant suggested using LGG to practice discipline-specific Greek vocabulary. | Explore whether shared vocabulary sets could serve this use case. No expansion has been approved. |
-
 | U19 | In a subsequent December 17 firsthand clarification, the owner reported that some participants who entered Quick Greek could not independently identify how to return to the homepage or switch modules when prompted. The owner explicitly directed them to the upper-left link. | Explore discoverable global navigation distinct from contextual practice navigation. The observation concerns destination discoverability; it does not establish a preferred menu pattern, participant count for this finding, or failure of all module navigation. |
 
 ### U19 — Owner clarification and exploration disposition (2026-12-17)
