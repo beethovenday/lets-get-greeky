@@ -2,6 +2,8 @@
 
 [Product Standards Index](README.md)
 
+- 1.23 (2026-12-18): Record the product-wide translation boundary under DP-22 and the owner-approved conceptual practice families. Preserve student-directed passage-workspace exploration separately from assessment and implementation authorization.
+
 - 1.22 (2026-12-18): Record desktop homepage Treatment B and the student staging-to-production review workflow under GOV-21. Preserve design-reference, access, and separate release-authorization boundaries.
 
 - 1.21 (2026-12-18): Record owner-approved B1 homepage language and centered Philosophy & Process positioning; supersede descender-inclusive unboxed horizontal gamma alignment with capital-L bottom-ink alignment, preserving horizontal spacing and separate Studio and release gates.
