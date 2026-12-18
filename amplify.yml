@@ -3,7 +3,7 @@ frontend:
   phases:
     build:
       commands:
-        - test "${AWS_BRANCH:-}" = main
+        - test "${AWS_BRANCH:-}" = student-staging
         - python3 scripts/package-public-site.py --output .amplify-public
   artifacts:
     baseDirectory: .amplify-public
