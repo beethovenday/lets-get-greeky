@@ -1,0 +1,368 @@
+{
+  "schema_version": 1,
+  "id": "LGG-CMP-BRAND-IDENTITY",
+  "revision": "r04",
+  "created": "2026-12-18",
+  "status": "proposed",
+  "approval": null,
+  "title": "Brand Identity",
+  "source": "LGG-CMP-BRAND-IDENTITY-r04.html",
+  "rationale": "Express an academically credible and welcoming identity through a cohesive face, warm copper accents and optional language suited to its audience.",
+  "baseline": {
+    "commit": "0110a9c86111bb227cf64fedbceb11cbd56afe96",
+    "standards": [
+      "VIS-01",
+      "VIS-02",
+      "VIS-10",
+      "UXW-07",
+      "UXW-18",
+      "DP-01",
+      "DP-12",
+      "DP-18",
+      "GOV-13",
+      "GOV-15",
+      "GOV-18"
+    ]
+  },
+  "usage_contracts": [
+    {
+      "variant": "palette",
+      "use": "Brand color assignments for light and dark brand surfaces.",
+      "avoid": "Use brand assignments for identity only. Preserve functional interface and evaluation colors."
+    },
+    {
+      "variant": "wordmark",
+      "use": "Use Let’s Get Greeky in one upright Fraunces Bold face, with natural tracking and two-tone brand coloring.",
+      "avoid": "Avoid mixed fonts, faux Greek, italics, condensation and trailing punctuation."
+    },
+    {
+      "variant": "lettermark",
+      "use": "Use an uppercase, all-copper LGG in the same upright Fraunces Bold face.",
+      "avoid": "Avoid mixed colors, forced tracking and fallback art. Use monochrome when color reproduction is unavailable."
+    },
+    {
+      "variant": "gamma",
+      "use": "Render literal γ in locally installed Georgia Regular and overlay the approved independent decorative stroke.",
+      "avoid": "Keep portable outlines, rasters and the production favicon separate."
+    },
+    {
+      "variant": "lockups",
+      "use": "Align the lowest visible ink in horizontal unboxed lockups. Match tile bottom to visible wordmark ink in tiled variants and center separately in stacks.",
+      "avoid": "Avoid typographic baseline alignment or arbitrary vertical centering. Treat live-font optical geometry as device-dependent."
+    },
+    {
+      "variant": "language",
+      "use": "Choose the descriptor, primary personality line or secondary encouragement to fit its audience and role.",
+      "avoid": "Avoid fixed tagline lockups, simultaneous tagline stacks and substituting module slogans for platform language."
+    },
+    {
+      "variant": "cerby",
+      "use": "Use the exact unchanged master as a welcoming companion in cleared contexts. Keep art, wordmark and tagline separate.",
+      "avoid": "Avoid performance-conditioned reactions, obstructive guidance and derivatives or display outside the authorized Studio scope."
+    }
+  ],
+  "composition_records": [
+    {
+      "id": "LGG-COMP-BRAND-PALETTE",
+      "revision": "r04",
+      "view": "palette",
+      "status": "proposed",
+      "title": "Brand Palette",
+      "kind": "Specification",
+      "contract": "Brand color assignments for light and dark brand surfaces."
+    },
+    {
+      "id": "LGG-COMP-BRAND-WORDMARK",
+      "revision": "r04",
+      "view": "wordmark",
+      "status": "proposed",
+      "title": "Full Wordmark",
+      "kind": "Specification",
+      "contract": "Use Let’s Get Greeky in one upright Fraunces Bold face, with natural tracking and two-tone brand coloring."
+    },
+    {
+      "id": "LGG-COMP-BRAND-LETTERMARK",
+      "revision": "r04",
+      "view": "lettermark",
+      "status": "proposed",
+      "title": "LGG Lettermark",
+      "kind": "Specification",
+      "contract": "Use an uppercase, all-copper LGG in the same upright Fraunces Bold face."
+    },
+    {
+      "id": "LGG-COMP-BRAND-GAMMA-B",
+      "revision": "r04",
+      "view": "gamma",
+      "status": "proposed",
+      "title": "Revised Gamma B",
+      "kind": "Specification",
+      "contract": "Render literal γ in locally installed Georgia Regular and overlay the approved independent decorative stroke."
+    },
+    {
+      "id": "LGG-COMP-BRAND-LOCKUPS",
+      "revision": "r04",
+      "view": "lockups",
+      "status": "proposed",
+      "title": "Logo Lockups",
+      "kind": "Specification",
+      "contract": "Align the lowest visible ink in horizontal unboxed lockups. Match tile bottom to visible wordmark ink in tiled variants and center separately in stacks. Use owner-approved Treatment E for the evaluated unboxed horizontal full wordmark specimens."
+    },
+    {
+      "id": "LGG-COMP-BRAND-LANGUAGE",
+      "revision": "r04",
+      "view": "language",
+      "status": "proposed",
+      "title": "Brand Language and Taglines",
+      "kind": "Specification",
+      "contract": "Choose the descriptor, primary personality line or secondary encouragement to fit its audience and role."
+    },
+    {
+      "id": "LGG-COMP-BRAND-CERBY",
+      "revision": "r04",
+      "view": "cerby",
+      "status": "proposed",
+      "title": "Cerby Mascot Usage",
+      "kind": "Specification",
+      "contract": "Use the exact unchanged master as a welcoming companion in cleared contexts. Keep art, wordmark and tagline separate."
+    }
+  ],
+  "visual_spec": {
+    "standards": [
+      "VIS-01",
+      "VIS-02",
+      "VIS-10",
+      "UXW-07",
+      "UXW-18",
+      "DP-01",
+      "DP-12",
+      "DP-18",
+      "GOV-13",
+      "GOV-15",
+      "GOV-18"
+    ],
+    "brand_tokens": {
+      "light": {
+        "surface": "#F8F5EF",
+        "base": "#192F44",
+        "copper": "#96572F"
+      },
+      "dark": {
+        "surface": "#14283F",
+        "base": "#F8F5EF",
+        "copper": "#D39568"
+      }
+    },
+    "type": {
+      "family": "Fraunces",
+      "weight": 700,
+      "style": "normal",
+      "tracking": "normal",
+      "reviewed_ttf_sha256": "3404710f1fb8f8c147f2eb8e79c6f61439c06f462e853f0b104a69bf9cd02d65",
+      "ofl_sha256": "bdf4c22802eaf804f998195871c6b8938aac2ac14b2d78a8bd66a6f1eced833b"
+    },
+    "wordmark": "Let’s Get Greeky",
+    "lettermark": "LGG",
+    "wordmark_runs": [
+      "Let’s Get",
+      "Greeky"
+    ],
+    "lettermark_and_unboxed_gamma": "copper",
+    "single_ink": [
+      "white",
+      "dark"
+    ],
+    "gamma_b": {
+      "tile": [
+        100,
+        100
+      ],
+      "radius": 16,
+      "tile_color": "#14283F",
+      "tile_ink": "#D39568",
+      "old_path": "M64 21 L75 10",
+      "new_path": "M64 28 L72 20",
+      "stroke_width": 4,
+      "stroke_cap": "round",
+      "outline": "same sealed r01 underlying glyph",
+      "distribution": "Interim live text with device Georgia Regular; Georgia assets and portable artwork excluded.",
+      "live_geometry": {
+        "glyph": "γ",
+        "device_font": "Georgia Regular",
+        "font_size": "Fit live glyph to 46.24% visible ink height of nominal tile",
+        "visible_bottom": "83% of nominal tile",
+        "secondary_fonts": [
+          "Times New Roman",
+          "serif"
+        ]
+      }
+    },
+    "illustrative_1080_geometry_px": {
+      "horizontal_full": {
+        "type": 62,
+        "gamma_visible_height": 62,
+        "gap": 21
+      },
+      "horizontal_short": {
+        "type": 82,
+        "gamma_visible_height": 79,
+        "gap": 28
+      },
+      "tiled_short": {
+        "type": 40,
+        "tile": 55,
+        "gap": 14
+      },
+      "stacked_full": {
+        "type": 42,
+        "gamma_visible_height": 60
+      }
+    },
+    "variant_list": [
+      "standalone full",
+      "standalone short",
+      "unboxed horizontal full",
+      "unboxed horizontal short",
+      "tiled horizontal full",
+      "tiled horizontal short",
+      "stacked full",
+      "stacked short",
+      "dark single-ink",
+      "white single-ink",
+      "gamma alone"
+    ],
+    "clear_space": "Final asset-specific minimums and clear space need exact rendered evidence and owner disposition.",
+    "language": {
+      "descriptor": "Your Ancient Greek Study Companion",
+      "primary": "Serious about Greek. Not so serious about ourselves.",
+      "secondary": "A little Greek goes a long way."
+    },
+    "cerby": {
+      "master_pr": 53,
+      "master_sha256": "b29afac6961586bbd4c06b71d5533e30674f238f4f10d2f3bb45e32305301028",
+      "pixels": [
+        1535,
+        1024
+      ],
+      "bytes": 108610,
+      "personalities": {
+        "Lex": [
+          "curious",
+          "analytical",
+          "thoughtful"
+        ],
+        "Goob (Goober)": [
+          "playful",
+          "enthusiastic"
+        ],
+        "Grumble": [
+          "affectionately grumpy",
+          "exasperated"
+        ]
+      }
+    },
+    "horizontal_wordmark_spacing": {
+      "decision": "Treatment E, owner-approved visual spacing only",
+      "source": "LGG-Gamma-B-Spacing-Comparison-2026-12-18-r02.pdf",
+      "appearances": [
+        "light",
+        "dark"
+      ],
+      "text_scale_percent": 100,
+      "specimens": [
+        {
+          "viewport_css_px": 390,
+          "visible_ink_gap_css_px": 4.25
+        },
+        {
+          "viewport_css_px": 768,
+          "visible_ink_gap_css_px": 8
+        },
+        {
+          "viewport_css_px": 1080,
+          "visible_ink_gap_css_px": 9.75
+        }
+      ],
+      "open": "Exact r04 acceptance, physical-device and responsive header verification, accessibility and portable artwork rights."
+    }
+  },
+  "acceptance": [
+    {
+      "id": "BRAND-R01-01",
+      "assertion": "Brand color assignments for light and dark brand surfaces."
+    },
+    {
+      "id": "BRAND-R01-02",
+      "assertion": "Use Let’s Get Greeky in one upright Fraunces Bold face, with natural tracking and two-tone brand coloring."
+    },
+    {
+      "id": "BRAND-R01-03",
+      "assertion": "Use an uppercase, all-copper LGG in the same upright Fraunces Bold face."
+    },
+    {
+      "id": "BRAND-R01-04",
+      "assertion": "Preserve the original tile and glyph dimensions. Shorten and move the decorative stroke closer as directed."
+    },
+    {
+      "id": "BRAND-R01-05",
+      "assertion": "Align the lowest visible ink in horizontal unboxed lockups. Match tile bottom to visible wordmark ink in tiled variants and center separately in stacks."
+    },
+    {
+      "id": "BRAND-R01-06",
+      "assertion": "Choose the descriptor, primary personality line or secondary encouragement to fit its audience and role."
+    },
+    {
+      "id": "BRAND-R01-07",
+      "assertion": "Use the exact unchanged master as a welcoming companion in cleared contexts. Keep art, wordmark and tagline separate."
+    },
+    {
+      "id": "BRAND-R04-01",
+      "assertion": "At the three evaluated viewport widths, verify Georgia Regular, sealed Fraunces Bold, original alignment and matched Treatment E ink gaps in both appearances."
+    }
+  ],
+  "provenance": [
+    {
+      "authority": "https://github.com/beethovenday/lets-get-greeky/issues/54#issuecomment-7798268171",
+      "scope": "r05 visual direction"
+    },
+    {
+      "authority": "https://github.com/beethovenday/lets-get-greeky/issues/54#issuecomment-7798408001",
+      "scope": "Brand language and Cerby usage"
+    },
+    {
+      "authority": "https://github.com/beethovenday/lets-get-greeky/issues/54#issuecomment-7798472300",
+      "scope": "Canonical implementation handoff"
+    },
+    {
+      "authority": "https://github.com/beethovenday/lets-get-greeky/issues/54#issuecomment-7810311704",
+      "scope": "Exact Fraunces evidence and unchanged Cerby public display in Studio."
+    },
+    {
+      "authority": "https://github.com/beethovenday/lets-get-greeky/issues/54#issuecomment-7811271399",
+      "scope": "Authorizes interim live-text Gamma B and lockups for isolated Studio only."
+    }
+  ],
+  "owner_held_evidence": {
+    "status": "not accessible for direct pixel comparison",
+    "identity_r05_sha256": "68deee79151775c21e5192a0eab24c370a924e758b972bccb51d580c617a9a48",
+    "language_r01_sha256": "6d9dd09366718c184d518e34e640b6bfe727156bdb9f37d77ef50df0419effea",
+    "cerby_r01_sha256": "8efa2bc441158022a6db5d9e92aa3ca02ae2470bf09adfe84c2ff494e069f45f"
+  },
+  "superseded": [
+    "Mixed-face and italic wordmarks, cramped tracking and horizontal vertical-centering were rejected.",
+    "The old decorative accent remains only in the separately preserved favicon revision.",
+    "The previous Quick Greek phrase is not the global tagline."
+  ],
+  "exceptions_and_open": [
+    "Actual device fonts and optical alignment can vary; fallback evidence is not exact Georgia evidence.",
+    "Separate portable artwork and adoption work remains outstanding.",
+    "Owner-held board comparison and native browser-tab/device checks remain open."
+  ],
+  "implementation": {
+    "scope": "Development-only candidate reproducing Treatment E for the evaluated horizontal full wordmark specimens. Remaining views retain r03 treatment.",
+    "font_source": "https://github.com/beethovenday/lets-get-greeky/commit/be75d48df63bb43a551567a013bc6ece98a8f7ef",
+    "cerby_source": "https://github.com/beethovenday/lets-get-greeky/pull/53/files",
+    "release": "Owner merge authorizes isolated Studio publication. Exact revision acceptance and student adoption are separate."
+  },
+  "review_evidence": "evidence/LGG-CMP-BRAND-IDENTITY-r04-spacing-verification.md",
+  "supersedes_revision": "r03"
+}
