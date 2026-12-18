@@ -115,6 +115,23 @@ The owner approved six academic practice families as a conceptual inventory: Gre
 
 Under DP-22, explore separate curated grammatical-relation assessment and independent student-directed passage annotation. Possible workspace actions include marking clause boundaries, connecting words, grouping clauses, and manually rearranging Greek tokens. Preserve access to the unchanged source and reversible student-created representations; do not present a reordered text as the authoritative reading or automatically supply the organization or analysis. Independent exploration is not graded; any separate assessed grammatical task requires academically defensible criteria, explicit submission, permissions, and feedback within DP-09, DP-17 and UXW-17. No translation assessment, automatic sentence reordering, passage upload workflow, resource publication, workspace design, or implementation is authorized by this exploration. Restricted instructional material remains protected.
 
+## Approved Practice Environment Names and Copy
+
+Owner-approved on December 18, 2026 for future design use. Form Forge names the dedicated morphology concept; Greek Deconstructed names the combined syntax and integrated passage analysis concept (previously Syntax Lab); Greek by the Letter names the dedicated script and orthography concept. Retain the existing names Quick Greek, Principal Parts Lab, and Vocab Vortex. Preserve exact approved copy below. No second personality line was selected for Greek by the Letter. Mega Kleos naming and description remain open. The expanded text and short personality line are distinct copy roles; exact homepage versus landing-page placement, rendering, length at responsive widths, artwork (including construction-worker Cerby), and student-facing adoption remain subject to review. Do not change the approved B1 homepage welcome or Philosophy & Process positioning.
+
+| Environment | Short personality line | Expanded description or single descriptor |
+| --- | --- | --- |
+| Quick Greek | Got a minute? Let's get Greeky. | Jump into Greek practice with a bit of everything or target specific concepts — for as long as you want. |
+| Principal Parts Lab | Six principal parts. Endless opportunities to get them mixed up. | From recalling all six parts to recognizing a single form, work with Greek verbs from every angle. |
+| Vocab Vortex | Some words stick. Others need a little more convincing. | From definitions to complete vocabulary entries, choose what you want to work on. |
+| Form Forge | Recognize the patterns. Parse the forms. Build them yourself. | Practice conjugations, declensions, and inflected forms. |
+| Greek Deconstructed | Case uses, conditions, and clauses — oh my! | Break down Greek sentences, practice identifying grammatical constructions, and examine how the pieces fit together. |
+| Greek by the Letter | Not applicable | Practice Greek letters, accents, breathings, and everything in between. |
+
+Quick Greek's owner-reported origin was waiting outside class and wanting to start varied Greek practice with very little overhead. Its desired experience emphasizes easy entry, breadth, optional targeted practice, and student-directed duration rather than speed or a predetermined end. Explore open-ended sessions and optional timers or question caps as future configuration, not newly approved mechanics. Preserve the existing explicit launch, session, scope, and compatibility requirements pending separate decisions; the approved copy expresses the intended experience, not evidence of current feature availability. Retain the approved integrated-practice strategy and existing dedicated module requirements. Principal Parts Lab's reference to six parts describes the canonical set, not a claim that each verb has six available forms.
+
+The approved naming/copy choices supersede earlier exploratory labels and provisional copy only. They do not authorize route changes, migration of existing Quick Greek modes, new components, artwork, resource distribution, translation functionality, implementation, or release. Preserve DP-21/22, INT-39, restricted Syntax Lab access, UXW-19/20 and existing design, accessibility, and owner acceptance gates.
+
 ## Contextual Dismissal
 
 Explore consistent contextual dismissal for keyboards, menus and popovers. Track the accepted keyboard End target size and the intermittent scroll bounce as separate findings. The technical cause of the bounce remains unverified.
