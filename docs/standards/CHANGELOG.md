@@ -2,6 +2,8 @@
 
 [Product Standards Index](README.md)
 
+- 1.20 (2026-12-18): Record the approved Cerby transparent-derivative preparation standard and preserve the compact welcome direction, with separate publication and student adoption gates.
+
 - 1.19 (2026-12-18): Record Treatment E for the evaluated horizontal Gamma B and Fraunces full-wordmark specimens. Retain existing artwork licensing, responsive composition and verification boundaries.
 
 - 1.18 (2026-12-17): Record knowledge accessibility and student-directed practice scope under DP-21 and INT-39. Record the preference for student activation of weekly course sets and the outstanding provenance of the earlier calendar decision. Clarify authorized resource access and defer interface, architecture and eligibility implementation.
