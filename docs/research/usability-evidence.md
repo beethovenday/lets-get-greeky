@@ -29,6 +29,7 @@ The product owner provided two firsthand reports of a session in which seven peo
 | U17 | A participant suggested submitting original sentences for other students to analyze. | Future Syntax Lab exploration. Address validation, ambiguity, moderation, attribution, and privacy before considering authoritative grading. |
 | U18 | A participant suggested using LGG to practice discipline-specific Greek vocabulary. | Explore whether shared vocabulary sets could serve this use case. No expansion has been approved. |
 | U19 | In a subsequent December 17 firsthand clarification, the owner reported that some participants who entered Quick Greek could not independently identify how to return to the homepage or switch modules when prompted. The owner explicitly directed them to the upper-left link. | Explore discoverable global navigation distinct from contextual practice navigation. The observation concerns destination discoverability; it does not establish a preferred menu pattern, participant count for this finding, or failure of all module navigation. |
+| U20 | In a December 18 follow-up, the owner reported that classmates did not realize they could change target verbs, principal parts, and grading settings in Principal Parts Lab. | Investigate configuration discoverability. The owner suggested a top-level module configuration disclosure above mode choices; this is an exploratory solution, not an observed participant preference or an approved redesign. |
 
 ### U19 — Owner clarification and exploration disposition (2026-12-17)
 
@@ -36,6 +37,11 @@ The product owner provided two firsthand reports of a session in which seven peo
 - **Owner-identified concern:** Moving from Reverse Recall in PP Lab to parsing practice in Quick Greek can require retracing intermediate destinations. “Back to Practice Modes” is a contextual return action, not a global home destination. This example is the owner's assessment, not a separately observed participant task.
 - **Owner-approved exploration direction:** Start with information architecture and discoverable, conventional global navigation distinct from contextual navigation. Prefer modules as top-level destinations and explore modes as subordinate destinations while preserving existing contextual action semantics and work. Keep navigation simple; reject horizontal carousels and unnecessarily elongated scrolling homepage treatments (ordinary long-form reading remains appropriate). Search is an owner requirement for separate exploration; its scope and behavior remain open. Philosophy & Process is an accepted destination; feedback and Greek Complaints are exploratory future destinations.
 - **Boundaries:** Consult DP-04, DP-05, DP-08, DP-15, NAV-02, and NAV-04 and current design references before proposing treatments. Exact hierarchy, menu presentation, mode direct-entry behavior, session transitions, and responsive behavior remain unapproved. This entry authorizes evidence recording and exploration only, not implementation, deployment, or broader module changes.
+
+### U20 — Configuration discoverability (2026-12-18)
+
+- **Owner-reported observation:** Classmates did not recognize that PP Lab target verbs, principal parts, and grading settings could be changed. Participant count for this finding, exact build, and precise interaction sequence were not established in this clarification.
+- **Owner exploratory suggestion:** Place a dedicated module configuration disclosure above the individual modes, with applicable grading settings. Evaluate visible summaries and other discoverability improvements before approving a redesign. Preserve current mode-specific requirements and conduct focused task testing.
 
 ### Academic boundaries and follow-up
 
