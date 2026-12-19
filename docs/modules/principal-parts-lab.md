@@ -95,6 +95,10 @@ In a short visual viewport, the keyboard could leave too little space to fit an 
 
 After deployment, verify both exits with long marked answers in Chrome for iOS. Check ordinary selection, insertion and Backspace, then advance through consecutive Targeted Recall questions with Next and No PP as the browser toolbar expands or collapses. Confirm that the final key does not submit and that native Definition and Reverse Recall identification transitions remain usable. Record physical verification and owner acceptance separately.
 
+## Student-staging session recovery and setup-only entry prerequisite (owner authorized)
+
+See [the scoped authorization](../standards/future-exploration.md#student-staging-prerequisite-authorizations-2026-12-18). Preserve active PP Lab rounds, all responses and applicable temporary classifications, position, configuration, results/review, and original work through same-tab ordinary navigation and applicable reload. Authorize setup-only direct entry for Reveal Cards, Worksheet, Targeted Recall and Reverse Recall; no implicit launch, replacement, reset, grading or submission. Preserve existing in-progress reminder, Resume Previous Session, replacement confirmation, keyboard, grading, printing and review. No accounts, cross-device sync or broader architecture. Existing in-memory implementation remains current until verified changes land; tests and owner staging acceptance are separate.
+
 ## Stage 02 controls
 
 Mode, target, ordinal and review choices use the shared selection treatments. Shuffle and Identify Principal Parts use the joined On/Off control and retain their existing preferences. Still Learning and Got It remain neutral classifications. A separate Card Sorting preference is deferred. Still Learning, Got It and swipe classification remain available.
