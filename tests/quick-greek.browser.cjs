@@ -18,7 +18,7 @@ async function customize(page, topics, kinds, length = '') {
 
 async function layout(page) {
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
-  for (const control of await page.locator('nav button').all()) {
+  for (const control of await page.locator('nav:visible button:visible').all()) {
     const rect = await control.boundingBox();
     const viewport = page.viewportSize();
     assert.ok(rect.height >= 44 && rect.width >= 44, JSON.stringify(rect));
@@ -68,7 +68,7 @@ async function quickGreek(browser) {
     page.on('dialog', dialog => dialog.accept());
     await page.goto(new URL('quick-greek/', base).href);
     assert.equal(await heading(page, 'Quick Greek').count(), 1);
-    assert.equal(await page.locator('[data-app-version]').textContent(), 'v0.9.2');
+    assert.equal(await page.locator('[data-app-version]').textContent(), 'v0.9.3');
     await layout(page);
     assert.deepEqual(await page.locator('#app h2').allTextContents(), ['Quick Start', 'Customize Practice', 'Focused Practice']);
     await button(page, 'Start Mixed Practice').click();
@@ -76,8 +76,9 @@ async function quickGreek(browser) {
     await layout(page);
     assert.ok(await button(page, 'Previous').isDisabled());
     assert.ok(await button(page, 'Quick Greek').isVisible());
-    assert.equal(await page.getByRole('link', { name: 'Let’s Get Greeky' }).count(), 0);
-    const navButtons = await page.locator('nav button').all();
+    assert(await page.getByRole('link', { name: 'Let’s Get Greeky Home', exact: true }).isVisible());
+    assert(await page.locator('.site-brand img:nth-child(2)').isVisible());
+    const navButtons = await page.locator('nav:visible button:visible').all();
     assert.equal(navButtons.length, 2);
     assert.equal((await navButtons[0].boundingBox()).y, (await navButtons[1].boundingBox()).y);
     if (width === 320 && process.env.GREEK_SCREENSHOT_DIR) {

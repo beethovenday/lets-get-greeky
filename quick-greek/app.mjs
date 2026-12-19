@@ -2,6 +2,7 @@ import { guidance, guidanceMarkup, setHelp } from './guidance.mjs';
 import { activePosition, questionProgress, selectGap } from './grading.mjs';
 import { compatible, mechanics, topics } from './questions.mjs';
 import { PracticeSession } from './session.mjs?v=0.9.2';
+import { readRound, recoveryKey } from './recovery.mjs?v=1';
 import { defaults, lengths, readPreferences, savePreferences } from './preferences.mjs';
 
 const app = document.querySelector('#app');
@@ -10,7 +11,6 @@ const back = document.querySelector('#practice-back');
 const brand = document.querySelector('#landing-brand');
 const version = document.querySelector('meta[name="application-version"]').content;
 brand.querySelector('[data-app-version]').textContent = 'v' + version;
-const recoveryKey = 'lgg.quick-greek.round.v1';
 let session;
 let practiceScroll = 0;
 
@@ -33,16 +33,11 @@ function saveRound() {
 }
 
 function restoreRound() {
-  try {
-    const saved = JSON.parse(sessionStorage.getItem(recoveryKey));
-    if (saved) {
-      session = PracticeSession.restore(saved.round);
-      practiceScroll = Number.isFinite(saved.scroll) ? saved.scroll : 0;
-      return saved.active;
-    }
-  } catch {
-    // An unavailable or incompatible snapshot cannot be resumed.
-  }
+  const saved = readRound();
+  if (!saved) return false;
+  session = saved.session;
+  practiceScroll = saved.scroll;
+  return saved.active;
 }
 
 function checkpoint() {
@@ -69,6 +64,7 @@ document.addEventListener('visibilitychange', () => {
 });
 
 function practiceHeader(active) {
+  document.body.dataset.studentActivity = String(active);
   back.hidden = !active;
   brand.hidden = active;
 }

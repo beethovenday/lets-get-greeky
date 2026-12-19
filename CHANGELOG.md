@@ -2,6 +2,10 @@
 
 Application versions are module-specific and separate from product standards and handbook versions.
 
+## Principal Parts Lab v0.20.3
+
+- Integrate the shared student header, navigation drawer and appearance controls in staging.
+
 ## Principal Parts Lab v0.20.2
 
 - Recover same-tab practice and review state and support setup-only mode links.
@@ -21,6 +25,10 @@ Application versions are module-specific and separate from product standards and
 ## Principal Parts Lab v0.19.4
 
 - Add the portable LGG gamma favicon and touch icon.
+
+## Quick Greek v0.9.3
+
+- Integrate the shared student header and drawer, with the approved homepage Launch and Resume actions.
 
 ## Quick Greek v0.9.2
 

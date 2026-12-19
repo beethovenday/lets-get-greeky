@@ -4,12 +4,17 @@ const { chromium } = require('playwright');
 const base = process.env.GREEK_TEST_URL ?? 'http://localhost:3000/';
 const link = (page, name) => page.getByRole('link', {name, exact:true});
 const button = (page, name) => page.getByRole('button', {name, exact:true});
-const toggle = page => button(page, 'Dark Appearance');
+async function selectAppearance(page, theme) {
+  await button(page,'Menu').click();
+  await page.locator(`#site-drawer input[value=${theme}]`).check();
+  assert(await page.locator('#site-drawer').isVisible());
+  await button(page,'Close Menu').click();
+}
 
 async function checkAppearance(page, theme) {
   await page.waitForLoadState('domcontentloaded');
   assert.equal(await page.locator('html').getAttribute('data-appearance'), theme);
-  assert.equal(await toggle(page).getAttribute('aria-pressed'), String(theme === 'dark'));
+  assert(await page.locator(`#site-drawer input[value=${theme}]`).isChecked());
   assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
 }
 
@@ -24,9 +29,9 @@ async function checkAppearance(page, theme) {
       await page.goto(base);
       await checkAppearance(page,'light');
       assert.equal(await page.getByRole('link',{name:/Vocab Vortex|Syntax Lab/}).count(),0);
-      await toggle(page).click();
+      await selectAppearance(page,'dark');
       await checkAppearance(page,'dark');
-      await link(page,'Open Principal Parts Lab').click();
+      await page.locator('.student-dedicated').click();
       await checkAppearance(page,'dark');
       const help = button(page, 'Keyboard Help');
       await help.click();
@@ -37,15 +42,15 @@ async function checkAppearance(page, theme) {
       await button(page,'Start Practice').click();
       const answer = page.locator('#session input[type=text]').first();
       await answer.fill('λύω');
-      await toggle(page).click();
+      await selectAppearance(page,'light');
       await checkAppearance(page,'light');
       assert.equal(await answer.inputValue(),'λύω');
       await button(page,'Practice Modes').click();
       await button(page,'Resume Practice').click();
       assert.equal(await answer.inputValue(),'λύω');
       await button(page,'Practice Modes').click();
-      await link(page,'Let’s Get Greeky').click();
-      await link(page,'Open Quick Greek').click();
+      await link(page,'Let’s Get Greeky Home').click();
+      await link(page,'Explore Quick Greek').click();
       await checkAppearance(page,'light');
       await button(page,'Start Mixed Practice').click();
       const heading = await page.locator('#question-heading').textContent();
@@ -56,7 +61,7 @@ async function checkAppearance(page, theme) {
       await tutorial.locator('#keyboard').waitFor();
       await tutorial.close();
       assert.equal(await page.locator('#question-heading').textContent(),heading);
-      await toggle(page).click();
+      await selectAppearance(page,'dark');
       await checkAppearance(page,'dark');
       assert.equal(await page.locator('#question-heading').textContent(),heading);
       await page.reload();
