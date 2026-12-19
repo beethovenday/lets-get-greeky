@@ -65,9 +65,10 @@ async function quickGreek(browser) {
     const page = await browser.newPage({ viewport: { width, height: 740 }, isMobile: width < 500, hasTouch: width < 500 });
     page.on('pageerror', error => errors.push(error));
     await page.addInitScript(() => { Math.random = () => .999; });
+    page.on('dialog', dialog => dialog.accept());
     await page.goto(new URL('quick-greek/', base).href);
     assert.equal(await heading(page, 'Quick Greek').count(), 1);
-    assert.equal(await page.locator('[data-app-version]').textContent(), 'v0.9.1');
+    assert.equal(await page.locator('[data-app-version]').textContent(), 'v0.9.2');
     await layout(page);
     assert.deepEqual(await page.locator('#app h2').allTextContents(), ['Quick Start', 'Customize Practice', 'Focused Practice']);
     await button(page, 'Start Mixed Practice').click();
@@ -244,9 +245,7 @@ async function quickGreek(browser) {
       assert.equal(await page.locator('.stimulus').textContent(), 'ἔλαβον');
       assert.equal(await heading(page, 'Multiple Valid Parsings').isVisible(), false);
       await page.reload();
-      await button(page, 'Customize Practice').click();
-      await button(page, 'Start Practice').click();
-      for (let i = 0; i < 3; i++) await button(page, 'Next Question').click();
+      assert.equal(await page.locator('.stimulus').textContent(), 'ἔλαβον');
       assert.equal(await heading(page, 'Multiple Valid Parsings').isVisible(), false);
       for (const value of ['First', 'Plural', 'Aorist', 'Indicative', 'Active']) await button(page, value).click();
       const invalidParsingBounds = await bounds(page);
@@ -419,6 +418,7 @@ async function principalParts(browser) {
   await button(page, 'Submit Anyway').click();
   assert.equal(await page.locator('#session-results').isVisible(), true);
   await page.reload();
+  await page.locator('#practice-modes-back').click();
   await page.locator('#target-verbs > summary').click();
   await page.locator('#verb-selection').getByRole('button', { name: 'Clear', exact: true }).click();
   await page.locator('#verbs input').first().check();

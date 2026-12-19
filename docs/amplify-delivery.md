@@ -35,3 +35,9 @@ This branch is for student-site validation before production release. Connect th
 Use the repository root and the checked-in `amplify.yml` on this branch. The site is static and needs no dependency install. The build checks the branch name and runs the production student packager. It publishes `.amplify-public` with its existing allowlist.
 
 Open student-site candidate and fix PRs against `student-staging` for owner merge. Record the staging SHA, build and URL for device review. Once approved, open a release PR against `main` containing only the approved changes. Verify that its student package matches the reviewed staging package before owner merge. Use approved candidate changes as the source for the release PR and keep this branch's build configuration and staging notes out of the production diff. Design Studio and documentation-only PRs retain their respective workflows.
+
+### Same-tab practice prerequisite
+
+Student staging adds setup-only Principal Parts Lab links at `/principal-parts.html?mode=reveal`, `?mode=worksheet`, `?mode=target` and `?mode=reverse`. Opening a link selects the setup mode without changing a recoverable round or starting practice. A plain module visit offers Resume when work is available. A reload can restore the same active round or review. Quick Greek Explore stays on the landing page, with explicit practice entry at `/quick-greek/?practice=launch` or `/quick-greek/?practice=resume`. Launch uses the default continuous mixed configuration when no unfinished work exists.
+
+Session checkpoints use tab-local browser storage. They do not migrate existing preferences or provide account, cross-device or tab-closure recovery. Practice replacement remains explicit. Browser tests do not establish native iOS or VoiceOver acceptance. This prerequisite leaves the approved homepage, shared header, global drawer, Cerby deployment and Philosophy & Process adoption for subsequent staging work.

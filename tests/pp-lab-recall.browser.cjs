@@ -8,7 +8,7 @@ async function verify(browser, width) {
   const errors = [];
   page.on('pageerror', error => errors.push(error.message));
   await page.goto(new URL("principal-parts.html", base).href);
-  assert.equal(await page.locator('[data-app-version]').innerText(), 'v0.20.1');
+  assert.equal(await page.locator('[data-app-version]').innerText(), 'v0.20.2');
   const id = name => page.locator('#' + name);
   const button = (name, context = page) => context.getByRole('button', {name, exact:true});
   const click = name => button(name).click();
@@ -207,6 +207,7 @@ async function verify(browser, width) {
   await config();
   await page.locator('[data-binary="identify-parts"] label:has([value="off"])').click();
   await click('Start Practice');
+  await click('Start New Session');
   assert.deepEqual(await roundQuestions(),[[9,1,'ἔσομαι']]);
   assert(await id('identify-response').isHidden());
   await current().fill('εἰμί');
