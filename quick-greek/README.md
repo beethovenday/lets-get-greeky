@@ -15,6 +15,10 @@ Let’s Get Greeky doesn’t teach Ancient Greek. It helps students practice the
 - Optional inline guidance opens at the first encounter with multiple parsings or either ending-pattern mechanic. **Got It** and the close control dismiss it, and **Help** reopens it. Dismissal is remembered on this browser where local storage is available. Instructions, answers, and progress remain part of the exercise.
 - Follow the [shared product standards](../docs/standards/README.md) for mobile-first layout, typography, capitalization, focus, touch targets, and feedback that communicates meaning beyond color. Quick Greek uses immediate feedback for individual selections as specified above. The Lab's explicit submission and keyboard behavior continue to apply to its written exercises.
 
+## Initial homepage entry — approved future release behavior
+
+See the [approved Launch and Resume contract](../docs/standards/future-exploration.md#initial-homepage-quick-greek-launch-and-resume--owner-approved-behavior-2026-12-18). The future homepage Launch is equivalent to Start Mixed Practice using standard continuous defaults, not last-used customization. If a recoverable unfinished session exists, Resume takes its place and restores the session without discarding work. Explore and global navigation open the module landing. Explicit replacement confirmation and compatibility validation are required; existing customized/focused modes, saved settings, assessment mechanics, and in-memory implementation description remain unchanged. This is an approved release design requirement, not implemented functionality or permission to redesign persistence. Cross-page work preservation and staging acceptance are separate gates.
+
 ## Mechanics
 
 | Mechanic | Interaction |
