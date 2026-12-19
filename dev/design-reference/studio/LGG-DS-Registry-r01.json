@@ -395,7 +395,7 @@
       "kind": "composition",
       "title": "Brand Palette",
       "candidate": "r05",
-      "approved": null,
+      "approved": "r05",
       "record": "revisions/LGG-CMP-BRAND-IDENTITY/r05/LGG-CMP-BRAND-IDENTITY-r05.json",
       "view": "palette",
       "keywords": [
@@ -407,18 +407,18 @@
         "brand",
         "color"
       ],
-      "review_status": "Reviewable candidate",
       "historical_candidate": {
         "record": "revisions/LGG-CMP-BRAND-IDENTITY/r03/LGG-CMP-BRAND-IDENTITY-r03.json",
         "revision": "r03"
-      }
+      },
+      "approval_source": "https://github.com/beethovenday/lets-get-greeky/pull/95"
     },
     {
       "id": "LGG-COMP-BRAND-WORDMARK",
       "kind": "composition",
       "title": "Full Wordmark",
       "candidate": "r05",
-      "approved": null,
+      "approved": "r05",
       "record": "revisions/LGG-CMP-BRAND-IDENTITY/r05/LGG-CMP-BRAND-IDENTITY-r05.json",
       "view": "wordmark",
       "keywords": [
@@ -428,18 +428,18 @@
         "Fraunces",
         "typography"
       ],
-      "review_status": "Reviewable candidate",
       "historical_candidate": {
         "record": "revisions/LGG-CMP-BRAND-IDENTITY/r03/LGG-CMP-BRAND-IDENTITY-r03.json",
         "revision": "r03"
-      }
+      },
+      "approval_source": "https://github.com/beethovenday/lets-get-greeky/pull/95"
     },
     {
       "id": "LGG-COMP-BRAND-LETTERMARK",
       "kind": "composition",
       "title": "LGG Lettermark",
       "candidate": "r05",
-      "approved": null,
+      "approved": "r05",
       "record": "revisions/LGG-CMP-BRAND-IDENTITY/r05/LGG-CMP-BRAND-IDENTITY-r05.json",
       "view": "lettermark",
       "keywords": [
@@ -449,18 +449,18 @@
         "monogram",
         "uppercase"
       ],
-      "review_status": "Reviewable candidate",
       "historical_candidate": {
         "record": "revisions/LGG-CMP-BRAND-IDENTITY/r03/LGG-CMP-BRAND-IDENTITY-r03.json",
         "revision": "r03"
-      }
+      },
+      "approval_source": "https://github.com/beethovenday/lets-get-greeky/pull/95"
     },
     {
       "id": "LGG-COMP-BRAND-GAMMA-B",
       "kind": "composition",
       "title": "Revised Gamma B",
       "candidate": "r05",
-      "approved": null,
+      "approved": "r05",
       "record": "revisions/LGG-CMP-BRAND-IDENTITY/r05/LGG-CMP-BRAND-IDENTITY-r05.json",
       "view": "gamma",
       "keywords": [
@@ -473,18 +473,18 @@
         "Libertinus",
         "portable"
       ],
-      "review_status": "Reviewable candidate",
       "historical_candidate": {
         "record": "revisions/LGG-CMP-BRAND-IDENTITY/r03/LGG-CMP-BRAND-IDENTITY-r03.json",
         "revision": "r03"
-      }
+      },
+      "approval_source": "https://github.com/beethovenday/lets-get-greeky/pull/95"
     },
     {
       "id": "LGG-COMP-BRAND-LOCKUPS",
       "kind": "composition",
       "title": "Logo Lockups",
       "candidate": "r05",
-      "approved": null,
+      "approved": "r05",
       "record": "revisions/LGG-CMP-BRAND-IDENTITY/r05/LGG-CMP-BRAND-IDENTITY-r05.json",
       "view": "lockups",
       "keywords": [
@@ -499,18 +499,18 @@
         "Libertinus",
         "portable"
       ],
-      "review_status": "Reviewable candidate",
       "historical_candidate": {
         "record": "revisions/LGG-CMP-BRAND-IDENTITY/r03/LGG-CMP-BRAND-IDENTITY-r03.json",
         "revision": "r03"
-      }
+      },
+      "approval_source": "https://github.com/beethovenday/lets-get-greeky/pull/95"
     },
     {
       "id": "LGG-COMP-BRAND-LANGUAGE",
       "kind": "composition",
       "title": "Brand Language and Taglines",
       "candidate": "r05",
-      "approved": null,
+      "approved": "r05",
       "record": "revisions/LGG-CMP-BRAND-IDENTITY/r05/LGG-CMP-BRAND-IDENTITY-r05.json",
       "view": "language",
       "keywords": [
@@ -521,18 +521,18 @@
         "brand",
         "voice"
       ],
-      "review_status": "Reviewable candidate",
       "historical_candidate": {
         "record": "revisions/LGG-CMP-BRAND-IDENTITY/r03/LGG-CMP-BRAND-IDENTITY-r03.json",
         "revision": "r03"
-      }
+      },
+      "approval_source": "https://github.com/beethovenday/lets-get-greeky/pull/95"
     },
     {
       "id": "LGG-COMP-BRAND-CERBY",
       "kind": "composition",
       "title": "Cerby Mascot Usage",
       "candidate": "r05",
-      "approved": null,
+      "approved": "r05",
       "record": "revisions/LGG-CMP-BRAND-IDENTITY/r05/LGG-CMP-BRAND-IDENTITY-r05.json",
       "view": "cerby",
       "keywords": [
@@ -545,11 +545,11 @@
         "Grumble",
         "master"
       ],
-      "review_status": "Reviewable candidate",
       "historical_candidate": {
         "record": "revisions/LGG-CMP-BRAND-IDENTITY/r03/LGG-CMP-BRAND-IDENTITY-r03.json",
         "revision": "r03"
-      }
+      },
+      "approval_source": "https://github.com/beethovenday/lets-get-greeky/pull/95"
     },
     {
       "id": "LGG-COMP-KB-MULTIPLE-ACCENTS",

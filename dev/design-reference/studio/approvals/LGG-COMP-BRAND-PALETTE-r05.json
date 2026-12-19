@@ -1,0 +1,20 @@
+{
+  "id": "LGG-COMP-BRAND-PALETTE",
+  "scope": "Exact published r05 Brand Palette view within the accepted Brand Identity family.",
+  "revision": "r05",
+  "owner": "beethovenday",
+  "date": "2026-12-19",
+  "decision": "approved",
+  "source_permalink": "https://github.com/beethovenday/lets-get-greeky/pull/95",
+  "approval_channel": "Owner confirmation in the implementation conversation after verifying merged PR #95 in the live Studio. The permalink identifies the reviewed source PR.",
+  "reviewed_commit": "154b0f370fc2723af2ce78c8ca3833423747d804",
+  "reviewed_publication_commit": "a8051401aecb69700899bd0cda9a8e2125b6f147",
+  "live_verification_run": "https://github.com/beethovenday/lets-get-greeky/actions/runs/50442714659",
+  "manifest_blob": "16f31cf13bd162deb8e7cbf7ecadccc7938fb202",
+  "manifest_sha256": "be0b630ca0196e33a7093f51818dcb888935cb61641177a6430ba05b86de36ed",
+  "specimen_sha256": "fbee2970498011629b55ed87fec6fbf0a8d12e0d91093bf8ac75a46cc3051c2a",
+  "record_sha256": "07cd36ffac8123806ccad9bde3219a38faba941cfc8a7542f2fc04479e3b978d",
+  "verification_limits": "Exact Studio reference accepted in its recorded contexts. Native favicon and 16 px behavior, minimum sizes and clear space outside the reviewed specimens, production or student-staging adoption, and historical Georgia rights remain separate.",
+  "view": "palette",
+  "family_approval": "LGG-CMP-BRAND-IDENTITY-r05.json"
+}
