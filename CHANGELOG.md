@@ -2,6 +2,10 @@
 
 Application versions are module-specific and separate from product standards and handbook versions.
 
+## Principal Parts Lab v0.20.4
+
+- Apply Light and Dark drawer choices immediately, including on clients with a cached earlier appearance script.
+
 ## Principal Parts Lab v0.20.3
 
 - Integrate the shared student header, navigation drawer and appearance controls in staging.
@@ -25,6 +29,10 @@ Application versions are module-specific and separate from product standards and
 ## Principal Parts Lab v0.19.4
 
 - Add the portable LGG gamma favicon and touch icon.
+
+## Quick Greek v0.9.4
+
+- Apply Light and Dark drawer choices immediately while preserving unfinished practice.
 
 ## Quick Greek v0.9.3
 

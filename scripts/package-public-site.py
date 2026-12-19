@@ -24,6 +24,7 @@ CORE = (
     'principal-parts.html',
     'foundation.css',
     'appearance.js',
+    'student-appearance-v3.js',
     'greek-keyboard.js',
     'guidance.js',
     'quick-greek/index.html',
