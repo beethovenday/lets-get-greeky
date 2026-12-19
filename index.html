@@ -10,30 +10,33 @@
   <link rel="icon" type="image/svg+xml" href="favicon.svg?v=20261215-r01" sizes="any">
   <link rel="apple-touch-icon" href="apple-touch-icon.png?v=20261215-r01" sizes="180x180">
   <link rel="stylesheet" href="foundation.css?v=4">
-  <script src="appearance.js?v=1"></script>
+  <script src="appearance.js?v=2"></script>
+  <link rel="stylesheet" href="student-site.css?v=1">
+  <script type="module" src="student-site.mjs?v=1"></script>
+  <script type="module" src="student-home.mjs?v=1"></script>
 </head>
-<body class="home-page">
-  <header class="home-header">
-    <div class="home-frame">
-      <button type="button" data-appearance-toggle aria-label="Dark Appearance" aria-pressed="false">Dark Appearance</button>
-      <h1>Let’s Get Greeky</h1>
-      <p>Let’s Get Greeky doesn’t teach Ancient Greek. It helps you practice the Ancient Greek you’ve already learned.</p>
-    </div>
-  </header>
-  <main class="home-frame">
-    <h2>Choose a Practice Module</h2>
-    <div class="home-modules">
-      <section class="home-module">
-        <h3>Principal Parts Lab</h3>
-        <p>Review verb forms, recall principal parts, or work through a worksheet.</p>
-        <a class="home-link" href="principal-parts.html">Open Principal Parts Lab</a>
-      </section>
-      <section class="home-module">
-        <h3>Quick Greek</h3>
-        <p>Practice grammatical recognition, endings, and parsing.</p>
-        <a class="home-link" href="quick-greek/">Open Quick Greek</a>
-      </section>
-    </div>
+<body class="student-page" data-student-page="home">
+  <header id="site-header"></header>
+  <main class="student-home" id="student-main">
+    <section class="student-welcome" aria-labelledby="student-welcome-heading">
+      <div><h1 id="student-welcome-heading">A little Greek goes a long way.</h1>
+      <p>Ancient Greek practice, on your terms.</p></div>
+      <img src="student-assets/cerby-welcome-r02.png" width="1535" height="1024" alt="">
+    </section>
+    <section class="student-flagship" aria-labelledby="quick-greek-title">
+      <h2 id="quick-greek-title">Quick Greek</h2>
+      <p>Got a minute?<br>Let's get Greeky.</p>
+      <a class="student-explore" href="quick-greek/" aria-label="Explore Quick Greek">Explore <span aria-hidden="true">›</span></a>
+      <a class="student-launch" id="student-launch" href="quick-greek/?practice=launch" aria-label="Launch Quick Greek">Launch</a>
+    </section>
+    <a class="student-dedicated" href="principal-parts.html">
+      <h2>Principal Parts Lab</h2><span class="student-explore" aria-hidden="true">Explore ›</span>
+      <p>Six principal parts. Endless opportunities to get them mixed up.</p>
+    </a>
+    <footer class="student-positioning">
+      <p>Let’s Get Greeky doesn’t teach Ancient Greek.<br>It helps you practice the Ancient Greek you’ve already learned.</p>
+      <a href="philosophy-and-process/">Philosophy &amp; Process <span aria-hidden="true">›</span></a>
+    </footer>
   </main>
 </body>
 </html>

@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="application-version" content="0.9.2">
+  <meta name="application-version" content="0.9.3">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#14283f">
   <title>Let’s Get Greeky | Quick Greek</title>
@@ -11,18 +11,20 @@
   <link rel="icon" type="image/svg+xml" href="../favicon.svg?v=20261215-r01" sizes="any">
   <link rel="apple-touch-icon" href="../apple-touch-icon.png?v=20261215-r01" sizes="180x180">
   <link rel="stylesheet" href="../foundation.css?v=4">
-  <link rel="stylesheet" href="./style.css?v=0.9.2">
-  <script src="../appearance.js?v=1"></script>
-  <script type="module" src="./app.mjs?v=0.9.2"></script>
+  <link rel="stylesheet" href="./style.css?v=0.9.3">
+  <script src="../appearance.js?v=2"></script>
+<link rel="stylesheet" href="../student-site.css?v=1">
+<script type="module" src="../student-site.mjs?v=1"></script>
+  <script type="module" src="./app.mjs?v=0.9.3"></script>
 </head>
-<body class="study-module qg-module">
-  <header class="masthead">
+<body data-student-page="quick-greek" class="study-module qg-module">
+  <header id="site-header"></header>
+<header class="masthead">
     <div class="frame">
       <div class="header-controls"><button type="button" id="practice-back" hidden><span aria-hidden="true">‹</span> Quick Greek</button>
-      <button type="button" data-appearance-toggle aria-label="Dark Appearance" aria-pressed="false">Dark Appearance</button>
       <a class="study-utility" href="../principal-parts.html?help=keyboard" target="_blank" rel="noopener">Keyboard Help<span class="visually-hidden"> (opens in a new tab)</span></a></div>
       <div id="landing-brand">
-        <a href="../">Let’s Get Greeky</a> <small data-app-version></small>
+        <small data-app-version></small>
         <h1>Quick Greek</h1>
         <p>Train your grammatical instincts.</p>
       </div>
