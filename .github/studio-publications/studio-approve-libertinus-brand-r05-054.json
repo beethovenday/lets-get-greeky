@@ -1,0 +1,17 @@
+{
+  "id": "studio-approve-libertinus-brand-r05-054",
+  "base": "a8051401aecb69700899bd0cda9a8e2125b6f147",
+  "scope": "Publish exact owner approval metadata for the sealed Libertinus Brand Identity r05 family and seven views. Preserve artwork, historical references, Georgia restrictions and student runtime.",
+  "paths": [
+    "dev/design-reference/studio/LGG-DS-Registry-r01.json",
+    "dev/design-reference/studio/approvals/LGG-CMP-BRAND-IDENTITY-r05.json",
+    "dev/design-reference/studio/approvals/LGG-COMP-BRAND-CERBY-r05.json",
+    "dev/design-reference/studio/approvals/LGG-COMP-BRAND-GAMMA-B-r05.json",
+    "dev/design-reference/studio/approvals/LGG-COMP-BRAND-LANGUAGE-r05.json",
+    "dev/design-reference/studio/approvals/LGG-COMP-BRAND-LETTERMARK-r05.json",
+    "dev/design-reference/studio/approvals/LGG-COMP-BRAND-LOCKUPS-r05.json",
+    "dev/design-reference/studio/approvals/LGG-COMP-BRAND-PALETTE-r05.json",
+    "dev/design-reference/studio/approvals/LGG-COMP-BRAND-WORDMARK-r05.json",
+    "dev/design-reference/studio/test-search.mjs"
+  ]
+}

@@ -128,3 +128,7 @@ PP Lab adopts the accepted r02 keyboard, configuration preferences and Results a
 ### PP Lab v0.20.1 approved references
 
 Answer Fields r02 is the canonical component reference for editable and reviewed field states. Keyboard and Answer Field r04 documents the same rules in the keyboard composition. Multiple Accents r03 specifies the stored preference and effective override for Require Exact Accents. Exact reference approval does not close native iOS marked-consonant positioning, hardware-keyboard label focus, VoiceOver, or existing viewport and user-testing items.
+
+### Libertinus Brand Identity r05 exact acceptance
+
+The owner confirmed the live Studio review and approved the exact Brand Identity r05 family and its seven catalog views. The approval records bind the decision to the unchanged r05 seal in the source merge and isolated publication. The [verified Studio publication](https://github.com/beethovenday/lets-get-greeky/actions/runs/50442714659) and [reviewed source](https://github.com/beethovenday/lets-get-greeky/pull/95) document the reviewed build. Existing Georgia holds and the student favicon remain in force. Treat native icon checks, implementation adoption, minimum sizes and clear space beyond the reviewed specimens as separate decisions.

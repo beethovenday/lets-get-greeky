@@ -72,3 +72,14 @@ for (const [id, revision] of acceptedPreview) {
 assert(visible.find(entry=>entry.id==='LGG-CMP-ANSWER-FIELDS').related.includes('LGG-COMP-KB-ANSWER'));
 assert.equal(records.find(entry=>entry.id==='LGG-COMP-KB-ANSWER'&&entry.revision==='r02').status,'Approved reference');
 console.log('PASS: exact Preview references and historical keyboard approval.');
+
+const brandViews=visible.filter(entry=>entry.id.startsWith('LGG-COMP-BRAND-') && entry.id!=='LGG-CMP-BRAND-FAVICON');
+assert.equal(brandViews.length,7);
+for (const entry of brandViews) {
+  assert.equal(entry.revision,'r05');
+  assert.equal(entry.status,'Approved reference');
+  const approval=JSON.parse(fs.readFileSync(new URL(`./approvals/${entry.id}-r05.json`,import.meta.url),'utf8'));
+  assert.equal(entry.approvalSource,approval.source_permalink);
+  assert.equal(approval.family_approval,'LGG-CMP-BRAND-IDENTITY-r05.json');
+}
+assert.equal(records.filter(entry=>entry.id.startsWith('LGG-COMP-BRAND-') && entry.revision==='r03').length,7);
