@@ -41,6 +41,13 @@ def publication_path(name):
         'revisions/LGG-CMP-BRAND-IDENTITY/r02/assets/Fraunces_700Bold.ttf',
         'revisions/LGG-CMP-BRAND-IDENTITY/r02/assets/OFL.txt',
         'revisions/LGG-CMP-BRAND-IDENTITY/r02/assets/LGG-BRAND-CERBY-Master-r01.webp',
+        'revisions/LGG-CMP-BRAND-IDENTITY/r05/assets/LGG-Libertinus-Full-Lockup-Light-Candidate-r01.svg',
+        'revisions/LGG-CMP-BRAND-IDENTITY/r05/assets/LGG-Libertinus-Activity-Lockup-Light-Candidate-r01.svg',
+        'revisions/LGG-CMP-BRAND-IDENTITY/r05/assets/LGG-Libertinus-Full-Lockup-Dark-Candidate-r01.svg',
+        'revisions/LGG-CMP-BRAND-IDENTITY/r05/assets/LGG-Libertinus-Activity-Lockup-Dark-Candidate-r01.svg',
+        'revisions/LGG-CMP-BRAND-IDENTITY/r05/assets/LGG-Libertinus-Gamma-Standalone-Icon-Candidate-r02.svg',
+        'revisions/LGG-CMP-BRAND-IDENTITY/r05/assets/Libertinus-OFL.txt',
+        'revisions/LGG-CMP-BRAND-IDENTITY/r05/assets/Fraunces-OFL.txt',
     } or relative in ROOT_FILES or relative in VALIDATION_FILES:
         return True
     if relative.startswith(('revisions/LGG-CMP-BRAND-FAVICON/', 'approvals/LGG-CMP-BRAND-FAVICON-')):
@@ -55,8 +62,8 @@ def publication_path(name):
 def accompanying_path(name):
     return (name.startswith(STUDIO) and name.removeprefix(STUDIO) in VALIDATION_FILES
             or bool(re.fullmatch(r'docs/(?:modules|standards)/[a-z-]+\.md', name))
-            or name in {'scripts/plan-design-studio-publication.py', 'standards/index.html', 'dev/design-reference/README.md',
-                        'dev/design-reference/compositions.md'})
+            or name in {'scripts/plan-design-studio-publication.py', 'scripts/build-handbook.py', 'standards/index.html', 'dev/design-reference/README.md',
+                        'dev/design-reference/compositions.md', 'docs/standards/README.md', 'docs/standards/CHANGELOG.md'})
 
 
 def plan(source, pulls):

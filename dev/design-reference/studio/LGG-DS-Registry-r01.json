@@ -394,9 +394,9 @@
       "id": "LGG-COMP-BRAND-PALETTE",
       "kind": "composition",
       "title": "Brand Palette",
-      "candidate": "r03",
+      "candidate": "r05",
       "approved": null,
-      "record": "revisions/LGG-CMP-BRAND-IDENTITY/r03/LGG-CMP-BRAND-IDENTITY-r03.json",
+      "record": "revisions/LGG-CMP-BRAND-IDENTITY/r05/LGG-CMP-BRAND-IDENTITY-r05.json",
       "view": "palette",
       "keywords": [
         "copper",
@@ -407,15 +407,19 @@
         "brand",
         "color"
       ],
-      "review_status": "Reviewable candidate"
+      "review_status": "Reviewable candidate",
+      "historical_candidate": {
+        "record": "revisions/LGG-CMP-BRAND-IDENTITY/r03/LGG-CMP-BRAND-IDENTITY-r03.json",
+        "revision": "r03"
+      }
     },
     {
       "id": "LGG-COMP-BRAND-WORDMARK",
       "kind": "composition",
       "title": "Full Wordmark",
-      "candidate": "r03",
+      "candidate": "r05",
       "approved": null,
-      "record": "revisions/LGG-CMP-BRAND-IDENTITY/r03/LGG-CMP-BRAND-IDENTITY-r03.json",
+      "record": "revisions/LGG-CMP-BRAND-IDENTITY/r05/LGG-CMP-BRAND-IDENTITY-r05.json",
       "view": "wordmark",
       "keywords": [
         "wordmark",
@@ -424,15 +428,19 @@
         "Fraunces",
         "typography"
       ],
-      "review_status": "Reviewable candidate"
+      "review_status": "Reviewable candidate",
+      "historical_candidate": {
+        "record": "revisions/LGG-CMP-BRAND-IDENTITY/r03/LGG-CMP-BRAND-IDENTITY-r03.json",
+        "revision": "r03"
+      }
     },
     {
       "id": "LGG-COMP-BRAND-LETTERMARK",
       "kind": "composition",
       "title": "LGG Lettermark",
-      "candidate": "r03",
+      "candidate": "r05",
       "approved": null,
-      "record": "revisions/LGG-CMP-BRAND-IDENTITY/r03/LGG-CMP-BRAND-IDENTITY-r03.json",
+      "record": "revisions/LGG-CMP-BRAND-IDENTITY/r05/LGG-CMP-BRAND-IDENTITY-r05.json",
       "view": "lettermark",
       "keywords": [
         "LGG",
@@ -441,15 +449,19 @@
         "monogram",
         "uppercase"
       ],
-      "review_status": "Reviewable candidate"
+      "review_status": "Reviewable candidate",
+      "historical_candidate": {
+        "record": "revisions/LGG-CMP-BRAND-IDENTITY/r03/LGG-CMP-BRAND-IDENTITY-r03.json",
+        "revision": "r03"
+      }
     },
     {
       "id": "LGG-COMP-BRAND-GAMMA-B",
       "kind": "composition",
       "title": "Revised Gamma B",
-      "candidate": "r03",
+      "candidate": "r05",
       "approved": null,
-      "record": "revisions/LGG-CMP-BRAND-IDENTITY/r03/LGG-CMP-BRAND-IDENTITY-r03.json",
+      "record": "revisions/LGG-CMP-BRAND-IDENTITY/r05/LGG-CMP-BRAND-IDENTITY-r05.json",
       "view": "gamma",
       "keywords": [
         "gamma",
@@ -457,17 +469,23 @@
         "small",
         "icon",
         "outline",
-        "licensing"
+        "licensing",
+        "Libertinus",
+        "portable"
       ],
-      "review_status": "Reviewable candidate"
+      "review_status": "Reviewable candidate",
+      "historical_candidate": {
+        "record": "revisions/LGG-CMP-BRAND-IDENTITY/r03/LGG-CMP-BRAND-IDENTITY-r03.json",
+        "revision": "r03"
+      }
     },
     {
       "id": "LGG-COMP-BRAND-LOCKUPS",
       "kind": "composition",
       "title": "Logo Lockups",
-      "candidate": "r03",
+      "candidate": "r05",
       "approved": null,
-      "record": "revisions/LGG-CMP-BRAND-IDENTITY/r03/LGG-CMP-BRAND-IDENTITY-r03.json",
+      "record": "revisions/LGG-CMP-BRAND-IDENTITY/r05/LGG-CMP-BRAND-IDENTITY-r05.json",
       "view": "lockups",
       "keywords": [
         "horizontal",
@@ -477,17 +495,23 @@
         "optical",
         "bottom",
         "clear",
-        "space"
+        "space",
+        "Libertinus",
+        "portable"
       ],
-      "review_status": "Reviewable candidate"
+      "review_status": "Reviewable candidate",
+      "historical_candidate": {
+        "record": "revisions/LGG-CMP-BRAND-IDENTITY/r03/LGG-CMP-BRAND-IDENTITY-r03.json",
+        "revision": "r03"
+      }
     },
     {
       "id": "LGG-COMP-BRAND-LANGUAGE",
       "kind": "composition",
       "title": "Brand Language and Taglines",
-      "candidate": "r03",
+      "candidate": "r05",
       "approved": null,
-      "record": "revisions/LGG-CMP-BRAND-IDENTITY/r03/LGG-CMP-BRAND-IDENTITY-r03.json",
+      "record": "revisions/LGG-CMP-BRAND-IDENTITY/r05/LGG-CMP-BRAND-IDENTITY-r05.json",
       "view": "language",
       "keywords": [
         "descriptor",
@@ -497,15 +521,19 @@
         "brand",
         "voice"
       ],
-      "review_status": "Reviewable candidate"
+      "review_status": "Reviewable candidate",
+      "historical_candidate": {
+        "record": "revisions/LGG-CMP-BRAND-IDENTITY/r03/LGG-CMP-BRAND-IDENTITY-r03.json",
+        "revision": "r03"
+      }
     },
     {
       "id": "LGG-COMP-BRAND-CERBY",
       "kind": "composition",
       "title": "Cerby Mascot Usage",
-      "candidate": "r03",
+      "candidate": "r05",
       "approved": null,
-      "record": "revisions/LGG-CMP-BRAND-IDENTITY/r03/LGG-CMP-BRAND-IDENTITY-r03.json",
+      "record": "revisions/LGG-CMP-BRAND-IDENTITY/r05/LGG-CMP-BRAND-IDENTITY-r05.json",
       "view": "cerby",
       "keywords": [
         "Cerberus",
@@ -517,7 +545,11 @@
         "Grumble",
         "master"
       ],
-      "review_status": "Reviewable candidate"
+      "review_status": "Reviewable candidate",
+      "historical_candidate": {
+        "record": "revisions/LGG-CMP-BRAND-IDENTITY/r03/LGG-CMP-BRAND-IDENTITY-r03.json",
+        "revision": "r03"
+      }
     },
     {
       "id": "LGG-COMP-KB-MULTIPLE-ACCENTS",

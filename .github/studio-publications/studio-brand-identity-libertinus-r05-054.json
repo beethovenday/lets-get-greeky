@@ -1,0 +1,31 @@
+{
+  "id": "studio-brand-identity-libertinus-r05-054",
+  "base": "5086e39f00f7f98ad4cafe495ef141518a7d2f20",
+  "scope": "Publish the sealed Libertinus Brand Identity r05 candidate and verified exact portable artwork to the isolated Studio. Preserve prior revisions and Georgia rights exclusions. No student adoption or favicon change.",
+  "paths": [
+    "dev/design-reference/studio/LGG-DS-Publication-Allowlist.json",
+    "dev/design-reference/studio/LGG-DS-Registry-r01.json",
+    "dev/design-reference/studio/revisions/LGG-CMP-BRAND-IDENTITY/r05/LGG-CMP-BRAND-IDENTITY-r05.html",
+    "dev/design-reference/studio/revisions/LGG-CMP-BRAND-IDENTITY/r05/LGG-CMP-BRAND-IDENTITY-r05.json",
+    "dev/design-reference/studio/revisions/LGG-CMP-BRAND-IDENTITY/r05/SHA256SUMS.json",
+    "dev/design-reference/studio/revisions/LGG-CMP-BRAND-IDENTITY/r05/assets/Fraunces-OFL.txt",
+    "dev/design-reference/studio/revisions/LGG-CMP-BRAND-IDENTITY/r05/assets/LGG-Libertinus-Activity-Lockup-Dark-Candidate-r01.svg",
+    "dev/design-reference/studio/revisions/LGG-CMP-BRAND-IDENTITY/r05/assets/LGG-Libertinus-Activity-Lockup-Light-Candidate-r01.svg",
+    "dev/design-reference/studio/revisions/LGG-CMP-BRAND-IDENTITY/r05/assets/LGG-Libertinus-Full-Lockup-Dark-Candidate-r01.svg",
+    "dev/design-reference/studio/revisions/LGG-CMP-BRAND-IDENTITY/r05/assets/LGG-Libertinus-Full-Lockup-Light-Candidate-r01.svg",
+    "dev/design-reference/studio/revisions/LGG-CMP-BRAND-IDENTITY/r05/assets/LGG-Libertinus-Gamma-Standalone-Icon-Candidate-r02.svg",
+    "dev/design-reference/studio/revisions/LGG-CMP-BRAND-IDENTITY/r05/assets/Libertinus-OFL.txt",
+    "dev/design-reference/studio/revisions/LGG-CMP-BRAND-IDENTITY/r05/evidence/LGG-CMP-BRAND-IDENTITY-r05-gamma-dark-390-100.png",
+    "dev/design-reference/studio/revisions/LGG-CMP-BRAND-IDENTITY/r05/evidence/LGG-CMP-BRAND-IDENTITY-r05-gamma-light-390-100.png",
+    "dev/design-reference/studio/revisions/LGG-CMP-BRAND-IDENTITY/r05/evidence/LGG-CMP-BRAND-IDENTITY-r05-lockups-dark-1080-100.png",
+    "dev/design-reference/studio/revisions/LGG-CMP-BRAND-IDENTITY/r05/evidence/LGG-CMP-BRAND-IDENTITY-r05-lockups-dark-320-200.png",
+    "dev/design-reference/studio/revisions/LGG-CMP-BRAND-IDENTITY/r05/evidence/LGG-CMP-BRAND-IDENTITY-r05-lockups-dark-390-100.png",
+    "dev/design-reference/studio/revisions/LGG-CMP-BRAND-IDENTITY/r05/evidence/LGG-CMP-BRAND-IDENTITY-r05-lockups-light-1080-100.png",
+    "dev/design-reference/studio/revisions/LGG-CMP-BRAND-IDENTITY/r05/evidence/LGG-CMP-BRAND-IDENTITY-r05-lockups-light-320-200.png",
+    "dev/design-reference/studio/revisions/LGG-CMP-BRAND-IDENTITY/r05/evidence/LGG-CMP-BRAND-IDENTITY-r05-lockups-light-390-100.png",
+    "dev/design-reference/studio/revisions/LGG-CMP-BRAND-IDENTITY/r05/evidence/LGG-CMP-BRAND-IDENTITY-r05-verification.md",
+    "dev/design-reference/studio/test-publication.py",
+    "dev/design-reference/studio/test-review-navigation.browser.cjs",
+    "scripts/package-design-studio.py"
+  ]
+}

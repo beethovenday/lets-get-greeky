@@ -17,6 +17,15 @@ BRAND_DISPLAY_ASSETS = {
     'revisions/LGG-CMP-BRAND-IDENTITY/r02/assets/OFL.txt': 'bdf4c22802eaf804f998195871c6b8938aac2ac14b2d78a8bd66a6f1eced833b',
 }
 # Approval and distribution clearance are independent.
+PORTABLE_BRAND_ASSETS = {
+    'revisions/LGG-CMP-BRAND-IDENTITY/r05/assets/LGG-Libertinus-Full-Lockup-Light-Candidate-r01.svg': 'db066bdd743a26eac62eefcc93573b4285e14533912138037c5986dcbc89430e',
+    'revisions/LGG-CMP-BRAND-IDENTITY/r05/assets/LGG-Libertinus-Activity-Lockup-Light-Candidate-r01.svg': 'b2b731122e80c61864f321d9a6060b6989da9904a976640aabe731b404ed4a3b',
+    'revisions/LGG-CMP-BRAND-IDENTITY/r05/assets/LGG-Libertinus-Full-Lockup-Dark-Candidate-r01.svg': '31bde6a1b6a106a23abfa6a1946713b14f01b3e549146934ff3e2fc7a5ae5c41',
+    'revisions/LGG-CMP-BRAND-IDENTITY/r05/assets/LGG-Libertinus-Activity-Lockup-Dark-Candidate-r01.svg': 'd54769917c1da99a25fe9d3751e0c9294bcb211a58772bd9d56fb19b9de8f3f5',
+    'revisions/LGG-CMP-BRAND-IDENTITY/r05/assets/LGG-Libertinus-Gamma-Standalone-Icon-Candidate-r02.svg': 'cdd0d051387a6929d43531e555682582a3f4293232699ee45d32a6cda877dddc',
+    'revisions/LGG-CMP-BRAND-IDENTITY/r05/assets/Libertinus-OFL.txt': '543bbe3d066d7ee6b062b6911220355c72720dc16003e5086885d6f543a6f376',
+    'revisions/LGG-CMP-BRAND-IDENTITY/r05/assets/Fraunces-OFL.txt': 'bdf4c22802eaf804f998195871c6b8938aac2ac14b2d78a8bd66a6f1eced833b',
+}
 WITHHELD_REFERENCES = {'LGG-CMP-BRAND-FAVICON'}
 WITHHELD_PATH = 'revisions/LGG-CMP-BRAND-FAVICON/'
 
@@ -29,7 +38,7 @@ def package(source, destination, commit):
     files=paths['files']
     if paths['visibility']!='public' or len(files)!=len(set(files)) or not ALLOWED_ROOT.issubset(files): raise ValueError('Invalid publication list')
     for relative in files:
-        if relative.startswith(WITHHELD_PATH) or (relative not in ALLOWED_ROOT and relative not in BRAND_DISPLAY_ASSETS and not REVISION_PATH.fullmatch(relative)): raise ValueError(f'Non-allowlisted file type or path: {relative}')
+        if relative.startswith(WITHHELD_PATH) or (relative not in ALLOWED_ROOT and relative not in BRAND_DISPLAY_ASSETS and relative not in PORTABLE_BRAND_ASSETS and not REVISION_PATH.fullmatch(relative)): raise ValueError(f'Non-allowlisted file type or path: {relative}')
         path=studio/relative
         if not path.is_file() or path.resolve()!=path: raise ValueError(f'Missing, non-regular or symlinked file: {relative}')
         if relative in BRAND_DISPLAY_ASSETS and digest(path) != BRAND_DISPLAY_ASSETS[relative]:
@@ -37,6 +46,11 @@ def package(source, destination, commit):
     has_brand_visuals = any(relative.startswith('revisions/LGG-CMP-BRAND-IDENTITY/r03/') for relative in files)
     if (has_brand_visuals or set(files).intersection(BRAND_DISPLAY_ASSETS)) and not BRAND_DISPLAY_ASSETS.keys() <= set(files):
         raise ValueError('Brand display assets must include the exact font license and cleared artwork.')
+    has_portable_brand = any(relative.startswith('revisions/LGG-CMP-BRAND-IDENTITY/r05/') for relative in files)
+    if has_portable_brand:
+        for name, sha in PORTABLE_BRAND_ASSETS.items():
+            if name not in files or digest(studio/name) != sha:
+                raise ValueError(f'Missing or altered portable brand asset: {name}')
     registry=json.loads((studio/'LGG-DS-Registry-r01.json').read_text(encoding='utf-8'))
     registry['entries'] = [entry for entry in registry['entries'] if entry['id'] not in WITHHELD_REFERENCES]
     for entry in registry['entries']:

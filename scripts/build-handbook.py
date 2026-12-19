@@ -11,7 +11,7 @@ STANDARDS = ROOT / "docs/standards"
 MODULES = ROOT / "docs/modules"
 OUTPUT = ROOT / "standards/index.html"
 CATEGORIES = {
-    "design-principles": ("DP", 21),
+    "design-principles": ("DP", 22),
     "navigation": ("NAV", 12),
     "interaction-patterns": ("INT", 39),
     "components": ("KB", 24, "FLD", 10, "SEL", 9, "REC", 10, "CTL", 2),
@@ -30,6 +30,7 @@ LINKS = {f"{slug}.md": f"#{slug}" for slug in CATEGORIES}
 LINKS.update({
     "README.md": "#browse",
     "https://github.com/beethovenday/lets-get-greeky/blob/main/dev/design-reference/studio/LGG-DS-Workflow-2026-12-15-r01.md": "https://github.com/beethovenday/lets-get-greeky/blob/main/dev/design-reference/studio/LGG-DS-Workflow-2026-12-15-r01.md",
+    "../research/academic-practice-opportunities.md": None,
     "future-exploration.md": "#future-exploration",
     "design-principles.md#dp-21": "#dp-21",
     "interaction-patterns.md#int-39": "#int-39",
@@ -59,7 +60,8 @@ def inline(text):
         label, target, bold, code = match.groups()
         if label is not None:
             try:
-                return f'<a href="{LINKS[target]}">{escape(label)}</a>'
+                url = LINKS[target]
+                return escape(label) if url is None else f'<a href="{url}">{escape(label)}</a>'
             except KeyError as error:
                 raise ValueError(f"Unapproved handbook link: {target}") from error
         if bold is not None:
@@ -105,7 +107,8 @@ def blocks(body):
         elif block.startswith("| "):
             rows = [line.strip("|").strip().split(" | ") for line in block.splitlines()[2:]]
             yield '<dl class="mechanics">' + "".join(
-                f"<dt>{inline(name)}</dt><dd>{inline(description)}</dd>" for name, description in rows
+                f"<dt>{inline(row[0])}</dt>" + "".join(f"<dd>{inline(value)}</dd>" for value in row[1:])
+                for row in rows
             ) + "</dl>"
         else:
             yield f"<p>{inline(block)}</p>"

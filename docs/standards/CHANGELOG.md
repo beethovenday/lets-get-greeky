@@ -2,6 +2,8 @@
 
 [Product Standards Index](README.md)
 
+- 1.24 (2026-12-18): Record the owner-approved portable Libertinus Gamma B and optical lockups. Preserve historical rights and separate exact Studio, native and student acceptance.
+
 - 1.23 (2026-12-18): Record the product-wide translation boundary under DP-22 and the owner-approved conceptual practice families. Preserve student-directed passage-workspace exploration separately from assessment and implementation authorization.
 
 - 1.22 (2026-12-18): Record desktop homepage Treatment B and the student staging-to-production review workflow under GOV-21. Preserve design-reference, access, and separate release-authorization boundaries.

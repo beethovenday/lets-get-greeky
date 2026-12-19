@@ -53,6 +53,11 @@ with TemporaryDirectory() as tmp:
     assert accents['candidate']==accents['approved']=='r03'
     assert len(published['entries'])==29
     assert len([entry for entry in published['entries'] if entry['id'].startswith('LGG-COMP-BRAND-')])==7
+    portable='revisions/LGG-CMP-BRAND-IDENTITY/r05/assets'
+    assert len(list((artifact/portable).glob('*.svg')))==5
+    assert all(entry['candidate']=='r05' and entry['historical_candidate']['revision']=='r03'
+               for entry in published['entries'] if entry['id'].startswith('LGG-COMP-BRAND-'))
+    assert not (artifact/'revisions/LGG-CMP-BRAND-IDENTITY/r04').exists()
     brand_assets=Path('revisions/LGG-CMP-BRAND-IDENTITY/r02/assets')
     assert {p.relative_to(artifact).as_posix() for p in artifact.rglob('*') if p.suffix in {'.woff','.woff2','.ttf','.webp'}} == {
         (brand_assets/'Fraunces_700Bold.ttf').as_posix(), (brand_assets/'LGG-BRAND-CERBY-Master-r01.webp').as_posix(),
