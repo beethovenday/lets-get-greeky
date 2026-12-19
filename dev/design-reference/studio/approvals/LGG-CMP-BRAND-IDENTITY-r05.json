@@ -1,0 +1,36 @@
+{
+  "id": "LGG-CMP-BRAND-IDENTITY",
+  "scope": "Exact published Brand Identity r05 family and its seven Studio views, including the immutable portable Libertinus standalone and horizontal artwork.",
+  "revision": "r05",
+  "owner": "beethovenday",
+  "date": "2026-12-19",
+  "decision": "approved",
+  "source_permalink": "https://github.com/beethovenday/lets-get-greeky/pull/95",
+  "approval_channel": "Owner confirmation in the implementation conversation after verifying merged PR #95 in the live Studio. The permalink identifies the reviewed source PR.",
+  "reviewed_commit": "154b0f370fc2723af2ce78c8ca3833423747d804",
+  "reviewed_publication_commit": "a8051401aecb69700899bd0cda9a8e2125b6f147",
+  "live_verification_run": "https://github.com/beethovenday/lets-get-greeky/actions/runs/50442714659",
+  "manifest_blob": "16f31cf13bd162deb8e7cbf7ecadccc7938fb202",
+  "manifest_sha256": "be0b630ca0196e33a7093f51818dcb888935cb61641177a6430ba05b86de36ed",
+  "specimen_sha256": "fbee2970498011629b55ed87fec6fbf0a8d12e0d91093bf8ac75a46cc3051c2a",
+  "record_sha256": "07cd36ffac8123806ccad9bde3219a38faba941cfc8a7542f2fc04479e3b978d",
+  "verification_limits": "Exact Studio reference accepted in its recorded contexts. Native favicon and 16 px behavior, minimum sizes and clear space outside the reviewed specimens, production or student-staging adoption, and historical Georgia rights remain separate.",
+  "sealed_artwork_sha256": {
+    "assets/Fraunces-OFL.txt": "bdf4c22802eaf804f998195871c6b8938aac2ac14b2d78a8bd66a6f1eced833b",
+    "assets/LGG-Libertinus-Activity-Lockup-Dark-Candidate-r01.svg": "d54769917c1da99a25fe9d3751e0c9294bcb211a58772bd9d56fb19b9de8f3f5",
+    "assets/LGG-Libertinus-Activity-Lockup-Light-Candidate-r01.svg": "b2b731122e80c61864f321d9a6060b6989da9904a976640aabe731b404ed4a3b",
+    "assets/LGG-Libertinus-Full-Lockup-Dark-Candidate-r01.svg": "31bde6a1b6a106a23abfa6a1946713b14f01b3e549146934ff3e2fc7a5ae5c41",
+    "assets/LGG-Libertinus-Full-Lockup-Light-Candidate-r01.svg": "db066bdd743a26eac62eefcc93573b4285e14533912138037c5986dcbc89430e",
+    "assets/LGG-Libertinus-Gamma-Standalone-Icon-Candidate-r02.svg": "cdd0d051387a6929d43531e555682582a3f4293232699ee45d32a6cda877dddc",
+    "assets/Libertinus-OFL.txt": "543bbe3d066d7ee6b062b6911220355c72720dc16003e5086885d6f543a6f376"
+  },
+  "approved_views": [
+    "palette",
+    "wordmark",
+    "lettermark",
+    "gamma",
+    "lockups",
+    "language",
+    "cerby"
+  ]
+}
