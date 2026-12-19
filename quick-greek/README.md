@@ -19,6 +19,10 @@ Let’s Get Greeky doesn’t teach Ancient Greek. It helps students practice the
 
 See the [approved Launch and Resume contract](../docs/standards/future-exploration.md#initial-homepage-quick-greek-launch-and-resume--owner-approved-behavior-2026-12-18). The future homepage Launch is equivalent to Start Mixed Practice using standard continuous defaults, not last-used customization. If a recoverable unfinished session exists, Resume takes its place and restores the session without discarding work. Explore and global navigation open the module landing. Explicit replacement confirmation and compatibility validation are required; existing customized/focused modes, saved settings, assessment mechanics, and in-memory implementation description remain unchanged. This is an approved release design requirement, not implemented functionality or permission to redesign persistence. Cross-page work preservation and staging acceptance are separate gates.
 
+## Student-staging session recovery prerequisite (owner authorized)
+
+See [the scoped authorization](../docs/standards/future-exploration.md#student-staging-prerequisite-authorizations-2026-12-18). Implement focused same-tab recovery for the approved navigation and Launch/Resume contract; landing navigation must preserve recoverable work, and explicit replacement confirmation is required. The existing in-memory architecture description remains current pending implementation and verification. No broader persistence, accounts, synchronization, grading or content changes are authorized.
+
 ## Mechanics
 
 | Mechanic | Interaction |
