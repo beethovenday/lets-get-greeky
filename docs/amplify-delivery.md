@@ -22,6 +22,12 @@ Record the released commit and build identifier. Check the exact published route
 
 Owner device verification is required before class sharing. Test Chrome for iOS and assess Safari separately, including appearance combinations, keyboard and native input, viewport changes and continuation without lost work. Automated browser testing does not establish physical-device acceptance.
 
+## Student staging review workflow (owner direction, 2026-12-18)
+
+The separate student staging site at https://lets-get-greeky-staging.amplify.app/ serves `student-staging`. Production at https://letsgetgreeky.com/ remains on `main`; Design Studio remains independent. This supplements the historical main-only production setup above; do not change existing Amplify apps, branch-specific build guards, connections or DNS for this review.
+
+Open student-application implementation PRs against `student-staging` by default. The owner merges the candidate and Amplify builds staging automatically. Verify the same explicit student package script and allowlist, plus authorized additions only. Obtain owner on-device acceptance of the actual candidate; fixes go through staging. After separate owner approval, prepare a release PR into `main`, checking that the resulting student package matches the reviewed build (account for branch-specific build guards without changing runtime bytes). Only the owner's production merge deploys. Record commit, build identifier, package equivalence, and physical-device and accessibility findings. No implicit release authorization, unrestricted preview, content publication beyond the approved scope, or application changes follow from this documentation update.
+
 ## Independent Design Studio checkpoint
 
 The owner recorded the Studio production route at `https://design.letsgetgreeky.com/` tracking only `design-studio-publish`, with published commit `f50ab3d159e39dc8aab7f02a8dd737924331dae7` and successful deployment `gvxebcag3r`. The wildcard preview previously built deployment `xmx2u7s58h`. The owner replaced its rule with exactly **Branch is: preview-disabled**, disabled pull request previews and disabled automatic promotion. Keep `preview-disabled` uncreated. Existing preview URL exposure was unverified at the checkpoint. Retirement requires separate authorization. [Owner checkpoint](https://github.com/beethovenday/lets-get-greeky/pull/22#issuecomment-7758143931)
