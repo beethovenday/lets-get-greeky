@@ -22,6 +22,10 @@ After deployment, verify v0.5.2 on Chrome for iOS. Try one correct and incorrect
 
 The owner approved [approved homepage Launch and Resume behavior](../standards/future-exploration.md#initial-homepage-quick-greek-launch-and-resume--owner-approved-behavior-2026-12-18): Launch explicitly begins standard default continuous mixed practice, not the last-used customization; Resume replaces Launch when a recoverable unfinished session exists; Explore and global navigation open the landing without starting. Existing module methods and saved configuration remain intact. Validate compatible content and confirm replacement before discarding work. Current in-memory session handling is an unresolved release gate, not authorization for a new persistence architecture or evidence of cross-page recovery. The approved contract remains pending separate implementation and staging verification.
 
+## Student-staging session recovery prerequisite (owner authorized)
+
+See [the scoped authorization](../standards/future-exploration.md#student-staging-prerequisite-authorizations-2026-12-18). Preserve existing active Quick Greek session state across same-tab ordinary navigation, including landing returns and applicable reload, with exact Resume, explicit replacement confirmation and safe failure handling. Existing implementation remains documented as in-memory until verified changes land; no account, cross-device sync, broader data architecture or grading changes are authorized. Tests and owner staging acceptance remain separate.
+
 ## Stage 02 controls
 
 Topic and question-type groups retain independent selections and explicit Select All and Clear All actions. Question choices keep their established evaluation timing and grading. Leading markers represent selection and trailing checks or crosses represent academic evaluation.
