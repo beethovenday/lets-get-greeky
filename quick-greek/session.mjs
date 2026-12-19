@@ -26,6 +26,31 @@ export class PracticeSession {
     this.append();
   }
 
+  snapshot() {
+    const { pool, length, index, entries, deck, pending, reinforced } = this;
+    return { pool, length, index, entries: entries.map(entry => ({ ...entry, question: entry.question.id })),
+      deck: deck.map(question => question.id), pending: [...pending], reinforced: [...reinforced] };
+  }
+
+  static restore(snapshot) {
+    const { pool, length, index, entries, deck, pending, reinforced } = snapshot;
+    if (!Array.isArray(pool) || !pool.length || !Array.isArray(entries) ||
+        !Number.isInteger(index) || !entries[index]?.response || !entries[index]?.question ||
+        !Array.isArray(deck) || (length !== null && (!Number.isInteger(length) || length < 1))) {
+      throw new Error('Invalid practice snapshot');
+    }
+    const byId = new Map(pool.map(question => [question.id, question]));
+    const restoredEntries = entries.map(entry => ({ ...entry, question: byId.get(entry.question) }));
+    const restoredDeck = deck.map(id => byId.get(id));
+    if (restoredEntries.some(entry => !entry.question) || restoredDeck.includes(undefined)) {
+      throw new Error('Unknown practice question');
+    }
+    return Object.assign(Object.create(PracticeSession.prototype), {
+      pool, length, index, entries: restoredEntries, deck: restoredDeck, pending: new Map(pending),
+      reinforced: new Map(reinforced), random: Math.random, finished: false,
+    });
+  }
+
   get current() { return this.entries[this.index]; }
   get last() { return this.index + 1 === this.length; }
 

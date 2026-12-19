@@ -1,7 +1,7 @@
 import { guidance, guidanceMarkup, setHelp } from './guidance.mjs';
 import { activePosition, questionProgress, selectGap } from './grading.mjs';
 import { compatible, mechanics, topics } from './questions.mjs';
-import { PracticeSession } from './session.mjs';
+import { PracticeSession } from './session.mjs?v=0.9.2';
 import { defaults, lengths, readPreferences, savePreferences } from './preferences.mjs';
 
 const app = document.querySelector('#app');
@@ -10,7 +10,63 @@ const back = document.querySelector('#practice-back');
 const brand = document.querySelector('#landing-brand');
 const version = document.querySelector('meta[name="application-version"]').content;
 brand.querySelector('[data-app-version]').textContent = 'v' + version;
+const recoveryKey = 'lgg.quick-greek.round.v1';
 let session;
+let practiceScroll = 0;
+
+function warnBeforeExit(event) {
+  event.preventDefault();
+  event.returnValue = true;
+}
+
+function saveRound() {
+  try {
+    if (session && !session.finished) {
+      sessionStorage.setItem(recoveryKey, JSON.stringify({ round: session.snapshot(), scroll: practiceScroll, active: app.classList.contains('practice') }));
+    } else if (session?.finished) {
+      sessionStorage.removeItem(recoveryKey);
+    }
+    window.removeEventListener('beforeunload', warnBeforeExit);
+  } catch {
+    if (session && !session.finished) window.addEventListener('beforeunload', warnBeforeExit);
+  }
+}
+
+function restoreRound() {
+  try {
+    const saved = JSON.parse(sessionStorage.getItem(recoveryKey));
+    if (saved) {
+      session = PracticeSession.restore(saved.round);
+      practiceScroll = Number.isFinite(saved.scroll) ? saved.scroll : 0;
+      return saved.active;
+    }
+  } catch {
+    // An unavailable or incompatible snapshot cannot be resumed.
+  }
+}
+
+function checkpoint() {
+  if (app.classList.contains('practice')) practiceScroll = window.scrollY;
+  saveRound();
+}
+
+let parkedRound;
+window.addEventListener('pagehide', () => {
+  checkpoint();
+  try { parkedRound = sessionStorage.getItem(recoveryKey); } catch { /* Storage unavailable. */ }
+});
+window.addEventListener('pageshow', event => {
+  if (!event.persisted) return;
+  try {
+    if (sessionStorage.getItem(recoveryKey) !== parkedRound) {
+      session = undefined;
+      location.reload();
+    }
+  } catch { /* Keep the in-page session. */ }
+});
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) checkpoint();
+});
 
 function practiceHeader(active) {
   back.hidden = !active;
@@ -34,14 +90,16 @@ function show(html) {
 }
 
 function landing() {
-  session = undefined;
+  checkpoint();
   practiceHeader(false);
   app.className = 'frame';
+  saveRound();
   show(`
     <section class="panel start">
       <h2 tabindex="-1">Quick Start</h2>
       <p>A continuous mix of grammar questions. No setup needed.</p>
-      <button class="primary study-action" data-start="all">Start Mixed Practice</button>
+      ${session && !session.finished ? '<button class="primary study-action" data-action="resume">Resume Practice</button>' : ''}
+      <button class="study-action ${session && !session.finished ? '' : 'primary'}" data-start="all">Start Mixed Practice</button>
     </section>
     <section class="panel">
       <h2>Customize Practice</h2>
@@ -121,8 +179,20 @@ function configurationOptions(name) {
   return [...document.getElementById('practice-settings').elements.namedItem(name)];
 }
 
-function start(settings) {
-  session = new PracticeSession(compatible(settings.topics, settings.kinds), settings.length);
+function resume(scroll = 0) {
+  app.className = 'frame practice';
+  practiceHeader(true);
+  renderQuestion(true);
+  window.scrollTo(0, scroll);
+}
+
+function start(settings, remember = false) {
+  const pool = compatible(settings.topics, settings.kinds);
+  if (!pool.length) return;
+  if (session && !session.finished && !window.confirm('Start a new session and replace your unfinished practice?')) return;
+  if (remember) savePreferences(settings);
+  practiceScroll = 0;
+  session = new PracticeSession(pool, settings.length);
   app.className = 'frame practice';
   practiceHeader(true);
   renderQuestion(true);
@@ -246,6 +316,7 @@ function exercise({ question, response, options }) {
 }
 
 function renderQuestion(navigate = false, active) {
+  saveRound();
   if (session.finished) {
     app.className = 'frame';
     practiceHeader(false);
@@ -317,8 +388,7 @@ app.addEventListener('submit', event => {
   event.preventDefault();
   const settings = configuration();
   if (!compatible(settings.topics, settings.kinds).length) return;
-  savePreferences(settings);
-  start(settings);
+  start(settings, true);
 });
 
 app.addEventListener('click', event => {
@@ -379,6 +449,7 @@ app.addEventListener('click', event => {
 
   switch (action) {
     case 'home': landing(); break;
+    case 'resume': resume(practiceScroll); break;
     case 'custom': customize(); break;
     case 'previous': session.previous(); renderQuestion(true); break;
     case 'next': session.next(); renderQuestion(true); break;
@@ -386,4 +457,10 @@ app.addEventListener('click', event => {
 });
 
 back.addEventListener('click', landing);
-landing();
+const wasActive = restoreRound();
+const entry = new URLSearchParams(location.search).get('practice');
+const reloaded = performance.getEntriesByType('navigation')[0]?.type === 'reload';
+if (entry === 'launch' && !reloaded && (!session || session.finished)) start(defaults);
+else if (session && (entry === 'resume' ||
+    (wasActive && reloaded))) resume(practiceScroll);
+else landing();

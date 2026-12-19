@@ -2,6 +2,10 @@
 
 Application versions are module-specific and separate from product standards and handbook versions.
 
+## Principal Parts Lab v0.20.2
+
+- Recover same-tab practice and review state and support setup-only mode links.
+
 ## Principal Parts Lab v0.20.1
 
 - Add a stored Multiple Accents setting and an effective override for active Require Exact Accents sessions.
@@ -17,6 +21,10 @@ Application versions are module-specific and separate from product standards and
 ## Principal Parts Lab v0.19.4
 
 - Add the portable LGG gamma favicon and touch icon.
+
+## Quick Greek v0.9.2
+
+- Recover unfinished same-tab practice and confirm before replacing it.
 
 ## Quick Greek v0.9.1
 

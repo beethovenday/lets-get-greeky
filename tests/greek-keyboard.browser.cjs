@@ -17,7 +17,7 @@ async function setup(page, mode, options = {}) {
   await page.locator('#verbs input').first().check();
   if (options.twoVerbs) await page.locator('#verbs input').nth(1).check();
   if (options.part) {
-    await page.locator('summary').filter({ hasText: 'Principal Parts' }).click();
+    await modes.locator('summary').filter({ hasText: 'Principal Parts' }).click();
     for (const control of await page.locator('#parts button').all()) {
       if (await control.getAttribute('data-part') !== String(options.part)) await control.click();
     }
@@ -30,6 +30,8 @@ async function setup(page, mode, options = {}) {
     }
   }
   await named(page, 'Start Practice').click();
+  const replace = named(page, 'Start New Session');
+  if (await replace.isVisible()) await replace.click();
 }
 
 async function keyboardPractice(browser, width, height) {
@@ -554,7 +556,7 @@ async function stabilization(browser) {
   page.on('pageerror', error => errors.push(error));
   // The old URL must never be requested by a new application document.
   await page.route('**/greek-keyboard.js', route => route.abort());
-  const keyboardURL = page.waitForRequest(request => request.url() === new URL('greek-keyboard.js?v=0.20.1', base).href);
+  const keyboardURL = page.waitForRequest(request => request.url() === new URL('greek-keyboard.js?v=0.20.2', base).href);
   await page.addInitScript(() => {
     const viewport = new EventTarget();
     Object.assign(viewport, {scale: 1, offsetTop: 0, height: 640});
@@ -562,7 +564,7 @@ async function stabilization(browser) {
   });
   await setup(page, 'target');
   await keyboardURL;
-  assert.equal(await page.locator('[data-app-version]').innerText(), 'v0.20.1');
+  assert.equal(await page.locator('[data-app-version]').innerText(), 'v0.20.2');
   const dock = page.locator('#keyboard');
   const field = page.locator('#practice input[data-answer-index]');
   await field.tap();
@@ -661,12 +663,14 @@ async function multipleAccents(browser) {
   try {
     for (const rule of ['presence','ignore','strict']) {
       for (const stored of [false,true]) {
-        await page.goto(new URL('principal-parts.html',base).href);
+        await page.goto(new URL('principal-parts.html?mode=worksheet',base).href);
         await page.evaluate(value=>localStorage.setItem('greeky-keyboard-layout-multiple-accents',value?'on':'off'),stored);
         await page.reload();
         await page.locator('#mode-configuration > summary').click();
         await page.locator(`label:has([name=accent][value=${rule}])`).click();
         await named(page,'Start Practice').click();
+        const replace = named(page, 'Start New Session');
+        if (await replace.isVisible()) await replace.click();
         const field=page.locator('#a0');
         await field.fill('άβα α');
         await named(dock,'Keyboard Settings').click();

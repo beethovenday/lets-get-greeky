@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="application-version" content="0.20.1"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Let's Get Greeky | Principal Parts Lab</title><link rel="icon" href="favicon.ico?v=20261215-r01" sizes="16x16 32x32"><link rel="icon" type="image/png" href="favicon-32.png?v=20261215-r01" sizes="32x32"><link rel="icon" type="image/svg+xml" href="favicon.svg?v=20261215-r01" sizes="any"><link rel="apple-touch-icon" href="apple-touch-icon.png?v=20261215-r01" sizes="180x180"><link rel="stylesheet" href="foundation.css?v=4"><script src="appearance.js?v=1"></script><style>
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="application-version" content="0.20.2"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Let's Get Greeky | Principal Parts Lab</title><link rel="icon" href="favicon.ico?v=20261215-r01" sizes="16x16 32x32"><link rel="icon" type="image/png" href="favicon-32.png?v=20261215-r01" sizes="32x32"><link rel="icon" type="image/svg+xml" href="favicon.svg?v=20261215-r01" sizes="any"><link rel="apple-touch-icon" href="apple-touch-icon.png?v=20261215-r01" sizes="180x180"><link rel="stylesheet" href="foundation.css?v=4"><script src="appearance.js?v=1"></script><style>
 *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:400 var(--type-body)/var(--study-leading) var(--english-family)}header{background:var(--brand);color:#fff;padding:24px max(20px,calc((100% - 1100px)/2))}h1{margin:0;color:var(--brand-accent)}h2{margin-top:0}main{max-width:1140px;margin:auto;padding:var(--outer-gap)}section{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:16px}button,input,select{font:inherit}button{cursor:pointer;border:1px solid var(--control-line);background:var(--surface);color:var(--ink);border-radius:7px;padding:9px 12px}button.primary{background:var(--primary);color:var(--on-primary)}button:disabled{opacity:.45;cursor:default}input[type=text]{width:100%;padding:9px;border:1px solid var(--control-line);border-radius:6px}label{display:inline-flex;align-items:center;gap:6px;margin:5px 12px 5px 0}small,.muted{color:var(--muted)} .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px}.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0}.verb{border:1px solid var(--line);padding:12px;border-radius:8px;margin:10px 0}.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:8px}.good{color:var(--correct)}.bad{color:var(--incorrect)}.greek{font-family:Georgia,serif;font-size:22px}#printarea{display:none}@media print{header,main>section{display:none!important}#printarea{display:block!important}body{background:white;color:black}main{max-width:none;padding:0}table{width:100%;border-collapse:collapse}td,th{border:1px solid #aaa;padding:12px 5px}td{height:55px}.pagebreak{break-before:page}}@media(max-width:600px){main{padding:var(--outer-gap)}section{padding:13px}.fields{grid-template-columns:repeat(2,minmax(0,1fr))}}
 body { padding-bottom: var(--keyboard-height, 0px); }
 input[type=text] { color: var(--ink); background: var(--surface); }
@@ -802,7 +802,7 @@ html:has(#session-results:not([hidden]) #results-compact:not([inert])) {
 </dialog>
 <div id="printarea"></div></main>
 <script src="guidance.js"></script>
-<script src="greek-keyboard.js?v=0.20.1"></script>
+<script src="greek-keyboard.js?v=0.20.2"></script>
 <script>
 const data=[['λύω','λύσω','ἔλυσα','λέλυκα','λέλυμαι','ἐλύθην','loosen, release'],['παιδεύω','παιδεύσω','ἐπαίδευσα','πεπαίδευκα','πεπαίδευμαι','ἐπαιδεύθην','educate, train'],['λαμβάνω','λήψομαι','ἔλαβον','εἴληφα','εἴλημμαι','ἐλήφθην','take, receive'],['γράφω','γράψω','ἔγραψα','γέγραφα','γέγραμμαι','ἐγράφην','write'],['πέμπω','πέμψω','ἔπεμψα','πέπομφα','πέπεμμαι','ἐπέμφθην','send'],['ἄγω','ἄξω','ἤγαγον','ἦχα','ἦγμαι','ἤχθην','lead, bring'],['φέρω','οἴσω','ἤνεγκον','ἐνήνοχα','ἐνήνεγμαι','ἠνέχθην','carry, bear'],['ὁράω','ὄψομαι','εἶδον','ἑώρακα','ἑώραμαι','ὤφθην','see'],['ἀκούω','ἀκούσομαι','ἤκουσα','ἀκήκοα','—','ἠκούσθην','hear'],['εἰμί','ἔσομαι','—','—','—','—','be']];
 const $ = id => document.getElementById(id);
@@ -987,13 +987,18 @@ $('mode-choices').innerHTML = [...document.querySelectorAll('#mode input')].map(
     <span class="study-selection-mark" aria-hidden="true"></span><strong>${modeLabels[input.value]}</strong><small id="mode-description-${input.value}">${input.closest('label').querySelector('small').textContent}</small></button>`).join('');
 $('mode-choices').addEventListener('click', event => {
   const option = event.target.closest('[data-mode]');
-  if (!option || option.dataset.mode === radio('mode')) return;
-  selectRadio('mode', option.dataset.mode);
-  $('shuffle').checked = setupPreferences.shuffle[shuffleGroup(option.dataset.mode)];
+  if (option) chooseMode(option.dataset.mode, true);
+});
+
+function chooseMode(mode, persist = false) {
+  if (!Object.hasOwn(modeLabels, mode) || mode === radio('mode')) return;
+  selectRadio('mode', mode);
+  $('shuffle').checked = setupPreferences.shuffle[shuffleGroup(mode)];
   $('mode-configuration').open = false;
   $('mode-notice').textContent = '';
-  rememberSetup();
-});
+  if (persist) rememberSetup();
+  else updateSummaries();
+}
 
 selectRadio('presentation', read('written-presentation', 'focused') === 'full' ? 'full' : 'focused');
 const launchArea = document.querySelector('.mode-actions');
@@ -1071,6 +1076,7 @@ const practice = $('practice');
 const answerReview = $('answer-review');
 
 function warnBeforeExit(event) {
+  if (saveLabRound()) return;
   event.preventDefault();
   event.returnValue = true;
 }
@@ -2113,7 +2119,10 @@ function reviewCard(answer, index) {
 
 }
 
+let writtenResults;
+
 function renderWrittenResults(answers, counts, total) {
+  writtenResults = { answers, counts, total };
   const hasDefinitions = answers.some(answer => answer.p === 6);
   const score = total ? `${Math.round(counts.correct / total * 100)}%` : 'No principal part forms to score';
   const breakdown = new Map();
@@ -2429,5 +2438,138 @@ viewport?.addEventListener('scroll', () => showActiveField());
 new ResizeObserver(() => showActiveField(!keyboard.hidden)).observe(keyboard);
 
 function printSheet(){let pp=parts().filter(p=>p!==6);if(!chosen.size)return;let ids=shuffled(chosen,setupPreferences.shuffle.verbs);let table=key=>`<table><thead><tr><th>1st PP</th>${pp.map(p=>`<th>PP ${p+1}</th>`).join('')}<th>Definition</th></tr></thead><tbody>${ids.map(i=>`<tr><td>${data[i][0]}</td>${pp.map(p=>`<td>${key?data[i][p]:''}</td>`).join('')}<td>${key?data[i][6]:''}</td></tr>`).join('')}</tbody></table>`;$('printarea').innerHTML='<h2>Principal Parts Lab · Practice worksheet</h2><p>Supply the remaining forms and definition. Use a dash for absent forms.</p>'+table(false)+'<div class="pagebreak"><h2>Answer key</h2>'+table(true)+'</div>';window.print()}drawVerbs();savedView();historyView();updateSummaries();updateKeyboardHelp();
+const labRecoveryKey = 'lgg.pp-lab.round.v1';
+
+function saveLabRound() {
+  if (!round) return true;
+  const view = ['session', 'session-results', 'practice-modes-view'].find(id => !$(id).hidden);
+  const origin = view === 'practice-modes-view' ? setupOrigin : view;
+  if (!origin) return true;
+  const results = origin === 'session-results';
+  const state = {
+    view, origin, scroll: view === origin ? window.scrollY : pausedScroll,
+    round, original, pool, practiceMode, practiceParts, practiceIdentify,
+    practiceShuffle, practicePresentation, accentRule, checkBreathing,
+    questions, writtenAnswers, identifiedParts, writtenCards, writtenCard, writtenFocused,
+    revealHelpOpen, resumeReminderDismissed,
+    study: practiceMode === 'reveal' ? {
+      ...study, classifications: [...study.classifications],
+      revealed: [...study.revealed].map(([id, parts]) => [id, [...parts]]),
+    } : null,
+    result: results && practiceMode !== 'reveal' ? writtenResults : null,
+    review: results ? {
+      open: $('result-review').open,
+      filter: document.querySelector('[name="review"]:checked')?.value,
+      index: $('review-picker')?.querySelector('[aria-pressed="true"]')?.dataset.reviewIndex,
+      options: $('retry-options').open,
+      studyOptions: $('study-result-options').querySelector('details')?.open,
+      retry: [...$('retry-verbs').querySelectorAll('input:checked')].map(input => input.value),
+      breakdown: $('result-actions').querySelector('details')?.open,
+    } : null,
+  };
+  try {
+    sessionStorage.setItem(labRecoveryKey, JSON.stringify(state));
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+function restoreLabRound(resumeView) {
+  let state;
+  try {
+    state = JSON.parse(sessionStorage.getItem(labRecoveryKey));
+    if (!state || !Object.hasOwn(modeLabels, state.practiceMode) ||
+        !['session', 'session-results'].includes(state.origin) ||
+        !Array.isArray(state.pool) || !state.pool.length || !state.pool.every(id => data[id]) ||
+        !Array.isArray(state.original) || !state.original.every(id => data[id]) ||
+        !Array.isArray(state.practiceParts) || !state.practiceParts.every(part => Number.isInteger(part) && part >= 0 && part <= 6) ||
+        !Number.isInteger(state.round) || state.round < 1 ||
+        (state.origin === 'session-results' && !Array.isArray(state.review?.retry))) return;
+    if (state.practiceMode === 'reveal') {
+      const { classifications, revealed, sequence } = state.study;
+      if (!Array.isArray(sequence) || !sequence.every(id => data[id]) ||
+          !Number.isInteger(state.study.index) || state.study.index < 0 ||
+          state.study.index > sequence.length) return;
+      state.study.classifications = new Map(classifications);
+      state.study.revealed = new Map(revealed.map(([id, parts]) => [id, new Set(parts)]));
+    } else if (!Array.isArray(state.questions) || !Array.isArray(state.writtenCards) ||
+        !Array.isArray(state.writtenAnswers) || !state.writtenAnswers.every(answer => typeof answer === 'string') ||
+        !Array.isArray(state.identifiedParts) ||
+        !Number.isInteger(state.writtenCard) || !state.writtenCards[state.writtenCard] ||
+        !state.questions.every(question => question && data[question.i] && typeof question.answer === 'string') ||
+        state.questions.length !== state.writtenAnswers.length ||
+        (state.origin === 'session-results' && !Array.isArray(state.result?.answers))) {
+      return;
+    }
+  } catch {
+    return;
+  }
+
+  ({
+    round, original, pool, practiceMode, practiceParts, practiceIdentify,
+    practiceShuffle, practicePresentation, accentRule, checkBreathing,
+    questions, writtenAnswers, identifiedParts, writtenCards, writtenCard, writtenFocused,
+    study, revealHelpOpen, resumeReminderDismissed,
+  } = state);
+  unfinished = state.origin === 'session';
+  graded = !unfinished && practiceMode !== 'reveal';
+  $('session-title').textContent = practiceMode === 'reveal' ? 'Reveal Cards' : `${modeLabels[practiceMode]} · Round ${round}`;
+  if (unfinished) {
+    window.addEventListener('beforeunload', warnBeforeExit);
+    if (practiceMode === 'reveal') drawCard();
+    else renderWrittenPractice();
+    showView('session', 'session-title', state.scroll);
+  } else {
+    if (practiceMode === 'reveal') renderRevealResults();
+    else renderWrittenResults(state.result.answers, state.result.counts, state.result.total);
+    const review = state.review;
+    const filter = [...document.querySelectorAll('[name="review"]')].find(input => input.value === review.filter);
+    if (filter) {
+      filter.checked = true;
+      filter.dispatchEvent(new Event('change', { bubbles: true }));
+    }
+    const selected = [...$('review-picker').querySelectorAll('[data-review-index]')]
+      .find(button => button.dataset.reviewIndex === review.index);
+    selected?.click();
+    $('result-review').open = review.open;
+    $('retry-options').open = review.options;
+    const studyOptions = $('study-result-options').querySelector('details');
+    if (studyOptions) studyOptions.open = Boolean(review.studyOptions);
+    const breakdown = $('result-actions').querySelector('details');
+    if (breakdown) breakdown.open = Boolean(review.breakdown);
+    for (const input of $('retry-verbs').querySelectorAll('input')) input.checked = review.retry.includes(input.value);
+    $('retry-verbs').dispatchEvent(new Event('change'));
+    window.scrollTo(0, state.scroll);
+  }
+  rememberOrigin();
+  pausedScroll = state.scroll;
+  if (!resumeView || state.view === 'practice-modes-view') {
+    showView('practice-modes-view', 'practice-modes-title');
+  }
+}
+
+let parkedLabRound;
+window.addEventListener('pagehide', () => {
+  if (!saveLabRound()) return;
+  try { parkedLabRound = sessionStorage.getItem(labRecoveryKey); } catch { /* Storage unavailable. */ }
+});
+window.addEventListener('pageshow', event => {
+  if (!event.persisted) return;
+  try {
+    if (sessionStorage.getItem(labRecoveryKey) !== parkedLabRound) {
+      round = 0;
+      window.removeEventListener('beforeunload', warnBeforeExit);
+      location.reload();
+    }
+  } catch { /* Keep the in-page round. */ }
+});
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) saveLabRound();
+});
+const entryMode = new URLSearchParams(location.search).get('mode');
+restoreLabRound(!Object.hasOwn(modeLabels, entryMode) && performance.getEntriesByType('navigation')[0]?.type === 'reload');
+if (entryMode) chooseMode(entryMode);
+
 if (new URLSearchParams(location.search).get('help') === 'keyboard') $('keyboard-help').click();
 </script></body></html>
