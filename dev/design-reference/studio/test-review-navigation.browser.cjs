@@ -225,7 +225,7 @@ async function verifyKeyboard(browser) {
       entry.record,await (await page.request.get(new URL(entry.record,root).href)).json()
     ])));
     const reviewed=createSearchEntries({entries},sources).filter(e=>e.id.startsWith('LGG-COMP-08D-') || e.id.includes('PREFERENCES') || e.id.startsWith('LGG-COMP-KB-') || e.id.startsWith('LGG-COMP-BRAND-') || e.id==='LGG-CMP-ANSWER-FIELDS');
-    assert.equal(reviewed.length,35);
+    assert.equal(reviewed.length,42);
     await page.locator('#search-results').getByRole('link',{name:'Complete Results Screen',exact:true}).waitFor();
     assert.equal(await page.locator('#search-results li').count(),reviewed.filter(e=>e.browse!==false).length);
     for (const entry of reviewed) {
@@ -337,10 +337,10 @@ async function verifyKeyboard(browser) {
         } finally {await context.close();}
       }
     }
-    const brands = reviewed.filter(entry => entry.id.startsWith('LGG-COMP-BRAND-'));
+    const brands = reviewed.filter(entry => entry.browse !== false && entry.id.startsWith('LGG-COMP-BRAND-'));
     assert.equal(brands.length, 7);
     for (const appearance of ['light','dark']) {
-      for (const [width,scale] of [[320,'200'],[1080,'100']]) {
+      for (const [width,scale] of [[320,'200'],[390,'100'],[1080,'100']]) {
         await page.setViewportSize({width,height:840});
         for (const entry of brands) {
           await page.goto(new URL(entry.sourcePath,root)+'?'+new URLSearchParams({view:entry.view,appearance,scale}));
@@ -349,15 +349,20 @@ async function verifyKeyboard(browser) {
           assert.equal(await content.count(),1);
           assert.equal(await page.locator('html').evaluate(el=>el.scrollWidth),width);
           assert.equal(await page.locator('html').getAttribute('data-appearance'),appearance);
-          const glyphs = content.locator('.gamma-glyph');
-          if (['gamma','lockups'].includes(entry.view)) {
-            assert(await glyphs.count() >= 6);
-            assert((await glyphs.allTextContents()).every(value=>value.trim()==='γ'));
-            assert((await content.locator('svg path').evaluateAll(paths=>paths.map(path=>path.getAttribute('d')))).every(d=>d==='M64 28 L72 20'));
-            assert(await glyphs.first().evaluate(el=>getComputedStyle(el).fontFamily.startsWith('Georgia')));
-          } else assert.equal(await content.locator('svg:visible').count(),0);
+          assert.equal(await content.locator('.gamma-glyph').count(),0);
           const image = content.locator('img');
-          assert.equal(await image.count(), Number(entry.view==='cerby'));
+          if (['gamma','lockups'].includes(entry.view)) {
+            assert.equal(await image.count(),5);
+            await image.evaluateAll(images=>Promise.all(images.map(img=>img.decode())));
+            if (entry.view==='gamma') {
+              assert.deepEqual(await image.evaluateAll(images=>images.map(img=>img.width)),[16,32,48,64,180]);
+            } else {
+              const expected = appearance==='light' ? '-Light-' : '-Dark-';
+              assert((await image.evaluateAll(images=>images.map(img=>img.getAttribute('src')))).every(src=>src.includes(expected)));
+              assert.equal(await content.getByRole('img',{name:'Let’s Get Greeky',exact:true}).count(),3);
+              assert.equal(await content.getByRole('img',{name:'Let’s Get Greeky (LGG)',exact:true}).count(),2);
+            }
+          } else assert.equal(await image.count(),Number(entry.view==='cerby'));
           if (entry.view==='cerby') {
             await content.getByRole('img',{name:/Cerby/}).waitFor();
             await image.evaluate(el=>el.decode());
@@ -474,6 +479,6 @@ async function verifyKeyboard(browser) {
       await page.getByRole('link',{name:'Back to Design Studio'}).click();
       assert.equal(page.url(),root.href);
     }
-    console.log('PASS: 35 catalog and compatibility routes, deep links, candidate and approved states, preview settings, focus, picker, dock, standalone geometry and history-independent return.');
+    console.log('PASS: 42 catalog and compatibility routes, deep links, candidate and approved states, preview settings, focus, picker, dock, standalone geometry and history-independent return.');
   } finally { await browser.close(); }
 })().catch(error=>{console.error(error);process.exitCode=1});

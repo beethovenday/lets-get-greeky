@@ -255,3 +255,7 @@ The owner accepted the exact sealed r02 reference. Student preview adopts the ap
 Carry forward No PP terminology and same-item automatic advancement user testing, Reverse Recall identification-section composition, Georgia Greek Extended coverage, physical-device and VoiceOver testing, provisional 08B viewport behavior and intermittent scroll bounce.
 
 Future connected-text and composition environments require multiple-accent editing by design. This remains separate from PP Lab adoption. Native iOS shaping for invalid combining-mark sequences remains a device verification item.
+
+### Portable Brand Identity verification
+
+The owner approved the Libertinus standalone and horizontal visual direction. Exact Studio r05 review, native 16 px loop readability, browser favicon checks, clear space, minimum sizes and exact alternate compositions remain open. The portable artwork is available for later separately authorized header work. Preserve the historical Georgia distribution holds and the existing student favicon.
