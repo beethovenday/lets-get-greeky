@@ -41,8 +41,8 @@ header.innerHTML = `
       <fieldset class="site-appearance">
         <legend>Appearance</legend>
         <div class="site-appearance-options">
-          <label><input type="radio" name="site-appearance" value="light" data-student-appearance> <span>Light</span></label>
-          <label><input type="radio" name="site-appearance" value="dark" data-student-appearance> <span>Dark</span></label>
+          <label><input type="radio" name="site-appearance" value="light" data-student-appearance><span class="site-appearance-copy" data-label="Light"><span>Light</span></span></label>
+          <label><input type="radio" name="site-appearance" value="dark" data-student-appearance><span class="site-appearance-copy" data-label="Dark"><span>Dark</span></span></label>
         </div>
       </fieldset>
     </div>

@@ -6,7 +6,7 @@ const link = (page, name) => page.getByRole('link', {name, exact:true});
 const button = (page, name) => page.getByRole('button', {name, exact:true});
 async function selectAppearance(page, theme) {
   await button(page,'Menu').click();
-  await page.locator(`#site-drawer input[value=${theme}]`).check();
+  await page.locator(`#site-drawer label:has(input[value=${theme}])`).click();
   assert(await page.locator('#site-drawer').isVisible());
   await button(page,'Close Menu').click();
 }

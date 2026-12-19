@@ -2,6 +2,10 @@
 
 Application versions are module-specific and separate from product standards and handbook versions.
 
+## Principal Parts Lab v0.20.5
+
+- Align the drawer Appearance choices with the approved named-exclusive preference treatment.
+
 ## Principal Parts Lab v0.20.4
 
 - Apply Light and Dark drawer choices immediately, including on clients with a cached earlier appearance script.
@@ -29,6 +33,10 @@ Application versions are module-specific and separate from product standards and
 ## Principal Parts Lab v0.19.4
 
 - Add the portable LGG gamma favicon and touch icon.
+
+## Quick Greek v0.9.5
+
+- Align the drawer Appearance choices with the approved named-exclusive preference treatment.
 
 ## Quick Greek v0.9.4
 
