@@ -42,8 +42,53 @@ const route = name => new URL(name,base).href;
           assert.equal(await link(drawer,'Home').getAttribute('aria-current'),'page');
           await page.keyboard.press('Shift+Tab');
           assert(await drawer.getByRole('radio',{name:appearance==='light'?'Light':'Dark'}).evaluate(el=>el===document.activeElement));
+          const options = drawer.locator('.site-appearance-options');
+          assert.equal(await options.locator('label:has(input:focus-visible)').evaluate(el=>getComputedStyle(el).outlineWidth),'3px');
           await page.keyboard.press('Tab');
           assert(await button(drawer,'Close Menu').evaluate(el=>el===document.activeElement));
+          async function namedAppearance(theme) {
+            const geometry=await options.evaluate(group=>{
+              const rect=el=>el.getBoundingClientRect();
+              const anchor=rect(group);
+              return {
+                gap:parseFloat(getComputedStyle(group).columnGap),
+                checked:group.querySelectorAll('input:checked').length,
+                choices:[...group.querySelectorAll('label')].map(label=>{
+                  const input=label.querySelector('input');
+                  const labelText=label.querySelector('.site-appearance-copy > span');
+                  const box=rect(label), text=rect(labelText), control=rect(input);
+                  const { backgroundColor, borderTopColor, color, fontWeight }=getComputedStyle(label);
+                  return {
+                    box:[box.x-anchor.x,box.y-anchor.y,box.width,box.height],
+                    centered:Math.abs(box.x+box.width/2-text.x-text.width/2)<1,
+                    nativeHidden:input.type==='radio' && control.width===1 && control.height===1 && getComputedStyle(input).opacity==='0' && !input.hidden && !input.hasAttribute('aria-hidden'),
+                    selected:input.checked, backgroundColor, borderTopColor, color, fontWeight,
+                  };
+                }),
+              };
+            });
+            assert.equal(geometry.gap,6*scale/100);
+            assert.equal(geometry.checked,1);
+            assert(Math.abs(geometry.choices[0].box[2]-geometry.choices[1].box[2])<1);
+            for(const choice of geometry.choices) {
+              assert(choice.centered && choice.nativeHidden && choice.box[3]>=44);
+              const colors = theme==='light'
+                ? ['rgb(150, 87, 47)','rgb(248, 245, 239)','rgb(123, 124, 118)','rgb(255, 255, 255)','rgb(25, 47, 68)']
+                : ['rgb(211, 149, 104)','rgb(35, 57, 78)','rgb(121, 138, 155)','rgb(20, 40, 63)','rgb(248, 245, 239)'];
+              const [copper,surface,border,selectedText,text]=colors;
+              assert.deepEqual([choice.backgroundColor,choice.borderTopColor,choice.color,choice.fontWeight],
+                choice.selected?[copper,copper,selectedText,'700']:[surface,border,text,'500']);
+            }
+            return geometry.choices.map(choice=>choice.box);
+          }
+          const before=await namedAppearance(appearance);
+          const other=appearance==='light'?'dark':'light';
+          await options.locator(`label:has([value="${other}"])`).click();
+          assert.equal(await page.locator('html').getAttribute('data-appearance'),other);
+          assert.deepEqual(await namedAppearance(other),before);
+          await options.locator(`label:has([value="${appearance}"])`).click();
+          assert.equal(await page.locator('html').getAttribute('data-appearance'),appearance);
+          assert.deepEqual(await namedAppearance(appearance),before);
           const contrast = await drawer.evaluate(panel => {
             const linear = n => (n <= .04045 ? n / 12.92 : ((n + .055) / 1.055) ** 2.4);
             const lum = value => value.match(/[0-9.]+/g).slice(0,3)
@@ -103,7 +148,7 @@ const route = name => new URL(name,base).href;
     await field.fill('δοκιμή');
     await button(page,'Menu').click();
     assert.equal(await link(page,'Reverse Recall').getAttribute('aria-current'),'location');
-    await page.locator('#site-drawer input[value=dark]').check();
+    await page.locator('#site-drawer label:has(input[value=dark])').click();
     await button(page,'Close Menu').click();
     assert.equal(await field.inputValue(),'δοκιμή');
     await button(page,'Menu').click();
